@@ -176,6 +176,7 @@ saved.currentAreaBuffer = undefined;
 saved.currentPkmn;
 
 let wildPkmnHp;
+let wildFaintHandled = false // CE: one faint per spawn (fixes double rewards / training rerolls at high speed, issue #40)
 let wildPkmnHpMax;
 let wildLevel = 0
 
@@ -184,6 +185,7 @@ let currentTrainerSlot = 1
 let currentTrainingWave = 0
 
 function setWildPkmn(){
+    wildFaintHandled = false // CE: new spawn, allow its faint to be processed once
 
     barProgressWild = 0
     exploreCombatWildTurn = 1  
@@ -259,8 +261,8 @@ function setWildPkmn(){
     areaDivision = numericDivision(returnPkmnDivision(pkmn[saved.trainingPokemon]))
     areaDivision = numericDivision(areaDivision, "inverse")
 
-    spawnedPkmn = randomDivisionPkmn(areaDivision, typeWeak(pkmn[saved.trainingPokemon].type[0],1), undefined, undefined, "training")
-    if (pkmn[saved.trainingPokemon].type[1] != undefined && rng(0.5)) spawnedPkmn = randomDivisionPkmn(areaDivision, typeWeak(pkmn[saved.trainingPokemon].type[0],2), undefined, undefined, "training")
+    spawnedPkmn = randomDivisionPkmn(areaDivision, typeWeak(pkmn[saved.trainingPokemon].type[0],null,1), undefined, undefined, "training")
+    if (pkmn[saved.trainingPokemon].type[1] != undefined && rng(0.5)) spawnedPkmn = randomDivisionPkmn(areaDivision, typeWeak(pkmn[saved.trainingPokemon].type[0],null,2), undefined, undefined, "training")
     }
 
 
@@ -822,6 +824,7 @@ function leaveCombat(){
     if ((areas[saved.currentArea].type == "vs" || areas[saved.currentArea].type == "frontier") && areas[saved.currentArea].defeated) document.getElementById("area-rejoin").style.display = "none"
     if (areas[saved.currentArea].id == areas.training.id && (training[areas.training.currentTraining].condition && training[areas.training.currentTraining].condition()!=true) ) document.getElementById("area-rejoin").style.display = "none"
     if ( areas[saved.currentArea].unlockRequirement && !areas[saved.currentArea].unlockRequirement() ) document.getElementById("area-rejoin").style.display = "none"
+    if (isAreaRotationOver(saved.currentArea)) document.getElementById("area-rejoin").style.display = "none"
 
     if (saved.tutorial && saved.tutorialStep === "battle") {saved.tutorialStep = "battleEnd"; openTutorial()}
 
@@ -1279,6 +1282,12 @@ function leaveCombat(){
     } 
 
 
+    if (isAreaRotationOver(saved.currentArea)) {
+        afkSeconds = 0
+        saved.autoRefight = false
+        document.getElementById("area-refight").style.display = "none"
+    }
+
     if (saved.autoRefight == true) storedAfkSeconds = afkSeconds
     afkSeconds = 0
 
@@ -1501,6 +1510,8 @@ for (let i = activeBars; i < hpBars.length; i++) {
 
 
     if (percent <= 0) { //on wild death enemy kill
+    if (wildFaintHandled) return // CE: already processed (burn+poison or a late hit in the same frame)
+    wildFaintHandled = true
 
 
     if (afkSeconds>0) afkSeconds-- //account for the lack of timer respawn
@@ -4762,6 +4773,22 @@ function getSeed() {
   rotationDimensionCurrent = (period % rotationDimensionMax) + 1;
 
   return dayNumber;
+}
+
+// CE: true when a rotating area is no longer in the current rotation, so finished
+// rotations cannot be replayed with "Fight Again" / auto-refight (issue #34).
+// Mirrors the filters used by setWildAreas / setDungeonAreas / setEventAreas.
+function isAreaRotationOver(id) {
+  const a = areas[id]
+  if (!a || a.rotation === undefined) return false
+  if (a.type === "wild") {
+    let current = rotationWildCurrent
+    if (saved.alternateWildRotation=="true") { current = rotationWildCurrent-1; if (current<=0) current = rotationWildMax }
+    return a.rotation !== current
+  }
+  if (a.type === "dungeon") return a.rotation !== rotationDungeonCurrent
+  if (a.type === "event") return Array.isArray(a.rotation) ? !a.rotation.includes(rotationEventCurrent) : a.rotation !== rotationEventCurrent
+  return false
 }
 
 let lastHalfDayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 12));

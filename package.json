@@ -1,0 +1,15 @@
+{
+  "name": "pokechill-ce",
+  "version": "1.0.0",
+  "description": "Pokechill Community Edition (unofficial continuation)",
+  "scripts": {
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-timeout=60000 tests/",
+    "audit:data": "node tools/data-audit.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "private": true
+}

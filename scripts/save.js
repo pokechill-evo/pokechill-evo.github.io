@@ -1,9 +1,106 @@
 saved.firstTimePlaying = true //esta flag se tiene que quitar cuando seleccione el pkmn, es lo que hace que no puedas guardar
 
 
+// ---- Community Edition: save safety layer ----
+// Two version numbers exist on purpose:
+//  - saved.version (script.js updateGameVersion): GAMEPLAY migrations, unchanged convention.
+//  - data.__meta.format (here): STORAGE layout of localStorage "gameData".
+//    format 1 = original Pokechill <= 5.0 (no __meta), format 2 = CE (adds __meta).
+// Format 2 stays loadable by the original game: it ignores unknown top-level keys.
+const SAVE_KEY = "gameData"
+const SAVE_FORMAT = 2
+const SAVE_BACKUP_KEY = "gameData_backup"          // raw snapshot before a risky operation
+const SAVE_BACKUP_INFO_KEY = "gameData_backup_info" // {reason, at}
+const SAVE_CORRUPT_KEY = "gameData_corrupt"        // unreadable save kept aside, never deleted by the game
+
+// Each entry upgrades data from format N to N+1. Never delete player data in a migration.
+const saveFormatMigrations = {
+  1: (data) => data, // 1 -> 2: layout unchanged, __meta is written by migrateSaveData
+}
+
+let saveBlocked = false           // true when the stored save must not be overwritten (newer format)
+let preservedSaveEntries = {}     // top-level entries this build does not know; written back untouched
+let saveErrorShown = false
+
+function saveDataKind(key) {
+  if (key === "saved" || key === "team" || key === "__meta") return "core"
+  if (pkmn[key] || item[key] || shop[key] || areas[key]) return "known"
+  return "unknown"
+}
+
+// Returns {ok, errors[], warnings[]} — errors block a load/import, warnings need confirmation.
+function validateSaveData(data) {
+  const errors = [], warnings = []
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
+  if (!isObj(data)) return { ok: false, errors: ["The file is not a Pokechill save (expected a JSON object)."], warnings }
+  if (!isObj(data.saved)) errors.push(`Missing or invalid "saved" section.`)
+  if (data.team !== undefined && !isObj(data.team)) errors.push(`Invalid "team" section.`)
+  const format = data.__meta?.format ?? 1
+  if (typeof format !== "number" || format > SAVE_FORMAT) errors.push(`This save was made by a newer version of the game (save format ${format}, this game reads up to ${SAVE_FORMAT}).`)
+
+  let caught = 0, badPkmn = 0, unknown = 0
+  for (const key in data) {
+    if (pkmn[key]) {
+      const p = data[key]
+      if (!isObj(p) || (p.moves !== undefined && !isObj(p.moves)) || (p.movepool !== undefined && !Array.isArray(p.movepool)) || (p.ivs !== undefined && !isObj(p.ivs))) badPkmn++
+      else if (p.caught > 0) caught++
+    } else if (saveDataKind(key) === "unknown") unknown++
+  }
+  if (badPkmn > 0) errors.push(`${badPkmn} Pokémon entries are malformed.`)
+  if (errors.length === 0 && caught === 0) warnings.push("This save contains no caught Pokémon.")
+  if (unknown > 0) warnings.push(`${unknown} entries are unknown to this version; they will be kept untouched.`)
+  return { ok: errors.length === 0, errors, warnings }
+}
+
+function migrateSaveData(data) {
+  let format = data.__meta?.format ?? 1
+  while (format < SAVE_FORMAT) {
+    data = saveFormatMigrations[format](data)
+    format++
+  }
+  data.__meta = Object.assign({}, data.__meta, { format: SAVE_FORMAT })
+  return data
+}
+
+// Keeps one snapshot of the current stored save. Never throws: a full storage must not block the game.
+function backupSave(reason) {
+  const raw = localStorage.getItem(SAVE_KEY)
+  if (!raw) return false
+  try {
+    localStorage.setItem(SAVE_BACKUP_KEY, raw)
+    localStorage.setItem(SAVE_BACKUP_INFO_KEY, JSON.stringify({ reason, at: Date.now() }))
+    return true
+  } catch (err) {
+    console.warn("Pokechill: could not write save backup", err)
+    return false
+  }
+}
+
+function restoreBackup() {
+  const raw = localStorage.getItem(SAVE_BACKUP_KEY)
+  if (!raw) { alert("No backup save found."); return }
+  let info = {}
+  try { info = JSON.parse(localStorage.getItem(SAVE_BACKUP_INFO_KEY)) || {} } catch {}
+  const when = info.at ? new Date(info.at).toLocaleString() : "unknown date"
+  if (!confirm(`Restore the backup save from ${when} (${info.reason || "backup"})?\nYour current save will become the new backup.`)) return
+  const current = localStorage.getItem(SAVE_KEY)
+  localStorage.setItem(SAVE_KEY, raw)
+  if (current) {
+    localStorage.setItem(SAVE_BACKUP_KEY, current)
+    localStorage.setItem(SAVE_BACKUP_INFO_KEY, JSON.stringify({ reason: "replaced by restore", at: Date.now() }))
+  }
+  saveBlocked = true // the page reloads; do not let an autosave overwrite the restored data
+  window.location.reload()
+}
+
+
 function saveGame() {
   if (saved.firstTimePlaying == true) return //scary!
+  if (saveBlocked) return
   let data = {};
+
+  // Entries unknown to this build (e.g. from a newer version) are written back as they were.
+  Object.assign(data, preservedSaveEntries)
 
   // Variable suelta
   data.saved = saved;
@@ -54,7 +151,7 @@ function saveGame() {
     data[i].movepool = pkmn[i].movepool;
     data[i].level = pkmn[i].level;
     data[i].moves = pkmn[i].moves;
-    data[i].newmoves = pkmn[i].newmoves;
+    data[i].newMoves = pkmn[i].newMoves; // was saved as "newmoves" (always undefined) before CE
     data[i].ivs = pkmn[i].ivs;
     data[i].exp = pkmn[i].exp;
     data[i].newEvolution = pkmn[i].newEvolution;
@@ -78,17 +175,54 @@ function saveGame() {
 
   }
 
-  localStorage.setItem("gameData", JSON.stringify(data));
+  data.__meta = { format: SAVE_FORMAT, gameVersion: saved.version, edition: "CE", savedAt: Date.now() }
+
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  } catch (err) {
+    // Previously this threw silently inside setInterval and progress was lost without notice.
+    console.error("Pokechill: save failed", err)
+    if (!saveErrorShown) {
+      saveErrorShown = true
+      alert("Pokechill could not save your progress (browser storage is full or disabled).\nUse Settings > Export Data to keep a copy of your save.")
+    }
+  }
 }
 
 // ---- CARGAR ----
 function loadGame() {
-  const raw = localStorage.getItem("gameData");
+  const raw = localStorage.getItem(SAVE_KEY);
   if (!raw) {
     return;
-  } 
+  }
 
-  const data = JSON.parse(raw);
+  let data
+  try {
+    data = JSON.parse(raw);
+  } catch (err) {
+    // Keep the unreadable save aside instead of letting a new game overwrite it.
+    let kept = false
+    try { localStorage.setItem(SAVE_CORRUPT_KEY, raw); kept = true } catch {}
+    if (kept) localStorage.removeItem(SAVE_KEY)
+    else saveBlocked = true // could not copy it aside: leave it in place and do not overwrite it
+    alert(`Your save could not be read (${err.message}).\nIt was not deleted${kept ? ` (copy kept in this browser under "${SAVE_CORRUPT_KEY}")` : ""}. If you have an exported save, use Settings > Import Data or Restore Backup.`)
+    return
+  }
+
+  const check = validateSaveData(data)
+  if (!check.ok) {
+    saveBlocked = true // never overwrite a save we could not understand
+    alert("Your save could not be loaded:\n- " + check.errors.join("\n- ") + "\nNothing was changed or deleted. Progress will not be saved until this is resolved.")
+    return
+  }
+
+  if ((data.__meta?.format ?? 1) < SAVE_FORMAT) {
+    backupSave(`before upgrade to save format ${SAVE_FORMAT}`)
+    data = migrateSaveData(data)
+  }
+
+  preservedSaveEntries = {}
+  for (const key in data) if (saveDataKind(key) === "unknown") preservedSaveEntries[key] = data[key]
 
   if (data.saved !== undefined) saved = data.saved;
   if (data.team !== undefined) team = data.team;
@@ -137,7 +271,7 @@ function loadGame() {
       pkmn[i].movepool = data[i].movepool;
       pkmn[i].level = data[i].level;
       pkmn[i].moves = data[i].moves;
-      pkmn[i].newmoves = data[i].newmoves;
+      if (Array.isArray(data[i].newMoves)) pkmn[i].newMoves = data[i].newMoves;
       pkmn[i].ivs = data[i].ivs;
       pkmn[i].exp = data[i].exp;
       pkmn[i].newEvolution = data[i].newEvolution;
@@ -189,18 +323,7 @@ function importData() {
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(reader.result);
-        localStorage.setItem("gameData", JSON.stringify(data));
-
-        loadGame();
-
-        window.location.reload();
-      } catch (err) {
-        alert("Error loading data.");
-      }
-    };
+    reader.onload = () => importSaveText(String(reader.result));
 
     reader.readAsText(file);
   };
@@ -237,14 +360,36 @@ function loadFromText() {
     return;
   }
 
+  importSaveText(jsonData);
+}
+
+// Shared by file import and text import: parse, validate, back up the current save, then replace it.
+// Returns true when the save was replaced (the page then reloads).
+function importSaveText(text) {
+  let data
   try {
-    const data = JSON.parse(jsonData);
-    localStorage.setItem("gameData", JSON.stringify(data));
-    loadGame();
-    window.location.reload();
+    data = JSON.parse(text)
   } catch (err) {
-    alert("Error loading data: " + err.message);
+    alert("This is not a valid save file (JSON error: " + err.message + ").\nYour current save was not changed.")
+    return false
   }
+  const check = validateSaveData(data)
+  if (!check.ok) {
+    alert("This save cannot be imported:\n- " + check.errors.join("\n- ") + "\nYour current save was not changed.")
+    return false
+  }
+  if (check.warnings.length && !confirm("Warning:\n- " + check.warnings.join("\n- ") + "\n\nImport anyway? Your current save will be kept as a backup.")) return false
+
+  backupSave("before import")
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data))
+  } catch (err) {
+    alert("Import failed: browser storage is full (" + err.message + ").\nYour current save was not changed.")
+    return false
+  }
+  saveBlocked = true // reload without an autosave overwriting the imported data
+  window.location.reload()
+  return true
 }
 
 // paste from clipboard using the API
@@ -330,7 +475,20 @@ document.addEventListener("keydown", (ev) => {
   }
 });
 
+// Saving when the tab is closed/hidden keeps up to one minute of progress that the
+// autosave interval would otherwise lose.
+window.addEventListener("pagehide", () => saveGame());
+
 function clearData() {
+  // Keep the deleted save as a backup so an accidental reset can be undone (Settings > Restore Backup).
+  const raw = localStorage.getItem(SAVE_KEY);
   localStorage.clear();
+  if (raw) {
+    try {
+      localStorage.setItem(SAVE_BACKUP_KEY, raw);
+      localStorage.setItem(SAVE_BACKUP_INFO_KEY, JSON.stringify({ reason: "before data reset", at: Date.now() }));
+    } catch {}
+  }
+  saveBlocked = true;
   window.location.reload();
 }

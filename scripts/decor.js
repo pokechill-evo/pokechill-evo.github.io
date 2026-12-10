@@ -21,7 +21,7 @@ function openDecor(){
     document.getElementById('decor-menu').style.display = 'flex'
 
     document.getElementById("pkmn-decor-dress").src = `img/pkmn/sprite/${currentDecorPokemon}.png`
-    if (pkmn[currentEditedPkmn].shiny && !pkmn.piloswine.shinyDisabled) document.getElementById("pkmn-decor-dress").src = `img/pkmn/shiny/${currentDecorPokemon}.png`
+    if (pkmn[currentEditedPkmn].shiny && !pkmn[currentEditedPkmn].shinyDisabled) document.getElementById("pkmn-decor-dress").src = `img/pkmn/shiny/${currentDecorPokemon}.png`
 
     document.getElementById("pkmn-decor-item").src = ``
 

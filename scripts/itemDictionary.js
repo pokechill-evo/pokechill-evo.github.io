@@ -915,7 +915,7 @@ item.pokeflute = {
 item.oldGateau = {
     type: "key",
     event: `halloween`,
-    info: function() {return `Seasonal item, dropped randomly from defeating wild Pokemon. Expires on ${season[saved.currentSeason].end.month}/${season[saved.currentSeason].end.day}`},
+    info: function() {const s = season[saved.currentSeason]; return `Seasonal item, dropped randomly from defeating wild Pokemon.` + (s ? ` Expires on ${s.end.month}/${s.end.day}` : ``)}, // CE: tooltip crashed outside its season
 }
 
 

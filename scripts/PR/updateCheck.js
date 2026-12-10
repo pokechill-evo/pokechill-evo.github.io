@@ -1,9 +1,12 @@
-
-
 //automatically checks git commits and warns when running outdated version
 //PR submitted by enyxiel
 //changes made by duck are marked with PR-EDIT
-
+//
+// Community Edition: the check now reads version.json from the site that serves the game
+// (written by the deploy workflow with the commit id) instead of the GitHub API of the
+// original repository. This works on any fork or host, has no API rate limit (the GitHub
+// API allows 60 requests/hour per IP). The banner itself is unchanged: its slide-away
+// animation (styles.css .update-banner) is the original answer to issue #30.
 
 let initialCommit = null;
 let updateShown = false;
@@ -11,21 +14,18 @@ let updateInterval = null;
 
 async function getLatestCommit() {
   try {
-    const res = await fetch(
-      "https://api.github.com/repos/play-pokechill/play-pokechill.github.io/commits/main",
-      { cache: "no-cache" }
-    );
+    const res = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
 
     if (!res.ok) {
-      console.warn(`GitHub API error: ${res.status}`);
+      console.warn(`Update check: version.json returned ${res.status}`);
       return null;
     }
-    
+
     const data = await res.json();
-    return data.sha || null;
+    return data.build || null;
 
   } catch (err) {
-    console.warn(`Failed to fetch latest commit: ${err}`);
+    console.warn(`Update check failed: ${err}`);
     return null;
   }
 }
@@ -47,9 +47,8 @@ async function checkForUpdates() {
 // Initial setup
 (async () => {
   initialCommit = await getLatestCommit();
-  
 
-  // Poll every 5 minutes (12 requests/hour — safe/friendly for GitHub API limits)
+  // Poll every 5 minutes
   updateInterval = setInterval(checkForUpdates, 300000);
 })();
 

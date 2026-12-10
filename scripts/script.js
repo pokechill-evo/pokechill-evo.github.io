@@ -223,8 +223,10 @@ function updateGameVersion() {
     saved.tagSystemTags = [];
   }
 
-  saved.version = 5.0
-  document.getElementById(`game-version`).innerHTML = `v${saved.version}`
+  // Community Edition: add gameplay migrations above as `if (saved.version<6.x){...}`.
+  // Storage-format migrations live in save.js (SAVE_FORMAT / saveFormatMigrations).
+  saved.version = 6.0
+  document.getElementById(`game-version`).innerHTML = `v${saved.version} CE`
 }
 
 
@@ -939,3 +941,10 @@ function updateSettings(alt){
 
 
 }
+
+// CE: some forms (mostly recent Megas) have no shiny sprite yet. Show the regular sprite
+// instead of a broken image. No new art is generated; the list is in the data audit report.
+document.addEventListener("error", (e) => {
+  const img = e.target
+  if (img && img.tagName === "IMG" && img.src.includes("/img/pkmn/shiny/")) img.src = img.src.replace("/img/pkmn/shiny/", "/img/pkmn/sprite/")
+}, true)
