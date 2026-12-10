@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokechill v8 — Maquettes à valider</title>
+<style>
+@font-face { font-family: Winky; src: url(../../font/WinkySans.ttf); }
+@font-face { font-family: Megrim; src: url(../../font/Megrim.ttf); }
+:root { --bg: #1f1e1a; --panel: #2b2924; --line: #4a463c; --text: #ECDEB7; --mute: #a89d80;
+  --off: #e5533d; --def: #3f8fe0; --tac: #9b59d9; --sup: #3fbf7f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #34312a, var(--bg) 60%); color: var(--text); font-family: Winky, sans-serif; }
+main { max-width: 1180px; margin: auto; padding: 32px 20px 80px; }
+h1 { font-family: Megrim, Winky; font-size: 44px; color: #ffe15e; margin: 0; }
+h2 { margin: 56px 0 6px; font-size: 26px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+h3 { margin: 22px 0 8px; color: #ffe15e; }
+p.note { color: var(--mute); max-width: 820px; line-height: 1.45; }
+.row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+.label { text-align: center; color: var(--mute); font-size: 14px; margin-top: 10px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+/* ===== Carte prisme ===== */
+.card { --ed1: #5b6470; --ed2: #23262b; --rim: #c9d1da; --halo: #F2D94E; position: relative; width: 260px; height: 372px;
+  clip-path: polygon(14% 0, 86% 0, 100% 9%, 100% 100%, 0 100%, 0 9%); background: linear-gradient(165deg, var(--ed1), var(--ed2) 70%);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); transition: transform .25s; }
+.card:hover { transform: translateY(-6px) rotate(-1deg); }
+.card::before { content: ""; position: absolute; inset: 3px; clip-path: inherit; background: linear-gradient(165deg, var(--ed1), var(--ed2) 75%);
+  box-shadow: inset 0 0 0 2px var(--rim); }
+.card .rimline { position: absolute; inset: 0; clip-path: polygon(14% 0, 86% 0, 100% 9%, 100% 100%, 0 100%, 0 9%, 0 9%, 1.2% 9.4%, 1.2% 98.8%, 98.8% 98.8%, 98.8% 9.4%, 85.4% 1.1%, 14.6% 1.1%, 1.2% 9.4%, 0 9%); background: var(--rim); opacity: .9; }
+.card .pattern { position: absolute; inset: 0; opacity: .18; background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,255,255,.35) 18px 19px); }
+.card .halo { position: absolute; left: 50%; top: 44%; width: 230px; height: 230px; transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--halo) 75%, white) 0, color-mix(in srgb, var(--halo) 45%, transparent) 35%, transparent 68%); animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: translate(-50%,-50%) scale(1.07); opacity: .85 } }
+.card .sprite { position: absolute; left: 50%; top: 43%; width: 190px; transform: translate(-50%,-50%); image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
+.card .ovr { position: absolute; left: 16px; top: 16px; text-align: center; line-height: 1; }
+.card .ovr b { display: block; font-size: 46px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.card .ovr span { font-size: 11px; letter-spacing: .12em; color: var(--rim); }
+.card .ps { position: absolute; left: 14px; top: 86px; display: flex; flex-direction: column; gap: 8px; }
+.card .traits { position: absolute; right: 14px; top: 46px; display: flex; flex-direction: column; gap: 6px; }
+.card .edtag { position: absolute; right: 22px; top: 12px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ed2);
+  background: var(--rim); padding: 2px 8px; border-radius: 3px; font-weight: bold; }
+.card .name { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font-size: 22px; font-weight: bold; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.card .types { position: absolute; left: 0; right: 0; top: 292px; display: flex; justify-content: center; gap: 6px; }
+.card .types i { width: 20px; height: 20px; border-radius: 50%; display: block; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+.card .bottom { position: absolute; left: 0; right: 0; bottom: 10px; height: 52px; }
+.card .gem { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+.card .train { position: absolute; right: 16px; bottom: 4px; }
+.card .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 48%, transparent 60%); background-size: 260% 100%; animation: shine 3.6s infinite; mix-blend-mode: overlay; }
+@keyframes shine { from { background-position: 160% 0 } to { background-position: -80% 0 } }
+.ed-standard { --ed1: #6b737d; --ed2: #24272c; --rim: #cfd6de; }
+.ed-prestige { --ed1: #b98a2b; --ed2: #2a2113; --rim: #ffd772; }
+.ed-hiver { --ed1: #4f87b3; --ed2: #182a3c; --rim: #bfe6ff; }
+.ed-limitee { --ed1: #5b3d8f; --ed2: #1a1328; --rim: #e8c7ff; }
+.ed-limitee .rimline { background: conic-gradient(from var(--a, 0deg), #ff7a7a, #ffd36e, #7be39a, #6ec6ff, #c58bff, #ff7a7a); animation: spinrim 6s linear infinite; }
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spinrim { to { --a: 360deg } }
+.ed-hiver .pattern { opacity: .35; background: radial-gradient(circle at 20% 20%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 70% 35%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 40% 75%, #fff 0 1px, transparent 1.5px); background-size: 60px 60px; animation: snow 8s linear infinite; }
+@keyframes snow { to { background-position: 0 60px, 0 60px, 0 60px } }
+
+/* ===== Emblèmes de Playstyle ===== */
+.emb { position: relative; width: 44px; height: 48px; display: grid; place-items: center; }
+.emb svg.glyph { width: 24px; height: 24px; position: relative; z-index: 2; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
+.emb .shape { position: absolute; inset: 0; }
+.emb.sm { width: 34px; height: 37px; } .emb.sm svg.glyph { width: 18px; height: 18px; }
+.emb.lg { width: 92px; height: 100px; } .emb.lg svg.glyph { width: 48px; height: 48px; }
+.tier-elite { animation: elitepulse 2.4s ease-in-out infinite; }
+@keyframes elitepulse { 50% { filter: drop-shadow(0 0 8px rgba(214,160,255,.9)) } }
+.tier-or { filter: drop-shadow(0 0 4px rgba(255,210,90,.55)); }
+
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.legend .item { display: flex; align-items: center; gap: 10px; background: #24221e; border-radius: 10px; padding: 8px 10px; }
+.fam { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+/* ===== Gemmes de rang ===== */
+.gems { display: flex; gap: 26px; align-items: flex-end; }
+.gemcell { text-align: center; font-size: 13px; color: var(--mute); }
+.prismgem { animation: prism 4s linear infinite; }
+@keyframes prism { to { filter: hue-rotate(360deg) } }
+
+/* ===== Hexagones de caractéristique ===== */
+.trait { width: 26px; height: 29px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: rgba(15,15,15,.75); box-shadow: inset 0 0 0 1px #fff; }
+.trait svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Variantes de forme ===== */
+.mini { width: 180px; height: 250px; position: relative; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+.mini .in { position: absolute; inset: 0; background: linear-gradient(165deg, #b98a2b, #2a2113 70%); }
+.mini img { position: absolute; left: 50%; top: 45%; width: 130px; transform: translate(-50%,-50%); image-rendering: pixelated; }
+.mini b { position: absolute; left: 14px; top: 14px; font-size: 32px; color: #fff; }
+.hex .in { clip-path: polygon(50% 0, 100% 18%, 100% 82%, 50% 100%, 0 82%, 0 18%); }
+.hex b { left: 22px; top: 40px; }
+.asym .in { clip-path: polygon(0 0, 78% 0, 100% 14%, 100% 100%, 22% 100%, 0 86%); }
+
+/* ===== Navigation ===== */
+.nav { width: 240px; background: #2f2d27; border-radius: 12px; padding: 10px; }
+.nav div { padding: 9px 12px; border-radius: 8px; display: flex; justify-content: space-between; }
+.nav div.sep { color: var(--mute); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding-top: 14px; }
+.nav div.on { background: #4b5f64; outline: 1px solid #60c2df; }
+.nav small { color: var(--mute); }
+
+/* ===== Écran de Draft ===== */
+.draft { background: linear-gradient(180deg, #23303a, #1d1c19); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.steps { display: flex; gap: 8px; margin-bottom: 16px; }
+.steps span { flex: 1; height: 8px; border-radius: 4px; background: #3a3832; }
+.steps span.done { background: #60c2df; } .steps span.now { background: #ffe15e; }
+.picks { display: flex; gap: 8px; margin-top: 18px; }
+.picks div { width: 64px; height: 64px; border-radius: 10px; background: #2c2a25; display: grid; place-items: center; color: var(--mute); }
+.picks img { width: 56px; image-rendering: pixelated; }
+.choices { display: flex; gap: 24px; justify-content: center; }
+.dim { opacity: .35; filter: grayscale(.8); }
+.btn { display: inline-block; background: #3f8fe0; color: #fff; border-radius: 8px; padding: 8px 14px; margin-top: 10px; }
+.btn.ghost { background: transparent; outline: 1px solid var(--line); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Pokechill v8 — maquettes</h1>
+<p class="note">Maquettes de travail pour valider la <b>hiérarchie</b> et l'<b>identité</b>, pas la direction artistique finale. Sprites du jeu, icônes SVG dessinées pour Pokechill (aucun visuel repris de FC Mobile). Décisions à prendre : §1 forme de carte, §2 style d'emblème.</p>
+
+<h2>1. La carte « prisme »</h2>
+<p class="note">Note en haut à gauche · Playstyles en colonne sous la note · caractéristiques (hexagones blancs) en haut à droite · rang = gemme en bas au centre · entraînement = anneau chiffré en bas à droite. Les quatre éditions ci-dessous ont des profils différents, pas une hiérarchie de puissance.</p>
+<div class="row" id="cards"></div>
+
+<h3>Autres formes possibles</h3>
+<div class="row">
+  <div><div class="mini prism"><div class="in" style="clip-path: polygon(14% 0,86% 0,100% 9%,100% 100%,0 100%,0 9%)"></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAKlBMVEUAAABaWloQEBApc5w5OTlKnO6Dg4MQSnvm5py0tGLV1dX////eQUGkMTEOhYhBAAAAAXRSTlMAQObYZgAAAmhJREFUeNrtl4eC2yAQRJnZgZXs5P9/NyzI9imtAal6V/fKe1Zr6eLi4uLi4o/EV/uz/50B92cgc0WAuRcsLwv0gteALwqYR6AWjEsCal6X1gQSJePSAOSS3GSLAuYC4NkWBRIzCnJg4JIASskNgJrvVy4Fhz8KyxYADUqaHSg1UMK9qKBSAfj+/gxour/q+S4CRgWc7Qfedb+REgBO8yP0B2ZGUZgZ4FPdoUTMLZAWSGbm1PSAAAZNz9QKUwMUAMHdLZyPgoYDAI4CJXI3s41sM9vHGJRK0XPaNu3atv2kBYbODlCBjgnat0r9xGdCLEUDC1ALPAIohdwj8OYIE4oKNLIA4MNVeL/fyrZF1fk6A/LnAzgWoCGAt1tsglLcdPihMrCvCiSOgBsBcts2AW6m8QWIQEM9YKS2HqBnpSShFgBhQsHbfR1jG+9iu5GUCY2bBk9yOVv1M8Z92xW6KGQc/vsdAwUCOej+ilKjJtGgdLshDSX67e45wBo19JOFpNFTtXd/g6lBhX0mxN4PYy66uQa0aUPFzwmzcb15dgBCoPNTlOXsw/5c0aFXDnj6nQ/7AyMp64MdBfcYzIYKnjvWeAx86ScFzv5acLeAHCy4vQ28BvaZKZEzAtURomN4BMgUcCxg1pWe6L1gAd2fWjINFTqhYy1Yh2kW7Hrvg9v0QGLj1POY50FV3vYcUJpd4GsUFgcSUVnmDzh1GYTHNlixligVQPw4OqlAleAzKgKlAON6RILpM4EjPeIvKmgWpk9R6WggAEGh5+fzBe2dA4XOl5/Oa15gWgQBAWJaBgOli4uLi4uLb/MBXUARwSvm8BcAAAAASUVORK5CYII="><b>78</b></div><div class="label">A · Prisme (recommandée)<br>lisible, se range bien en grille</div></div>
+  <div><div class="mini hex"><div class="in"></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAKlBMVEUAAABaWloQEBApc5w5OTlKnO6Dg4MQSnvm5py0tGLV1dX////eQUGkMTEOhYhBAAAAAXRSTlMAQObYZgAAAmhJREFUeNrtl4eC2yAQRJnZgZXs5P9/NyzI9imtAal6V/fKe1Zr6eLi4uLi4o/EV/uz/50B92cgc0WAuRcsLwv0gteALwqYR6AWjEsCal6X1gQSJePSAOSS3GSLAuYC4NkWBRIzCnJg4JIASskNgJrvVy4Fhz8KyxYADUqaHSg1UMK9qKBSAfj+/gxour/q+S4CRgWc7Qfedb+REgBO8yP0B2ZGUZgZ4FPdoUTMLZAWSGbm1PSAAAZNz9QKUwMUAMHdLZyPgoYDAI4CJXI3s41sM9vHGJRK0XPaNu3atv2kBYbODlCBjgnat0r9xGdCLEUDC1ALPAIohdwj8OYIE4oKNLIA4MNVeL/fyrZF1fk6A/LnAzgWoCGAt1tsglLcdPihMrCvCiSOgBsBcts2AW6m8QWIQEM9YKS2HqBnpSShFgBhQsHbfR1jG+9iu5GUCY2bBk9yOVv1M8Z92xW6KGQc/vsdAwUCOej+ilKjJtGgdLshDSX67e45wBo19JOFpNFTtXd/g6lBhX0mxN4PYy66uQa0aUPFzwmzcb15dgBCoPNTlOXsw/5c0aFXDnj6nQ/7AyMp64MdBfcYzIYKnjvWeAx86ScFzv5acLeAHCy4vQ28BvaZKZEzAtURomN4BMgUcCxg1pWe6L1gAd2fWjINFTqhYy1Yh2kW7Hrvg9v0QGLj1POY50FV3vYcUJpd4GsUFgcSUVnmDzh1GYTHNlixligVQPw4OqlAleAzKgKlAON6RILpM4EjPeIvKmgWpk9R6WggAEGh5+fzBe2dA4XOl5/Oa15gWgQBAWJaBgOli4uLi4uLb/MBXUARwSvm8BcAAAAASUVORK5CYII="><b>78</b></div><div class="label">B · Hexagonale<br>très identitaire, moins de place pour le texte</div></div>
+  <div><div class="mini asym"><div class="in"></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAKlBMVEUAAABaWloQEBApc5w5OTlKnO6Dg4MQSnvm5py0tGLV1dX////eQUGkMTEOhYhBAAAAAXRSTlMAQObYZgAAAmhJREFUeNrtl4eC2yAQRJnZgZXs5P9/NyzI9imtAal6V/fKe1Zr6eLi4uLi4o/EV/uz/50B92cgc0WAuRcsLwv0gteALwqYR6AWjEsCal6X1gQSJePSAOSS3GSLAuYC4NkWBRIzCnJg4JIASskNgJrvVy4Fhz8KyxYADUqaHSg1UMK9qKBSAfj+/gxour/q+S4CRgWc7Qfedb+REgBO8yP0B2ZGUZgZ4FPdoUTMLZAWSGbm1PSAAAZNz9QKUwMUAMHdLZyPgoYDAI4CJXI3s41sM9vHGJRK0XPaNu3atv2kBYbODlCBjgnat0r9xGdCLEUDC1ALPAIohdwj8OYIE4oKNLIA4MNVeL/fyrZF1fk6A/LnAzgWoCGAt1tsglLcdPihMrCvCiSOgBsBcts2AW6m8QWIQEM9YKS2HqBnpSShFgBhQsHbfR1jG+9iu5GUCY2bBk9yOVv1M8Z92xW6KGQc/vsdAwUCOej+ilKjJtGgdLshDSX67e45wBo19JOFpNFTtXd/g6lBhX0mxN4PYy66uQa0aUPFzwmzcb15dgBCoPNTlOXsw/5c0aFXDnj6nQ/7AyMp64MdBfcYzIYKnjvWeAx86ScFzv5acLeAHCy4vQ28BvaZKZEzAtURomN4BMgUcCxg1pWe6L1gAd2fWjINFTqhYy1Yh2kW7Hrvg9v0QGLj1POY50FV3vYcUJpd4GsUFgcSUVnmDzh1GYTHNlixligVQPw4OqlAleAzKgKlAON6RILpM4EjPeIvKmgWpk9R6WggAEGh5+fzBe2dA4XOl5/Oa15gWgQBAWJaBgOli4uLi4uLb/MBXUARwSvm8BcAAAAASUVORK5CYII="><b>78</b></div><div class="label">C · Asymétrique<br>dynamique, plus difficile à aligner</div></div>
+</div>
+
+<h2>2. Les Playstyles : 13 icônes, 4 familles, 3 niveaux</h2>
+<p class="note">Couleur = famille (rouge offensif, bleu défensif, violet tactique, vert soutien). Niveau = métal du contour : <b>Argent</b> mat, <b>Or</b> brillant, <b>Élite</b> irisé animé. Trois styles d'emblème à départager.</p>
+<div class="box"><h3 style="margin-top:0">Style A — écussons</h3><div class="legend" id="legendA"></div></div>
+<div class="row" style="margin-top:20px">
+  <div class="box" style="flex:1"><h3 style="margin-top:0">Les trois niveaux, styles A · B · C</h3><div id="tiers"></div></div>
+</div>
+
+<h3>Fiche détaillée d'un Playstyle</h3>
+<div class="box" style="display:flex; gap:22px; align-items:center; max-width:760px">
+  <div id="bigEmb"></div>
+  <div>
+    <div style="font-size:24px"><b>Prédateur</b> <span style="color:var(--mute)">· Offensif · niveau Or</span></div>
+    <div style="margin:6px 0">Devient redoutable face à une cible affaiblie.</div>
+    <div style="color:var(--mute)">Déclencheur : cible sous 50 % de PV</div>
+    <div style="display:flex; gap:10px; margin-top:8px"><span class="btn ghost">Argent +8 %</span><span class="btn">Or +12 %</span><span class="btn ghost">Élite +16 % · exécute sous 15 %</span></div>
+    <div style="color:var(--mute); margin-top:8px">S'associe bien avec : Contrôleur, Technicien · Moins utile contre : Rempart</div>
+  </div>
+</div>
+
+<h2>3. Rangs : six gemmes</h2>
+<p class="note">La gemme grandit et se complexifie : pierre brute → tailles colorées → prisme animé. Elle ne ressemble jamais à l'anneau d'entraînement.</p>
+<div class="box"><div class="gems" id="gems"></div></div>
+
+<h2>4. Navigation</h2>
+<p class="note">Fin du panneau fourre-tout : une entrée par fonction, regroupées sous « Progression ». Une entrée verrouillée affiche sa condition.</p>
+<div class="row">
+  <div class="nav">
+    <div>Voyager</div><div>Équipe</div><div>VS</div><div>Dex</div><div>Boutique</div>
+    <div class="sep">Progression</div>
+    <div class="on">Collection</div><div>Drafts <small>25 espèces</small></div><div>Recrutement <small>15 espèces</small></div><div>Événements</div><div>Objectifs</div>
+  </div>
+  <div class="box" style="flex:1; min-width:300px">
+    <b>Collection</b> — toutes les cartes, filtres, fiche (Aperçu · Progression · Playstyles · Exemplaires).<br><br>
+    <b>Drafts</b> — Draft 1 « Premiers choix », Draft 2 « Épreuve des affinités », Draft d'événement.<br><br>
+    <b>Recrutement</b> — Réserve A (3 vedettes, hebdo), Réserve B (8 cartes, 2×/semaine), prix fixes affichés.<br><br>
+    <b>Événements</b> — bannière, calendrier, missions quotidiennes et hebdo, piste de récompenses.<br><br>
+    <b>Objectifs</b> — l'ancien « Carnet » : missions guidées par chapitre.
+  </div>
+</div>
+
+<h2>5. Écran de Draft (choix de cartes, pas de combat)</h2>
+<div class="draft">
+  <div style="display:flex; justify-content:space-between"><b style="font-size:20px">Épreuve des affinités · tour 3 / 6</b><span style="color:var(--mute)">Règle du jour : aucun type en double · 1 relance</span></div>
+  <div class="steps"><span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span><span></span></div>
+  <div class="choices" id="draftChoices"></div>
+  <div class="picks"><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAMFBMVEUAAAAQEBApKVJBQYtaYqx7e81ze4O9c3u9OUHmSjHFlBD/1RjFzdX///9qOVpaEACJGffCAAAAAXRSTlMAQObYZgAAA+VJREFUeNrt2OGOsjoYBOC+MyOrbrvc/92elokAalgE98/5nI0GzTJPX5pAYvrkn8snn5D82/7T6fRm4nq9omYEasR39n/XXCUaoaQqIL0rdL3TEPjoXQLlAcZwACjF0Wa2RcLAXBBA6iDgvSQAqe6BnoQHBXorKakBHDqHRIQE6CAA0rWoIwhqxd8RJJBSBEkDRwRAElIVyKH/Gh4hmYh0VKgBkYLLuDgO9lsAidSEqCkwgPSuACTh1cZEPL/4dPgqMS43flpI6glASs7u8br88/X1VS6Q7gS6/SDQlaG/v1yWAAA5Rwfoa/1PvlzOZxKIWz2do/0eoLT+/nwbAQDvgrR/gJ+f/tLW33sEt78PSP3F9bX/rJbgIkbTgfRDzi2XoW0huPxoar0B1ZDA8toAXfcWoF4rORExCgRKKUcIUr0BC84kSKWl218vA0shYuxXOSDwdJJ0GYT+MhNQ4gZAhwBJtbZ3/ySUCkQQzQLyLqFtHGTAmQm5RJQBAEnkXUDpnvVbyBmlhPsHIZfc/b7kDgsg46G/78/jECNgYQ1wX42AG9a+yN6Asd53jX4cQnK9JPwGuF+nE+CP6Fq/WudCIFkNtcCAj2Fgrb9OKRPDZ8j9fUQsAcK7P+sXEn4bIGfUqAVAKXkAIlJN3AMW5H4DztoASCBBtcD96pMTd4AFvAC0/ga0PHnS9g9AwmtA60+85eEk8SZwEpCw+ak89IOcE5GeATLgbAe6NAIawgWAClxbKiDNhY2AA9c74X6H4rdzbTZB7AM0Jsb7h/uvI0DVjAJf6E/QE6BEojyABapQwkEgvPoGlJA8gQGpWHgDUKIBuQH6doQGZI6d3AO436t3v2RBBkiX3gFkWg8fgKwhlAUNQGbh2ErNLLwGwP0GmiADZCl8BKgXAWgMufhFoQJ5FCAfUNuB+35RvB0YyAMJTAAHPW0QngMWKGGayAKGfsjOdgCahyMCagpaPMBBANOylwANeK70e7gAwIXgYCGQDQA8wCuAn59edURAY3APDH/ORiGShRZE2KMc0uulhQbwhsZLgAUsb+a0Cm8JRAAE4bWkDeEEWIhJmKVxIGcA3P86MAnBeQDCFDEw3AYkA87d4BF3ggH4cCuAGYAan/eMgJkW8iVhAh73LkbD5YTP0XYgxQQsR5gMx/5412bs+/3uUVj6DbDwMgA3MNZ8A7sEgM7qBOOAfBEAVLPW3yoXlx7bgS4XOWtbJyf2/NJVupIllrW5uR9IEaWUXJ3MWFmGlKVcdo2Qc9feIlb/qc1Zyr4R2itWF+EZsQ/YNiX8+jMAqZVH/isAKUVpb+kPE+l/nk8++eQ/Des0+HhvbhEAAAAASUVORK5CYII="></div><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAJ1BMVEUAAADe1d7/9v+9rL20i72Uc7R7YqRaSpxqYntKKUoQEBD/Wlr/lJQQTNuPAAAAAXRSTlMAQObYZgAAAk9JREFUeNrtlYFq4zAUBH3JW233xf//vZeuLSNiUmrLAe7Q0LgphRlvYtA0GAwGg8Hgv4Af1jPys/rAxQGqeR8RKNcGiC3Axc+81g81tx/AaT/Zfip+2Y/lD67+0wMEsDYY8msiHCDEMAA7AoigI4oQA7LfvxTROaAWnpCKgABiw19voA7oLIQQtrcs/nJVYE/1O9BTgANvqP7ewroEgZY6oLcAMAx2BbYBnQ4ojAv7AdWbOFvIqABvB2TiWCD948LbQOE3st7/lH7dUKRCfpd446+BzNwe5fx94Bv57oC9nr58Ux80hew/VoCU2CNhC6z+iKMBwHddEkJDBKDHg03ABXPIbwIU2oJXPdZAqQvW8mG/HQAfagLIeV4ChAMbRwKTtPodeIhbIJ+B2QF5QsHK0aNf9i+BeU7BUI8aENBMOHHuqNSnkM/Aoxbm6s81UE6fCuKTBD1hJha4fMW614Cx/1QhIUuJFul+awN59twXE5CAnd5+0Cg7Dv4EeG8Tkr5utxqoaDpLAuDtSyu++a/qL9cFbtaul/ufOqAzYASAbcDXxGUBq+j79sWBxV+uC0DtBAmG3QGjpaAakIDdgJ5AYkErAPYD+ifsKWwD1PkV+Qu/ydOF8rO/P8Dyo58dfiOS5a1eV/hNebUXmLQ+p76A+EpBJa3vDFCvCZgIoE/vgMncD4hwYepDQFkTWWPCtYE1oSkXJmGhBroLTrSirYArFhAE4MCucEEgBQGZ+dLt91cyq31f8LAP4QABTp9CmYA87mOk9f8Eg8FgMBgM/gLNci4zZlHn4QAAAABJRU5ErkJggg=="></div><div>3</div><div>4</div><div>5</div><div>6</div>
+    <span style="align-self:center; color:var(--mute); margin-left:12px">Affinité : partage un type <b>ou</b> une famille de Playstyle avec Ectoplasma · la carte grisée ne respecte pas la chaîne.</span></div>
+</div>
+</main>
+
+<script>
+const SPR = {"gardevoir": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAKlBMVEUAAAD////u7v+09pTNzeaL5ouktM3/e5RzvXN7i7TVSnMxe0GDKUoAAABSBOxNAAAAAXRSTlMAQObYZgAAAoZJREFUeNrt2cFug0AMRdGpY1Mb8/7/d4sZWiujVgrBLCpxlfU78kjJJu3u7u6uJF+7dP7xeMhlhrs+IhG5hPCHPnoSxFX7qgGkUL6/H2AmuGg/ADWCCIqB3DcjggqueiDn2NcQKoHcJ+qAonD/B3A3IrK1SsHl+4V8/vwwIiZCJQBx2fb1A3MAsV8NiKiIzyswEbFZMaC6A+sTce0FeUJ8pjn2J8BL9xvUVVzUiZmI4J5AnaCuTpHBXROoE1xDgG0HiKKVBri6A5gmxH4ChQTgP/tSv+9rZgz3mEerblkWNyY2RK285XOel4Uov8L1wBqTqV8KmDpwoWDbdgrFQOw72ia4t9LcdZlnV5/RNkGkkNh/25aFOYAIsubnDd8Sif0GY4v9LUDOGzG9BzSwsfX9JLrxJuOirvt8DJIxWpZEHPgGAc/5vk/UgQyS4TCwbaPP74C1IXRC3dEOF9sZaCJia2NYq/j1BgVACQxIKwFSKC33I/ufAKgDKdQDbAlctp9CPWCg76ZLDnBQClYPWACZVQPsCdQLoARSsEqAzcHU4ySqEPDTAcw7xMSBlBwQQMbTvk+8ZtHZAzqQTZOZcdYVOw8wZdyNkXkHsAEYjRE5DPgT8Ipx/IUUTCmMRvQOkYC6YgCGeCQOABb7DhqEMQbeOgLsecFfAvdHCiHDy0Dsawq/EKZrIdhxARzrCaxNNGSI1BjRIBwAUpiG/RbB+mIgB4EUktgNJja0HnJwN/A6ICodSMNs26dhJY1XgRCkC0OGEP5cAV59o76fQIbYPxk4hAiDAOQznBNcIrT2JKDB+n7BCX3/SUC+coXgAXQhgbLA+RRAPZBPkQTQLgzA/Z/i3d3df+0LXtgsXehSvvoAAAAASUVORK5CYII=", "garchomp": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAMFBMVEUAAAAQEBApKVJBQYtaYqx7e81ze4O9c3u9OUHmSjHFlBD/1RjFzdX///9qOVpaEACJGffCAAAAAXRSTlMAQObYZgAAA+VJREFUeNrt2OGOsjoYBOC+MyOrbrvc/92elokAalgE98/5nI0GzTJPX5pAYvrkn8snn5D82/7T6fRm4nq9omYEasR39n/XXCUaoaQqIL0rdL3TEPjoXQLlAcZwACjF0Wa2RcLAXBBA6iDgvSQAqe6BnoQHBXorKakBHDqHRIQE6CAA0rWoIwhqxd8RJJBSBEkDRwRAElIVyKH/Gh4hmYh0VKgBkYLLuDgO9lsAidSEqCkwgPSuACTh1cZEPL/4dPgqMS43flpI6glASs7u8br88/X1VS6Q7gS6/SDQlaG/v1yWAAA5Rwfoa/1PvlzOZxKIWz2do/0eoLT+/nwbAQDvgrR/gJ+f/tLW33sEt78PSP3F9bX/rJbgIkbTgfRDzi2XoW0huPxoar0B1ZDA8toAXfcWoF4rORExCgRKKUcIUr0BC84kSKWl218vA0shYuxXOSDwdJJ0GYT+MhNQ4gZAhwBJtbZ3/ySUCkQQzQLyLqFtHGTAmQm5RJQBAEnkXUDpnvVbyBmlhPsHIZfc/b7kDgsg46G/78/jECNgYQ1wX42AG9a+yN6Asd53jX4cQnK9JPwGuF+nE+CP6Fq/WudCIFkNtcCAj2Fgrb9OKRPDZ8j9fUQsAcK7P+sXEn4bIGfUqAVAKXkAIlJN3AMW5H4DztoASCBBtcD96pMTd4AFvAC0/ga0PHnS9g9AwmtA60+85eEk8SZwEpCw+ak89IOcE5GeATLgbAe6NAIawgWAClxbKiDNhY2AA9c74X6H4rdzbTZB7AM0Jsb7h/uvI0DVjAJf6E/QE6BEojyABapQwkEgvPoGlJA8gQGpWHgDUKIBuQH6doQGZI6d3AO436t3v2RBBkiX3gFkWg8fgKwhlAUNQGbh2ErNLLwGwP0GmiADZCl8BKgXAWgMufhFoQJ5FCAfUNuB+35RvB0YyAMJTAAHPW0QngMWKGGayAKGfsjOdgCahyMCagpaPMBBANOylwANeK70e7gAwIXgYCGQDQA8wCuAn59edURAY3APDH/ORiGShRZE2KMc0uulhQbwhsZLgAUsb+a0Cm8JRAAE4bWkDeEEWIhJmKVxIGcA3P86MAnBeQDCFDEw3AYkA87d4BF3ggH4cCuAGYAan/eMgJkW8iVhAh73LkbD5YTP0XYgxQQsR5gMx/5412bs+/3uUVj6DbDwMgA3MNZ8A7sEgM7qBOOAfBEAVLPW3yoXlx7bgS4XOWtbJyf2/NJVupIllrW5uR9IEaWUXJ3MWFmGlKVcdo2Qc9feIlb/qc1Zyr4R2itWF+EZsQ/YNiX8+jMAqZVH/isAKUVpb+kPE+l/nk8++eQ/Des0+HhvbhEAAAAASUVORK5CYII=", "charizard": "data:image/png;base64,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", "lucario": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAKlBMVEUAAABaWloQEBApc5w5OTlKnO6Dg4MQSnvm5py0tGLV1dX////eQUGkMTEOhYhBAAAAAXRSTlMAQObYZgAAAmhJREFUeNrtl4eC2yAQRJnZgZXs5P9/NyzI9imtAal6V/fKe1Zr6eLi4uLi4o/EV/uz/50B92cgc0WAuRcsLwv0gteALwqYR6AWjEsCal6X1gQSJePSAOSS3GSLAuYC4NkWBRIzCnJg4JIASskNgJrvVy4Fhz8KyxYADUqaHSg1UMK9qKBSAfj+/gxour/q+S4CRgWc7Qfedb+REgBO8yP0B2ZGUZgZ4FPdoUTMLZAWSGbm1PSAAAZNz9QKUwMUAMHdLZyPgoYDAI4CJXI3s41sM9vHGJRK0XPaNu3atv2kBYbODlCBjgnat0r9xGdCLEUDC1ALPAIohdwj8OYIE4oKNLIA4MNVeL/fyrZF1fk6A/LnAzgWoCGAt1tsglLcdPihMrCvCiSOgBsBcts2AW6m8QWIQEM9YKS2HqBnpSShFgBhQsHbfR1jG+9iu5GUCY2bBk9yOVv1M8Z92xW6KGQc/vsdAwUCOej+ilKjJtGgdLshDSX67e45wBo19JOFpNFTtXd/g6lBhX0mxN4PYy66uQa0aUPFzwmzcb15dgBCoPNTlOXsw/5c0aFXDnj6nQ/7AyMp64MdBfcYzIYKnjvWeAx86ScFzv5acLeAHCy4vQ28BvaZKZEzAtURomN4BMgUcCxg1pWe6L1gAd2fWjINFTqhYy1Yh2kW7Hrvg9v0QGLj1POY50FV3vYcUJpd4GsUFgcSUVnmDzh1GYTHNlixligVQPw4OqlAleAzKgKlAON6RILpM4EjPeIvKmgWpk9R6WggAEGh5+fzBe2dA4XOl5/Oa15gWgQBAWJaBgOli4uLi4uLb/MBXUARwSvm8BcAAAAASUVORK5CYII=", "gengar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAJ1BMVEUAAADe1d7/9v+9rL20i72Uc7R7YqRaSpxqYntKKUoQEBD/Wlr/lJQQTNuPAAAAAXRSTlMAQObYZgAAAk9JREFUeNrtlYFq4zAUBH3JW233xf//vZeuLSNiUmrLAe7Q0LgphRlvYtA0GAwGg8Hgv4Af1jPys/rAxQGqeR8RKNcGiC3Axc+81g81tx/AaT/Zfip+2Y/lD67+0wMEsDYY8msiHCDEMAA7AoigI4oQA7LfvxTROaAWnpCKgABiw19voA7oLIQQtrcs/nJVYE/1O9BTgANvqP7ewroEgZY6oLcAMAx2BbYBnQ4ojAv7AdWbOFvIqABvB2TiWCD948LbQOE3st7/lH7dUKRCfpd446+BzNwe5fx94Bv57oC9nr58Ux80hew/VoCU2CNhC6z+iKMBwHddEkJDBKDHg03ABXPIbwIU2oJXPdZAqQvW8mG/HQAfagLIeV4ChAMbRwKTtPodeIhbIJ+B2QF5QsHK0aNf9i+BeU7BUI8aENBMOHHuqNSnkM/Aoxbm6s81UE6fCuKTBD1hJha4fMW614Cx/1QhIUuJFul+awN59twXE5CAnd5+0Cg7Dv4EeG8Tkr5utxqoaDpLAuDtSyu++a/qL9cFbtaul/ufOqAzYASAbcDXxGUBq+j79sWBxV+uC0DtBAmG3QGjpaAakIDdgJ5AYkErAPYD+ifsKWwD1PkV+Qu/ydOF8rO/P8Dyo58dfiOS5a1eV/hNebUXmLQ+p76A+EpBJa3vDFCvCZgIoE/vgMncD4hwYepDQFkTWWPCtYE1oSkXJmGhBroLTrSirYArFhAE4MCucEEgBQGZ+dLt91cyq31f8LAP4QABTp9CmYA87mOk9f8Eg8FgMBgM/gLNci4zZlHn4QAAAABJRU5ErkJggg==", "snorlax": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAMFBMVEUAAAAAAAAQOUExWntzc3Okc1LFnFrmxaz21b325r3Nzc3///9zpL1Si6xzWiBiQSDf3oidAAAAAXRSTlMAQObYZgAAAqFJREFUeNrtloe6szYQBT0rOyshl/d/2/iEj3U3oMBfmdvbzD0uwG5jY2Nj408GWNVvp5SWLcCj/3RKLPwfw4N/2QkKhFD+pQNSqtDT+6O4WMAsHY+ngbRowSQ8HUX4FywokGSVP+SLBkhaIKQvbrZwAVn7QirCbdGA/FfS4BeLFkheRNLHKLwEoD1QXvG+QMip7QEvwfsJsqMICwxAPE/gdMWojQEg9OwfJxB+FZoX7CMRRCD8p3kL4Mt9HAEzwp8MZtipwGtg76XHh0D4EzY9ULktxv8z9/7K04AUfirTA3a6AsNtJPO+OLD3hwGkNPjnLEABYTFhD+AlCH9fmHngoCogzIYJQfgD6WcGzNLpLoF98wfspgdqisIJsIfCwVJjIIjbVuhzMztkybO7a4K1+iMQhSRAahfqRKLNH4UUeilzrw9sgUAP5S1urX7BmF9Ysz8K4R8pGLvZMO6PgqXUWqCMB9o3oMC0giXYtSTKtIBZwwQxGsjW+wVL+2OCrRswWy8g7AZr+H3lgLv/n0D+yYGcXYHmAp7H/G0B0DsFPI/5xfxApX/zL4Usv9MHYGagQu3AVcif9U5FAboZAYBaz9Suw0V+SWThtwB1VqDW7nwudN2ZKNwlcuhl1laqAgaTAiog0flMcTwSd/gAXe1wuq5TZnKgQwERhWiEXeCXy0W/BE6dFhCULKLwCe4fr3QzAvl2iZUZ88f9DdP8CrhQIWfnq1/2gemBu9vdvweknxkQ6M7zgfcFfPDH78JuIlwOh8NlJCC/9PG7GjAVDncF7EtAev1uDGgK2KSA/E0F7F2B8IvLLL8gApgB/ONXSryo0D5AEAHQ16DK4AcUUKHJL+D1oYdgSLq4XGnwh27SE9Jhtwqwql4gdhsbGxsbK/MvSYVJPtYc0AcAAAAASUVORK5CYII="}
+const G = { // glyphs, 24x24, stroke
+  eclair: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  predateur: '<path d="M7 3c2 5 2 12-1 18M12 2c2 6 2 13-1 20M17 3c2 5 2 12-1 18"/>',
+  percuteur: '<path d="M12 2l2 6 6-3-3 6 5 3-6 1 1 6-5-4-4 5v-6l-6-1 5-3-3-6 6 3z"/>',
+  rempart: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M4 10h16M12 5v5M8 10v5M16 10v5"/>',
+  protecteur: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><circle cx="12" cy="10" r="2.4"/><path d="M8 16c1-2 2.5-3 4-3s3 1 4 3"/>',
+  endurant: '<path d="M6 2h12M6 22h12M7 2c0 6 10 7 10 10S7 16 7 22M17 2c0 6-10 7-10 10s10 4 10 10"/>',
+  stratege: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  opportuniste: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  controleur: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a3 3 0 1 0-6 0a5 5 0 1 0 10 0a7 7 0 1 0-14 0"/>',
+  adaptable: '<path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+  vengeur: '<path d="M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 3 3 3 3 3s-1-4 0-7z"/>',
+  amplificateur: '<path d="M4 19l8-6 8 6M4 13l8-6 8 6M8 6l4-3 4 3"/>',
+  technicien: '<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+}
+const PS = [
+  ["eclair","Éclair","off"],["predateur","Prédateur","off"],["percuteur","Percuteur","off"],
+  ["rempart","Rempart","def"],["protecteur","Protecteur","def"],["endurant","Endurant","def"],
+  ["stratege","Stratège","tac"],["opportuniste","Opportuniste","tac"],["controleur","Contrôleur","tac"],["adaptable","Adaptable","tac"],
+  ["vengeur","Vengeur","sup"],["amplificateur","Amplificateur","sup"],["technicien","Technicien","sup"],
+]
+const FAM = { off: "#e5533d", def: "#3f8fe0", tac: "#9b59d9", sup: "#3fbf7f" }
+const RIM = { argent: ["#e6e9ee","#8c939c"], or: ["#fff0a8","#c8901e"], elite: ["#ff7ad9","#7be3ff"] }
+let uid = 0
+const grad = (tier) => { const id = "g" + (uid++); const [a,b] = RIM[tier]; return [id, `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${tier === "elite" ? "#ffe15e" : b}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`] }
+function emb(ps, tier, style = "A", size = "") {
+  const fam = FAM[PS.find(p => p[0] === ps)[2]]
+  const [id, defs] = grad(tier)
+  let shape
+  if (style === "A") shape = `<svg class="shape" viewBox="0 0 44 48">${defs}<path d="M22 2 41 8v15c0 11-8 19-19 23C11 42 3 34 3 23V8z" fill="${fam}" stroke="url(#${id})" stroke-width="3.5"/><path d="M22 6 37 11v12c0 9-6 15-15 19" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>`
+  if (style === "B") { const n = { argent: 1, or: 2, elite: 3 }[tier]; const arcs = [0,1,2].map(i => `<path d="${arc(22, 24, 20, i * 120 + 8, i * 120 + 112)}" fill="none" stroke="${i < n ? `url(#${id})` : "rgba(255,255,255,.15)"}" stroke-width="4" stroke-linecap="round"/>`).join("")
+    shape = `<svg class="shape" viewBox="0 0 44 48">${defs}<circle cx="22" cy="24" r="15" fill="${fam}"/>${arcs}</svg>` }
+  if (style === "C") shape = `<svg class="shape" viewBox="0 0 44 48">${defs}<path d="M22 1 43 24 22 47 1 24z" fill="url(#${id})"/><path d="M22 6 38 24 22 42 6 24z" fill="${fam}"/><path d="M22 6 38 24H6z" fill="rgba(255,255,255,.18)"/></svg>`
+  return `<div class="emb ${size} ${tier === "elite" ? "tier-elite" : tier === "or" ? "tier-or" : ""}" title="${PS.find(p => p[0] === ps)[1]} (${tier})">${shape}<svg class="glyph" viewBox="0 0 24 24">${G[ps]}</svg></div>`
+}
+function arc(cx, cy, r, a0, a1) { const p = (a) => [cx + r * Math.cos((a - 90) * Math.PI / 180), cy + r * Math.sin((a - 90) * Math.PI / 180)]; const [x0,y0] = p(a0), [x1,y1] = p(a1); return `M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}` }
+const GEMC = ["#8d8d8d","#4fbf6a","#4f9bd1","#9b5fd1","#e3b341","prism"]
+function gem(rank, scale = 1) {
+  const c = GEMC[rank - 1], w = (30 + rank * 5) * scale
+  const shapes = [
+    `<path d="M8 20 4 11 11 4 21 5 26 14 20 24 11 25z" fill="#8d8d8d" stroke="#5c5c5c" stroke-width="1.5"/><path d="M11 4 14 13 4 11M14 13 20 24M14 13 26 14" stroke="#6f6f6f" stroke-width="1"/>`,
+    `<path d="M15 2 27 15 15 28 3 15z" fill="${c}"/><path d="M15 2 21 15 15 28 9 15z" fill="rgba(255,255,255,.25)"/><path d="M3 15h24" stroke="rgba(0,0,0,.2)"/>`,
+    `<path d="M9 3h12l6 12-6 12H9L3 15z" fill="${c}"/><path d="M9 3l6 12 6-12M3 15h24M9 27l6-12 6 12" stroke="rgba(255,255,255,.35)" fill="none"/>`,
+    `<path d="M10 2h10l8 8v10l-8 8H10l-8-8V10z" fill="${c}"/><path d="M10 8h10l3 7-3 7H10l-3-7z" fill="rgba(255,255,255,.22)"/><path d="M10 2l0 6M20 2v6M2 10l5 5M28 10l-5 5" stroke="rgba(255,255,255,.3)"/>`,
+    `<path d="M15 1l4 8 9 1-6 7 2 10-9-5-9 5 2-10-6-7 9-1z" fill="${c}"/><path d="M15 6l2 6 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z" fill="rgba(255,255,255,.3)"/>`,
+    `<defs><linearGradient id="pg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".3" stop-color="#ffd36e"/><stop offset=".55" stop-color="#7be39a"/><stop offset=".8" stop-color="#6ec6ff"/><stop offset="1" stop-color="#c58bff"/></linearGradient></defs><path d="M15 0l6 6h8v8l-6 6v8h-8l-6-6-6 6V20L1 14V6h8z" fill="url(#pg)"/><path d="M15 6l4 5h5l-3 5 3 5h-5l-4 5-4-5H6l3-5-3-5h5z" fill="rgba(255,255,255,.35)"/>`,
+  ][rank - 1]
+  return `<svg class="${rank === 6 ? "prismgem" : ""}" width="${w}" height="${w}" viewBox="0 0 30 30" style="filter: drop-shadow(0 0 ${rank * 1.5}px ${rank === 6 ? "#fff" : c})">${shapes}</svg>`
+}
+function ring(lv) { const r = 18, c = 2 * Math.PI * r; return `<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${r}" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="24" cy="24" r="${r}" fill="none" stroke="#6BE0A3" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c * lv / 30} ${c}" transform="rotate(-90 24 24)"/><text x="24" y="29" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff" font-family="Winky">${lv}</text></svg>` }
+const TR = { stab: '<path d="M12 3v18M5 9l7-6 7 6"/>', weak: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', multi: '<path d="M4 8h10M4 12h13M4 16h16"/>', last: '<path d="M12 21C6 15 3 12 3 8a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 4-3 7-9 13z"/>' }
+const trait = (k, name) => `<div class="trait" title="${name}"><svg viewBox="0 0 24 24">${TR[k]}</svg></div>`
+const TYPEC = { fire: "#F98A4C", flying: "#8BB3E6", fighting: "#D3425F", steel: "#5A8EA1", ghost: "#5F6DBC", poison: "#B763CF", dragon: "#0C6AC8", ground: "#DA7C4D", electric: "#F2D94E" }
+const CARDS = [
+  { sp: "charizard", n: "Dracaufeu", ovr: 74, ed: "standard", edn: "Standard", t: ["fire","flying"], ps: [["eclair","argent"]], tr: [["stab","Puissance élémentaire"]], rank: 2, train: 9, halo: "#F98A4C" },
+  { sp: "lucario", n: "Lucario", ovr: 81, ed: "prestige", edn: "Prestige", t: ["fighting","steel"], ps: [["percuteur","or"],["opportuniste","or"]], tr: [], rank: 4, train: 21, halo: "#D3425F", shine: true },
+  { sp: "gengar", n: "Ectoplasma", ovr: 79, ed: "limitee", edn: "Limitée", t: ["ghost","poison"], ps: [["controleur","elite"]], tr: [["multi","Enchaînement"]], rank: 5, train: 30, halo: "#8f6bd8", shine: true },
+  { sp: "garchomp", n: "Carchacrok", ovr: 88, ed: "hiver", edn: "Hiver", t: ["dragon","ground"], ps: [["endurant","or"]], tr: [["last","Dernier souffle"]], rank: 6, train: 26, halo: "#6ec6ff" },
+]
+document.getElementById("cards").innerHTML = CARDS.map(c => `<div><div class="card ed-${c.ed}" style="--halo:${c.halo}">
+  <div class="rimline"></div><div class="pattern"></div><div class="halo"></div>
+  <img class="sprite" src="${SPR[c.sp]}">
+  <div class="ovr"><b>${c.ovr}</b><span>NOTE</span></div>
+  <div class="edtag">${c.edn}</div>
+  <div class="ps">${c.ps.map(([p,t]) => emb(p, t, "A", c.ps.length > 1 ? "sm" : "")).join("")}</div>
+  <div class="traits" style="top:${c.ps.length ? 46 : 46}px">${c.tr.map(([k,n]) => trait(k, n)).join("")}</div>
+  <div class="name">${c.n}</div>
+  <div class="types">${c.t.map(t => `<i style="background:${TYPEC[t]}"></i>`).join("")}</div>
+  <div class="bottom"><div class="gem">${gem(c.rank, .9)}</div><div class="train">${ring(c.train)}</div></div>
+  ${c.shine ? '<div class="shine"></div>' : ""}
+  </div><div class="label">${c.edn} · rang ${c.rank} · entraînement ${c.train}/30<br>${c.ps.length} Playstyle${c.ps.length > 1 ? "s" : ""} · ${c.tr.length} caractéristique${c.tr.length > 1 ? "s" : ""}</div></div>`).join("")
+const FAMN = { off: "Offensif", def: "Défensif", tac: "Tactique", sup: "Soutien" }
+document.getElementById("legendA").innerHTML = PS.map(([k, n, f]) => `<div class="item">${emb(k, "or")}<div><b>${n}</b><br><small><span class="fam" style="background:${FAM[f]}"></span>${FAMN[f]}</small></div></div>`).join("")
+document.getElementById("tiers").innerHTML = ["A","B","C"].map(s => `<div style="display:flex; align-items:center; gap:18px; margin:10px 0"><b style="width:120px">Style ${s}${s === "A" ? " · écusson" : s === "B" ? " · médaillon<br><small style='color:var(--mute)'>niveau = nombre d'arcs</small>" : " · losange<br><small style='color:var(--mute)'>niveau = matière</small>"}</b>${["argent","or","elite"].map(t => `<div style="text-align:center">${emb("predateur", t, s)}<div class="label" style="margin-top:4px">${{argent:"Argent",or:"Or",elite:"Élite"}[t]}</div></div>`).join("")}<span style="width:20px"></span>${["eclair","rempart","stratege","vengeur"].map(p => emb(p, "or", s)).join("")}</div>`).join("")
+document.getElementById("bigEmb").innerHTML = emb("predateur", "or", "A", "lg")
+document.getElementById("gems").innerHTML = [1,2,3,4,5,6].map(r => `<div class="gemcell">${gem(r, 1.6)}<div>Rang ${r}<br>${["Brut","Vert","Bleu","Violet","Or","Prisme"][r-1]}</div></div>`).join("")
+const DC = [
+  { sp: "lucario", n: "Lucario", ovr: 71, ed: "standard", t: ["fighting","steel"], ps: [["opportuniste","argent"]], halo: "#D3425F" },
+  { sp: "snorlax", n: "Ronflex", ovr: 69, ed: "hiver", t: ["normal"], ps: [["rempart","or"]], halo: "#bbbbaa", dim: true },
+  { sp: "gardevoir", n: "Gardevoir", ovr: 73, ed: "prestige", t: ["psychic","fairy"], ps: [["controleur","argent"],["amplificateur","argent"]], halo: "#EF90E6" },
+]
+document.getElementById("draftChoices").innerHTML = DC.map(c => `<div class="${c.dim ? "dim" : ""}" style="transform:scale(.82); margin:-30px -20px"><div class="card ed-${c.ed}" style="--halo:${c.halo}"><div class="rimline"></div><div class="pattern"></div><div class="halo"></div><img class="sprite" src="${SPR[c.sp]}"><div class="ovr"><b>${c.ovr}</b><span>NOTE</span></div><div class="ps">${c.ps.map(([p,t]) => emb(p, t, "A", c.ps.length > 1 ? "sm" : "")).join("")}</div><div class="name">${c.n}</div><div class="bottom"><div class="gem">${gem(1,.9)}</div></div></div><div class="label" style="font-size:16px">${c.dim ? "Hors affinité" : '<span class="btn">Choisir</span>'}</div></div>`).join("")
+</script>
+</body>
+</html>

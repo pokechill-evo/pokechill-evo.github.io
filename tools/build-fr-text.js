@@ -11,6 +11,8 @@ function polish(en, fr, terms) {
   let i = 0
   fr = fr.replace(/(⟨[a-z]⟩)([^⟨]+)(⟨[a-z]⟩)/g, (all, a, txt, b) => { const src = enSpans[i++]?.[1]; return src && terms[src.trim()] ? a + terms[src.trim()] + b : all })
   const rules = [
+    [/Pokémon de (Fer|Acier)\b/g, "Pokémon de type Acier"], [/Pokémon de Roches?\b/g, "Pokémon de type Roche"], [/Pokémon de (Combat|Dragon|Feu|Fée|Plante|Poison|Psy|Spectre|Eau|Glace|Sol|Vol|Insecte|Normal|Électrik|Ténèbres)\b/g, "Pokémon de type $1"],
+    [/(la grêle|la pluie|le soleil|la tempête de sable|la neige) (⟨[a-z]⟩⟨[a-z]⟩[^⟨]+⟨[a-z]⟩⟨[a-z]⟩)/gi, "la météo $2"],
     [/\bdes mouvements\b/g, "des capacités"], [/\bles mouvements\b/g, "les capacités"], [/\bLes mouvements\b/g, "Les capacités"], [/\bun mouvement\b/g, "une capacité"], [/\bdu mouvement\b/g, "de la capacité"], [/\bce mouvement\b/g, "cette capacité"], [/\bmouvements\b/g, "capacités"], [/\bmouvement\b/g, "capacité"],
     [/effets négatifs des statuses/g, "altérations d'état"], [/\bstatuses\b/g, "statuts"],
     [/\ble temps météorologique/g, "la météo"], [/\bdu temps météorologique/g, "de la météo"], [/temps météorologique/g, "météo"], [/super-effectifs?|super-efficaces?/gi, "super efficace"], [/\bTypes\b/g, "types"],
