@@ -41,7 +41,7 @@ Le combat de Pokechill est automatique. Seul le Pokémon actif agit ; il enchaî
 | 7 Playstyles, qualités Argent / Or / Élite / Multicolore | fait | effets en partie « bonus de stat déguisé » ; à refaire (section 5) |
 | Caractéristiques | **absent** | à créer |
 | Note globale | **absente** | à créer |
-| Réserves A et B | **absentes** | un recrutement aléatoire unique existe : à remplacer |
+| Réserves A, B, C | **absentes** | un recrutement aléatoire unique existe : il sera remplacé par les Drafts |
 | Draft (6 Pokémon temporaires + 5 combats) | fait | **mauvaise interprétation** : à retirer |
 | Événement de données (`data/events.json`) + semaine de type auto | fait | moteur à garder ; page à refaire |
 | Fragments par espèce, transfert, verrouillage, comparaison | fait | à garder ; ajouter un historique |
@@ -67,8 +67,8 @@ Le panneau à onglets disparaît. Chaque fonction a **sa propre entrée de menu*
 | Entrée de menu | Contenu | Déblocage |
 |---|---|---|
 | **Collection** | toutes les cartes, filtres, fiche détaillée, progression (entraînement, rang, points), gestion des doublons | dès le début |
-| **Recrutement** | Réserve A (3 vedettes), Réserve B, explication du fonctionnement | 15 espèces capturées |
-| **Drafts** | Draft 1, Draft 2, Draft d'événement | Draft 1 : 25 espèces ; Draft 2 : voir 7.2 |
+| **Recrutement** | échange à prix fixe, sans hasard (voir 8) — si conservé | 15 espèces capturées |
+| **Drafts** | tirages : Draft Découverte, Draft Élite, Draft d'événement ; réserves A/B/C, probabilités, garanties, historique | Draft 1 : 25 espèces ; Draft 2 : voir 7.3 |
 | **Événements** | page de l'événement en cours, calendrier, missions, récompenses | 10 espèces |
 | **Objectifs** (ancien « Carnet ») | missions guidées par chapitre | dès le début |
 
@@ -129,7 +129,7 @@ normale · survolée · sélectionnée · verrouillée (cadenas) · équipée (p
 
 `Note = base d'espèce + bonus de progression`
 
-- **Base d'espèce** : 40 + 1,2 × (somme des étoiles des 6 stats), arrondi. Pour un total de 6 à 36 étoiles, la base va de 47 à 83.
+- **Base d'espèce** : 40 + 1,2 × (somme des étoiles des 6 stats), arrondi. Les espèces du jeu vont de 6 à 27 étoiles (mesuré), donc la base va de 47 à 72 (détail en 7.1).
 - **Bonus de progression** : +1 par point de spécialisation investi (15 au maximum) et +1 tous les 3 niveaux d'entraînement (10 au maximum).
 - Plafond : 99.
 
@@ -277,82 +277,147 @@ Une caractéristique est une **aptitude étroite et passive** ; le Playstyle, lu
 
 ---
 
-## 7. Drafts : mécanique d'acquisition de cartes
+## 7. Drafts : tirage aléatoire dans trois réserves
 
-Un Draft **n'est pas un combat**. C'est une suite de choix entre plusieurs cartes ; les cartes choisies, ou certaines d'entre elles, sont **obtenues**.
+> Version 2 (10/12) : elle remplace la version « choix parmi plusieurs cartes », qui était un *Player Pick*. Ce n'est pas ce qui est demandé.
 
-### 7.1 Draft 1 — « Premiers choix »
+**Principe : UN COUPON → UN TIRAGE ALÉATOIRE → UNE CARTE OBTENUE.**
 
-- **Déblocage** : 25 espèces capturées.
-- **Accès** : un *Ticket de Draft*.
-  - On en gagne : 1 par jour au premier combat gagné, plus un en récompense de certains Objectifs.
-  - On peut aussi acheter l'accès 800 pièces, une fois par jour.
-- **Déroulé** :
-  - 5 tours de 3 cartes ; on en choisit 1 par tour.
-  - Les cartes proposées viennent des **rencontres classiques**, en édition Standard ou Régionale, avec une note de 50 à 68.
-  - **Au moins 1 carte par tour** est une espèce que vous ne possédez pas.
-- **Ce qu'on obtient** : **toutes les cartes choisies** (5). Une espèce déjà possédée donne un doublon, transférable en fragments.
-- **Aide au choix** : chaque tour affiche la sélection en cours, avec une couverture de types et de familles de Playstyles. L'idée : apprendre à construire une équipe équilibrée.
-- **Bonus de fin** : si les 5 cartes couvrent 4 familles de Playstyles ou 5 types différents, +1 ticket de Draft 1.
-- **Relance** : 1 relance gratuite par Draft (remplace les 3 cartes d'un tour).
+1. Le joueur dépense le coût du Draft en coupons.
+2. Le jeu tire une **réserve** (A, B ou C) selon les probabilités affichées de ce Draft, en tenant compte des garanties.
+3. Le jeu tire **une carte au hasard dans cette réserve**. Toutes les cartes d'une même réserve ont la même chance.
+4. La carte est révélée, puis ajoutée à la collection. Le joueur ne choisit jamais entre plusieurs cartes, et le Draft n'est ni un combat ni une composition d'équipe.
 
-### 7.2 Draft 2 — « Épreuve des affinités »
+> Les chiffres qui suivent sont une **proposition calibrée** sur les données réelles du jeu (voir 7.1). Ce ne sont pas encore des valeurs de production : ils seront revus avec une simulation de l'économie (voir 7.8) avant d'être figés.
 
-- **Déblocage** : 10 Drafts 1 terminés et 100 espèces capturées.
-- **Accès** : un *Ticket d'affinité*.
-  - On en gagne : 1 par semaine (dans les missions d'événement), plus les paliers d'Objectifs avancés.
-  - Prix alternatif : 50 fragments d'**une** espèce au choix. Les doublons deviennent utiles sans forcer à sacrifier un Pokémon apprécié.
-- **Déroulé** :
-  - 6 tours de 4 cartes. Les cartes viennent de la **Réserve B** et des éditions Saisonnière ou Alpha, avec une note de 62 à 76.
-  - **Règle d'affinité** : chaque choix doit partager **un type OU une famille de Playstyle** avec le choix précédent. Les cartes incompatibles restent visibles, mais grisées.
-  - Une **règle du jour** varie, par exemple « deux Playstyles Défensifs obligatoires », « aucun type en double » ou « note totale maximale 420 ».
-- **Ce qu'on obtient** : on **garde 2 cartes** parmi les 6 choisies, au choix à la fin. Les 4 autres sont converties en fragments de leur espèce (5 chacune).
-- **Bonus d'affinité** : si la chaîne est complète et la règle du jour respectée, un **7ᵉ tour** propose 3 cartes de niveau **Réserve A**, et on en garde 1.
-- **Relance** : 1 par Draft.
+### 7.1 Calibrage des notes sur les vraies données
 
-### 7.3 Draft d'événement
+Mesuré sur les 1 376 espèces et formes du jeu, en total d'étoiles (6 à 27) :
+- **toutes formes** : médiane 15, 75 % sous 18, 90 % sous 21, maximum 27 ;
+- **formes finales** : médiane 17, 90 % sous 22.
 
-Même mécanique que le Draft 2. Le réservoir de cartes, la règle et le ticket sont définis dans `data/events.json` (voir 9).
+Avec la formule de la section 4.1 (`note de base = 40 + 1,2 × étoiles`), cela donne :
 
-### 7.4 Le Draft actuel (combat)
+| Profil | Étoiles | Note de base |
+|---|---|---|
+| Pokémon de base courant | 11-14 | 53-57 |
+| Forme finale moyenne | 17 | 60 |
+| Forme finale forte | 21-22 | 65-66 |
+| Pseudo-légendaires / légendaires | 24-27 | 69-72 |
 
-Il sera **retiré**. Les sauvegardes qui ont un Draft en cours le clôturent proprement : les Pokémon draftés reprennent leurs vraies données, rien n'est perdu.
+La progression ajoute au maximum **+25** (15 par les points, 10 par l'entraînement). Une forme finale moyenne capturée et développée atteint donc **85**, une forte **90** ou plus.
+
+**Comment une carte de Draft est notée.** Elle arrive avec une **progression de départ** : un rang et un entraînement déjà acquis. Sa note de référence vaut donc *note de base + bonus de départ*. Elle **ne peut pas dépasser** le plafond qu'atteint la même espèce capturée et développée. Son avantage réel tient à trois choses : l'avance de progression, l'édition (Playstyle ou caractéristique propres) et la rareté de l'espèce. **Une carte classique bien développée n'est jamais obsolète.**
+
+### 7.2 Draft 1 — « Draft Découverte »
+
+| Paramètre | Valeur proposée |
+|---|---|
+| Déblocage | 25 espèces capturées (le premier tirage est offert) |
+| Coût | **1 coupon** par tirage |
+| Rotation | toutes les **2 semaines** : nouvelles vedettes, nouvelles réserves B et C |
+| Réserve A | **3 vedettes**, formes finales fortes (19-22 étoiles), arrivent **rang 2, entraînement 6** ; note de référence de départ **66**, +1 par rotation, plafond 75 |
+| Réserve B | **12 cartes** (15-19 étoiles), éditions Régionale ou Saisonnière, arrivent **rang 1, entraînement 3** → notes 58-64 |
+| Réserve C | **30 cartes** (10-16 étoiles), édition Standard, **rang 1, entraînement 1** → notes 52-60 |
+| Probabilités | **A 3 % · B 22 % · C 75 %** ; par carte : A 1 % chacune, B ≈ 1,83 %, C 2,5 % |
+| Garanties | **B ou mieux au plus tard au 5ᵉ tirage** ; **A au plus tard au 40ᵉ tirage** |
+| Coût moyen d'une vedette | ≈ **23,5 tirages** avec la garantie, soit 23,5 coupons (contre 33 sans) |
+
+**Rôle de la Réserve C.** Elle contient surtout des espèces **non encore capturées par le joueur**, du même niveau que sa progression. Un tirage C sert donc la collection et la construction d'équipe : ce n'est pas un lot de consolation.
+
+### 7.3 Draft 2 — « Draft Élite »
+
+| Paramètre | Valeur proposée |
+|---|---|
+| Déblocage | 100 espèces capturées **et** 30 tirages effectués dans le Draft 1 |
+| Coût | **3 coupons** par tirage (même coupon que le Draft 1 : pas de nouvelle monnaie) |
+| Rotation | **mensuelle** |
+| Réserve A | **3 vedettes** : pseudo-légendaires ou légendaires (23-27 étoiles), édition Prestige ou Limitée, arrivent **rang 3, entraînement 12** ; note de référence de départ **74**, +1 par rotation, plafond 85 |
+| Réserve B | **10 cartes** (20-23 étoiles), éditions Alpha ou Saisonnière, **rang 2, entraînement 6** → notes 67-72 |
+| Réserve C | **20 cartes** (16-20 étoiles), **rang 1, entraînement 3** → notes 60-66. Elle vaut la Réserve B du Draft 1 : aucun résultat n'est « faible » |
+| Probabilités | **A 5 % · B 30 % · C 65 %** ; par carte : A ≈ 1,67 % chacune, B 3 %, C 3,25 % |
+| Garanties | **A au plus tard au 25ᵉ tirage** ; pas de garantie B (le C est déjà intermédiaire) |
+| Coût moyen d'une vedette | ≈ **14,5 tirages**, soit 43,5 coupons |
+| Règle propre | **Pas de doublon de vedette** : une vedette déjà obtenue pendant la rotation est retirée de la Réserve A (sa part va aux autres vedettes). Les 3 vedettes s'obtiennent donc en au plus 3 garanties |
+
+Différences avec le Draft 1 :
+- **fonction** : finir une équipe de fin de jeu, contre découvrir des espèces ;
+- **coût** : ×3 par tirage ;
+- **contenu** : rien de commun, la Réserve C vaut la B du Draft 1 ;
+- **garantie** : uniquement sur A, plus courte en nombre de tirages ;
+- **règle** : pas de doublon de vedette.
+
+### 7.4 Garanties : règles exactes
+
+- Chaque Draft a ses **propres compteurs**, sauvegardés dans la partie.
+- Le **compteur A** augmente à chaque tirage et revient à 0 **uniquement** quand une carte A est obtenue, que ce soit par chance ou par garantie.
+- Le **compteur « B ou mieux »** (Draft 1 seulement) revient à 0 quand une carte **A ou B** est obtenue. Obtenir une A remet donc les deux compteurs à zéro.
+- **Ordre d'application.** Si le compteur A atteint son seuil, le tirage est forcé en A. Sinon, si le compteur « B ou mieux » atteint le sien, le tirage se fait entre A et B, avec leurs poids relatifs. Sinon, tirage normal.
+- **Les compteurs se conservent d'une rotation à l'autre**, pour ne jamais faire perdre une progression payée.
+- L'écran affiche « Vedette garantie dans N tirages » et « B ou mieux garanti dans N tirages ».
+
+### 7.5 Doublons
+
+- **Même espèce et même édition déjà possédée** : la carte est convertie automatiquement en **fragments de cette espèce**. La révélation l'affiche clairement : « Doublon → +15 fragments ».
+  - Réserve C : **5** fragments ;
+  - Réserve B : **15** fragments ;
+  - Réserve A : **40** fragments.
+- **Même espèce, autre édition** : c'est une nouvelle carte, ajoutée à la collection.
+- Les fragments servent aux rangs de l'espèce : le hasard malchanceux fait quand même progresser.
+
+### 7.6 Coupons : sources
+
+Un seul coupon, le **Coupon de Draft**, valable dans les deux Drafts permanents. Un coupon d'événement n'existe que si un événement a son propre Draft ; il expire avec l'événement et la page l'indique.
+
+| Source | Quantité |
+|---|---|
+| Première victoire du jour | 1 |
+| Missions quotidiennes d'événement | 2 par jour (au total) |
+| Missions hebdomadaires | 5 par semaine |
+| Objectifs (chapitres) | 3 à 10 par chapitre |
+| Échange en boutique | 400 pièces le coupon, **3 par jour au maximum** |
+
+Pour un joueur régulier : environ **35 à 45 coupons par semaine**, soit environ 1,5 vedette du Draft 1 ou 0,8 du Draft 2 par semaine. **Il n'existe aucun achat en argent réel.** La limite quotidienne d'échange empêche de transformer une réserve de pièces en vedettes illimitées.
+
+### 7.7 Fiabilité du tirage
+
+- **Transaction unique.** Le jeu vérifie les coupons, les débite, tire le résultat, met à jour les compteurs, ajoute la carte et l'historique, **puis sauvegarde immédiatement**. Toutes ces étapes se font **avant** l'animation.
+- **L'animation ne fait qu'afficher** un résultat déjà enregistré. Après un rafraîchissement, une révélation non vue est rejouée. Il n'y a ni nouveau tirage, ni coupon perdu.
+- **Bouton verrouillé** pendant le tirage : un double clic n'a pas d'effet.
+- **Historique** des 100 derniers tirages : date, Draft, réserve, carte, doublon ou non. Il est consultable depuis la page.
+- **Tests automatiques** :
+  - les probabilités affichées sont égales à celles du code ;
+  - 100 000 tirages simulés retombent sur les fréquences attendues ;
+  - les garanties tombent exactement au seuil ;
+  - aucun tirage n'est possible sans coupons.
+
+### 7.8 Ce qui reste à valider par simulation
+
+Une fois les sources de pièces mesurées en jeu réel (combats par heure, pièces par combat), un script simulera 4 semaines pour 3 profils de joueur : occasionnel, régulier, intensif. Objectif : vérifier qu'une vedette demande **plusieurs jours** de jeu sans être hors d'atteinte. Les probabilités, seuils et prix ci-dessus seront ajustés **avant** d'être affichés aux joueurs.
+
+### 7.9 Draft d'événement
+
+Même mécanique, avec des réserves et un coupon d'événement définis dans `data/events.json`. Il dure le temps de l'événement.
+
+### 7.10 Le Draft actuel (combat)
+
+Il sera **retiré**. Un Draft en cours dans une sauvegarde est clôturé proprement : les Pokémon reprennent leurs vraies données.
 
 ---
 
-## 8. Réserves et recrutement
+## 8. Recrutement et rencontres classiques
 
-Le recrutement devient **déterministe** : des cartes visibles, avec un prix affiché. Il n'y a plus de tirage aléatoire payant. Le hasard ne reste que dans les Drafts, et il y est gratuit et visible.
+Les Réserves A, B et C font **partie des Drafts**. Le recrutement aléatoire actuel ferait doublon avec eux : je propose de le **retirer**.
 
-### 8.1 Réserve A — « Vedettes »
+**Proposition pour la page Recrutement** : un **échange à prix fixe, sans hasard**.
+- On peut y obtenir la carte Standard d'une espèce **déjà rencontrée mais pas capturée**, contre des pièces. Prix : 300 + 40 × étoiles.
+- On peut aussi obtenir une **carte de Réserve B des Drafts en cours** contre **60 fragments de cette espèce**.
 
-- **3 cartes**, édition Prestige, Limitée ou Événement, avec une **note de référence** affichée.
-- **Note de référence** : 70 à la première sélection, +1 par sélection, plafonnée à 85 pour cette version.
-  - Les cartes déjà obtenues **gardent leur note**.
-  - Ce qui progresse, c'est la référence des **nouvelles** sélections.
-- **Rotation : hebdomadaire** (le lundi, avec l'événement), et non quotidienne.
-  - Une rotation quotidienne ferait monter la référence de 30 points par mois. L'écart avec les cartes capturées deviendrait vite trop grand, et le joueur serait poussé à recruter plutôt qu'à combattre.
-  - Une rotation hebdomadaire donne 4 sélections par mois et une progression lente.
-- **Prix** : 15 000 pièces pour la vedette principale, 10 000 pour les deux autres. Ce sont des hypothèses, à valider par simulation : l'objectif est environ une vedette par semaine pour un joueur régulier.
-- **Limite** : chaque vedette n'est obtenable qu'**une fois** par sélection.
+C'est la voie anti-frustration : on peut toujours obtenir la carte qu'on veut, plus lentement. *(Décision à prendre : garder cette page ou la supprimer.)*
 
-### 8.2 Réserve B — « Sélection »
-
-- **8 cartes**, renouvelées deux fois par semaine (lundi et jeudi), avec une note de 60 à 72.
-- Éditions Régionale, Saisonnière ou Alpha, chacune avec un rôle lisible : un filtre par famille de Playstyle est affiché.
-- **Prix** : 2 000 à 5 000 pièces selon la note, **ou** 40 fragments de la même espèce.
-
-### 8.3 Rencontres classiques
-
-Captures, Alphas, épidémies et récompenses de dresseurs **restent la base**. Une capture donne la carte Standard ; les recaptures donnent des fragments. Avec l'entraînement, le rang et les points, une carte Standard bien développée atteint une note de 75 à 90 et ne devient jamais obsolète.
-
-### 8.4 Page Recrutement
-
-Elle comprend :
-- un en-tête qui explique le fonctionnement en 2 lignes ;
-- les 3 vedettes en grand, avec la date de la prochaine sélection ;
-- la Réserve B en grille ;
-- un lien « Pourquoi recruter ? » vers l'aide.
+**Rencontres classiques.** Captures, Alphas, épidémies et dresseurs **restent la base** :
+- une capture donne la carte Standard ;
+- une recapture donne des fragments.
 
 ---
 
@@ -360,12 +425,12 @@ Elle comprend :
 
 | Ressource | Rôle unique | Gains principaux |
 |---|---|---|
-| **Pièces Chill** | rangs, recrutement, réinitialisation, accès au Draft 1 | combats sauvages, dresseurs, missions |
-| **Fragments d'espèce** | rangs de cette espèce, Réserve B, accès au Draft 2 | recaptures, doublons, Drafts |
-| **Tickets de Draft** (2 sortes) | entrée dans les Drafts | combats quotidiens, Objectifs, événements |
+| **Pièces Chill** | rangs, recrutement, réinitialisation, échange de coupons (3 par jour) | combats sauvages, dresseurs, missions |
+| **Fragments d'espèce** | rangs de cette espèce, recrutement de cartes B | recaptures, doublons de Draft |
+| **Coupon de Draft** (+ coupon d'événement temporaire) | tirages dans les Drafts | voir 7.6 |
 | **Super Bonbons** (existant) | accélérer l'entraînement | existant |
 
-Pas d'autre monnaie. Il n'y a pas de fragment universel : il diluerait le lien entre un joueur et ses Pokémon. Les doublons ont trois usages : rangs, accès au Draft 2 et Réserve B.
+Pas d'autre monnaie. Il n'y a pas de fragment universel : il diluerait le lien entre un joueur et ses Pokémon. Les doublons deviennent des fragments, qui servent aux rangs et au recrutement.
 
 **Collection :**
 - verrouillage ;
@@ -383,9 +448,9 @@ Pas d'autre monnaie. Il n'y a pas de fragment universel : il diluerait le lien e
 - **missions quotidiennes** (3) et **hebdomadaires** (5) ;
 - **piste de récompenses** à points d'événement ;
 - Draft d'événement ;
-- vedette de Réserve A liée.
+- réserves propres au Draft d'événement.
 
-**Configuration** : `data/events.json` est étendu avec `theme` (couleurs, motif), `missions.daily`, `missions.weekly`, `track` (paliers), `draft` (réservoir, règle, ticket) et `featured`. Ajouter un événement ne demande aucun code. Le fichier est vérifié par les tests.
+**Configuration** : `data/events.json` est étendu avec `theme` (couleurs, motif), `missions.daily`, `missions.weekly`, `track` (paliers), `draft` (réserves A/B/C, probabilités, garanties, coupon) et `featured`. Ajouter un événement ne demande aucun code. Le fichier est vérifié par les tests.
 
 ---
 
@@ -393,7 +458,7 @@ Pas d'autre monnaie. Il n'y a pas de fragment universel : il diluerait le lien e
 
 | Moment | Étapes | Durée | Peut être passée |
 |---|---|---|---|
-| Révélation (Draft, Réserve) | carte de dos → retournement → halo → note → Playstyles qui apparaissent un par un | 1,6 s | oui (clic) |
+| Révélation (Draft) | carte de dos → retournement → halo → note → Playstyles qui apparaissent un par un | 1,6 s | oui (clic) |
 | Montée de rang | la gemme se fissure → éclat → nouvelle gemme → +points affichés | 1,2 s | oui |
 | Niveau de Playstyle (10/20/30) | bord de l'emblème qui change de métal + éclat | 0,8 s | oui |
 | Déclenchement en combat | icône qui apparaît au-dessus du sprite | 0,6 s | — |
@@ -408,17 +473,17 @@ Avec « réduire les animations » (système), tout devient instantané.
    - Première capture → toast « Nouvelle carte » → Collection mise en avant.
    - Objectif guidé : « Entraînez votre carte au niveau 3 ».
 2. **Premier rang** : la fiche détaillée montre le coût et les points gagnés ; on choisit une branche, et la note augmente sous les yeux du joueur.
-3. **Draft 1** (25 espèces) : un ticket offert → 5 choix → révélation des 5 cartes.
+3. **Draft 1** (25 espèces) : un tirage offert → révélation → on explique les réserves, les probabilités et la garantie.
 4. **Événements** (10 espèces) : missions quotidiennes → points → paliers.
-5. **Recrutement** (15 espèces) : on explique les Réserves, puis on présente la première vedette.
+5. **Recrutement** (15 espèces, si conservé) : échange à prix fixe d'espèces déjà rencontrées.
 6. **Milieu de jeu** : rangs 3-4, Playstyles Or à l'entraînement 20, Draft 2.
-7. **Fin de jeu** : rangs 5-6, Élite, Drafts d'affinité, chasse aux vedettes et optimisation des points.
+7. **Fin de jeu** : rangs 5-6, Élite, Draft Élite, chasse aux vedettes et optimisation des points.
 
 **Écrans à produire** :
 - Collection (grille, filtres) ;
 - Fiche carte (onglets *Aperçu*, *Progression*, *Playstyles et caractéristiques*, *Exemplaires*) ;
 - Recrutement ;
-- Drafts (accueil, tour de choix, fin, révélation) ;
+- Drafts (page du Draft, panneau « Récompenses et probabilités », révélation, historique) ;
 - Événement ;
 - Objectifs ;
 - éléments communs : révélation, montée de rang.
@@ -430,8 +495,8 @@ Avec « réduire les animations » (système), tout devient instantané.
 1. Nouvelle carte (affichage seul, données existantes) et navigation par pages.
 2. Note globale, points de spécialisation, entraînement lié au mode Entraînement. Migration : les rangs existants sont convertis en points, rien n'est perdu.
 3. Playstyles v2 et caractéristiques (moteur + affichage + tests d'équilibre).
-4. Retrait du Draft de combat ; Draft 1, puis Draft 2.
-5. Réserves A et B ; retrait du recrutement aléatoire.
+4. Retrait du Draft de combat ; moteur de tirage (réserves, probabilités, garanties, transaction sauvegardée) ; Draft 1, puis Draft 2.
+5. Retrait du recrutement aléatoire ; page Recrutement à prix fixe (si conservée).
 6. Page Événements v2 ; historique des opérations ; animations.
 
 Je m'arrête à la fin de l'étape 4 (Drafts) pour vous demander si je continue. Je ferai un commit avant toute partie amis ou compétition.
@@ -443,7 +508,7 @@ Je m'arrête à la fin de l'étape 4 (Drafts) pour vous demander si je continue.
 1. Forme de carte : prisme, hexagonale ou asymétrique (maquettes).
 2. Style des emblèmes de Playstyle : A, B ou C (maquettes).
 3. 13 Playstyles et 10 caractéristiques tels que proposés (fusions et retraits).
-4. Recrutement déterministe, sans tirage payant.
-5. Réserve A hebdomadaire, référence 70 puis +1 par sélection.
-6. Règles des Drafts 1 et 2, en particulier « on garde tout » pour le Draft 1 et « on garde 2 sur 6 » pour le Draft 2.
+4. Retrait du recrutement aléatoire ; garder ou non une page Recrutement à prix fixe.
+5. Réserve A : 3 vedettes avec progression de départ ; référence 66 (Draft 1) et 74 (Draft 2), +1 par rotation.
+6. Drafts par tirage : probabilités (A 3/22/75 et 5/30/65), garanties (5 et 40 ; 25), coûts (1 et 3 coupons), doublons → fragments. Ce sont des valeurs de départ, à ajuster par simulation.
 7. Retrait du Draft de combat actuel.
