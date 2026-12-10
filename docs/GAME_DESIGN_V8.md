@@ -3,6 +3,8 @@
 > Statut : **proposition**. Aucun code n'est modifié tant que ce document n'est pas validé.
 > Sources : brief du 10/12 (`BRIEF_REFONTE_V8.md`), correction du 10/12, code actuel (`scripts/evo/`), moteur (`scripts/explore.js`).
 > Maquettes visuelles : `docs/design/maquettes.html`.
+> Direction visuelle (modèle de carte unique, Winter Festival, Drafts, animations) : `docs/design/direction-visuelle.html`.
+> Catalogues : [`PLAYSTYLES_CATALOG.md`](PLAYSTYLES_CATALOG.md) et [`TRAITS_CATALOG.md`](TRAITS_CATALOG.md). En cas d'écart sur les Playstyles ou les caractéristiques, **les catalogues font foi** sur les sections 5 et 6 ci-dessous.
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
@@ -316,12 +318,12 @@ La progression ajoute au maximum **+25** (15 par les points, 10 par l'entraînem
 | Déblocage | 25 espèces capturées (le premier tirage est offert) |
 | Coût | **1 coupon** par tirage |
 | Rotation | toutes les **2 semaines** : nouvelles vedettes, nouvelles réserves B et C |
-| Réserve A | **3 vedettes**, formes finales fortes (19-22 étoiles), arrivent **rang 2, entraînement 6** ; note de référence de départ **66**, +1 par rotation, plafond 75 |
+| Réserve A | **3 vedettes**, formes finales fortes (19-20 étoiles), arrivent **rang 2, entraînement 6** (+5) ; notes **vérifiées une par une** en 7.12 (65 à 68 pour la rotation 1) ; +1 de référence par rotation, plafond 75 |
 | Réserve B | **12 cartes** (15-19 étoiles), éditions Régionale ou Saisonnière, arrivent **rang 1, entraînement 3** → notes 58-64 |
 | Réserve C | **30 cartes** (10-16 étoiles), édition Standard, **rang 1, entraînement 1** → notes 52-60 |
 | Probabilités | **A 3 % · B 22 % · C 75 %** ; par carte : A 1 % chacune, B ≈ 1,83 %, C 2,5 % |
 | Garanties | **B ou mieux au plus tard au 5ᵉ tirage** ; **A au plus tard au 40ᵉ tirage** |
-| Coût moyen d'une vedette | ≈ **23,5 tirages** avec la garantie, soit 23,5 coupons (contre 33 sans) |
+| Coût moyen d'une vedette | ≈ **20,7 tirages** (mesuré sur 100 000 tirages simulés, garanties comprises ; la garantie B peut aussi donner une A) |
 
 **Rôle de la Réserve C.** Elle contient surtout des espèces **non encore capturées par le joueur**, du même niveau que sa progression. Un tirage C sert donc la collection et la construction d'équipe : ce n'est pas un lot de consolation.
 
@@ -332,13 +334,13 @@ La progression ajoute au maximum **+25** (15 par les points, 10 par l'entraînem
 | Déblocage | 100 espèces capturées **et** 30 tirages effectués dans le Draft 1 |
 | Coût | **3 coupons** par tirage (même coupon que le Draft 1 : pas de nouvelle monnaie) |
 | Rotation | **mensuelle** |
-| Réserve A | **3 vedettes** : pseudo-légendaires ou légendaires (23-27 étoiles), édition Prestige ou Limitée, arrivent **rang 3, entraînement 12** ; note de référence de départ **74**, +1 par rotation, plafond 85 |
+| Réserve A | **3 vedettes** : pseudo-légendaires ou légendaires (20-21 étoiles ; *la version précédente indiquait 23-27, ce qui ne correspond à aucune de ces espèces dans les données*), édition Prestige ou Limitée, arrivent **rang 3, entraînement 12** (+9) ; notes vérifiées en 7.12 (73 à 74) ; +1 de référence par rotation, plafond 85 |
 | Réserve B | **10 cartes** (20-23 étoiles), éditions Alpha ou Saisonnière, **rang 2, entraînement 6** → notes 67-72 |
 | Réserve C | **20 cartes** (16-20 étoiles), **rang 1, entraînement 3** → notes 60-66. Elle vaut la Réserve B du Draft 1 : aucun résultat n'est « faible » |
 | Probabilités | **A 5 % · B 30 % · C 65 %** ; par carte : A ≈ 1,67 % chacune, B 3 %, C 3,25 % |
 | Garanties | **A au plus tard au 25ᵉ tirage** ; pas de garantie B (le C est déjà intermédiaire) |
-| Coût moyen d'une vedette | ≈ **14,5 tirages**, soit 43,5 coupons |
-| Règle propre | **Pas de doublon de vedette** : une vedette déjà obtenue pendant la rotation est retirée de la Réserve A (sa part va aux autres vedettes). Les 3 vedettes s'obtiennent donc en au plus 3 garanties |
+| Coût moyen d'une vedette | ≈ **14,6 tirages** (simulé), soit ≈ 44 coupons |
+| Règle propre | **Pas de doublon de vedette** pendant une rotation (règle complète en 7.5) |
 
 Différences avec le Draft 1 :
 - **fonction** : finir une équipe de fin de jeu, contre découvrir des espèces ;
@@ -349,21 +351,46 @@ Différences avec le Draft 1 :
 
 ### 7.4 Garanties : règles exactes
 
-- Chaque Draft a ses **propres compteurs**, sauvegardés dans la partie.
-- Le **compteur A** augmente à chaque tirage et revient à 0 **uniquement** quand une carte A est obtenue, que ce soit par chance ou par garantie.
-- Le **compteur « B ou mieux »** (Draft 1 seulement) revient à 0 quand une carte **A ou B** est obtenue. Obtenir une A remet donc les deux compteurs à zéro.
-- **Ordre d'application.** Si le compteur A atteint son seuil, le tirage est forcé en A. Sinon, si le compteur « B ou mieux » atteint le sien, le tirage se fait entre A et B, avec leurs poids relatifs. Sinon, tirage normal.
-- **Les compteurs se conservent d'une rotation à l'autre**, pour ne jamais faire perdre une progression payée.
+Vérifiées par le modèle de référence `tools/draft-sim.js` (`node tools/draft-sim.js` : contrôles automatiques et 100 000 tirages simulés).
+
+| Résultat du tirage | Compteur A | Compteur B (« B ou mieux ») |
+|---|---|---|
+| **A** | revient à 0 | revient à 0 |
+| **B** | **continue** (la progression vers A est conservée) | revient à 0 |
+| **C** | continue | continue |
+
+- Chaque tirage fait avancer **les deux** compteurs de 1, puis la règle ci-dessus s'applique selon le résultat.
+- **Ordre d'application** :
+  1. si le compteur A atteint son seuil, le tirage est forcé en A ;
+  2. sinon, si le compteur B atteint le sien, le tirage se fait entre A et B, avec leurs poids relatifs (3 contre 22) ;
+  3. sinon, tirage normal.
+- Chaque Draft a **ses propres compteurs**. Ils sont **sauvegardés avec la partie** et **conservés d'une rotation à l'autre**. Le modèle vérifie qu'ils survivent à une sauvegarde puis un rechargement.
 - L'écran affiche « Vedette garantie dans N tirages » et « B ou mieux garanti dans N tirages ».
 
-### 7.5 Doublons
+**Transparence : taux de base et taux réels.** Les garanties augmentent les taux réels. Mesuré sur 100 000 tirages :
 
-- **Même espèce et même édition déjà possédée** : la carte est convertie automatiquement en **fragments de cette espèce**. La révélation l'affiche clairement : « Doublon → +15 fragments ».
-  - Réserve C : **5** fragments ;
-  - Réserve B : **15** fragments ;
-  - Réserve A : **40** fragments.
-- **Même espèce, autre édition** : c'est une nouvelle carte, ajoutée à la collection.
-- Les fragments servent aux rangs de l'espèce : le hasard malchanceux fait quand même progresser.
+| Draft | Taux de base A / B / C | Taux réels moyens A / B / C |
+|---|---|---|
+| Découverte | 3 / 22 / 75 % | **4,8 / 28,4 / 66,7 %** |
+| Élite | 5 / 30 / 65 % | **6,9 / 29,4 / 63,7 %** |
+
+Le panneau « Récompenses et probabilités » affiche **les deux** colonnes. N'afficher que les taux de base sous-estimerait les chances réelles.
+
+### 7.5 Doublons et anti-doublons
+
+**Règle générale** (les deux Drafts). Une carte de **même espèce et même édition** que l'une des vôtres est convertie en **fragments de cette espèce** :
+- Réserve C : 5 ;
+- Réserve B : 15 ;
+- Réserve A : 40.
+
+La révélation l'affiche : « Doublon → +15 fragments ». Une autre édition de la même espèce est une nouvelle carte.
+
+**Réserve A du Draft Découverte : doublons autorisés.** Une vedette déjà possédée, obtenue pendant la rotation ou avant, donne 40 fragments.
+
+**Réserve A du Draft Élite : pas de doublon.** On compte comme « possédée » toute vedette dont vous avez déjà la carte exacte (même espèce, même édition), d'où qu'elle vienne.
+- **1 ou 2 vedettes possédées** : elles sortent de la Réserve A. Les 5 % de la réserve se répartissent entre les vedettes restantes (2,5 % chacune, puis 5 %). La garantie A donne forcément une vedette manquante.
+- **Les 3 vedettes possédées** : la Réserve A est marquée **« complétée »** sur l'écran. Ses chances et sa garantie restent les mêmes, mais un résultat A donne alors **40 fragments d'une des 3 vedettes**, tirée au hasard. Le système ne tombe jamais dans un état impossible : il n'y a pas de réserve vide, pas de garantie bloquée, et aucun coupon n'est perdu. Vérifié par le modèle de référence.
+- **Nouvelle rotation** : 3 nouvelles vedettes, et la règle repart de zéro.
 
 ### 7.6 Coupons : sources
 
@@ -377,7 +404,7 @@ Un seul coupon, le **Coupon de Draft**, valable dans les deux Drafts permanents.
 | Objectifs (chapitres) | 3 à 10 par chapitre |
 | Échange en boutique | 400 pièces le coupon, **3 par jour au maximum** |
 
-Pour un joueur régulier : environ **35 à 45 coupons par semaine**, soit environ 1,5 vedette du Draft 1 ou 0,8 du Draft 2 par semaine. **Il n'existe aucun achat en argent réel.** La limite quotidienne d'échange empêche de transformer une réserve de pièces en vedettes illimitées.
+Pour un joueur régulier : environ **35 à 45 coupons par semaine**, soit environ 2 vedettes du Draft 1 ou 0,9 du Draft 2 par semaine (taux réels simulés ; le nombre de coupons gagnés reste à mesurer, voir 7.8 bis). **Il n'existe aucun achat en argent réel.** La limite quotidienne d'échange empêche de transformer une réserve de pièces en vedettes illimitées.
 
 ### 7.7 Fiabilité du tirage
 
@@ -395,6 +422,14 @@ Pour un joueur régulier : environ **35 à 45 coupons par semaine**, soit enviro
 
 Une fois les sources de pièces mesurées en jeu réel (combats par heure, pièces par combat), un script simulera 4 semaines pour 3 profils de joueur : occasionnel, régulier, intensif. Objectif : vérifier qu'une vedette demande **plusieurs jours** de jeu sans être hors d'atteinte. Les probabilités, seuils et prix ci-dessus seront ajustés **avant** d'être affichés aux joueurs.
 
+### 7.8 bis Économie : ce qui est vérifié et ce qui ne l'est pas
+
+- **Vérifié** : les règles de tirage, de garanties et de doublons (modèle de référence), ainsi que les taux réels.
+- **Pas encore mesuré** : les gains réels de pièces et de fragments par heure de jeu.
+  - La formule est connue d'après le code : 1 + niveau/25 pièces par Pokémon sauvage vaincu, et 1 fragment par recapture d'une espèce.
+  - Il manque le **rythme des combats**. Ma première tentative de mesure en temps réel dans le banc d'essai n'a lancé aucun combat ; il faut l'outiller correctement.
+- **Tant que cette mesure n'est pas faite**, les prix en pièces et en fragments restent des hypothèses. Aucun chiffre n'est figé.
+
 ### 7.9 Draft d'événement
 
 Même mécanique, avec des réserves et un coupon d'événement définis dans `data/events.json`. Il dure le temps de l'événement.
@@ -405,15 +440,51 @@ Il sera **retiré**. Un Draft en cours dans une sauvegarde est clôturé proprem
 
 ---
 
+### 7.11 Présentation des réserves à l'écran
+
+- **Réserve A** : les 3 vedettes **en grand**, mises en valeur.
+- **Réserve B** : une **bande compacte** (vignettes et nombre de cartes) avec un bouton « Voir les 12 cartes » qui la déplie.
+- **Réserve C** : **masquée**, accessible par « Toutes les récompenses ».
+- **Probabilités** : toujours à **un clic**, grâce au bouton « Récompenses et probabilités » visible en permanence. Les chances par réserve figurent aussi en petit sur chaque bloc.
+
+### 7.12 Notes des vedettes vérifiées une par une
+
+Calcul : note = note de base (40 + 1,2 × étoiles réelles du jeu) + progression de départ. Plafond = ce que la même espèce **capturée** atteint, développée au maximum (base + 25).
+
+| Draft | Vedette (exemple) | Étoiles | Base | Départ | **Note** | Plafond capturé | Dépasse ? |
+|---|---|---|---|---|---|---|---|
+| Découverte | Dracolosse | 19 | 63 | +5 | **68** | 88 | non |
+| Découverte | Arcanin | 19 | 63 | +5 | **68** | 88 | non |
+| Découverte | Cizayox | 17 | 60 | +5 | **65** | 85 | non |
+| Élite | Kyurem | 21 | 65 | +9 | **74** | 90 | non |
+| Élite | Lanssorien | 20 | 64 | +9 | **73** | 89 | non |
+| Élite | Drattak | 20 | 64 | +9 | **73** | 89 | non |
+
+- **Corrections par rapport à la version précédente** :
+  - les maquettes affichaient Arcanin à 67 et Cizayox à 66 : les vraies valeurs sont 68 et 65 ;
+  - les « notes de référence » 66 et 74 étaient fixées à la main. Elles sont désormais **calculées** et vérifiées par espèce.
+- **Aucune carte de Draft ne peut dépasser son plafond**, par construction. La progression de départ (+5 ou +9) est une **avance**, prise sur les 25 points qu'atteint aussi une carte capturée. L'édition n'ajoute **aucun bonus de statistique caché**.
+- **La hausse de +1 par rotation** s'obtient en choisissant des espèces ou des progressions de départ un peu plus élevées. Elle reste soumise à la même vérification, qui sera automatisée en test.
+
+
 ## 8. Recrutement et rencontres classiques
 
 Les Réserves A, B et C font **partie des Drafts**. Le recrutement aléatoire actuel ferait doublon avec eux : je propose de le **retirer**.
 
-**Proposition pour la page Recrutement** : un **échange à prix fixe, sans hasard**.
-- On peut y obtenir la carte Standard d'une espèce **déjà rencontrée mais pas capturée**, contre des pièces. Prix : 300 + 40 × étoiles.
-- On peut aussi obtenir une **carte de Réserve B des Drafts en cours** contre **60 fragments de cette espèce**.
+**Séparation retenue :**
+- **Draft** : obtention aléatoire avec des coupons, dans des réserves.
+- **Recrutement** : obtention **déterministe** d'une carte **précise**, contre des fragments ou des pièces.
+- **Rencontres classiques** : la capture habituelle.
 
-C'est la voie anti-frustration : on peut toujours obtenir la carte qu'on veut, plus lentement. *(Décision à prendre : garder cette page ou la supprimer.)*
+Le **hasard de l'ancien recrutement est retiré**, puisqu'il ferait doublon avec les Drafts. La page Recrutement est **conservée** et propose trois échanges à prix fixe :
+
+| Échange | Prix (base de simulation) | Condition |
+|---|---|---|
+| Carte Standard d'une espèce **rencontrée mais pas capturée** | 300 + 40 × étoiles pièces | avoir vu l'espèce |
+| Carte d'une **Réserve B des Drafts en cours** | 60 fragments de cette espèce | rotation en cours |
+| Carte **vedette d'une rotation terminée** | 200 fragments de cette espèce | la rotation est finie : rien de ce qui est en jeu dans un Draft en cours n'est achetable directement |
+
+Ces prix sont des bases de simulation, comme ceux des Drafts.
 
 **Rencontres classiques.** Captures, Alphas, épidémies et dresseurs **restent la base** :
 - une capture donne la carte Standard ;
