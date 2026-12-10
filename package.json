@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Pokechill Community Edition (unofficial continuation)",
   "scripts": {
-    "test": "node --test --test-force-exit --test-concurrency=1 --test-timeout=60000 tests/",
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-timeout=60000 tests/*.test.js",
     "audit:data": "node tools/data-audit.js"
   },
   "license": "UNLICENSED",
