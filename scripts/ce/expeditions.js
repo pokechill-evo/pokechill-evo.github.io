@@ -1,0 +1,242 @@
+// ---- Community Edition 6.0: Expeditions ----
+// Problem: only the 6 Pokémon of the active team matter; the hundreds in the box only fill the
+// Pokédex. Rare held-item drops (3% per kill) only come from areas in today's rotation.
+// Feature: three daily destinations (any wild area, in rotation or not). Send a squad of three
+// Pokémon that are NOT in the selected team; they come back after real time (offline too) with
+// that area's rare items. Squads must include the destination's type and, for long trips, high
+// levels: raising more Pokémon now has a purpose. A squad of three different types brings more.
+// Balance: at most 3 trips per day, ~26 rare items/day at most (≈ 1-2 h of active farming), but
+// for types the rotation does not offer today. Away Pokémon cannot fight until they return.
+// Data lives in saved.ceExpeditions (saved whole by save.js; ignored by the original game).
+
+const EXPEDITION_UNLOCK_SPECIES = 25
+const expeditionSlots = {
+  1: { hours: 1, minLevel: 1, rolls: 3 },
+  2: { hours: 4, minLevel: 30, rolls: 8 },
+  3: { hours: 9, minLevel: 70, rolls: 15 },
+}
+
+function expeditionState() {
+  saved.ceExpeditions ??= { day: undefined, runs: {}, claimed: {}, total: 0 }
+  const st = saved.ceExpeditions
+  const today = Math.floor(Date.now() / 86400000)
+  if (st.day !== today) { st.day = today; st.claimed = {} } // a running trip is kept until claimed
+  return st
+}
+
+function expeditionsUnlocked() {
+  let n = 0
+  for (const i in pkmn) if (pkmn[i].caught > 0) n++
+  return n >= EXPEDITION_UNLOCK_SPECIES
+}
+
+// Most common type among the area's wild spawns
+function expeditionAreaType(areaId) {
+  const count = {}
+  for (const tier in areas[areaId].spawns) for (const p of [].concat(areas[areaId].spawns[tier] || [])) {
+    if (p?.type) count[p.type[0]] = (count[p.type[0]] || 0) + 1
+  }
+  return Object.keys(count).sort((a, b) => count[b] - count[a])[0]
+}
+
+// Same destinations for everyone on a given day (like the rest of the rotations)
+function expeditionDestinations(day) {
+  const pool = Object.keys(areas).filter((a) => areas[a].type === "wild" && Array.isArray(areas[a].drops?.rare) && areas[a].drops.rare.length && areas[a].spawns && areas[a].background)
+  const rand = mulberry32(day * 7919 + 17)
+  const picked = []
+  while (picked.length < 3 && picked.length < pool.length) {
+    const a = pool[Math.floor(rand() * pool.length)]
+    if (!picked.includes(a)) picked.push(a)
+  }
+  const out = {}
+  picked.forEach((a, n) => out[n + 1] = { area: a, type: expeditionAreaType(a), ...expeditionSlots[n + 1] })
+  return out
+}
+
+function expeditionAwayMembers(exceptSlot) {
+  const away = new Set()
+  const st = expeditionState()
+  for (const s in st.runs) if (s != exceptSlot && st.runs[s]) st.runs[s].members.forEach((m) => away.add(m))
+  return away
+}
+
+function expeditionSelectedTeamIds() {
+  const t = saved.previewTeams?.[saved.currentPreviewTeam] || {}
+  return Object.values(t).map((s) => s?.pkmn).filter(Boolean)
+}
+
+function expeditionEligible(dest, slot) {
+  const away = expeditionAwayMembers(slot)
+  const inTeam = new Set(expeditionSelectedTeamIds())
+  return Object.keys(pkmn).filter((i) => pkmn[i].caught > 0 && !pkmn[i].hidden && pkmn[i].level >= dest.minLevel && !away.has(i) && !inTeam.has(i))
+}
+
+// Recommended squad: best-levelled Pokémon of the destination type, then two of other types.
+// "shuffle" picks randomly among eligible Pokémon instead (to rotate who goes).
+function expeditionSquad(dest, slot, shuffle) {
+  let pool = expeditionEligible(dest, slot)
+  if (shuffle) pool = pool.sort(() => Math.random() - 0.5)
+  else pool = pool.sort((a, b) => pkmn[b].level - pkmn[a].level)
+  const lead = pool.find((i) => pkmn[i].type.includes(dest.type))
+  if (!lead) return null
+  const squad = [lead]
+  const types = new Set([pkmn[lead].type[0]])
+  for (const i of pool) { if (squad.length < 3 && !squad.includes(i) && !types.has(pkmn[i].type[0])) { squad.push(i); types.add(pkmn[i].type[0]) } }
+  for (const i of pool) { if (squad.length < 3 && !squad.includes(i)) squad.push(i) }
+  return squad.length === 3 ? squad : null
+}
+
+function expeditionRolls(run) {
+  const distinct = new Set(run.members.map((m) => pkmn[m].type[0])).size
+  return Math.round(run.rolls * (distinct === 3 ? 1.25 : 1))
+}
+
+function sendExpedition(slot, squad) {
+  const st = expeditionState()
+  const dest = expeditionDestinations(st.day)[slot]
+  if (!dest || st.runs[slot] || st.claimed[slot] || !squad) return false
+  const now = Date.now()
+  st.runs[slot] = { area: dest.area, members: squad, start: now, end: now + dest.hours * 3600000, rolls: dest.rolls }
+  saveGame()
+  return true
+}
+
+// Returns {item id: amount} or null when the trip is not finished
+function claimExpedition(slot) {
+  const st = expeditionState()
+  const run = st.runs[slot]
+  if (!run || Date.now() < run.end) return null
+  const pool = areas[run.area]?.drops?.rare || []
+  const loot = {}
+  for (let n = 0; n < expeditionRolls(run) && pool.length; n++) {
+    const it = arrayPick(pool)
+    if (!it?.id || !item[it.id]) continue
+    item[it.id].got++
+    loot[it.id] = (loot[it.id] || 0) + 1
+  }
+  st.runs[slot] = undefined
+  st.claimed[slot] = true
+  st.total++
+  saveGame()
+  return loot
+}
+
+function expeditionTimeLeft(run) {
+  return returnHMS(Math.max(0, (run.end - Date.now()) / 1000)).replace(/^0h /, "")
+}
+
+function expeditionSprites(members) {
+  return members.map((m) => `<img class="sprite-trim" style="height:2.1rem" src="img/pkmn/sprite/${m}.png">`).join("")
+}
+
+function setExpeditionAreas() {
+  const st = expeditionState()
+  document.getElementById("event-banner").style.display = "none"
+  document.getElementById("event-banner-category").style.display = "none"
+  document.getElementById("explore-listing").innerHTML = ""
+  document.getElementById("explore-menu-header").innerHTML = `
+    <div style="display:flex; gap:0.2rem"><span>${expeditionIcon} Expeditions</span></div>
+    <div class="rotation-timer"><strong>${expeditionIcon} New destinations in</strong><div class="time-counter-expedition">${returnHMS((86400000 - Date.now() % 86400000) / 1000)}</div></div>`
+  document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/forest.png)"
+  setExpeditionSelector()
+
+  const dests = expeditionDestinations(st.day)
+  const unlocked = expeditionsUnlocked()
+  for (const slot in expeditionSlots) {
+    const run = st.runs[slot]
+    const dest = dests[slot]
+    const area = run ? run.area : dest.area
+    const div = document.createElement("div")
+    div.className = "explore-ticket"
+    let status = `<strong style="background:#6BBC77">${dest.hours}h · Needs a ${format(dest.type)} type${dest.minLevel > 1 ? ` · Lv. ${dest.minLevel}+` : ""}</strong>`
+    if (run && Date.now() < run.end) status = `<strong style="background:#B18451">Returns in ${expeditionTimeLeft(run)}</strong>`
+    else if (run) status = `<strong style="background:#4f9bd1">Back! Click to collect</strong>`
+    else if (st.claimed[slot]) status = `<strong style="background:#7a7a7a">Explored today</strong>`
+    const lock = unlocked ? "" : `<span class="ticket-unlock"><span>Catch ${EXPEDITION_UNLOCK_SPECIES} different Pokemon to unlock</span></span>`
+    div.innerHTML = `${lock}
+      <span class="hitbox"></span>
+      <div style="width: 100%;">
+        <span class="explore-ticket-left">
+          <span class="ticket-flair">#${slot}</span>
+          <span style="font-size:1.2rem">${format(area)}</span>
+          <span>${status}<span></span></span>
+        </span>
+      </div>
+      <div style="width: 8rem;" class="explore-ticket-right">
+        <span class="explore-ticket-bg" style="background-image: url(img/bg/${areas[area].background}.png);"></span>
+        ${run ? `<span style="z-index:10; display:flex">${expeditionSprites(run.members)}</span>` : `<img class="explore-ticket-sprite" style="z-index: 10; scale: 2; image-rendering:pixelated; filter:drop-shadow(rgba(0,0,0,0.4) 2px 2px)" src="img/items/${areas[area].drops.rare[0].id}.png">`}
+      </div>`
+    if (unlocked) div.addEventListener("click", () => openExpeditionTooltip(Number(slot)))
+    document.getElementById("explore-listing").appendChild(div)
+  }
+}
+
+function openExpeditionTooltip(slot, shuffle) {
+  const st = expeditionState()
+  const run = st.runs[slot]
+  const dest = expeditionDestinations(st.day)[slot]
+  document.getElementById("tooltipTop").style.display = "none"
+  document.getElementById("tooltipTitle").style.display = "flex"
+  document.getElementById("tooltipBottom").style.display = "flex"
+  document.getElementById("tooltipMid").style.display = "block"
+
+  if (run && Date.now() >= run.end) {
+    const loot = claimExpedition(slot)
+    document.getElementById("tooltipTitle").innerHTML = `Expedition complete!`
+    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>Your Pokemon came back from ${format(run.area)} with:<br>` +
+      Object.keys(loot).map((i) => `<img src="img/items/${i}.png" style="height:2rem"> ${format(i)} x${loot[i]}`).join("<br>")
+    document.getElementById("tooltipBottom").innerHTML = ``
+    document.getElementById("tooltipBottom").style.display = "none"
+    openTooltip(); setExpeditionAreas(); return
+  }
+  if (run) {
+    document.getElementById("tooltipTitle").innerHTML = format(run.area)
+    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>These Pokemon are exploring and will be back in ${expeditionTimeLeft(run)}.<br>They cannot join a team until they return.`
+    document.getElementById("tooltipBottom").style.display = "none"
+    openTooltip(); return
+  }
+  if (st.claimed[slot]) {
+    document.getElementById("tooltipTitle").innerHTML = format(dest.area)
+    document.getElementById("tooltipMid").innerHTML = `This destination has already been explored today.`
+    document.getElementById("tooltipBottom").style.display = "none"
+    openTooltip(); return
+  }
+
+  const squad = expeditionSquad(dest, slot, shuffle)
+  document.getElementById("tooltipTitle").innerHTML = format(dest.area)
+  if (!squad) {
+    document.getElementById("tooltipMid").innerHTML = `You need three Pokemon outside your selected team${dest.minLevel > 1 ? ` of level ${dest.minLevel} or higher` : ""}, including a ${format(dest.type)} type.`
+    document.getElementById("tooltipBottom").style.display = "none"
+    openTooltip(); return
+  }
+  const diverse = new Set(squad.map((m) => pkmn[m].type[0])).size === 3
+  document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(squad)}<br>
+    ${squad.map(format).join(", ")} will explore for ${dest.hours}h and bring back items found in this area.<br>
+    ${diverse ? `A varied squad will find more!` : `A squad of three different types would find more.`}`
+  document.getElementById("tooltipBottom").innerHTML = `
+    <div style="display:flex;width:100%;justify-content:center">
+      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick="openExpeditionTooltip(${slot}, true)">Shuffle</div>
+      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick='sendExpedition(${slot}, ${JSON.stringify(squad)}); closeTooltip(); setExpeditionAreas()'>Send!</div>
+    </div>`
+  openTooltip()
+}
+
+const expeditionIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>`
+
+// Adds the Expeditions tab next to Wild Areas / Dungeons / Events without rewriting those menus.
+function setExpeditionSelector() {
+  const sel = document.getElementById("explore-selector")
+  if (!sel.querySelector('[data-ce-tab="expeditions"]')) {
+    // Same look as the other tabs; becomes highlighted when this tab is open.
+    sel.insertAdjacentHTML("beforeend", `<div data-ce-tab="expeditions" onclick="setExpeditionAreas()">${expeditionIcon} Expeditions</div>`)
+  }
+  const tab = sel.querySelector('[data-ce-tab="expeditions"]')
+  const active = document.getElementById("explore-menu-header").textContent.includes("Expeditions")
+  for (const d of sel.children) if (d !== tab && active) d.removeAttribute("style")
+  tab.style.cssText = active ? "background: #4b5f64; outline: solid 1px #60c2df; color: white; z-index: 2;" : ""
+}
+
+for (const fn of ["setWildAreas", "setDungeonAreas", "setEventAreas"]) {
+  const original = window[fn]
+  window[fn] = function (...args) { const r = original.apply(this, args); setExpeditionSelector(); return r }
+}

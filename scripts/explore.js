@@ -3022,6 +3022,10 @@ function exploreCombatPlayer() {
 
 
 
+        totalPower *= ceBondMult("damageDealt") // CE Team Bonds
+
+
+
         wildPkmnHp -= totalPower;
 
 
@@ -3121,6 +3125,7 @@ function exploreCombatPlayer() {
 
 
         if (saved.currentArea == areas.frontierBattleFactory.id) fatigueDamage = attacker.playerHpMax/15
+        fatigueDamage *= ceBondMult("fatigue") // CE Team Bonds
         attacker.playerHp -= fatigueDamage
         updateTeamPkmn()
 
@@ -3481,6 +3486,10 @@ function returnTypeMultipliers(pkmn) {
                 if (wildBuffs.paralysis>0 && rng(0.25)) totalPower = 0
                 if (wildBuffs.freeze>0 ) totalPower = 0
                 if (wildBuffs.sleep>0 ) totalPower = 0
+
+                
+
+                totalPower *= ceBondMult("damageTaken") // CE Team Bonds
 
                 
 
@@ -3898,6 +3907,11 @@ function exploreCombatWild() {
 
 
 
+        totalPower *= ceBondMult("damageTaken") // CE Team Bonds
+
+
+
+
         pkmn[ team[exploreActiveMember].pkmn.id ].playerHp -= totalPower;
 
         let dotDamage = 5
@@ -3946,6 +3960,7 @@ function exploreCombatWild() {
 }
 
 function initialiseArea(){
+    ceRefreshBonds() // CE Team Bonds
 
 
     zCrystalTurn = 0

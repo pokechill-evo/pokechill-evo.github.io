@@ -6865,3 +6865,14 @@ transform: translateY(-1rem);
     height: 100%;
     width: 100%;
 }
+
+/* CE 6.0: Team Bonds line under the team preview */
+.ce-team-bonds {
+    font-size: 1rem;
+    color: white;
+    opacity: 0.9;
+    padding: 0.3rem 0.6rem;
+    text-align: center;
+    text-shadow: rgba(0,0,0,0.4) 1px 1px;
+}
+.ce-team-bonds span { cursor: help; margin: 0 0.3rem; }

@@ -3615,6 +3615,23 @@ move.phantomForce = {
     info: function() {return `Attacks x1.2 slower than usual`} ,
 }
 
+// CE 6.0: Ghost had no tier-3 move above 120 power (all other types reach 150+, see docs/META_V6.md).
+// Last Respects rewards a new team plan: put the Ghost last, its power grows with each fainted ally.
+// Enemies ignore powerMod (explore.js only applies it to the player), so for them it is a plain 60.
+move.lastRespects = {
+    moveset: [`ghost`],
+    split: "physical",
+    rarity: 3,
+    type: "ghost",
+    power: 60,
+    powerMod : function() {
+        let fainted = 0
+        for (const slot in team) if (team[slot].pkmn && slot != exploreActiveMember && pkmn[team[slot].pkmn.id]?.playerHp <= 0) fainted++
+        return 1 + fainted
+    },
+    info: function() {return `Power increases for each fainted Pokemon in the team`} ,
+}
+
 //dragon
 move.twister = {
     moveset: [`dragon`, `flying`],
