@@ -6,7 +6,7 @@
 >
 > *Unofficial community continuation of Pokechill. All credit for the base game goes to its original author. Free, non-commercial, French and English.*
 
-<!-- links -->
+**▶ Jouer / Play :** https://janep888.github.io/pokechill-evo/ · **Wiki :** [Français](https://janep888.github.io/pokechill-evo/wiki/fr/) · [English](https://janep888.github.io/pokechill-evo/wiki/en/)
 
 ## Ce qu'apporte Evo
 
