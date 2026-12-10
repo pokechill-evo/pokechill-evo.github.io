@@ -1,0 +1,17 @@
+site_name: Pokechill CE — Wiki (non officiel)
+docs_dir: docs
+theme:
+  name: material
+  language: fr
+  palette: { scheme: slate, primary: deep purple }
+markdown_extensions: [admonition, tables, toc]
+nav:
+  - Accueil: index.md
+  - Mécaniques: mechanics.md
+  - Nouveautés CE 6.0: ce-features.md
+  - Données (générées):
+      - Pokémon: generated/pokemon.md
+      - Attaques: generated/moves.md
+      - Talents: generated/abilities.md
+      - Objets: generated/items.md
+      - Zones sauvages: generated/wild-areas.md
