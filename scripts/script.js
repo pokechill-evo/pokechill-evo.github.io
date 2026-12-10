@@ -226,7 +226,7 @@ function updateGameVersion() {
   // Community Edition: add gameplay migrations above as `if (saved.version<6.x){...}`.
   // Storage-format migrations live in save.js (SAVE_FORMAT / saveFormatMigrations).
   saved.version = 6.0
-  document.getElementById(`game-version`).innerHTML = `v${saved.version} CE`
+  document.getElementById(`game-version`).innerHTML = `v${saved.version} · Evo`
 }
 
 

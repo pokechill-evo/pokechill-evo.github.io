@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install mkdocs-material
-      - run: mkdocs build -f wiki/mkdocs.yml -d ../site/wiki
+      - run: for l in fr en; do mkdocs build --strict -f wiki/$l/mkdocs.yml -d ../../site/wiki/$l; done

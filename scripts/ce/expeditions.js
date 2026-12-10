@@ -135,8 +135,8 @@ function setExpeditionAreas() {
   document.getElementById("event-banner-category").style.display = "none"
   document.getElementById("explore-listing").innerHTML = ""
   document.getElementById("explore-menu-header").innerHTML = `
-    <div style="display:flex; gap:0.2rem"><span>${expeditionIcon} Expeditions</span></div>
-    <div class="rotation-timer"><strong>${expeditionIcon} New destinations in</strong><div class="time-counter-expedition">${returnHMS((86400000 - Date.now() % 86400000) / 1000)}</div></div>`
+    <div style="display:flex; gap:0.2rem"><span>${expeditionIcon} ${t("exp.title")}</span></div>
+    <div class="rotation-timer"><strong>${expeditionIcon} ${t("exp.newIn")}</strong><div class="time-counter-expedition">${returnHMS((86400000 - Date.now() % 86400000) / 1000)}</div></div>`
   document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/forest.png)"
   setExpeditionSelector()
 
@@ -148,11 +148,11 @@ function setExpeditionAreas() {
     const area = run ? run.area : dest.area
     const div = document.createElement("div")
     div.className = "explore-ticket"
-    let status = `<strong style="background:#6BBC77">${dest.hours}h · Needs a ${format(dest.type)} type${dest.minLevel > 1 ? ` · Lv. ${dest.minLevel}+` : ""}</strong>`
-    if (run && Date.now() < run.end) status = `<strong style="background:#B18451">Returns in ${expeditionTimeLeft(run)}</strong>`
-    else if (run) status = `<strong style="background:#4f9bd1">Back! Click to collect</strong>`
-    else if (st.claimed[slot]) status = `<strong style="background:#7a7a7a">Explored today</strong>`
-    const lock = unlocked ? "" : `<span class="ticket-unlock"><span>Catch ${EXPEDITION_UNLOCK_SPECIES} different Pokemon to unlock</span></span>`
+    let status = `<strong style="background:#6BBC77">${t("exp.needs", { h: dest.hours, type: format(dest.type) })}${dest.minLevel > 1 ? ` · ${t("exp.lv", { lvl: dest.minLevel })}` : ""}</strong>`
+    if (run && Date.now() < run.end) status = `<strong style="background:#B18451">${t("exp.returns", { time: expeditionTimeLeft(run) })}</strong>`
+    else if (run) status = `<strong style="background:#4f9bd1">${t("exp.back")}</strong>`
+    else if (st.claimed[slot]) status = `<strong style="background:#7a7a7a">${t("exp.explored")}</strong>`
+    const lock = unlocked ? "" : `<span class="ticket-unlock"><span>${t("exp.unlock", { n: EXPEDITION_UNLOCK_SPECIES })}</span></span>`
     div.innerHTML = `${lock}
       <span class="hitbox"></span>
       <div style="width: 100%;">
@@ -182,8 +182,8 @@ function openExpeditionTooltip(slot, shuffle) {
 
   if (run && Date.now() >= run.end) {
     const loot = claimExpedition(slot)
-    document.getElementById("tooltipTitle").innerHTML = `Expedition complete!`
-    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>Your Pokemon came back from ${format(run.area)} with:<br>` +
+    document.getElementById("tooltipTitle").innerHTML = t("exp.complete")
+    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>${t("exp.cameBack", { area: format(run.area) })}<br>` +
       Object.keys(loot).map((i) => `<img src="img/items/${i}.png" style="height:2rem"> ${format(i)} x${loot[i]}`).join("<br>")
     document.getElementById("tooltipBottom").innerHTML = ``
     document.getElementById("tooltipBottom").style.display = "none"
@@ -191,13 +191,13 @@ function openExpeditionTooltip(slot, shuffle) {
   }
   if (run) {
     document.getElementById("tooltipTitle").innerHTML = format(run.area)
-    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>These Pokemon are exploring and will be back in ${expeditionTimeLeft(run)}.<br>They cannot join a team until they return.`
+    document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>${t("exp.away", { time: expeditionTimeLeft(run) })}`
     document.getElementById("tooltipBottom").style.display = "none"
     openTooltip(); return
   }
   if (st.claimed[slot]) {
     document.getElementById("tooltipTitle").innerHTML = format(dest.area)
-    document.getElementById("tooltipMid").innerHTML = `This destination has already been explored today.`
+    document.getElementById("tooltipMid").innerHTML = t("exp.already")
     document.getElementById("tooltipBottom").style.display = "none"
     openTooltip(); return
   }
@@ -205,18 +205,18 @@ function openExpeditionTooltip(slot, shuffle) {
   const squad = expeditionSquad(dest, slot, shuffle)
   document.getElementById("tooltipTitle").innerHTML = format(dest.area)
   if (!squad) {
-    document.getElementById("tooltipMid").innerHTML = `You need three Pokemon outside your selected team${dest.minLevel > 1 ? ` of level ${dest.minLevel} or higher` : ""}, including a ${format(dest.type)} type.`
+    document.getElementById("tooltipMid").innerHTML = t(dest.minLevel > 1 ? "exp.needSquadLv" : "exp.needSquad", { lvl: dest.minLevel, type: format(dest.type) })
     document.getElementById("tooltipBottom").style.display = "none"
     openTooltip(); return
   }
   const diverse = new Set(squad.map((m) => pkmn[m].type[0])).size === 3
   document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(squad)}<br>
-    ${squad.map(format).join(", ")} will explore for ${dest.hours}h and bring back items found in this area.<br>
-    ${diverse ? `A varied squad will find more!` : `A squad of three different types would find more.`}`
+    ${t("exp.willExplore", { names: squad.map(format).join(", "), h: dest.hours })}<br>
+    ${diverse ? t("exp.varied") : t("exp.notVaried")}`
   document.getElementById("tooltipBottom").innerHTML = `
     <div style="display:flex;width:100%;justify-content:center">
-      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick="openExpeditionTooltip(${slot}, true)">Shuffle</div>
-      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick='sendExpedition(${slot}, ${JSON.stringify(squad)}); closeTooltip(); setExpeditionAreas()'>Send!</div>
+      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick="openExpeditionTooltip(${slot}, true)">${t("exp.shuffle")}</div>
+      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick='sendExpedition(${slot}, ${JSON.stringify(squad)}); closeTooltip(); setExpeditionAreas()'>${t("exp.send")}</div>
     </div>`
   openTooltip()
 }
@@ -228,10 +228,10 @@ function setExpeditionSelector() {
   const sel = document.getElementById("explore-selector")
   if (!sel.querySelector('[data-ce-tab="expeditions"]')) {
     // Same look as the other tabs; becomes highlighted when this tab is open.
-    sel.insertAdjacentHTML("beforeend", `<div data-ce-tab="expeditions" onclick="setExpeditionAreas()">${expeditionIcon} Expeditions</div>`)
+    sel.insertAdjacentHTML("beforeend", `<div data-ce-tab="expeditions" onclick="setExpeditionAreas()">${expeditionIcon} ${t("exp.title")}</div>`)
   }
   const tab = sel.querySelector('[data-ce-tab="expeditions"]')
-  const active = document.getElementById("explore-menu-header").textContent.includes("Expeditions")
+  const active = document.getElementById("explore-menu-header").textContent.includes(t("exp.title"))
   for (const d of sel.children) if (d !== tab && active) d.removeAttribute("style")
   tab.style.cssText = active ? "background: #4b5f64; outline: solid 1px #60c2df; color: white; z-index: 2;" : ""
 }

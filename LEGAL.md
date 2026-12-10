@@ -1,6 +1,17 @@
-# Note juridique — Pokechill Community Edition
+# Note juridique — Pokechill Evo
 
-*Ceci n'est pas un avis juridique ; c'est un état des lieux factuel pour décider en connaissance de cause.*
+*Ceci n'est pas un avis juridique ; c'est un état des lieux factuel.*
+
+## 0. Autorisation de publication (état au 10/12/2026)
+
+- **Source :** le porteur du projet a déclaré, le 10/12/2026, avoir obtenu l'autorisation de l'ancien mainteneur de Pokechill pour publier une continuation communautaire (nouveau dépôt public, GitHub Pages, wiki).
+- **Ce qui est vérifié :** rien de plus que cette déclaration. Le texte exact de l'autorisation n'est pas archivé dans ce dépôt. **À faire :** joindre ici un lien ou une copie du message d'autorisation (date, auteur, périmètre).
+- **Périmètre retenu, par prudence :** publication gratuite et non commerciale du jeu modifié et du wiki, crédits conservés, aucune présentation comme version officielle, **aucune modification du dépôt original**. Toute extension (monétisation, nouveau nom sans « Pokechill », licence du code) demande un nouvel accord explicite.
+- **Licence :** l'autorisation de publier n'est pas une licence. Le code reste sans licence (`UNLICENSED`) : seul l'auteur original peut en accorder une.
+- Si l'auteur original retire son accord, le dépôt et le site doivent être retirés.
+
+Les sections suivantes décrivent la situation sans autorisation ; elles restent valables pour tout ce qui sort du périmètre ci-dessus.
+
 
 ## 1. Le code du jeu original : aucune licence
 
@@ -39,7 +50,8 @@ Les sprites du dossier `img/pkmn/` proviennent de ressources de fans dont l'orig
 Mesures appliquées dans CE :
 
 - aucune monétisation, aucun don, aucune publicité ;
-- aucun nouvel asset ajouté, aucun art généré par IA ;
+- aucun nouvel asset image ajouté, aucun art généré par IA (drapeaux et icônes Evo : SVG simples écrits dans le code) ;
+- noms officiels français issus des données PokéAPI (licence BSD-3-Clause), uniquement des noms, pas d'images ;
 - le wiki ne réembarque pas les sprites ;
 - mention claire « projet de fan non affilié ».
 
@@ -50,8 +62,8 @@ Mesures appliquées dans CE :
 
 ## 5. Ce qui nécessite une décision humaine
 
-- [ ] Contacter l'auteur et obtenir licence ou autorisation.
-- [ ] Ne créer un dépôt/organisation **public** ni activer GitHub Pages qu'après ce feu vert.
+- [x] Autorisation de publication obtenue par le porteur du projet (section 0) — copie à archiver.
+- [ ] Obtenir une licence explicite du code (facultatif, mais clarifierait les contributions).
 - [ ] Confirmer la provenance des sprites.
 
 ## 6. Modèle de message à l'auteur (à envoyer par vous, via une issue ou le Discord du jeu)

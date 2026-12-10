@@ -1,7 +1,9 @@
-# Publishes the game + wiki to GitHub Pages.
-# Manual only (workflow_dispatch): publishing needs the original author's permission — see LEGAL.md.
+# Publishes the game (site root) and the bilingual wiki (/wiki/fr, /wiki/en) to GitHub Pages on every push to main.
+# Publication of this community continuation was authorised by the original maintainer: see LEGAL.md.
 name: Deploy Pages
-on: workflow_dispatch
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
@@ -20,9 +22,15 @@ jobs:
         run: |
           node tools/wiki.js
           mkdir -p _site
-          cp -r index.html styles.css scripts img font _site/
+          cp -r index.html styles.css scripts img font data _site/
           node -e "const f='version.json',v=require('./'+f);v.build=process.env.GITHUB_SHA.slice(0,7);require('fs').writeFileSync('_site/'+f,JSON.stringify(v))"
-          mkdocs build -f wiki/mkdocs.yml -d ../_site/wiki
+          base="/${GITHUB_REPOSITORY#*/}/wiki/"
+          for l in fr en; do
+            sed -i "s|link: /wiki/|link: ${base}|" wiki/$l/mkdocs.yml
+            mkdocs build -f wiki/$l/mkdocs.yml -d ../../_site/wiki/$l
+          done
+          cp wiki/index.html _site/wiki/index.html
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: d

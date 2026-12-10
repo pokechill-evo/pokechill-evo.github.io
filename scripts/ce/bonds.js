@@ -12,15 +12,15 @@
 
 const teamBond = {
   bulwark: {
-    name: "Bulwark",
-    info: "A Pokemon with exceptional defenses shields the whole team: everyone takes less damage and tires more slowly",
+    get name() { return t("bond.bulwark") },
+    get info() { return t("bond.bulwark.info") },
     test: (ids) => ids.some((id) => pkmn[id].bst.def + pkmn[id].bst.sdef >= 9),
     damageTaken: 0.85,
     fatigue: 0.85,
   },
   coverage: {
-    name: "Coverage",
-    info: "Six Pokemon spanning at least ten different types hit harder together",
+    get name() { return t("bond.coverage") },
+    get info() { return t("bond.coverage.info") },
     test: (ids) => ids.length === 6 && new Set(ids.flatMap((id) => pkmn[id].type)).size >= 10,
     damageDealt: 1.1,
   },
@@ -62,11 +62,11 @@ function ceRenderBondsPreview() {
     el.className = "ce-team-bonds"
     host.appendChild(el)
   }
-  const t = saved.previewTeams?.[saved.currentPreviewTeam] || {}
-  const bonds = ceComputeBonds(Object.values(t).map((s) => s?.pkmn).filter(Boolean))
+  const preview = saved.previewTeams?.[saved.currentPreviewTeam] || {}
+  const bonds = ceComputeBonds(Object.values(preview).map((s) => s?.pkmn).filter(Boolean))
   el.innerHTML = bonds.length
-    ? `Team Bonds: ` + bonds.map((b) => `<span title="${teamBond[b].info}">✦ ${teamBond[b].name}</span>`).join(" ")
-    : `<span title="Bulwark: include a Pokemon with exceptional defenses. Coverage: six Pokemon spanning ten types.">No Team Bonds</span>`
+    ? `${t("bond.label")}: ` + bonds.map((b) => `<span title="${teamBond[b].info}">✦ ${teamBond[b].name}</span>`).join(" ")
+    : `<span title="${t("bond.hint")}">${t("bond.none")}</span>`
 }
 
 {

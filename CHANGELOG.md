@@ -1,6 +1,22 @@
-# Changelog — Pokechill Community Edition
+# Changelog — Pokechill Evo
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [7.0.0-evo] — 2026-12-10
+
+### Ajouté
+- **Cartes** par Pokémon, 7 éditions spécialisées, carte de base gratuite, carte équipée utilisée en combat (hors Usine de Combat).
+- **Rangs 1-6** (Pièces Chill + fragments, une spécialisation de stat par rang, 3 max par stat), **entraînement 1-30** (Super Bonbons, niveau requis), **Playstyles** à 4 qualités.
+- **Exemplaires et fragments** : gestion multiple, verrouillage, comparaison, transfert protégé et confirmé.
+- **Draft** (6 choix, 5 combats niveau 50, variantes), **événements** pilotés par données + semaines de type automatiques, **recrutement** quotidien à probabilités affichées.
+- **Alphas, épidémies, rôles Gardien/Tacticien, Carnet de missions, défi hebdomadaire, événements d'expédition.**
+- **Français / anglais** : sélecteur à drapeaux, noms officiels (PokéAPI), interface et descriptions du jeu original traduites, wiki bilingue.
+- Panneau Evo responsive (ordinateur, tablette, mobile) ; 9 tests automatisés de plus (32 au total).
+
+### Corrigé
+- L'état Evo pouvait perdre des modifications (objet de sauvegarde recréé à chaque lecture).
+- L'aperçu des liens d'équipe plantait (variable masquant la fonction de traduction).
+- Lien d'icône absolu qui cassait l'hébergement dans un sous-dossier.
 
 ## [6.0.0-ce] — non publiée
 

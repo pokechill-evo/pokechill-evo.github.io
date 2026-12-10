@@ -327,8 +327,8 @@ function injectPreviewTeam(){
     if (Object.values(currentTeam).some(s => s?.pkmn && awayOnExpedition.has(s.pkmn))) {
         document.getElementById("tooltipTop").style.display = "none"
         document.getElementById("tooltipBottom").style.display = "none"
-        document.getElementById("tooltipTitle").innerHTML = `Away on Expedition`
-        document.getElementById("tooltipMid").innerHTML = `One or more Pokemon in the current team are away on an expedition and will be back soon`
+        document.getElementById("tooltipTitle").innerHTML = t("exp.awayTitle")
+        document.getElementById("tooltipMid").innerHTML = t("exp.awayTeam")
         openTooltip()
         return
     }

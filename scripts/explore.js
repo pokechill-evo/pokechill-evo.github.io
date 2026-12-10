@@ -507,6 +507,7 @@ for (let i = 0; i < 4; i++) {
     if (rng(0.01) && areas[saved.currentArea].spawns.rare) spawnedPkmn = arrayPick(areas[saved.currentArea].spawns.rare).id
 
     if (areas[saved.currentArea].spawns.common == undefined) spawnedPkmn = arrayPick(areas[saved.currentArea].spawns.rare).id
+    spawnedPkmn = evoPickSpawn(spawnedPkmn) // Evo: outbreaks & alphas
 
 
     // picks amount of moves based on level
@@ -577,6 +578,7 @@ for (let t of thresholds) {
 
     
 
+    wildPkmnHp = evoAfterSpawn(spawnedPkmn, wildPkmnHp) // Evo: alphas
     wildPkmnHpMax = wildPkmnHp
 
     if (pkmn[saved.currentPkmn].temporalType!=undefined) pkmn[saved.currentPkmn].temporalType = undefined 
@@ -1512,6 +1514,7 @@ for (let i = activeBars; i < hpBars.length; i++) {
     if (percent <= 0) { //on wild death enemy kill
     if (wildFaintHandled) return // CE: already processed (burn+poison or a late hit in the same frame)
     wildFaintHandled = true
+    evoOnWildFaint() // Evo: journal, alphas, outbreaks, weekly trial
 
 
     if (afkSeconds>0) afkSeconds-- //account for the lack of timer respawn
@@ -2410,7 +2413,7 @@ function exploreCombatPlayer() {
     if (areas[saved.currentArea].fieldEffect?.includes(field.trickField.id)) {speedStars = 7 - speedStars}
     if (saved.weatherTimer>0 && saved.weather=="trickRoom") {speedStars = 7 - speedStars}
 
-        barProgressPlayer += 100 / ( (moveTimerPlayer * (Math.pow(0.9, speedStars) * Math.pow(0.95, speedIvs) )     ) / (1000 / 60));
+        barProgressPlayer += 100 / ( (moveTimerPlayer * (Math.pow(0.9, speedStars) * Math.pow(0.95, speedIvs) ) * ceBondMult("speed")     ) / (1000 / 60)); // Evo: card speed effects
 
     if (barProgressPlayer < 99) {
         //requestAnimationFrame(exploreCombatPlayer)
@@ -3022,7 +3025,7 @@ function exploreCombatPlayer() {
 
 
 
-        totalPower *= ceBondMult("damageDealt") // CE Team Bonds
+        totalPower *= ceBondMult("damageDealt", typeof nextMove !== "undefined" ? nextMove : undefined) // CE Team Bonds + Nova roles
 
 
 
@@ -3489,7 +3492,7 @@ function returnTypeMultipliers(pkmn) {
 
                 
 
-                totalPower *= ceBondMult("damageTaken") // CE Team Bonds
+                totalPower *= ceBondMult("damageTaken", typeof nextMoveWild !== "undefined" ? move[nextMoveWild] : undefined) // CE Team Bonds + Evo
 
                 
 
@@ -3907,7 +3910,7 @@ function exploreCombatWild() {
 
 
 
-        totalPower *= ceBondMult("damageTaken") // CE Team Bonds
+        totalPower *= ceBondMult("damageTaken", typeof nextMoveWild !== "undefined" ? move[nextMoveWild] : undefined) // CE Team Bonds + Evo
 
 
 

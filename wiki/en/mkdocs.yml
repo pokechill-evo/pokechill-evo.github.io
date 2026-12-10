@@ -1,0 +1,23 @@
+site_name: Pokechill Evo — Wiki (unofficial)
+docs_dir: docs
+theme:
+  name: material
+  language: en
+  palette: { scheme: slate, primary: deep purple }
+markdown_extensions: [admonition, tables, toc]
+extra:
+  alternate:
+    - { name: Français, link: /wiki/fr/, lang: fr }
+    - { name: English, link: /wiki/en/, lang: en }
+nav:
+  - Home: index.md
+  - Evo systems: evo.md
+  - Battle mechanics: mechanics.md
+  - Expeditions and bonds: ce-features.md
+  - Contributing: contributing.md
+  - Data (generated):
+      - Pokémon: generated/pokemon.md
+      - Moves: generated/moves.md
+      - Abilities: generated/abilities.md
+      - Items: generated/items.md
+      - Wild areas: generated/wild-areas.md

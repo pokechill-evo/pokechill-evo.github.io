@@ -1,0 +1,23 @@
+{
+  "_doc": "Weekly events. Add an entry to schedule an event: no code change needed. Dates are UTC, start inclusive, end exclusive. Weeks without an entry get an automatic type event. Fields: see docs/EVENTS.md",
+  "events": [
+    {
+      "id": "frozen-festival-2026",
+      "start": "2026-12-07",
+      "end": "2026-12-21",
+      "name": { "en": "Frozen Festival", "fr": "Festival Givré" },
+      "desc": { "en": "Ice Pokemon are everywhere and winter cards can be found in the snow.", "fr": "Les Pokémon Glace sont partout, et des cartes hivernales se cachent dans la neige." },
+      "types": ["ice", "water"],
+      "edition": "winter",
+      "rule": "fortress",
+      "draft": { "variant": "type", "type": "ice" },
+      "objectives": [
+        { "id": "ice200", "kind": "killsType", "type": "ice", "goal": 200, "reward": { "coins": 1500 } },
+        { "id": "alpha3", "kind": "alphas", "goal": 3, "reward": { "card": "winter" } },
+        { "id": "draft3", "kind": "draftWins", "goal": 3, "reward": { "coins": 2000, "items": [["rareCandy", 5]] } },
+        { "id": "exp3", "kind": "expeditions", "goal": 3, "reward": { "items": [["goldenBottleCap", 1]] } },
+        { "id": "ice1000", "kind": "killsType", "type": "ice", "goal": 1000, "reward": { "card": "winter" } }
+      ]
+    }
+  ]
+}
