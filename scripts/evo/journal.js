@@ -96,9 +96,10 @@ function evoWelcome() {
   document.getElementById("tooltipMid").style.display = "block"
   document.getElementById("tooltipBottom").style.display = "none"
   document.getElementById("tooltipTitle").innerHTML = t("welcome.title")
-  document.getElementById("tooltipMid").innerHTML = `<div class="evo-welcome">${["journal", "alpha", "outbreak", "roles", "expeditions", "weekly"].map((k) => `<div><strong>${t(`welcome.${k}`)}</strong><span>${t(`welcome.${k}.desc`)}</span></div>`).join("")}</div>`
+  document.getElementById("tooltipMid").innerHTML = `<div class="evo-welcome">${["cards", "draft", "journal", "alpha", "roles", "weekly"].map((k) => `<div><strong>${t(`welcome.${k}`)}</strong><span>${t(`welcome.${k}.desc`)}</span></div>`).join("")}</div>`
   openTooltip()
 }
 
 evoAddJournalMenu()
+window.addEventListener("load", () => setTimeout(() => { if (localStorage.getItem("evo.lang")) evoWelcome() }, 1500))
 setInterval(evoJournalTick, 2000)
