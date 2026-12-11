@@ -36,6 +36,12 @@
 > - Effets des Playstyles : tous chiffrés et vérifiables en combat (règle confirmée).
 > - v6 (`docs/design/cartes-v6.html`) : profil validé, affiché en plaque d'acier sous la GEN ; ordre des pierres validé ; badges et gemmes en métal éclairé (argent, or) ; symboles toujours jugés « trop IA », à remplacer par des symboles dessinés à la main (voir note).
 > - v7–v8 : diamant bleu glacé validé ; badge **hexagone seul** (losange et médaille abandonnés) ; Prédateur en griffures validé ; Stratège et Amplificateur : choix validé : **cavalier** pour Stratège, **anneaux liés** pour Amplificateur.
+>
+> **Lot 1 en ligne (7.1.0-evo, 11/12)** et décisions pour le lot 2 :
+> - Une carte de Draft équipée combat avec **ses propres IV** (le Pokémon garde les siens quand une autre carte est équipée).
+> - Tirer une espèce jamais capturée : **même résultat que pour une espèce possédée** ; le Draft peut proposer des Pokémon introuvables ailleurs. L'espèce est ajoutée comme une capture.
+> - **Simulation d'abord** : les gains réels (combats par heure, pièces, boss) sont mesurés et l'économie simulée **avant** d'intégrer le Draft ; aucun chiffre provisoire en jeu.
+> - Le **Recrutement** et l'**ancien Draft en combat** seront retirés dans le lot 2 (Draft en cours clôturé proprement, pièces et fragments conservés).
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
@@ -460,6 +466,27 @@ Une fois les sources de pièces mesurées en jeu réel (combats par heure, pièc
   - La formule est connue d'après le code : 1 + niveau/25 pièces par Pokémon sauvage vaincu, et 1 fragment par recapture d'une espèce.
   - Il manque le **rythme des combats**. Ma première tentative de mesure en temps réel dans le banc d'essai n'a lancé aucun combat ; il faut l'outiller correctement.
 - **Tant que cette mesure n'est pas faite**, les prix en pièces et en fragments restent des hypothèses. Aucun chiffre n'est figé.
+
+### 7.8 ter Mesures réelles et simulation (11/12)
+
+**Rythme de combat mesuré** avec le vrai code du jeu (`node tools/measure-gains.js`, une heure de jeu simulée par zone, relances après K.O. comprises) :
+
+| Équipe | Zones | Victoires par heure | Pièces par heure |
+|---|---|---|---|
+| Début de partie (un Pokémon niveau 10) | niveaux 2 à 8 | 290 à 410 | 290 à 410 |
+| Fin de partie (niveaux 93 à 100) | niveaux 47 à 65 | 740 à 950 | 1 750 à 3 100 |
+
+Le temps hors ligne compte comme du combat (`afkSeconds`) : sans plafond, les zones donneraient des cristaux sans limite. Les boss d'événement coûtent déjà une Poké Flûte par tentative.
+
+**Simulation** (`node tools/economy-sim.js`, 20 000 joueurs × 4 événements de 14 jours, garantie conservée d'un événement à l'autre). Valeurs proposées : ticket 100 cristaux ; zones 1 cristal pour 50 victoires, plafond 20 par jour ; boss 25 à la 1re victoire du jour, 5 ensuite ; objectifs hebdomadaires 150 ; objectifs d'événement 300.
+
+| Profil | Cristaux par événement | Tirages | Vedettes par événement | Événements sans vedette |
+|---|---|---|---|---|
+| Occasionnel (1 jour sur 2) | 615 | 6 | 0,23 | 79 % |
+| Régulier | 1 849 | 18 | 0,81 | 41 % |
+| Intensif | 3 050 | 30 | 1,39 | 16 % |
+
+**À décider** : combien de vedettes un joueur régulier doit obtenir par événement. Toutes les valeurs ci-dessus se règlent en un seul endroit (`P` dans `tools/economy-sim.js`).
 
 ### 7.9 Draft d'événement
 
