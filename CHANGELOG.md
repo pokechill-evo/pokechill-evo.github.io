@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Non publié] — lot 2, branche evo/lot2-draft
+## [7.2.0-evo] — 2026-12-11 (lot 2)
 
 ### Ajouté
 - **Draft d'événement** : 1 ticket = 1 carte au hasard. Réserves A (3 vedettes, GEN qui se suivent d'un point), B et C, probabilités affichées (de base, avec garanties, par carte). Garanties : vedette au 40e tirage sans vedette, Réserve B ou mieux au 5e ; compteurs visibles, gardés d'un événement à l'autre. Historique des 100 derniers tirages.
