@@ -59,7 +59,7 @@ function evoHash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h
 
 // Decision of 11/12: only Draft cards (they carry `src`) have Playstyles. Captured and older cards have none;
 // the Playstyles older saves stored on their cards are kept in the save, just inactive.
-function evoCardPs(card) { return card?.src ? card.ps || [] : [] }
+function evoCardPs(card) { return card?.src && !/:C$/.test(card.src) ? card.ps || [] : [] } // Reserve C: none (feedback of 11/12)
 function evoBaseCard(sp) { return { uid: "base:" + sp, sp, ed: "classic", rank: 1, specs: [], train: 0, ps: [], tilt: null, base: true } }
 
 // Rolls a new card of an edition. Two copies of the same edition can differ (tilt, playstyle).

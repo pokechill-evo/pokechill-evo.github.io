@@ -19,7 +19,7 @@ const EVO_ED = {
 }
 const EVO_ED_IV = { B: [4, 4, 4, 4, 4, 4], C: [3, 3, 3, 3, 3, 3] }
 const EVO_ED_STATS = ["hp", "atk", "def", "satk", "sdef", "spe"]
-// Draft cards of Reserves B and C get one Playstyle that fits their profile (lot 1 profile).
+// Reserve B cards get one Playstyle that fits their profile (lot 1 profile); Reserve C cards have none.
 const EVO_ED_PS = { atk: ["percuteur", "predateur"], satk: ["technicien", "opportuniste"], tank: ["rempart", "protecteur", "endurant"], spe: ["eclair"], flex: ["adaptable", "stratege"] }
 
 function evoEd() {
@@ -82,7 +82,7 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
   let weeks, C
   if (ev.draft?.weeks) {
     weeks = ev.draft.weeks.map((w) => ({ start: Date.parse(w.start), A: w.A.map((c) => evoEdTemplate(c.sp, ed, "A", c.iv, c.ps)), B: w.B.map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B)) }))
-    C = ev.draft.C.map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C))
+    C = ev.draft.C.map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C, []))
   } else {
     const strong = evoEdSpeciesOfTypes(ev.types, ["A", "S"]).sort((a, b) => evoGenOf(b, evoEdIvs([5, 5, 4, 4, 4, 5])).gen - evoGenOf(a, evoEdIvs([5, 5, 4, 4, 4, 5])).gen)
     const top = strong.slice(0, 3)
@@ -90,7 +90,7 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
     const A = top.map((sp, i) => evoEdTemplate(sp, ed, "A", evoEdTuneIvs(sp, g0 - i), evoEdAutoPs(sp, "gold")))
     const B = strong.slice(3, 15).map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B))
     weeks = [{ start: Date.parse(ev.start) || ev.start, A, B }]
-    C = evoEdSpeciesOfTypes(ev.types, ["B", "C"]).slice(0, 30).map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C))
+    C = evoEdSpeciesOfTypes(ev.types, ["B", "C"]).slice(0, 30).map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C, []))
   }
   const out = { id: ev.id, weeks, C }
   Object.defineProperty(ev, "__ed", { value: out, enumerable: false })

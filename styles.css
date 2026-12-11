@@ -7164,3 +7164,8 @@ transform: translateY(-1rem);
 @keyframes evo-ed-in { from { transform: scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .evo-ed-reveal-in { animation: none } }
 .evo-ico { height: 1.3em; vertical-align: -.3em; image-rendering: pixelated }
+/* one screen per menu button (feedback of 11/12) */
+.evo-panel-title { flex: 1; margin: 0; font-size: 1.2rem }
+/* quest progress bars: visible track, readable count over the bar */
+.evo-bar { background: #0007; box-shadow: inset 0 0 0 1px #ffffff22 }
+.evo-bar em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; text-shadow: 0 1px 2px #000 }

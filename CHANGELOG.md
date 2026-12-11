@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.2.2-evo] — 2026-12-11
+
+### Modifié
+- **Un écran par bouton** : Cartes, Événement, Draft et Quêtes ne sont plus des onglets d'un même panneau. L'écran Événement ne renvoie plus vers le Draft.
+- Le **Carnet** devient **Quêtes** (missions par chapitre) ; barres de progression lisibles.
+- **Réserve C sans Playstyle**, y compris les cartes C déjà tirées.
+- Garantie expliquée clairement : après 39 tirages sans carte de Réserve A, le 40e en donne une, l'une des 3 vedettes au hasard.
+
 ## [7.2.1-evo] — 2026-12-11
 
 ### Corrigé

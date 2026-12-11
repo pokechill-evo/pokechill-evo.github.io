@@ -199,6 +199,9 @@ test("Playstyles: only Draft cards have them; captured and older cards have none
   assert.deepEqual(ev(w, `evoGetCard("old").ps`), [["predateur", "elite"]], "save data untouched");
   assert.ok(!w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`).includes("evc-ps "), "no badge on a card without Playstyle");
   assert.ok(w.document.getElementById("menu-item-draft"), "Draft has its own menu button");
+  const c = w.eval("evoEdWeek().pools.C[0]"); assert.deepEqual(ev(w, "evoEdWeek().pools.C.map(t => t.ps.length)").filter(Boolean), [], "Reserve C cards have no Playstyle");
+  assert.deepEqual(ev(w, `evoCardPs({ src: "x:0:C", ps: [["eclair", "silver"]] })`), [], "Reserve C cards drawn before 7.2.2 lose theirs too");
+  for (const k of ["cards", "event", "draft", "journal"]) { w.eval(`evoOpenPanel("${k}")`); assert.equal(w.document.querySelectorAll("#evo-panel .evo-tab").length, 0, "one screen per menu button"); }
   close();
 });
 

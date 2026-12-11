@@ -52,13 +52,12 @@ function evoRenderPanel() {
   const el = document.getElementById("evo-panel")
   if (!el || el.style.display === "none") return
   const s = evoCards()
-  const tabs = ["cards", "event", "draft", "journal"]
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
   const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, journal: () => evoJournalHtml() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
-      <div class="evo-tabs">${tabs.map((k) => `<div class="evo-tab ${k === evoPanelTab ? "on" : ""}" onclick="evoOpenPanel('${k}')">${t("tab." + k)}</div>`).join("")}</div>
-      <div class="evo-wallet"><span title="${t("ed.tickets")}" onclick="evoOpenPanel('draft')" style="cursor:pointer">${EVO_TICKET} ${evoState().tickets || 0}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${(evoState().cristaux || 0).toLocaleString()}</span><span title="${t("res.coins.desc")}">${EVO_COIN} ${s.coins.toLocaleString()}</span><span title="${t("res.candy.desc")}"><img src="img/items/rareCandy.png"> ${item.rareCandy.got}</span></div>
+      <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
+      <div class="evo-wallet">${evoPanelTab === "draft" ? `<span title="${t("ed.tickets")}">${EVO_TICKET} ${evoState().tickets || 0}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${(evoState().cristaux || 0).toLocaleString()}</span>` : ""}<span title="${t("res.coins.desc")}">${EVO_COIN} ${s.coins.toLocaleString()}</span><span title="${t("res.candy.desc")}"><img src="img/items/rareCandy.png"> ${item.rareCandy.got}</span></div>
       <div class="evo-close" onclick="evoClosePanel()">✕</div>
     </div>
     <div class="evo-panel-body">${body}</div></div>`
@@ -172,7 +171,7 @@ function evoEventTab() {
     <h3>${t("event.objectives")}</h3>${objs}
     <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
     ${evoWeeklyHtml()}
-    <div class="evo-row"><div class="evo-btn big" onclick="evoOpenPanel('draft')">${t("draft.go")}</div></div>`
+`
 }
 
 // ---------- Draft (event Draft, scripts/evo/edraft.js) ----------
@@ -189,7 +188,7 @@ function evoDraftTab() {
   const canDraw = s.tickets > 0 && !d.pending && !v.busy
   const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th><th>${t("ed.oddsReal")}</th><th>${t("ed.oddsPerCard")}</th></tr>
       ${["A", "B", "C"].map((k) => `<tr><td>${t("ed.reserve", { r: k })}</td><td>${pct(EVO_ED.odds[k])}</td><td>≈ ${EVO_ED.realRates[k]} %</td><td>${pct(EVO_ED.odds[k] / wk.pools[k].length)}</td></tr>`).join("")}</table>
-      <div class="evo-hint">${t("ed.oddsHow", { a: EVO_ED.pity.A, b: EVO_ED.pity.B })}</div></div>` : ""
+      <div class="evo-hint">${t("ed.oddsHow", { a: EVO_ED.pity.A, b: EVO_ED.pity.B, a1: EVO_ED.pity.A - 1, b1: EVO_ED.pity.B - 1 })}</div></div>` : ""
   const log = v.log ? `<div class="evo-ed-box"><h3>${t("ed.history")}</h3>${d.log.length ? d.log.slice(0, 30).map((e) => `<div class="evo-ed-log">${evoSprite(e.sp, 1.6)}<span>${format(e.sp)}</span><b class="r-${e.pool}">${e.pool}</b>${e.frags ? `<em>+${e.frags}</em>` : ""}<small>${new Date(e.at).toLocaleString()}</small></div>`).join("") : `<div class="evo-hint">${t("ed.historyEmpty")}</div>`}</div>` : ""
   return `<div class="evo-ed-head ed-${ev.edition || "event"}"><div><h2>${t("ed.title", { name: evoEsc(evoEventName(ev)) })}${evoEdDraftOf(ev).weeks.length > 1 ? ` · ${t("ed.week", { n: wk.index + 1 })}` : ""}</h2>
       <div class="evo-hint">${t("ed.rule")} · ${t("ed.ends", { time: returnHMS((ends - Date.now()) / 1000) })}</div></div>
