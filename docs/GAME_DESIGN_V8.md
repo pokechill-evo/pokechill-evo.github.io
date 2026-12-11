@@ -6,6 +6,14 @@
 > Direction visuelle (modèle de carte unique, Winter Festival, Drafts, animations) : `docs/design/direction-visuelle.html`.
 > Catalogues : [`PLAYSTYLES_CATALOG.md`](PLAYSTYLES_CATALOG.md) et [`TRAITS_CATALOG.md`](TRAITS_CATALOG.md). En cas d'écart sur les Playstyles ou les caractéristiques, **les catalogues font foi** sur les sections 5 et 6 ci-dessous.
 
+> **Décisions du 11 décembre 2026** (elles priment sur les sections ci-dessous ; maquette : `docs/design/cartes-v2.html`)
+> - Direction artistique : Acier & cristal. Forme : arche ou très arrondie, à trancher.
+> - Playstyles propres à la carte, jamais modifiés (ni par l'entraînement ni par le rang). Badge de forme unique ; la couleur indique seulement le niveau (argent, or, niveau 3 animé).
+> - Rang : une gemme différente et plus prestigieuse à chaque rang ; à chaque montée de rang, le joueur choisit un groupe de statistiques et la note générale (GEN) augmente.
+> - Un seul système de tirage, le Draft : **le Recrutement (§8) est supprimé**. Tickets achetés avec une monnaie. Un Draft par semaine pendant l'événement (A puis B) : Réserves A et B exclusives à leur semaine, Réserve C commune.
+> - Design de carte exclusif pour les cartes du Draft de l'événement (édition Hiver Festif).
+> - En attente de réponse : niveaux de Playstyle fixés à l'obtention ?, Playstyles des cartes standard et des sauvegardes existantes, Draft Découverte/Élite, monnaie, édition de la Réserve C, garantie entre les semaines, usage des doublons, Draft hors événement, groupes de stats, fusion entraînement/progression.
+
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
 
