@@ -25,6 +25,7 @@ function expeditionState() {
 }
 
 function expeditionsUnlocked() {
+  if (saved.evo?.admin) return true // admin code (scripts/evo/admin.js)
   let n = 0
   for (const i in pkmn) if (pkmn[i].caught > 0) n++
   return n >= EXPEDITION_UNLOCK_SPECIES

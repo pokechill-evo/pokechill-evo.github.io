@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.6.2-evo] — 2026-12-11
+
+### Ajouté
+- **Code admin** (Paramètres → Code) : débloque tous les accès (Expéditions comprises) et donne un grand stock de ressources. Une copie de sécurité de la sauvegarde est faite avant ; seule l'empreinte du code est dans le code source public.
+- **Wiki** réécrit pour la 7.6 : Cartes et progression, Draft, Marché, Amis et Ligue, avec captures d'écran en français et en anglais.
+
 ## [7.6.1-evo] — 2026-12-11
 
 ### Modifié

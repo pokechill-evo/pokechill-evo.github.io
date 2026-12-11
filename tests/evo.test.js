@@ -524,3 +524,21 @@ test("friendly and League battles: one voluntary switch every 15 s, fainted PokÃ
   assert.equal(w.eval("exploreActiveMember"), "slot2", "allowed again after 15 s");
   close();
 });
+
+test("admin code: only the right code, backup first, resources and every access", async () => {
+  const { window: w, close } = await boot();
+  assert.equal(w.eval(`evoAdminCheck("nope")`), false);
+  assert.equal(w.eval(`evoAdminCheck(" chill-yr3gg6lv ")`), true, "case and spaces do not matter");
+  assert.ok(!require("fs").readFileSync(require("path").join(__dirname, "..", "scripts", "evo", "admin.js"), "utf8").includes("YR3GG6LV"), "only the hash is public");
+  const before = ev(w, "({ coins: evoCards().coins, cr: evoState().cristaux || 0, exp: expeditionsUnlocked() })");
+  w.eval(`saveGame(); localStorage.removeItem("gameData_backup"); window.prompt = () => "CHILL-YR3GG6LV"; window.confirm = () => true; window.alert = () => {}; evoAdminPrompt()`);
+  assert.ok(w.eval(`localStorage.getItem("gameData_backup")`), "backup made before granting");
+  assert.equal(w.eval("evoCards().coins"), before.coins + 1000000);
+  assert.equal(w.eval("evoState().cristaux"), before.cr + 100000);
+  assert.equal(w.eval("evoState().tickets"), 100);
+  assert.equal(w.eval("evoEclats()"), 100000);
+  assert.equal(w.eval("expeditionsUnlocked()"), true);
+  w.eval(`window.prompt = () => "wrong"; evoAdminPrompt()`);
+  assert.equal(w.eval("evoState().tickets"), 100, "a wrong code gives nothing");
+  close();
+});

@@ -5,7 +5,8 @@
 |---|---|---|
 | 7.5.0-evo | Lots 4 et 5 : progression des cartes, Marché, correctif des cristaux | en ligne, vérifiée |
 | 7.6.0-evo | Lot 6 : Amis, combats amicaux, Ligue IA | en ligne, vérifiée |
-| 7.6.1-evo | Code ami court, changements limités | poussée sur `main` ; publication bloquée par une erreur GitHub Pages, à relancer |
+| 7.6.1-evo | Code ami court, changements limités | en ligne, vérifiée |
+| 7.6.2-evo | Code admin, wiki réécrit | voir le message de fin |
 
 ## Lot 4 : une seule progression par carte (commit d336be1)
 - Niveaux 0 à 30 par carte, 6 paliers (gemmes). Chaque niveau coûte des Pièces Chill et des fragments.
@@ -39,8 +40,8 @@
 - Les valeurs de la Ligue et du Marché, qui sont des propositions.
 
 ## Reste à faire
-- Relancer la publication de 7.6.1.
-- Le wiki (en cours).
+
+- Le wiki : fait (7.6.2).
 - Le message pour un joueur.
-- Le code admin.
+- Le code admin : fait (7.6.2).
 - Les bugs graphiques, à voir ensemble.
