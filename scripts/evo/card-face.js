@@ -174,7 +174,7 @@ function evoProfileOf(sp, own) {
 const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
 function face(card, opts) {
   const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, card.ivs), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
-  const winter = card.ed === "winter", ps = card.ps.map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent"]).filter(([k]) => GLY[k])
+  const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent"]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}">

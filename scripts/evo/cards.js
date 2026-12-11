@@ -57,19 +57,10 @@ function evoCards() {
 
 function evoHash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
 
-// Each species' natural playstyle, read from its own stars: gives every Pokemon an identity.
-function evoNaturalPlaystyle(sp) {
-  const b = pkmn[sp].bst
-  if (b.spe >= 5 && b.spe >= b.atk && b.spe >= b.satk) return "eclair"
-  if (b.def + b.sdef >= 8) return "rempart"
-  if (b.atk >= 5 && b.atk > b.satk) return "percuteur"
-  if (b.hp >= 5) return "endurant"
-  if (b.satk >= 5) return "opportuniste"
-  if (b.atk >= 4 || b.satk >= 4) return "predateur"
-  return "stratege"
-}
-
-function evoBaseCard(sp) { return { uid: "base:" + sp, sp, ed: "classic", rank: 1, specs: [], train: 0, ps: [[evoNaturalPlaystyle(sp), "silver"]], tilt: null, base: true } }
+// Decision of 11/12: only Draft cards (they carry `src`) have Playstyles. Captured and older cards have none;
+// the Playstyles older saves stored on their cards are kept in the save, just inactive.
+function evoCardPs(card) { return card?.src ? card.ps || [] : [] }
+function evoBaseCard(sp) { return { uid: "base:" + sp, sp, ed: "classic", rank: 1, specs: [], train: 0, ps: [], tilt: null, base: true } }
 
 // Rolls a new card of an edition. Two copies of the same edition can differ (tilt, playstyle).
 function evoRollCard(sp, ed, r = Math.random) {
@@ -79,7 +70,7 @@ function evoRollCard(sp, ed, r = Math.random) {
   const down = pick(EVO_STATS.filter((x) => x !== up))
   const pool = e.pool || Object.keys(evoPlaystyles)
   const ps = []
-  while (ps.length < e.ps) { const p = pick(pool); if (!ps.some(([x]) => x === p)) ps.push([p, e.quality]) }
+  void pool // captured and reward cards get no Playstyle (decision of 11/12)
   return { uid: Date.now().toString(36) + Math.floor(r() * 1e9).toString(36), sp, ed, rank: 1, specs: [], train: 0, ps, tilt: [up, down], at: Date.now() }
 }
 
@@ -106,7 +97,7 @@ function evoQuality(card, q) {
   return EVO_QUALITY_ORDER[Math.min(EVO_QUALITY_ORDER.length - 1, EVO_QUALITY_ORDER.indexOf(q) + 1)] // rank 6: playstyles go up a tier
 }
 function evoPsValue(card, name) {
-  const p = card.ps.find(([x]) => x === name)
+  const p = evoCardPs(card).find(([x]) => x === name)
   return p ? evoPlaystyles[name].base * EVO_QUALITY[evoQuality(card, p[1])] : 0
 }
 

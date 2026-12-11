@@ -55,7 +55,7 @@ test("balance: a fully upgraded card stays a bonus, never a different game", asy
   const phys = { split: "physical", type: "normal" };
   const fresh = ev(w, `evoCardMult("damageDealt", ${JSON.stringify(phys)})`);
   // the strongest possible card: limited edition, two playstyles at top quality, rank 6, trained 30
-  w.eval(`const c = evoAddCard(evoRollCard("${sp}", "limited")); Object.assign(c, { rank: 6, specs: ["atk","atk","atk","spe","spe"], train: 30, tilt: ["atk","sdef"], ps: [["percuteur","elite"],["predateur","elite"]] }); evoEquip(c)`);
+  w.eval(`const c = evoAddCard(evoRollCard("${sp}", "limited")); Object.assign(c, { rank: 6, specs: ["atk","atk","atk","spe","spe"], train: 30, tilt: ["atk","sdef"], src: "test", ps: [["percuteur","elite"],["predateur","elite"]] }); evoEquip(c)`);
   const maxed = ev(w, `evoCardMult("damageDealt", ${JSON.stringify(phys)})`);
   assert.ok(maxed > fresh, "upgrades must matter");
   assert.ok(maxed / fresh < 2, `upgrades too strong: x${(maxed / fresh).toFixed(2)}`);
@@ -186,6 +186,19 @@ test("event Draft: featured GENs follow each other by 1 point, zones are capped 
   const c0 = w.eval("evoState().cristaux");
   w.eval(`evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${w.eval("Object.keys(areas).find(k => areas[k].type === 'wild')")})`);
   assert.equal(w.eval("evoState().cristaux") - c0, 30, "boss: 25 first win of the day, 5 after, nothing outside bosses");
+  close();
+});
+
+test("Playstyles: only Draft cards have them; captured and older cards have none (decision of 11/12)", async () => {
+  const { window: w, close } = await boot();
+  const sp = w.eval(strongest);
+  assert.deepEqual(ev(w, `evoCardPs(evoEquippedCard("${sp}"))`), []);
+  assert.deepEqual(ev(w, `evoRollCard("${sp}", "limited").ps`), []);
+  w.eval(`evoEquip(evoAddCard({ uid: "old", sp: "${sp}", ed: "limited", rank: 1, specs: [], train: 0, ps: [["predateur", "elite"]], tilt: null }))`);
+  assert.equal(w.eval(`evoPsValue(evoEquippedCard("${sp}"), "predateur")`), 0, "an older card keeps its data but no effect");
+  assert.deepEqual(ev(w, `evoGetCard("old").ps`), [["predateur", "elite"]], "save data untouched");
+  assert.ok(!w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`).includes("evc-ps "), "no badge on a card without Playstyle");
+  assert.ok(w.document.getElementById("menu-item-draft"), "Draft has its own menu button");
   close();
 });
 

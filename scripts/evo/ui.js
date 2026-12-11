@@ -24,7 +24,7 @@ function evoCardHtml(card, opts = {}) {
     <img class="evo-card-sprite" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png">
     <div class="evo-card-name">${format(sp)}</div>
     <div class="evo-card-types">${evoTypeIcons(sp)}</div>
-    <div class="evo-card-ps">${card.ps.map((p) => evoPsBadge(p, card)).join("")}</div>
+    <div class="evo-card-ps">${evoCardPs(card).map((p) => evoPsBadge(p, card)).join("")}</div>
     ${evoGems(card)}
     ${card.train ? `<div class="evo-train-mini" title="${t("card.training")}"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>` : ""}
   </div>`
@@ -138,7 +138,7 @@ function evoCardDetail({ sp, uid }) {
     <div class="evo-detail-info">
       <h3>${t("card.stats")}</h3>${evoStatBars(card)}
       ${card.tilt ? `<div class="evo-hint">${t("card.tilt", { up: t("stat." + card.tilt[0]), down: t("stat." + card.tilt[1]) })}</div>` : ""}
-      <h3>${t("card.playstyles")}</h3>${card.ps.map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${t(`ps.${p[0]}.desc`)}</span></div>`).join("")}
+      ${evoCardPs(card).length ? `<h3>${t("card.playstyles")}</h3>` : ""}${evoCardPs(card).map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${t(`ps.${p[0]}.desc`)}</span></div>`).join("")}
       <h3>${t("card.training")} <small>${card.train}/${EVO_TRAIN_MAX}</small></h3>
       <div class="evo-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>
       <div class="evo-row"><div class="evo-btn ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">${t("card.train")} <img src="img/items/rareCandy.png">${card.train < EVO_TRAIN_MAX ? evoTrainCost(card.train) : "-"}</div><span class="evo-hint">${train === true ? t("card.trainInfo") : why[train]}</span></div>
@@ -177,9 +177,9 @@ function evoEventTab() {
 
 // ---------- Draft (event Draft, scripts/evo/edraft.js) ----------
 let evoEdView = { all: false, odds: false, log: false, busy: false }
-const EVO_CRISTAL = `<span class="evo-cristal">💠</span>`
-const EVO_TICKET = `<span class="evo-ticket">🎟</span>`
-function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, rank: 1, specs: [], train: 0, ps: tpl.ps, ivs: tpl.ivs, tilt: null } }
+const EVO_CRISTAL = `<img class="evo-ico" src="img/items/iceGem.png" alt="">`
+const EVO_TICKET = `<img class="evo-ico" src="img/items/ticket.png" alt="">`
+function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, rank: 1, specs: [], train: 0, ps: tpl.ps, ivs: tpl.ivs, tilt: null, src: "preview" } }
 function evoDraftTab() {
   const s = evoState(), d = evoEdDaily(), ev = evoCurrentEvent(), wk = evoEdWeek(ev), v = evoEdView
   const ends = Number(new Date(ev.end))
@@ -232,7 +232,8 @@ function evoAddMenus() {
   const after = document.getElementById("menu-item-journal") || document.getElementById("menu-item-travel")
   if (!after || document.getElementById("menu-item-cards")) return
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-cards" onClick="evoOpenPanel('cards')"><img src="img/items/pokeball.png" style="filter:hue-rotate(180deg)"><span>${t("tab.cards")}</span></div>
-    <div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>`)
+    <div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
+    <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>`)
 }
 evoAddMenus()
 setInterval(() => { const n = evoCollectFragments(); if (n && document.getElementById("evo-panel")?.style.display === "flex" && evoPanelTab === "cards" && !document.activeElement?.classList.contains("evo-search")) evoRenderPanel() }, 5000)

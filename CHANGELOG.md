@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.2.1-evo] — 2026-12-11
+
+### Corrigé
+- Après une mise à jour, le navigateur pouvait garder l'ancien `ui.js` en cache : onglet Recrutement encore visible et bouton Draft sans effet. Chaque version publiée a maintenant ses propres adresses de scripts et de styles.
+- Les cartes capturées affichaient encore un Playstyle « naturel » (souvent Stratège). Seules les cartes de Draft ont un Playstyle (décision du 11/12) ; ceux des anciennes cartes restent dans la sauvegarde, sans effet.
+
+### Ajouté
+- Bouton **Draft** dans le menu principal ; icônes ticket et cristal tirées des sprites du jeu.
+
 ## [7.2.0-evo] — 2026-12-11 (lot 2)
 
 ### Ajouté

@@ -24,6 +24,9 @@ jobs:
           mkdir -p _site
           cp -r index.html styles.css scripts img font data _site/
           node -e "const f='version.json',v=require('./'+f);v.build=process.env.GITHUB_SHA.slice(0,7);require('fs').writeFileSync('_site/'+f,JSON.stringify(v))"
+          # Each release gets its own script and style URLs, so a browser never mixes old and new files (Pages caches 10 min).
+          sed -i -E "s#(src=\"scripts/[^\"?]+\.js)\"#\1?v=${GITHUB_SHA::7}\"#g; s#href=\"styles\.css\"#href=\"styles.css?v=${GITHUB_SHA::7}\"#" _site/index.html
+          grep -q "styles.css?v=" _site/index.html
           base="/${GITHUB_REPOSITORY#*/}/wiki/"
           for l in fr en; do
             sed -i "s|link: /wiki/|link: ${base}|" wiki/$l/mkdocs.yml

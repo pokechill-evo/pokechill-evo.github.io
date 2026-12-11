@@ -7163,3 +7163,4 @@ transform: translateY(-1rem);
 .evo-ed-new, .evo-ed-dup { font-weight: 700; text-align: center }
 @keyframes evo-ed-in { from { transform: scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .evo-ed-reveal-in { animation: none } }
+.evo-ico { height: 1.3em; vertical-align: -.3em; image-rendering: pixelated }
