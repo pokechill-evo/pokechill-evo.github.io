@@ -34,6 +34,7 @@
 > - Progression : une **gemme sertie** au bas de la carte change de couleur à chaque palier (émeraude, saphir, rubis, diamant, prisme) ; seul le palier 5 change aussi le cadre (cristal).
 > - Face de la carte (proposé) : GEN + **profil** (ATT, SPÉ, TANK, VIT, POLY) ; les 6 stats dans la fiche détaillée.
 > - Effets des Playstyles : tous chiffrés et vérifiables en combat (règle confirmée).
+> - v6 (`docs/design/cartes-v6.html`) : profil validé, affiché en plaque d'acier sous la GEN ; ordre des pierres validé ; badges et gemmes en métal éclairé (argent, or) ; symboles toujours jugés « trop IA », à remplacer par des symboles dessinés à la main (voir note).
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
