@@ -28,6 +28,12 @@
 > - Les cartes des événements passés restent en vente au Marché. Noms « cristaux » (tickets) et « éclats » (Marché) validés, ainsi que leurs sources.
 > - Doublons : seules les copies neuves s'empilent ; une copie qui progresse sort de la pile.
 > - En attente : badge hexagone ou losange agrandi, écart fixe entre vedettes, prix des cartes passées au Marché.
+>
+> **Réponses du 11 décembre 2026, v5** (maquette : `docs/design/cartes-v5.html`)
+> - Badge **hexagone**, rangé dans un rail comme chez FC. Écart de **1 point** entre vedettes. Marché : **prix fixe par réserve**, toutes les cartes de tous les Drafts.
+> - Progression : une **gemme sertie** au bas de la carte change de couleur à chaque palier (émeraude, saphir, rubis, diamant, prisme) ; seul le palier 5 change aussi le cadre (cristal).
+> - Face de la carte (proposé) : GEN + **profil** (ATT, SPÉ, TANK, VIT, POLY) ; les 6 stats dans la fiche détaillée.
+> - Effets des Playstyles : tous chiffrés et vérifiables en combat (règle confirmée).
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
