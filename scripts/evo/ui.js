@@ -8,7 +8,8 @@ let evoCardsView = { search: "", edition: "", team: false, select: false, chosen
 function evoEsc(s) { return String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`) }
 
 function evoGems(card) {
-  return `<span class="evo-gems">${[1, 2, 3, 4, 5, 6].map((r) => `<i class="evo-gem ${r <= card.rank ? "on" : ""} ${r === 6 ? "prism" : ""}" style="${r <= card.rank && r < 6 ? `--g:${EVO_RANK_COLOR[card.rank]}` : ""}"></i>`).join("")}</span>`
+  const rk = evoTier(card) + 1
+  return `<span class="evo-gems">${[1, 2, 3, 4, 5, 6].map((r) => `<i class="evo-gem ${r <= rk ? "on" : ""} ${r === 6 ? "prism" : ""}" style="${r <= rk && r < 6 ? `--g:${EVO_RANK_COLOR[rk]}` : ""}"></i>`).join("")}</span>`
 }
 function evoPsBadge([name, q], card) {
   const qq = card ? evoQuality(card, q) : q
@@ -57,7 +58,7 @@ function evoRenderPanel() {
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
-      <div class="evo-wallet">${evoPanelTab === "draft" ? `<span title="${t("ed.tickets")}">${EVO_TICKET} ${evoState().tickets || 0}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${(evoState().cristaux || 0).toLocaleString()}</span>` : ""}<span title="${t("res.coins.desc")}">${EVO_COIN} ${s.coins.toLocaleString()}</span><span title="${t("res.candy.desc")}"><img src="img/items/rareCandy.png"> ${item.rareCandy.got}</span></div>
+      <div class="evo-wallet">${evoPanelTab === "draft" ? `<span title="${t("ed.tickets")}">${EVO_TICKET} ${evoState().tickets || 0}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${(evoState().cristaux || 0).toLocaleString()}</span>` : ""}<span title="${t("res.coins.desc")}">${EVO_COIN} ${s.coins.toLocaleString()}</span></div>
       <div class="evo-close" onclick="evoClosePanel()">✕</div>
     </div>
     <div class="evo-panel-body">${body}</div></div>`
@@ -123,10 +124,12 @@ function evoCardDetail({ sp, uid }) {
   const copies = evoCardsOf(sp)
   const card = copies.find((c) => c.uid === uid) || copies[0]
   const train = evoCanTrain(card)
-  const rankCost = evoRankCost[card.rank]
+  const cost = card.train < EVO_TRAIN_MAX ? evoLevelCost(card.train) : null
+  const costTxt = cost ? t("card.cost", { coins: cost.coins.toLocaleString(), frags: cost.frags }) : ""
+  const groups = (fn) => `<div class="evo-row">${Object.keys(EVO_GROUPS).map((g) => `<div class="evo-btn ${fn === "evoPickUp" || train === true ? "" : "off"}" title="${t("group." + g + ".desc")}" onclick="if(${fn}(evoGetCard('${card.uid}'),'${g}')) {evoPulse(); evoRenderPanel()}">+ ${t("group." + g)}</div>`).join("")}</div>`
   const cmp = evoCardsView.compare ? copies.find((c) => c.uid === evoCardsView.compare) : null
-  const why = { level: t("card.needLevel", { lvl: evoTrainNeedsLevel(card.train) }), candy: t("card.needCandy"), max: t("card.maxed"), coins: t("card.needCoins"), frags: t("card.needFrags"), cap: t("card.cap") }
-  return `<div class="evo-toolbar"><div class="evo-btn" onclick="evoCardsView.detail=null; evoRenderPanel()">← ${t("cards.back")}</div><span class="evo-frags"><img src="img/pkmn/sprite/${sp}.png"> ${t("res.frags", { n: s.frags[sp] || 0 })}</span></div>
+  const why = { level: t("card.needLevel", { lvl: evoTrainNeedsLevel(card.train) }), max: t("card.maxed"), coins: t("card.needCoins"), frags: t("card.needFrags"), pick: "" }
+  return `<div class="evo-toolbar"><div class="evo-btn" onclick="evoCardsView.detail=null; evoRenderPanel()">← ${t("cards.back")}</div><span class="evo-frags"><img src="img/pkmn/sprite/${sp}.png"> ${t("res.frags", { n: evoFamFrags(sp) })}</span></div>
   <div class="evo-detail">
     <div class="evo-detail-card">${evoCardHtml(card)}
       <div class="evo-actions">
@@ -138,13 +141,13 @@ function evoCardDetail({ sp, uid }) {
       <h3>${t("card.stats")}</h3>${evoStatBars(card)}
       ${card.tilt ? `<div class="evo-hint">${t("card.tilt", { up: t("stat." + card.tilt[0]), down: t("stat." + card.tilt[1]) })}</div>` : ""}
       ${evoCardPs(card).length ? `<h3>${t("card.playstyles")}</h3>` : ""}${evoCardPs(card).map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${t(`ps.${p[0]}.desc`)}</span></div>`).join("")}
-      <h3>${t("card.training")} <small>${card.train}/${EVO_TRAIN_MAX}</small></h3>
+      <h3>${t("card.level")} ${evoGems(card)} <small>${evoTierName(evoTier(card))} · ${card.train}/${EVO_TRAIN_MAX}</small></h3>
       <div class="evo-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>
-      <div class="evo-row"><div class="evo-btn ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">${t("card.train")} <img src="img/items/rareCandy.png">${card.train < EVO_TRAIN_MAX ? evoTrainCost(card.train) : "-"}</div><span class="evo-hint">${train === true ? t("card.trainInfo") : why[train]}</span></div>
-      <h3>${t("card.rank")} ${evoGems(card)}</h3>
-      ${card.rank < EVO_RANK_MAX ? `<div class="evo-hint">${t("card.rankInfo", { coins: rankCost.coins.toLocaleString(), frags: rankCost.frags })}</div>
-      <div class="evo-row">${EVO_STATS.map((st) => { const ok = evoCanRankUp(card, st); return `<div class="evo-btn ${ok === true ? "" : "off"}" title="${ok === true ? "" : why[ok] || ""}" onclick="if(evoRankUp(evoGetCard('${card.uid}'),'${st}')) {evoPulse(); evoRenderPanel()}">+ ${t("stat." + st)}</div>` }).join("")}</div>` : `<div class="evo-hint">${t("card.rankMax")}</div>`}
-      ${card.specs.length ? `<div class="evo-hint">${t("card.specs")}: ${card.specs.map((x) => t("stat." + x)).join(", ")}</div>` : ""}
+      ${evoPendingUps(card) > 0 ? `<div class="evo-hint">${t("card.pickInfo", { n: evoPendingUps(card) })}</div>${groups("evoPickUp")}`
+        : train === "max" ? `<div class="evo-hint">${t("card.maxed")}</div>`
+        : evoNeedsGroup(card) ? `<div class="evo-hint">${t("card.tierInfo", { n: evoTier(card) + 1, cost: costTxt })}${train === true ? "" : " " + why[train]}</div>${groups("evoTrain")}`
+        : `<div class="evo-row"><div class="evo-btn ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">${t("card.levelUp")} · ${costTxt}</div><span class="evo-hint">${train === true ? t("card.trainInfo", { n: EVO_TIER_LEVELS - (card.train % EVO_TIER_LEVELS) }) : why[train]}</span></div>`}
+      ${card.ups?.length ? `<div class="evo-hint">${t("card.ups")} ${card.ups.map((g) => t("group." + g)).join(", ")}</div>` : ""}
     </div>
   </div>
   <h3>${t("card.copies", { n: copies.length })}</h3>
@@ -178,7 +181,7 @@ function evoEventTab() {
 let evoEdView = { all: false, odds: false, log: false, busy: false }
 const EVO_CRISTAL = `<img class="evo-ico" src="img/items/iceGem.png" alt="">`
 const EVO_TICKET = `<img class="evo-ico" src="img/items/ticket.png" alt="">`
-function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, rank: 1, specs: [], train: 0, ps: tpl.ps, ivs: tpl.ivs, tilt: null, src: "preview" } }
+function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps, ivs: tpl.ivs, tilt: null, src: "preview" } }
 function evoDraftTab() {
   const s = evoState(), d = evoEdDaily(), ev = evoCurrentEvent(), wk = evoEdWeek(ev), v = evoEdView
   const ends = Number(new Date(ev.end))

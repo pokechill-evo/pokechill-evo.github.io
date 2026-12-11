@@ -129,7 +129,7 @@ function badge(k, lv, size = 54, label = false, shape = BSHAPE) {
 // ---------- Repères de rang (remplacent les gemmes) ----------
 // Acier et cristal uniquement : jamais d'or ni de violet, réservés aux niveaux de Playstyle.
 // Progression 0 à 5 (rank 1 à 6 en interne) : 5 crans de cristal, et le cadre change à chaque palier.
-const P = (c) => c.rank - 1
+const P = (c) => evoTier(c)
 // Palier 0 à 5 : une seule gemme sertie au bas de la carte, dont la couleur change. Jamais or ni violet.
 const hex2 = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
 const mix = (a, b, t) => { const A = hex2(a), B = hex2(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("") }
@@ -173,7 +173,7 @@ function evoProfileOf(sp, own) {
 }
 const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
 function face(card, opts) {
-  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, card.ivs), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
+  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card)), pal = evoTier(card)
   const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent"]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
@@ -183,7 +183,7 @@ function face(card, opts) {
       <div class="plate"><div class="name">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
-    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp, card.ivs))}</em></div>
+    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
     <div class="pss">${ps.map(([k, l]) => badge(k, l, 40)).join("")}</div>
     <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
@@ -200,11 +200,12 @@ window.evoCardHtml = function (card, opts = {}) {
 // Detail view: the six stat ratings behind the GEN, before the existing card bonus bars.
 const oldBars = window.evoStatBars
 window.evoStatBars = function (card) {
-  const sp = card.sp, R = evoGenOf(sp, card.ivs), iv = ivsOf(sp, card.ivs), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
-  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp, card.ivs) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
+  const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card)), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
+  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
+window.evoTierName = (n) => t("tier.name", { n, gem: t("gem." + GEM_KEYS[n]) })
 window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
 
 // No SVG layout outside a real browser (test harness): fall back to the glyphs' 24-unit box.

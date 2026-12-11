@@ -136,7 +136,7 @@ function evoEdDraw(rnd = Math.random) {
   const dup = Object.values(evoCards().cards).some((c) => c.sp === tpl.sp && c.ed === tpl.ed)
   let uid = null, frags = 0
   if (dup) { frags = EVO_ED.dupFrags[pool]; s.frags ||= {}; s.frags[tpl.sp] = (s.frags[tpl.sp] || 0) + frags }
-  else uid = evoAddCard({ uid: Date.now().toString(36) + Math.floor(rnd() * 1e9).toString(36), sp: tpl.sp, ed: tpl.ed, rank: 1, specs: [], train: 0, ps: tpl.ps.map((p) => [...p]), tilt: null, ivs: { ...tpl.ivs }, src: `${ev.id}:${index}:${pool}`, at: Date.now() }).uid
+  else uid = evoAddCard({ uid: Date.now().toString(36) + Math.floor(rnd() * 1e9).toString(36), sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps.map((p) => [...p]), tilt: null, ivs: { ...tpl.ivs }, src: `${ev.id}:${index}:${pool}`, at: Date.now() }).uid
   const entry = { at: Date.now(), ev: ev.id, pool, sp: tpl.sp, uid, isNew, frags }
   d.log.unshift(entry); d.log.length = Math.min(d.log.length, EVO_ED.logMax)
   d.pending = entry

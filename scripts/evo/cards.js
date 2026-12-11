@@ -5,20 +5,21 @@
 //   Every species you own has a free base card; extra cards (other editions) are owned copies.
 // - Card effects are small multipliers applied through the existing combat hooks
 //   (damage dealt / taken, attack speed, fatigue): the engine's numbers are never replaced.
-// - Distinct systems: Level (the Pokemon, 1-100, unchanged) · Card training (0-30, Rare Candies)
-//   · Rank (1-6, Chill Coins + Fragments, one stat specialisation per rank) · Edition (identity,
-//   stat tilt and playstyles; rarer editions are different, not stronger).
-// - Resources: Chill Coins (general, earned by fighting), Fragments (per species, from catching
-//   duplicates and transferring cards), Rare Candies (existing item, card training).
+// - Distinct systems: Level (the Pokemon, 1-100, unchanged) · Card progression (levels 0-30, tier 0-5
+//   every 6 levels, Chill Coins + Fragments; each tier = +1 IV in a stat group) · Edition (identity).
+// - Resources: Chill Coins (earned by fighting), Fragments (from catching duplicates and transferring
+//   cards, shared by an evolution family). Rare Candies stay the Pokemon's (lot 4, decision of 11/12).
 
 const EVO_STATS = ["atk", "def", "satk", "sdef", "spe"]
-const EVO_RANK_MAX = 6
 const EVO_TRAIN_MAX = 30
-const EVO_SPEC_STEP = 0.04 // per rank specialisation
-const EVO_SPEC_CAP = 3 // max specialisations in the same stat
-const EVO_TRAIN_STEP = 0.005 // per training level, damage dealt and taken
-const evoRankCost = [null, { coins: 500, frags: 10 }, { coins: 1500, frags: 25 }, { coins: 4000, frags: 50 }, { coins: 10000, frags: 100 }, { coins: 25000, frags: 200 }]
-const evoTrainCost = (lvl) => 1 + Math.floor(lvl / 6) // Rare Candies for lvl -> lvl+1
+const EVO_TIER_LEVELS = 6 // a tier every 6 levels: 0 to 5
+const EVO_TRAIN_STEP = 0.005 // per level, damage dealt and taken
+// Cost of one level, by current tier. Tier 5 = 41 700 coins and 390 family fragments, about one week (doc §4).
+const EVO_LEVEL_COST = [{ coins: 100, frags: 2 }, { coins: 250, frags: 4 }, { coins: 700, frags: 8 }, { coins: 1700, frags: 17 }, { coins: 4200, frags: 34 }]
+const EVO_GROUPS = { pow: ["atk", "satk"], res: ["def", "sdef"], vit: ["hp"], spe: ["spe"] } // Puissance, Résistance, Vitalité, Vitesse
+const EVO_SPEC_GROUP = { atk: "pow", satk: "pow", def: "res", sdef: "res", spe: "spe" } // old rank specialisations
+const evoTier = (card) => Math.min(5, Math.floor((card?.train || 0) / EVO_TIER_LEVELS))
+const evoLevelCost = (lvl) => EVO_LEVEL_COST[Math.min(4, Math.floor(lvl / EVO_TIER_LEVELS))]
 const evoTrainNeedsLevel = (lvl) => Math.min(100, (lvl + 1) * 3) // the Pokemon itself must keep up
 
 // Editions: identity and availability. tilt = [boosted stat bonus, lowered stat malus].
@@ -39,7 +40,18 @@ function evoCards() {
   s.frags ||= {}
   s.fragSeen ||= {}
   s.coins ||= 0
+  if (!s.tiers) { evoMigrateTiers(s); s.tiers = 1 }
   return s
+}
+
+// Lot 4: old ranks and trainings become levels, old specialisations become stat groups. Nothing is lost.
+function evoMigrateTiers(s) {
+  for (const c of [...Object.values(s.cards), ...Object.values(s.baseUp || {})]) {
+    if (c.ups) continue
+    c.train = Math.min(EVO_TRAIN_MAX, Math.max(c.train || 0, ((c.rank || 1) - 1) * EVO_TIER_LEVELS))
+    c.ups = (c.specs || []).map((x) => EVO_SPEC_GROUP[x]).filter(Boolean)
+    delete c.rank; delete c.specs
+  }
 }
 
 function evoHash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
@@ -47,7 +59,7 @@ function evoHash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h
 // Decision of 11/12: only Draft cards (they carry `src`) have Playstyles. Captured and older cards have none;
 // the Playstyles older saves stored on their cards are kept in the save, just inactive.
 function evoCardPs(card) { return card?.src && !/:C$/.test(card.src) ? card.ps || [] : [] } // Reserve C: none (feedback of 11/12)
-function evoBaseCard(sp) { return { uid: "base:" + sp, sp, ed: "classic", rank: 1, specs: [], train: 0, ps: [], tilt: null, base: true } }
+function evoBaseCard(sp) { return { uid: "base:" + sp, sp, ed: "classic", train: 0, ups: [], ps: [], tilt: null, base: true } }
 
 // Rolls a new card of an edition. Two copies of the same edition can differ (tilt, playstyle).
 function evoRollCard(sp, ed, r = Math.random) {
@@ -56,7 +68,7 @@ function evoRollCard(sp, ed, r = Math.random) {
   const up = e.favour && r() < 0.5 ? e.favour : pick(EVO_STATS)
   const down = pick(EVO_STATS.filter((x) => x !== up))
   const ps = [] // captured and reward cards get no Playstyle (decision of 11/12)
-  return { uid: Date.now().toString(36) + Math.floor(r() * 1e9).toString(36), sp, ed, rank: 1, specs: [], train: 0, ps, tilt: [up, down], at: Date.now() }
+  return { uid: Date.now().toString(36) + Math.floor(r() * 1e9).toString(36), sp, ed, train: 0, ups: [], ps, tilt: [up, down], at: Date.now() }
 }
 
 function evoAddCard(card) { evoCards().cards[card.uid] = card; return card }
@@ -71,18 +83,18 @@ function evoMutableCard(card) {
   if (!card.base) return card
   const s = evoCards()
   s.baseUp ||= {}
-  const b = (s.baseUp[card.sp] ||= { rank: 1, specs: [], train: 0 })
+  const b = (s.baseUp[card.sp] ||= { train: 0, ups: [] })
   return b
 }
 function evoCardsOf(sp) { return [evoEquippedCardIfBase(sp), ...Object.values(evoCards().cards).filter((c) => c.sp === sp)] }
 function evoEquippedCardIfBase(sp) { const s = evoCards(); return s.baseUp?.[sp] ? Object.assign(evoBaseCard(sp), s.baseUp[sp]) : evoBaseCard(sp) }
 
-// A Playstyle level is fixed on the card: rank and training never change it (decision of 11/12).
+// A Playstyle level is fixed on the card: progression never changes it (decision of 11/12).
 function evoQuality(card, q) { return q }
 
 // Stat multiplier of a card (1 = neutral). Shown to players as bars; used by combat.
 function evoStatMult(card, stat) {
-  let m = 1 + EVO_SPEC_STEP * card.specs.filter((x) => x === stat).length
+  let m = 1
   if (card.tilt) {
     const t = evoEditions[card.ed].tilt
     if (card.tilt[0] === stat) m += t[0]
@@ -96,7 +108,16 @@ function evoStatMult(card, stat) {
 // Training raises the Pokemon's IVs, and the Battle Factory has its own rules: both keep the Pokemon's.
 function evoBattleIvs(p) {
   if (!p?.id || saved.currentArea === areas.training?.id || saved.currentArea === areas.frontierBattleFactory?.id) return p.ivs
-  return evoEquippedCard(p.id)?.ivs || p.ivs
+  return evoCardIvs(evoEquippedCard(p.id)) || p.ivs
+}
+// The card's IVs (Draft cards have their own, others use the Pokemon's) plus +1 per tier group, max 6.
+// null when the card changes nothing, so callers keep the Pokemon's own object.
+function evoCardIvs(card) {
+  if (!card) return null
+  if (!card.ups?.length) return card.ivs || null
+  const iv = { ...(card.ivs || pkmn[card.sp].ivs) }
+  for (const g of card.ups) for (const st of EVO_GROUPS[g] || []) iv[st] = Math.min(6, Math.max(iv[st] || 0, Math.min(6, (iv[st] || 0) + 1)))
+  return iv
 }
 function evoActiveCard() { const id = team[exploreActiveMember]?.pkmn?.id; return id ? evoEquippedCard(id) : null }
 function evoHpRatio(id) { const p = pkmn[id]; return p?.playerHpMax ? p.playerHp / p.playerHpMax : 1 }
@@ -138,39 +159,53 @@ function evoCollectFragments() {
   return gained
 }
 
-function evoCanTrain(card) {
-  const lvl = card.train
-  if (lvl >= EVO_TRAIN_MAX) return "max"
-  if ((pkmn[card.sp].level || 1) < evoTrainNeedsLevel(lvl)) return "level"
-  if (item.rareCandy.got < evoTrainCost(lvl)) return "candy"
-  return true
+// Fragments are kept per species but spent and shown for the whole evolution family (decision of 11/12).
+let evoFamilyRoot = null
+function evoFamily(sp) {
+  if (!evoFamilyRoot) {
+    const parent = {}
+    for (const id in pkmn) { let ev; try { ev = pkmn[id].evolve?.() } catch { ev = null } for (const k in ev || {}) { const to = ev[k]?.pkmn?.id; if (to && to !== id && !parent[to]) parent[to] = id } }
+    evoFamilyRoot = {}
+    for (const id in pkmn) { let r = id, n = 0; while (parent[r] && n++ < 10) r = parent[r]; evoFamilyRoot[id] = r }
+  }
+  const root = evoFamilyRoot[sp] || sp
+  return Object.keys(evoFamilyRoot).filter((id) => evoFamilyRoot[id] === root)
 }
-function evoTrain(card) {
-  if (evoCanTrain(card) !== true) return false
-  item.rareCandy.got -= evoTrainCost(card.train)
-  evoMutableCard(card).train++
-  return true
+function evoFamFrags(sp) { const f = evoCards().frags; return evoFamily(sp).reduce((n, id) => n + (f[id] || 0), 0) }
+function evoSpendFrags(sp, n) {
+  const f = evoCards().frags
+  for (const id of [sp, ...evoFamily(sp).filter((x) => x !== sp)]) { const k = Math.min(n, f[id] || 0); f[id] = (f[id] || 0) - k; n -= k; if (!n) break }
 }
 
-function evoCanRankUp(card, stat) {
-  if (card.rank >= EVO_RANK_MAX) return "max"
-  if (!EVO_STATS.includes(stat)) return "stat"
-  if (card.specs.filter((x) => x === stat).length >= EVO_SPEC_CAP) return "cap"
-  const cost = evoRankCost[card.rank]
-  const s = evoCards()
-  if (s.coins < cost.coins) return "coins"
-  if ((s.frags[card.sp] || 0) < cost.frags) return "frags"
+// Reaching a tier (levels 6, 12... 30) asks for a stat group; a converted card may also owe picks.
+const evoPendingUps = (card) => evoTier(card) - (card.ups?.length || 0)
+const evoNeedsGroup = (card) => (card.train + 1) % EVO_TIER_LEVELS === 0
+function evoCanTrain(card) {
+  const lvl = card.train
+  if (evoPendingUps(card) > 0) return "pick" // free picks owed by converted cards come first
+  if (lvl >= EVO_TRAIN_MAX) return "max"
+  if ((pkmn[card.sp].level || 1) < evoTrainNeedsLevel(lvl)) return "level"
+  const cost = evoLevelCost(lvl)
+  if (evoCards().coins < cost.coins) return "coins"
+  if (evoFamFrags(card.sp) < cost.frags) return "frags"
   return true
 }
-function evoRankUp(card, stat) {
-  if (evoCanRankUp(card, stat) !== true) return false
-  const cost = evoRankCost[card.rank]
-  const s = evoCards()
-  s.coins -= cost.coins
-  s.frags[card.sp] -= cost.frags
+function evoTrain(card, group) {
+  if (evoCanTrain(card) !== true) return false
+  const tier = evoNeedsGroup(card) // read before the level changes: owned cards are mutated in place
+  if (tier && !EVO_GROUPS[group]) return false
+  const cost = evoLevelCost(card.train)
+  evoCards().coins -= cost.coins
+  evoSpendFrags(card.sp, cost.frags)
   const m = evoMutableCard(card)
-  m.rank = card.rank + 1
-  m.specs = [...card.specs, stat]
+  m.train = card.train + 1
+  if (tier) m.ups = [...(card.ups || []), group]
+  return true
+}
+function evoPickUp(card, group) {
+  if (evoPendingUps(card) <= 0 || !EVO_GROUPS[group]) return false
+  const m = evoMutableCard(card)
+  m.ups = [...(card.ups || []), group]
   return true
 }
 
@@ -186,7 +221,7 @@ function evoTransfer(uids) {
   for (const uid of uids) {
     const c = s.cards[uid]
     if (!evoCanTransfer(c)) continue
-    const n = evoEditions[c.ed].transfer + 5 * (c.rank - 1)
+    const n = evoEditions[c.ed].transfer + 5 * evoTier(c)
     s.frags[c.sp] = (s.frags[c.sp] || 0) + n
     frags += n
     coins += 100

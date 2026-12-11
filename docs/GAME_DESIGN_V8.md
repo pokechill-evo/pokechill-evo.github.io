@@ -174,6 +174,8 @@ normale · survolée · sélectionnée · verrouillée (cadenas) · équipée (p
 
 La note est un **résumé**. Le combat utilise les étoiles, les points, les Playstyles et les caractéristiques, jamais la note elle-même. Une carte notée 70 avec le bon Playstyle peut battre une carte notée 80 mal adaptée.
 
+> **Codé au lot 4 (11/12), remplace 4.2 et 4.3 ci-dessous** : progression unique 0 à 30, palier tous les 6 niveaux, +1 IV dans un groupe (Puissance, Résistance, Vitalité, Vitesse) à chaque palier, +0,5 % / −0,5 % par niveau. Coût par niveau en pièces et fragments **de la famille d'évolution** (pas de Super Bonbons, décision du 11/12) : 100/2, 250/4, 700/8, 1 700/17, 4 200/34 selon le palier, soit 41 700 pièces et 390 fragments pour le palier 5 (environ une semaine de jeu régulier, mesuré : 1 800 à 2 500 pièces par heure en milieu de partie, environ 30 captures par heure d'une espèce de la zone). Les anciens rangs et entraînements sont convertis sans perte.
+
 ### 4.2 Rangs et points de spécialisation
 
 | Rang | Gemme | Coût (pièces / fragments d'espèce) | Points gagnés | Total |

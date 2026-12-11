@@ -17,13 +17,13 @@ async function measure(save, areaId, minutes) {
     for (const slot in team) { team[slot].pkmn = pkmn[cur[slot]?.pkmn]; team[slot].item = cur[slot]?.item }
     // PS=predateur:elite,technicien:elite equips every team member with a Draft card carrying these Playstyles (lot 3).
     const PS = ${JSON.stringify((process.env.PS || "").split(",").filter(Boolean).map((x) => x.split(":")))}
-    if (PS.length) for (const slot in team) if (team[slot].pkmn) evoEquip(evoAddCard({ uid: "m" + slot, sp: team[slot].pkmn.id, ed: "winter", rank: 1, specs: [], train: 0, tilt: null, src: "measure:0:A", ps: PS }))
+    if (PS.length) for (const slot in team) if (team[slot].pkmn) evoEquip(evoAddCard({ uid: "m" + slot, sp: team[slot].pkmn.id, ed: "winter", train: 0, ups: [], tilt: null, src: "measure:0:A", ps: PS }))
     const team0 = Object.values(team).filter(s => s.pkmn).map(s => s.pkmn.id + " L" + s.pkmn.level)
     for (const id of ["team-menu", "vs-menu", "explore-menu", "tooltipBackground", "pkmn-editor"]) { const e = document.getElementById(id); if (e) e.style.display = "none" }
     document.getElementById("content-explore").style.display = "flex"
     initialiseArea()
     afkSeconds = 1e9 // offline mode: the next wild Pokemon spawns on the next tick instead of after 1 s
-    window.__m = { k0: evoState().stats.kills, c0: evoCards().coins, team: team0 }
+    window.__m = { k0: evoState().stats.kills, c0: evoCards().coins, team: team0, caught0: Object.fromEntries(Object.keys(pkmn).map(id => [id, pkmn[id].caught || 0])) }
     // One batch of combat steps; returns false when the fight waits for the next spawn.
     window.__step = (n) => { for (let i = 0; i < n; i++) { if (shouldCombatStop()) return i; exploreCombatPlayer(); exploreCombatWild() } return n }
   })()`)
@@ -43,7 +43,7 @@ async function measure(save, areaId, minutes) {
     if (idle > 40) { stalled = true; break }
     if (done < 600 && steps < target) await new Promise((ok) => w.setTimeout(ok, 1))
   }
-  const out = w.eval(`({ team: __m.team, wildLevel, kills: evoState().stats.kills - __m.k0, coins: evoCards().coins - __m.c0, why: { area: saved.currentArea, wildHp: wildPkmnHp, wildLevel, fainted: Object.values(team).filter(s => s.pkmn && s.pkmn.playerHp <= 0).length, endShown: document.getElementById("area-end").style.display } })`)
+  const out = w.eval(`({ team: __m.team, wildLevel, kills: evoState().stats.kills - __m.k0, coins: evoCards().coins - __m.c0, catches: Object.keys(pkmn).map(id => [id, (pkmn[id].caught || 0) - __m.caught0[id]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), why: { area: saved.currentArea, wildHp: wildPkmnHp, wildLevel, fainted: Object.values(team).filter(s => s.pkmn && s.pkmn.playerHp <= 0).length, endShown: document.getElementById("area-end").style.display } })`)
   out.gameSeconds = steps / 60 + out.kills + extra
   out.refights = refights
   out.stalled = stalled
@@ -60,7 +60,7 @@ if (require.main === module) {
     for (const id of ids) {
       const t = Date.now(), r = await measure(save, id, minutes)
       const perH = (x) => Math.round(x * 3600 / r.gameSeconds)
-      console.log(id.padEnd(22), `wild L${r.wildLevel}`, `kills/h ${perH(r.kills)}`, `coins/h ${perH(r.coins)}`, `${Math.round(r.gameSeconds / 60)} min`, `refights ${r.refights}`, r.stalled ? "STALLED " + JSON.stringify(r.why) : "", `(${((Date.now() - t) / 1000).toFixed(0)} s)`, r.team.join(", "))
+      console.log(id.padEnd(22), `wild L${r.wildLevel}`, `kills/h ${perH(r.kills)}`, `coins/h ${perH(r.coins)}`, `catches/h ${perH(r.catches.reduce((n, x) => n + x[1], 0))} (top: ${r.catches.slice(0, 3).map(([id, n]) => id + ' ' + perH(n)).join(', ')})`, `${Math.round(r.gameSeconds / 60)} min`, `refights ${r.refights}`, r.stalled ? "STALLED " + JSON.stringify(r.why) : "", `(${((Date.now() - t) / 1000).toFixed(0)} s)`, r.team.join(", "))
     }
   })()
 }

@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié] — lot 4, branche evo/lot4-paliers
+
+### Changé
+- **Progression unique des cartes, niveaux 0 à 30, paliers 0 à 5** (un palier tous les 6 niveaux). Elle remplace l'entraînement et les rangs.
+- Chaque niveau coûte des Pièces Chill et des fragments (de 100 pièces et 2 fragments à 4 200 pièces et 34 fragments) : 41 700 pièces et 390 fragments pour le palier 5. Les Super Bonbons restent pour les Pokémon.
+- Chaque niveau : +0,5 % de dégâts infligés, −0,5 % de dégâts subis (comme l'entraînement). Chaque palier : on choisit un groupe de stats, +1 IV dedans (Puissance : Attaque et Atq. Spé. ; Résistance : Défense et Déf. Spé. ; Vitalité : PV ; Vitesse). La note GEN et le profil de la carte en tiennent compte.
+- **Fragments partagés par famille d'évolution** : recapturer Salamèche fait monter une carte Dracaufeu.
+- Les anciens bonus de spécialisation (+4 % par stat) sont retirés.
+
+### Sauvegardes
+- Conversion automatique, rien n'est perdu : niveau = le plus haut entre l'entraînement et (rang − 1) × 6 ; chaque ancienne spécialisation devient son groupe (Attaque ou Atq. Spé. → Puissance, Défense ou Déf. Spé. → Résistance, Vitesse → Vitesse). Si l'entraînement donnait plus de paliers que de spécialisations, la carte propose de choisir les groupes manquants, gratuitement.
+
 ## [7.3.0-evo] — 2026-12-11 (lot 3)
 
 ### Ajouté
