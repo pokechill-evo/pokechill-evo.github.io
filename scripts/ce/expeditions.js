@@ -95,9 +95,9 @@ function expeditionRolls(run) {
 function sendExpedition(slot, squad) {
   const st = expeditionState()
   const dest = expeditionDestinations(st.day)[slot]
-  if (!dest || st.runs[slot] || st.claimed[slot] || !squad) return false
+  if (!dest || st.runs[slot] || st.claimed[slot] || !expeditionSquadOk(dest, slot, squad)) return false
   const now = Date.now()
-  st.runs[slot] = { area: dest.area, members: squad, start: now, end: now + dest.hours * 3600000, rolls: dest.rolls }
+  st.runs[slot] = { area: dest.area, members: squad.slice(), start: now, end: now + dest.hours * 3600000, rolls: dest.rolls }
   saveGame()
   return true
 }
@@ -203,23 +203,67 @@ function openExpeditionTooltip(slot, shuffle) {
     openTooltip(); return
   }
 
-  const squad = expeditionSquad(dest, slot, shuffle)
+  expeditionPrepare(slot, expeditionSquad(dest, slot, shuffle) || [])
+}
+
+// ---- choosing the squad (11/12): the game suggests one, the player can replace each member ----
+// The tooltip stays closable (click outside, Escape): nothing in it uses the "prevent-tooltip-exit" id.
+let expeditionPick = null // { slot, squad, member, filter, onlyType } while the tooltip is open
+
+// Same rules as the suggestion: three different eligible Pokémon, one of the destination type.
+function expeditionSquadOk(dest, slot, squad) {
+  const ok = new Set(expeditionEligible(dest, slot))
+  return Array.isArray(squad) && squad.length === 3 && new Set(squad).size === 3 && squad.every((m) => ok.has(m)) && squad.some((m) => pkmn[m].type.includes(dest.type))
+}
+
+// What the trip can bring back: the area's rare drops, chance per roll, expected amount.
+function expeditionRewardsHtml(dest, squad) {
+  const pool = areas[dest.area].drops.rare
+  const count = {}
+  for (const it of pool) if (it?.id && item[it.id]) count[it.id] = (count[it.id] || 0) + 1
+  const diverse = squad.length === 3 && new Set(squad.map((m) => pkmn[m].type[0])).size === 3
+  const rolls = Math.round(dest.rolls * (diverse ? 1.25 : 1))
+  return `<div class="exp-rewards"><div class="exp-rewards-head">${t("exp.rewards")} · ${t("exp.rolls", { n: rolls })}${diverse ? ` <span class="exp-bonus">×1.25</span>` : ""}</div>
+    <div class="exp-reward-list">${Object.keys(count).sort((a, b) => count[b] - count[a]).map((id) => `<span class="exp-reward"><img src="img/items/${id}.png" alt=""><span>${format(id)}<small>${t("exp.chance", { p: Math.round(count[id] / pool.length * 100), n: +(rolls * count[id] / pool.length).toFixed(1) })}</small></span></span>`).join("")}</div>
+    <div class="exp-note">${t(diverse ? "exp.varied" : "exp.notVaried")} ${t("exp.eventNote")}</div></div>`
+}
+
+function expeditionPrepare(slot, squad) {
+  const dest = expeditionDestinations(expeditionState().day)[slot]
+  expeditionPick = { slot, squad: squad.slice(0, 3), member: null, filter: "", onlyType: false }
+  expeditionRenderPick()
+  if (document.getElementById("tooltipBackground").style.display !== "flex") openTooltip() // no replayed animation when re-rendering
+}
+
+function expeditionRenderPick() {
+  const { slot, squad, member } = expeditionPick
+  const dest = expeditionDestinations(expeditionState().day)[slot]
   document.getElementById("tooltipTitle").innerHTML = format(dest.area)
-  if (!squad) {
-    document.getElementById("tooltipMid").innerHTML = t(dest.minLevel > 1 ? "exp.needSquadLv" : "exp.needSquad", { lvl: dest.minLevel, type: format(dest.type) })
-    document.getElementById("tooltipBottom").style.display = "none"
-    openTooltip(); return
-  }
-  const diverse = new Set(squad.map((m) => pkmn[m].type[0])).size === 3
-  document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(squad)}<br>
-    ${t("exp.willExplore", { names: squad.map(format).join(", "), h: dest.hours })}<br>
-    ${diverse ? t("exp.varied") : t("exp.notVaried")}`
-  document.getElementById("tooltipBottom").innerHTML = `
-    <div style="display:flex;width:100%;justify-content:center">
-      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick="openExpeditionTooltip(${slot}, true)">${t("exp.shuffle")}</div>
-      <div id="prevent-tooltip-exit" style="cursor:pointer;font-size:2rem;width:50%;padding:10px" onclick='sendExpedition(${slot}, ${JSON.stringify(squad)}); closeTooltip(); setExpeditionAreas()'>${t("exp.send")}</div>
+  if (member !== null) return expeditionRenderList(dest)
+  const ok = expeditionSquadOk(dest, slot, squad)
+  const hasType = squad.some((m) => pkmn[m]?.type.includes(dest.type))
+  document.getElementById("tooltipMid").innerHTML = `<div class="exp-need">${t("exp.needs", { h: dest.hours, type: format(dest.type) })}${dest.minLevel > 1 ? ` · ${t("exp.lv", { lvl: dest.minLevel })}` : ""}</div>
+    <div class="exp-squad">${[0, 1, 2].map((i) => { const m = squad[i]; return `<div class="exp-member ${m && pkmn[m].type.includes(dest.type) ? "lead" : ""}" onclick="expeditionPick.member = ${i}; expeditionRenderPick()" title="${t("exp.change")}">${m ? `<img class="sprite-trim" src="img/pkmn/sprite/${m}.png" alt=""><b>${format(m)}</b><small>${t("exp.lvOf", { lvl: pkmn[m].level })} · ${pkmn[m].type.map(format).join(" / ")}</small>` : `<span class="exp-empty">+</span><small>${t("exp.choose")}</small>`}</div>` }).join("")}</div>
+    <div class="exp-hint">${!expeditionEligible(dest, slot).length ? t(dest.minLevel > 1 ? "exp.needSquadLv" : "exp.needSquad", { lvl: dest.minLevel, type: format(dest.type) }) : !hasType ? t("exp.needType", { type: format(dest.type) }) : squad.length < 3 ? t("exp.needThree") : t("exp.tapToChange")}</div>
+    ${expeditionRewardsHtml(dest, squad)}`
+  document.getElementById("tooltipBottom").style.display = "flex"
+  document.getElementById("tooltipBottom").innerHTML = `<div class="exp-actions">
+      <div class="exp-btn" onclick="expeditionPrepare(${slot}, expeditionSquad(expeditionDestinations(expeditionState().day)[${slot}], ${slot}) || [])">${t("exp.suggested")}</div>
+      <div class="exp-btn" onclick="expeditionPrepare(${slot}, expeditionSquad(expeditionDestinations(expeditionState().day)[${slot}], ${slot}, true) || [])">${t("exp.shuffle")}</div>
+      <div class="exp-btn go ${ok ? "" : "off"}" onclick="if (sendExpedition(${slot}, expeditionPick.squad)) { closeTooltip(); setExpeditionAreas() }">${t("exp.send")}</div>
     </div>`
-  openTooltip()
+}
+
+function expeditionRenderList(dest) {
+  const P = expeditionPick, others = P.squad.filter((_, i) => i !== P.member)
+  const q = P.filter.trim().toLowerCase()
+  const list = expeditionEligible(dest, P.slot).filter((m) => !others.includes(m) && (!P.onlyType || pkmn[m].type.includes(dest.type)) && (!q || format(m).toLowerCase().includes(q)))
+    .sort((a, b) => (pkmn[b].type.includes(dest.type) - pkmn[a].type.includes(dest.type)) || pkmn[b].level - pkmn[a].level)
+  document.getElementById("tooltipMid").innerHTML = `<div class="exp-filter"><input id="exp-search" placeholder="${t("exp.search")}" value="${P.filter.replace(/"/g, "")}" oninput="expeditionPick.filter = this.value; expeditionRenderList(expeditionDestinations(expeditionState().day)[expeditionPick.slot]); const e = document.getElementById('exp-search'); e.focus(); e.setSelectionRange(e.value.length, e.value.length)">
+      <label><input type="checkbox" ${P.onlyType ? "checked" : ""} onchange="expeditionPick.onlyType = this.checked; expeditionRenderPick()"> ${t("exp.onlyType", { type: format(dest.type) })}</label></div>
+    <div class="exp-list">${list.slice(0, 60).map((m) => `<div class="exp-option ${pkmn[m].type.includes(dest.type) ? "lead" : ""}" onclick="expeditionPick.squad[expeditionPick.member] = '${m}'; expeditionPick.member = null; expeditionRenderPick()"><img class="sprite-trim" src="img/pkmn/sprite/${m}.png" alt=""><span><b>${format(m)}</b><small>${t("exp.lvOf", { lvl: pkmn[m].level })} · ${pkmn[m].type.map(format).join(" / ")}</small></span></div>`).join("") || `<div class="exp-hint">${t("exp.noneFound")}</div>`}</div>
+    ${list.length > 60 ? `<div class="exp-hint">${t("exp.more", { n: list.length - 60 })}</div>` : ""}`
+  document.getElementById("tooltipBottom").innerHTML = `<div class="exp-actions"><div class="exp-btn" onclick="expeditionPick.member = null; expeditionRenderPick()">${t("exp.backBtn")}</div></div>`
 }
 
 const expeditionIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>`

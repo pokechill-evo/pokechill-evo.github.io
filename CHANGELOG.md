@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.7.0-evo] — 2026-12-11 (lot 7 : Expéditions)
+
+### Ajouté
+- **Choisir son escouade** : l'escouade conseillée reste proposée, et chaque Pokémon se remplace d'un clic (recherche par nom, filtre par type). Les règles ne changent pas : 3 Pokémon différents, hors de l'équipe sélectionnée, au niveau requis, dont un du type demandé ; elles sont aussi vérifiées à l'envoi.
+- **Récompenses visibles avant le départ** : objets possibles de la zone, part de chacun dans les trouvailles, nombre d'objets attendus avec ou sans bonus de diversité.
+
+### Corrigé
+- La fenêtre d'Expédition ne se fermait ni en cliquant à côté ni avec Échap : on peut maintenant annuler sans envoyer.
+
 ## [7.6.2-evo] — 2026-12-11
 
 ### Ajouté

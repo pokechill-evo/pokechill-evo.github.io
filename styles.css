@@ -7189,3 +7189,43 @@ transform: translateY(-1rem);
 .evo-lg-divs span.got { opacity: 1; } .evo-lg-divs span.on { border-color: #60c2df; background: #4b5f6499; }
 .evo-lg-divs small { font-size: .7rem; opacity: .8; }
 .evo-lg-head h2 { font-size: 1.6rem; }
+
+/* Expedition squad choice and reward preview (lot 7) */
+.exp-need { text-align: center; opacity: .85; margin-bottom: .4rem; }
+.exp-squad { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; }
+.exp-member { flex: 1 1 6.5rem; max-width: 9rem; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .4rem .3rem; border-radius: .6rem; background: #0003; border: 2px solid #ffffff22; cursor: pointer; }
+.exp-member:hover { border-color: #8fb7c9; }
+.exp-member.lead { border-color: #6BBC77; }
+.exp-member img { height: 3rem; image-rendering: pixelated; }
+.exp-member small, .exp-option small { display: block; font-size: .75rem; opacity: .8; }
+.exp-empty { font-size: 2rem; line-height: 3rem; opacity: .6; }
+.exp-hint { text-align: center; font-size: .85rem; opacity: .85; margin: .4rem 0; }
+.exp-rewards { margin-top: .5rem; padding: .5rem; border-radius: .6rem; background: #0002; border: 1px solid #ffffff1a; }
+.exp-rewards-head { font-weight: 700; margin-bottom: .3rem; }
+.exp-bonus { background: #6BBC77; color: #10220f; border-radius: .3rem; padding: 0 .3rem; font-size: .8rem; }
+.exp-reward-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .3rem; }
+.exp-reward { display: flex; align-items: center; gap: .35rem; text-align: left; font-size: .85rem; }
+.exp-reward img { height: 1.8rem; image-rendering: pixelated; }
+.exp-reward small { display: block; font-size: .7rem; opacity: .75; }
+.exp-note { font-size: .75rem; opacity: .7; margin-top: .3rem; }
+.exp-actions { display: flex; width: 100%; justify-content: center; gap: .4rem; flex-wrap: wrap; padding: .4rem; }
+.exp-btn { cursor: pointer; padding: .4rem .9rem; border-radius: .5rem; background: #ffffff14; border: 1px solid #ffffff30; font-size: 1.1rem; }
+.exp-btn:hover { background: #ffffff22; }
+.exp-btn.go { background: #6BBC77; color: #10220f; font-weight: 700; }
+.exp-btn.off { opacity: .4; pointer-events: none; }
+.exp-filter { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .4rem; }
+.exp-filter input:not([type]) { flex: 1 1 10rem; padding: .3rem .5rem; border-radius: .4rem; border: 1px solid #ffffff30; background: #0004; color: inherit; }
+.exp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .3rem; max-height: 34vh; overflow-y: auto; }
+.exp-option { display: flex; align-items: center; gap: .4rem; padding: .25rem .4rem; border-radius: .5rem; background: #0003; border: 1px solid #ffffff1a; cursor: pointer; text-align: left; }
+.exp-option:hover { border-color: #8fb7c9; } .exp-option.lead { border-color: #6BBC7799; }
+.exp-option img { height: 2.2rem; image-rendering: pixelated; }
+@media (max-width: 560px) {
+  .exp-squad { flex-wrap: nowrap; gap: .25rem; }
+  .exp-member { flex: 1 1 0; min-width: 0; padding: .25rem .15rem; }
+  .exp-member img { height: 2.2rem; }
+  .exp-member b { font-size: .8rem; overflow-wrap: anywhere; }
+  .exp-member small { font-size: .65rem; }
+  .exp-hint, .exp-need { margin: .2rem 0; font-size: .8rem; }
+  .exp-rewards { padding: .35rem; }
+  .exp-btn { font-size: 1rem; padding: .35rem .6rem; }
+}

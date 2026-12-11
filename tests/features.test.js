@@ -43,6 +43,34 @@ test("expeditions: send, lock the squad, return with rare items, once per day", 
   close();
 });
 
+test("expeditions: the player picks the squad, invalid squads are refused, rewards are shown before leaving", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`for (const i in pkmn) if (!pkmn[i].hidden) { pkmn[i].caught = 1; pkmn[i].level = 100 }`);
+  const dest = ev(w, "expeditionDestinations(expeditionState().day)[2]");
+  const elig = ev(w, "expeditionEligible(expeditionDestinations(expeditionState().day)[2], 2)");
+  const lead = elig.find((m) => ev(w, `pkmn.${m}.type`).includes(dest.type));
+  const others = elig.filter((m) => !ev(w, `pkmn.${m}.type`).includes(dest.type)).slice(-2); // not what the suggestion would pick
+  const team = w.eval("Object.values(saved.previewTeams[saved.currentPreviewTeam]).map(s => s?.pkmn).filter(Boolean)[0]");
+  const D = "expeditionDestinations(expeditionState().day)[2]";
+  assert.equal(w.eval(`expeditionSquadOk(${D}, 2, ${JSON.stringify([others[0], others[1], elig.find((m) => m !== others[0] && m !== others[1] && !ev(w, `pkmn.${m}.type`).includes(dest.type))])})`), false, "no Pokémon of the destination type");
+  assert.equal(w.eval(`expeditionSquadOk(${D}, 2, ${JSON.stringify([lead, lead, others[0]])})`), false, "twice the same Pokémon");
+  if (team) assert.equal(w.eval(`expeditionSquadOk(${D}, 2, ${JSON.stringify([lead, others[0], team])})`), false, "a member of the selected team");
+  assert.equal(w.eval(`sendExpedition(2, ["notAPokemon", "x", "y"])`), false);
+  // the tooltip: choose member 2 from the list, rewards listed, send
+  w.eval(`expeditionPrepare(2, ${JSON.stringify([lead, others[0], others[1]])})`);
+  const mid = w.eval(`document.getElementById("tooltipMid").textContent`);
+  const pool = ev(w, `[...new Set(areas[${JSON.stringify(dest.area)}].drops.rare.map(i => i.id))].filter(id => item[id])`);
+  for (const id of pool) assert.ok(mid.includes(w.eval(`format("${id}")`)), "reward listed: " + id);
+  w.eval(`expeditionPick.member = 1; expeditionRenderPick()`);
+  assert.ok(w.eval(`document.querySelectorAll("#tooltipMid .exp-option").length`) > 0);
+  w.eval(`document.querySelector("#tooltipMid .exp-option").click()`);
+  const picked = ev(w, "expeditionPick.squad");
+  assert.equal(picked.length, 3); assert.equal(new Set(picked).size, 3);
+  assert.equal(w.eval(`sendExpedition(2, expeditionPick.squad)`), true);
+  assert.deepEqual(ev(w, "expeditionState().runs[2].members"), picked);
+  close();
+});
+
 test("expeditions survive save and reload", async () => {
   const { window: w, close } = await boot();
   w.eval(`for (const i in pkmn) if (!pkmn[i].hidden) { pkmn[i].caught = 1; pkmn[i].level = 100 }`);
