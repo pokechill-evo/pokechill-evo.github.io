@@ -431,3 +431,70 @@ test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Dr
   }
   close();
 });
+
+test("friends: codes round-trip, refuse damaged or unsafe data, friendly battles record wins and defeats", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`const cur = saved.previewTeams[saved.currentPreviewTeam]; Object.keys(pkmn).filter(id => pkmn[id].caught > 0 && pkmn[id].bst).slice(0, 3).forEach((id, i) => cur["slot" + (i + 1)] = { pkmn: id })`);
+  w.eval(`evoSetName("<b>Sacha</b>")`);
+  assert.equal(w.eval("evoProfile().name"), "bSacha/b", "no markup in names");
+  const code = w.eval("evoMyCode()");
+  const me = ev(w, `evoReadCode(${JSON.stringify(code)})`);
+  assert.equal(me.id, w.eval("evoProfile().id")); assert.equal(me.team.length, 3);
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(code)})`).error, "self");
+  // a friend's code, made by hand like another player's game would
+  const body = (o) => { const b = Buffer.from(JSON.stringify(o)).toString("base64url"); return `PKE1.${b}.${w.eval(`evoHash(${JSON.stringify(b)}).toString(36)`)}`; };
+  const fc = body({ v: 1, id: "ABCDEFGH", name: "Ondine", av: "starmie", at: Date.now() - 1000, team: [{ sp: "starmie", lvl: 40, mv: ["surf", "notAMove"] }, { sp: "psyduck", lvl: 35 }] });
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(fc)})`).ok, true);
+  assert.deepEqual(ev(w, `evoState().friends.ABCDEFGH.team[0].mv`), w.eval("move.surf") ? ["surf"] : []);
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(fc.slice(0, -2) + "zz")})`).error, "damaged");
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(body({ v: 1, id: "ABCDEFGH", name: "x", team: [{ sp: "notAPokemon", lvl: 5 }] }))})`).error, "unknown");
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(body({ v: 1, id: "ABCDEFGH", name: "x", team: [{ sp: "pikachu", lvl: 500 }] }))})`).error, "format");
+  assert.equal(ev(w, `evoAddFriend("hello")`).error, "format");
+  // battle: the engine trainer area gets the friend's team, no reward
+  w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  assert.equal(w.eval(`evoFriendBattle("ABCDEFGH")`), true);
+  assert.equal(w.eval("saved.currentAreaBuffer"), "evoFriend");
+  assert.equal(w.eval("areas.evoFriend.team.slot1.id"), "starmie"); assert.equal(w.eval("areas.evoFriend.level"), 40);
+  assert.equal(w.eval("areas.evoFriend.reward.length"), 0);
+  w.eval(`evoOnTrainerWin(areas.evoFriend)`);
+  assert.equal(w.eval("evoState().friends.ABCDEFGH.w"), 1);
+  w.eval(`evoFriendBattle("ABCDEFGH"); saved.currentArea = "evoFriend"; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().friends.ABCDEFGH.l"), 1, "defeat or retreat");
+  assert.equal(w.eval("evoState().friends.ABCDEFGH.w"), 1, "a win is never counted twice");
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("friends")`);
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes("Ondine"));
+  }
+  w.eval(`evoRemoveFriend("ABCDEFGH")`);
+  assert.equal(w.eval("Object.keys(evoState().friends).length"), 0);
+  close();
+});
+
+test("league: AI opponents always labelled, points, no relegation out of a division, promotions, seasons", async () => {
+  const { window: w, close } = await boot();
+  const o = ev(w, "evoLgOpponent()");
+  assert.equal(o.team.length, 3); assert.ok(o.team.every((m) => m.lvl === 15));
+  assert.match(w.eval("evoLgOpponent().name"), /AI|IA/);
+  assert.deepEqual(ev(w, "evoLgOpponent()").team.map((m) => m.sp), o.team.map((m) => m.sp), "a retry meets the same trainer");
+  w.eval("evoLgResult(false)");
+  assert.equal(w.eval("evoState().league.pts"), 0, "never below the division start");
+  for (let i = 0; i < 12; i++) w.eval("evoLgResult(true)");
+  assert.equal(w.eval("evoState().league.pts"), 300);
+  assert.equal(w.eval("evoLgStep(evoState().league.pts).k"), "combattant");
+  assert.deepEqual(ev(w, "evoState().league.titles"), ["lg.div.combattant"]);
+  w.eval("evoLgResult(false)");
+  assert.equal(w.eval("evoState().league.pts"), 300, "protected at the start of a division reached");
+  assert.notDeepEqual(ev(w, "evoLgOpponent()").team.map((m) => m.sp), o.team.map((m) => m.sp));
+  w.eval("evoState().league.pts = 650; evoState().league.season = 200001; evoLgState()");
+  assert.equal(w.eval("evoState().league.pts"), 300, "new season: start of the division below");
+  w.eval("evoState().league.pts = 2000");
+  assert.equal(w.eval("evoLgName(evoState().league.pts)"), w.eval(`t("lg.div.legende")`));
+  w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  w.eval("evoLeagueBattle()");
+  assert.equal(w.eval("areas.evoLeague.level"), 115); assert.equal(w.eval("Object.keys(areas.evoLeague.team).filter(k => !/Moves/.test(k)).length"), 6);
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("league")`);
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "Combattre (IA)" : "Fight (AI)"));
+  }
+  close();
+});

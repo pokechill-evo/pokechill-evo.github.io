@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.6.0-evo] — 2026-12-11 (lot 6 : amis et Ligue)
+
+### Ajouté
+- **Amis** (menu « Amis ») : profil (pseudo, avatar, identifiant), **code ami** à partager qui contient votre équipe ; coller le code d'un ami l'ajoute (50 au maximum) et un nouveau code met son équipe à jour.
+- **Combat amical** contre l'équipe d'un ami, avec le moteur des dresseurs du jeu (ses espèces, ses attaques, son niveau), sans récompense ni classement ; victoires et défaites comptées par ami.
+- **Ligue IA** (menu « Ligue ») : 6 divisions (Débutant, Combattant, Expert, Maître, Champion, Légende) avec paliers III à I, +25 points par victoire, −15 par défaite, jamais de relégation hors d'une division atteinte, une saison par mois, titres. Tous les adversaires sont des dresseurs **IA**, indiqués comme tels.
+- Pas de serveur : les demandes d'ami, le statut en ligne et le classement contre d'autres joueurs ne sont pas encore possibles (expliqué à l'écran et dans `docs/SOCIAL_LIGUE.md`).
+
 ## [7.5.0-evo] — 2026-12-11 (lots 4 et 5)
 
 ### Ajouté — Marché (lot 5)

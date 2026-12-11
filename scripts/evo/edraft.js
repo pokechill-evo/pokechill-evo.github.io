@@ -157,7 +157,7 @@ function evoEdRetireOldDraft() {
 
 // ---- hooks ----
 // Called by the engine on a real trainer victory (scripts/explore.js), never on a retreat.
-function evoOnTrainerWin(area) { if (evoIsBoss(area)) evoCristauxBossWin(area.id) }
+function evoOnTrainerWin(area) { if (evoIsBoss(area)) evoCristauxBossWin(area.id); if (typeof evoSocWin === "function") evoSocWin(area) }
 
 // A combat Draft left running in an old save is closed once the save is loaded.
 window.addEventListener("load", () => setTimeout(() => { if (saved?.evo) evoEdRetireOldDraft() }, 1500))

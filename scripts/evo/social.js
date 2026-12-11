@@ -1,0 +1,240 @@
+// ---- Pokechill Evo: profile, friends, friendly battles and the AI League (lot 6, docs/SOCIAL_LIGUE.md) ----
+// No server: the game is a static page (GitHub Pages) and the project uses no paid service. So:
+// - a FRIEND CODE carries your profile and showcase team; you share it however you like (Discord...).
+//   Pasting a friend's code adds them. No requests, no online status: that needs a server (doc §4).
+// - a FRIENDLY BATTLE fights your friend's team with the game's own trainer engine (same rules as every
+//   trainer: their species, moves and level, no rewards, no ranking). Their IVs and cards are shown, not used.
+// - the LEAGUE ranks you against AI trainers, always labelled AI (brief §15): divisions, tiers, seasons.
+//   It is a solo ladder until a server exists; its points never count as wins against players.
+
+const EVO_SOC = { prefix: "PKE1", maxFriends: 50, nameMax: 16 }
+const EVO_LG = {
+  win: 25, loss: 15, step: 100, // points per tier; a win is worth more than a loss so a 50 % player still climbs slowly
+  divs: [
+    { k: "debutant", lvl: [15, 20, 25], n: 3, pool: ["D", "C"] },
+    { k: "combattant", lvl: [30, 35, 40], n: 4, pool: ["C", "B"] },
+    { k: "expert", lvl: [48, 54, 60], n: 5, pool: ["B"] },
+    { k: "maitre", lvl: [66, 72, 78], n: 6, pool: ["B", "A"] },
+    { k: "champion", lvl: [84, 90, 96], n: 6, pool: ["A"] },
+    { k: "legende", lvl: [115], n: 6, pool: ["A", "S"] },
+  ],
+}
+
+// ---- profile ----
+function evoSocRandomId() { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint32Array(8); crypto.getRandomValues(b); return [...b].map((x) => a[x % a.length]).join("") }
+function evoProfile() {
+  const s = evoState()
+  s.profile ||= { id: evoSocRandomId(), name: "", av: null }
+  s.friends ||= {}
+  s.league ||= { season: evoLgSeason(), pts: 0, best: 0, w: 0, l: 0, titles: [], n: 0 }
+  return s.profile
+}
+function evoSocCleanName(n) { return String(n || "").replace(/[<>&"'`\\\u0000-\u001f]/g, "").trim().slice(0, EVO_SOC.nameMax) }
+function evoSetName(n) { evoProfile().name = evoSocCleanName(n); saveGame() }
+
+// Showcase team: the current team, as the engine would field it, plus each equipped card for display.
+function evoMyTeam() {
+  const cur = saved.previewTeams?.[saved.currentPreviewTeam] || {}
+  const out = []
+  for (let i = 1; i <= 6; i++) {
+    const sp = cur["slot" + i]?.pkmn, p = pkmn[sp]
+    if (!p?.bst) continue
+    const card = evoEquippedCard(sp)
+    out.push({ sp, lvl: p.level || 1, mv: Object.values(p.moves || {}).filter((m) => m && move[m]).slice(0, 4), gen: evoGenOf(sp, evoCardIvs(card)).gen, ps: evoCardPs(card).map((x) => [...x]), tier: evoTier(card) })
+  }
+  return out
+}
+
+// ---- friend code: PKE1.<base64url JSON>.<checksum> ----
+// UTF-8 through encodeURIComponent: works in every browser (and in the test DOM, which has no TextEncoder).
+function evoSocB64(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") }
+function evoSocUnB64(b) { return decodeURIComponent(escape(atob(b.replace(/-/g, "+").replace(/_/g, "/")))) }
+function evoMyCode() {
+  const p = evoProfile()
+  const body = evoSocB64(JSON.stringify({ v: 1, id: p.id, name: p.name || t("soc.anon"), av: p.av, at: Date.now(), team: evoMyTeam() }))
+  return `${EVO_SOC.prefix}.${body}.${evoHash(body).toString(36)}`
+}
+// A pasted code is untrusted: everything is checked, anything unknown is refused.
+function evoReadCode(code) {
+  const parts = String(code || "").trim().split(".")
+  if (parts.length !== 3 || parts[0] !== EVO_SOC.prefix) return { error: "format" }
+  if (evoHash(parts[1]).toString(36) !== parts[2]) return { error: "damaged" }
+  let d
+  try { d = JSON.parse(evoSocUnB64(parts[1])) } catch { return { error: "damaged" } }
+  if (!d || d.v !== 1 || !/^[A-Z2-9]{8}$/.test(d.id) || !Array.isArray(d.team) || !d.team.length || d.team.length > 6) return { error: "format" }
+  const team = []
+  for (const m of d.team) {
+    if (!pkmn[m?.sp]?.bst) return { error: "unknown" }
+    const lvl = Math.round(Number(m.lvl))
+    if (!(lvl >= 1 && lvl <= 100)) return { error: "format" }
+    const mv = (Array.isArray(m.mv) ? m.mv : []).filter((x) => typeof x === "string" && move[x]).slice(0, 4)
+    const ps = (Array.isArray(m.ps) ? m.ps : []).filter((x) => Array.isArray(x) && EVO_PS[x[0]] && ["silver", "gold", "elite", "prism"].includes(x[1])).slice(0, 2)
+    team.push({ sp: m.sp, lvl, mv, gen: Math.max(0, Math.min(99, Math.round(Number(m.gen) || 0))), ps, tier: Math.max(0, Math.min(5, Math.round(Number(m.tier) || 0))) })
+  }
+  return { id: d.id, name: evoSocCleanName(d.name) || "?", av: pkmn[d.av]?.bst ? d.av : team[0].sp, at: Math.min(Number(d.at) || 0, Date.now()), team }
+}
+function evoAddFriend(code) {
+  const f = evoReadCode(code)
+  if (f.error) return f
+  const p = evoProfile(), list = evoState().friends
+  if (f.id === p.id) return { error: "self" }
+  const old = list[f.id]
+  if (!old && Object.keys(list).length >= EVO_SOC.maxFriends) return { error: "full" }
+  if (old && old.at > f.at) return { error: "older" }
+  list[f.id] = { ...f, w: old?.w || 0, l: old?.l || 0, added: old?.added || Date.now() }
+  saveGame()
+  return { ok: true, updated: !!old, friend: list[f.id] }
+}
+function evoRemoveFriend(id) { delete evoState().friends[id]; saveGame() }
+
+// ---- battles: one engine area per kind, refilled before each fight ----
+function evoSocArea(id, name, sprite) {
+  areas[id] ||= { id, type: "evoSocial", trainer: true, encounter: true, background: "gym", reward: [], team: { slot1: pkmn.bulbasaur, slot1Moves: [] }, level: 5 }
+  Object.assign(areas[id], { name, sprite, icon: pkmn.pikachu, defeated: false })
+  return areas[id]
+}
+function evoSocFill(area, members) {
+  const team = {}
+  members.slice(0, 6).forEach((m, i) => {
+    team["slot" + (i + 1)] = pkmn[m.sp]
+    let mv = m.mv?.length ? m.mv : []
+    if (!mv.length) for (const lv of [0, 10, 20, 30]) if (m.lvl > lv) { const x = learnPkmnMove(m.sp, m.lvl, "wild"); if (x && !mv.includes(x)) mv.push(x) }
+    team["slot" + (i + 1) + "Moves"] = mv.length ? mv : [move.tackle.id]
+  })
+  area.team = team
+  area.level = Math.max(...members.map((m) => m.lvl)) // the engine gives a trainer one level for the whole team
+}
+// Same path as clicking a trainer in the game: pick your team, then fight.
+function evoSocStart(areaId, run) {
+  evoState().socRun = run
+  saved.autoRefight = false
+  evoClosePanel()
+  saved.currentAreaBuffer = areaId
+  document.getElementById("preview-team-exit").style.display = "flex"
+  document.getElementById("team-menu").style.zIndex = "50"
+  document.getElementById("team-menu").style.display = "flex"
+  document.getElementById("menu-button-parent").style.display = "none"
+  updatePreviewTeam()
+  afkSeconds = 0
+  document.getElementById("explore-menu").style.display = "none"
+}
+function evoFriendBattle(id) {
+  const f = evoState().friends[id]
+  if (!f) return false
+  evoSocFill(evoSocArea("evoFriend", f.name, "aceTrainerSnowM"), f.team)
+  evoSocStart("evoFriend", { kind: "friend", id })
+  return true
+}
+
+// ---- League (AI) ----
+function evoLgSeason(now = Date.now()) { const d = new Date(now); return d.getUTCFullYear() * 100 + d.getUTCMonth() + 1 }
+const evoLgSteps = () => EVO_LG.divs.flatMap((d, di) => d.lvl.map((lvl, ti) => ({ di, ti, k: d.k, lvl, n: d.n, pool: d.pool, tier: d.lvl.length - ti })))
+function evoLgState() {
+  evoProfile()
+  const L = evoState().league
+  const season = evoLgSeason()
+  if (L.season !== season) { // new season: back to the start of the division below
+    const st = evoLgStep(L.pts)
+    L.pts = Math.max(0, evoLgDivStart(Math.max(0, st.di - 1)))
+    Object.assign(L, { season, best: L.pts, w: 0, l: 0, n: 0 })
+  }
+  return L
+}
+function evoLgStep(pts) { const s = evoLgSteps(); return s[Math.min(s.length - 1, Math.floor(pts / EVO_LG.step))] }
+function evoLgDivStart(di) { return evoLgSteps().findIndex((s) => s.di === di) * EVO_LG.step }
+function evoLgName(pts) { const s = evoLgStep(pts); return t("lg.div." + s.k) + (EVO_LG.divs[s.di].lvl.length > 1 ? " " + ["I", "II", "III"][s.tier - 1] : "") }
+
+// The AI opponent of a match: seeded by season and match number, so a retry meets the same trainer.
+function evoLgOpponent(L = evoLgState()) {
+  const st = evoLgStep(L.pts)
+  let h = evoHash(`${L.season}:${L.n}:${evoProfile().id}`)
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) / 4294967296)
+  const pool = Object.keys(pkmn).filter((id) => { const p = pkmn[id]; return p.bst && !p.hidden && !/mega|gmax|totem|cap|cosplay|clone|primal|origin|unown/i.test(id) && st.pool.includes(returnPkmnDivision(p)) }).sort()
+  const team = []
+  while (team.length < st.n && pool.length) team.push({ sp: pool.splice(Math.floor(rnd() * pool.length), 1)[0], lvl: st.lvl, mv: [] })
+  return { name: t("lg.botName", { div: evoLgName(L.pts) }), team, step: st }
+}
+function evoLeagueBattle() {
+  const L = evoLgState(), o = evoLgOpponent(L)
+  evoSocFill(evoSocArea("evoLeague", o.name, "veteran"), o.team)
+  evoSocStart("evoLeague", { kind: "league", season: L.season })
+  return true
+}
+function evoLgResult(won) {
+  const L = evoLgState(), before = evoLgStep(L.pts)
+  if (won) { L.pts += EVO_LG.win; L.w++ } else { L.pts = Math.max(evoLgDivStart(before.di), L.pts - EVO_LG.loss); L.l++ } // never relegated out of a division
+  L.n++
+  L.best = Math.max(L.best, L.pts)
+  const after = evoLgStep(L.pts)
+  if (after.di > before.di) { const title = "lg.div." + after.k; if (!L.titles.includes(title)) L.titles.push(title); evoToast?.(`<span>${t("lg.promoted", { div: t(title) })}</span>`, "gold") }
+  return L
+}
+
+// Called by the engine on a real trainer victory (edraft.js evoOnTrainerWin); a defeat ends with leaveCombat.
+function evoSocWin(area) { evoSocResult(area, true) }
+function evoSocResult(area, won) {
+  const s = evoState(), run = s.socRun
+  if (!run || !area || (area.id !== "evoFriend" && area.id !== "evoLeague")) return
+  s.socRun = null
+  if (run.kind === "friend" && s.friends[run.id]) s.friends[run.id][won ? "w" : "l"]++
+  if (run.kind === "league") evoLgResult(won)
+  s.socLog ||= []; s.socLog.unshift({ at: Date.now(), kind: run.kind, id: run.id || null, won }); s.socLog.length = Math.min(s.socLog.length, 50)
+  saveGame()
+}
+{
+  const leave = window.leaveCombat
+  window.leaveCombat = function (...a) {
+    const area = areas[saved.currentArea]
+    const r = leave.apply(this, a)
+    if (area?.type === "evoSocial") {
+      evoSocResult(area, false) // after a win the run is already closed: this records only defeats and retreats
+      saved.autoRefight = false
+      const rj = document.getElementById("area-rejoin"); if (rj) rj.style.display = "none" // next match from the League screen
+    }
+    return r
+  }
+}
+// A reload in the middle of such a fight must not try to rejoin an area that no longer exists.
+window.addEventListener("load", () => { if (/^evo(Friend|League)$/.test(saved?.lastAreaJoined || "")) saved.lastAreaJoined = undefined })
+
+// ---- screens ----
+const evoSocView = { msg: "" }
+function evoSocTeamHtml(team, h = 2.2) { return `<div class="evo-soc-team">${team.map((m) => `<span title="${format(m.sp)} · ${t("soc.lvl", { n: m.lvl })}${m.gen ? " · GEN " + m.gen : ""}">${evoSprite(m.sp, h)}<small>${m.lvl}</small></span>`).join("")}</div>` }
+function evoFriendsTab() {
+  const p = evoProfile(), mine = evoMyTeam(), list = Object.values(evoState().friends).sort((a, b) => b.added - a.added)
+  return `<div class="evo-ed-box evo-soc-me"><div class="evo-soc-av">${evoSprite(p.av || mine[0]?.sp || "pikachu", 3.5)}</div>
+      <div class="evo-soc-me-in"><h3>${t("soc.profile")}</h3>
+        <label>${t("soc.name")} <input class="evo-search" maxlength="${EVO_SOC.nameMax}" value="${evoEsc(p.name)}" placeholder="${t("soc.anon")}" onchange="evoSetName(this.value); evoRenderPanel()"></label>
+        <div class="evo-hint">${t("soc.id")} <b>${p.id}</b> · ${t("soc.avatar")} <select onchange="evoProfile().av=this.value||null; saveGame(); evoRenderPanel()"><option value="">${t("soc.avatarTeam")}</option>${mine.map((m) => `<option value="${m.sp}" ${p.av === m.sp ? "selected" : ""}>${format(m.sp)}</option>`).join("")}</select></div>
+        ${mine.length ? evoSocTeamHtml(mine) : `<div class="evo-hint">${t("soc.noTeam")}</div>`}</div></div>
+    <div class="evo-ed-box"><h3>${t("soc.myCode")}</h3><div class="evo-hint">${t("soc.myCodeInfo")}</div>
+      <textarea class="evo-soc-code" readonly onclick="this.select()">${mine.length ? evoMyCode() : ""}</textarea>
+      <div class="evo-row"><div class="evo-btn ${mine.length ? "" : "off"}" onclick="navigator.clipboard?.writeText(evoMyCode()).then(() => { evoSocView.msg = t('soc.copied'); evoRenderPanel() })">${t("soc.copy")}</div></div></div>
+    <div class="evo-ed-box"><h3>${t("soc.add")}</h3>
+      <textarea class="evo-soc-code" id="evo-soc-paste" placeholder="${EVO_SOC.prefix}.…"></textarea>
+      <div class="evo-row"><div class="evo-btn" onclick="evoSocDoAdd()">${t("soc.addBtn")}</div>${evoSocView.msg ? `<span class="evo-hint">${evoSocView.msg}</span>` : ""}</div></div>
+    <h3>${t("soc.friends", { n: list.length, max: EVO_SOC.maxFriends })}</h3>
+    ${list.length ? list.map((f) => `<div class="evo-ed-box evo-soc-friend"><div class="evo-soc-av">${evoSprite(f.av, 2.8)}</div>
+      <div class="evo-soc-me-in"><b>${evoEsc(f.name)}</b> <small>${f.id} · ${t("soc.updated", { date: new Date(f.at).toLocaleDateString() })} · ${t("soc.record", { w: f.w, l: f.l })}</small>
+        ${evoSocTeamHtml(f.team, 1.9)}</div>
+      <div class="evo-soc-actions"><div class="evo-btn" onclick="evoFriendBattle('${f.id}')">${t("soc.challenge")}</div><div class="evo-btn small warn" onclick="if(confirm(t('soc.confirmRemove', { name: evoState().friends['${f.id}'].name }))) { evoRemoveFriend('${f.id}'); evoRenderPanel() }">${t("soc.remove")}</div></div></div>`).join("") : `<div class="evo-hint">${t("soc.none")}</div>`}
+    <div class="evo-hint">${t("soc.honest")}</div>`
+}
+function evoSocDoAdd() {
+  const r = evoAddFriend(document.getElementById("evo-soc-paste")?.value)
+  evoSocView.msg = r.ok ? t(r.updated ? "soc.okUpdated" : "soc.okAdded", { name: r.friend.name }) : t("soc.err." + r.error)
+  evoRenderPanel()
+}
+function evoLeagueTab() {
+  const L = evoLgState(), st = evoLgStep(L.pts), o = evoLgOpponent(L), last = st === evoLgSteps().at(-1)
+  const inTier = last ? L.pts - evoLgDivStart(st.di) : L.pts % EVO_LG.step
+  return `<div class="evo-ed-head evo-lg-head"><div><h2>${evoLgName(L.pts)}</h2>
+      <div class="evo-hint">${t("lg.season", { s: String(L.season).replace(/(\d{4})(\d\d)/, "$2/$1") })} · ${t("lg.record", { w: L.w, l: L.l })} · ${t("lg.points", { n: L.pts })}</div>
+      ${last ? `<div class="evo-hint">${t("lg.legend", { n: inTier })}</div>` : `<div class="evo-bar"><span style="width:${inTier}%"></span></div><div class="evo-hint">${t("lg.next", { n: EVO_LG.step - inTier })}</div>`}</div></div>
+    <div class="evo-ed-box"><h3>${t("lg.opponent")} <span class="evo-lg-ai">${t("lg.ai")}</span></h3><div class="evo-hint">${evoEsc(o.name)} · ${t("soc.lvl", { n: st.lvl })}</div>${evoSocTeamHtml(o.team)}
+      <div class="evo-row"><div class="evo-btn big" onclick="evoLeagueBattle()">${t("lg.fight")}</div></div></div>
+    <div class="evo-ed-box"><h3>${t("lg.divisions")}</h3><div class="evo-lg-divs">${EVO_LG.divs.map((d, di) => `<span class="${di === st.di ? "on" : ""} ${L.titles.includes("lg.div." + d.k) || di <= st.di ? "got" : ""}">${t("lg.div." + d.k)}<small>${t("soc.lvl", { n: d.lvl[0] })}${d.lvl.length > 1 ? "–" + d.lvl.at(-1) : ""}</small></span>`).join("")}</div>
+      <div class="evo-hint">${t("lg.rules", { w: EVO_LG.win, l: EVO_LG.loss, step: EVO_LG.step })}</div>
+      ${L.titles.length ? `<div class="evo-hint">${t("lg.titles")} ${L.titles.map((x) => `<b>${t(x)}</b>`).join(", ")}</div>` : ""}</div>
+    <div class="evo-hint">${t("lg.honest")}</div>`
+}
