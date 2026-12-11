@@ -21,6 +21,13 @@
 > - Doublons : progression ou vente. **Marché** : vente de cartes de Draft contre une monnaie dédiée, achat de la carte de son choix. Nouvelle monnaie de Draft, gagnée notamment sur les boss.
 > - Groupes de stats validés : Puissance, Résistance, Vitalité, Vitesse.
 > - En attente : forme du badge, repère de rang (gemmes rejetées), fusion entraînement/progression, cartes d'événements passés au Marché, noms et sources des monnaies.
+>
+> **Réponses du 11 décembre 2026, fin** (maquette : `docs/design/cartes-v4.html`)
+> - **Entraînement fusionné** dans une progression unique 0 à 5 (30 niveaux, un palier tous les 6). Chaque palier doit être un vrai saut de prestige : c'est le cadre entier qui évolue (acier puis cristal), pas une petite icône.
+> - Les 3 vedettes d'un Draft ont des GEN échelonnées (ex. 72 / 71 / 70).
+> - Les cartes des événements passés restent en vente au Marché. Noms « cristaux » (tickets) et « éclats » (Marché) validés, ainsi que leurs sources.
+> - Doublons : seules les copies neuves s'empilent ; une copie qui progresse sort de la pile.
+> - En attente : badge hexagone ou losange agrandi, écart fixe entre vedettes, prix des cartes passées au Marché.
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
