@@ -204,6 +204,9 @@ window.evoStatBars = function (card) {
   return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp, card.ivs) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
+// Detail sheet: the same metal badge as on the card, with its name and level.
+window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
+
 // No SVG layout outside a real browser (test harness): fall back to the glyphs' 24-unit box.
 if (typeof SVGGraphicsElement !== "undefined" && SVGGraphicsElement.prototype.getBBox) measureGlyphs()
 else for (const k in GLY) GBOX[k] = { cx: 12, cy: 12, m: 24 }

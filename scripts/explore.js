@@ -2979,14 +2979,14 @@ function exploreCombatPlayer() {
         if (areas[saved.currentArea].fieldEffect?.includes(field.serendipity.id) && nextMove.hitEffect) {nextMove.hitEffect("wild")}
 
         if (areas[saved.currentArea].fieldEffect?.includes(field.heavyWeather.id) && saved.weatherTimer>0) {
-        if (saved.weather=="sunny" && !attacker.type.includes("fire") ) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="rainy" && !attacker.type.includes("water") ) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="sandstorm" && (!attacker.type.includes("rock") && !attacker.type.includes("ground"))) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="hail" && !attacker.type.includes("ice") ) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="foggy" && (!attacker.type.includes("ghost") && !attacker.type.includes("dark"))) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="electricTerrain" && (!attacker.type.includes("electric") && !attacker.type.includes("steel"))) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="mistyTerrain" && (!attacker.type.includes("fairy") && !attacker.type.includes("psychic"))) attacker.playerHp -= attacker.playerHpMax/15
-        if (saved.weather=="grassyTerrain" && (!attacker.type.includes("grass") && !attacker.type.includes("bug"))) attacker.playerHp -= attacker.playerHpMax/15
+        if (saved.weather=="sunny" && !attacker.type.includes("fire") ) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="rainy" && !attacker.type.includes("water") ) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="sandstorm" && (!attacker.type.includes("rock") && !attacker.type.includes("ground"))) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="hail" && !attacker.type.includes("ice") ) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="foggy" && (!attacker.type.includes("ghost") && !attacker.type.includes("dark"))) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="electricTerrain" && (!attacker.type.includes("electric") && !attacker.type.includes("steel"))) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="mistyTerrain" && (!attacker.type.includes("fairy") && !attacker.type.includes("psychic"))) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
+        if (saved.weather=="grassyTerrain" && (!attacker.type.includes("grass") && !attacker.type.includes("bug"))) attacker.playerHp -= attacker.playerHpMax/15 * (typeof evoPsWeather === "function" ? evoPsWeather() : 1)
         }
 
         
@@ -3089,7 +3089,9 @@ function exploreCombatPlayer() {
         if (!(team[exploreActiveMember].buffs?.freeze>0 || team[exploreActiveMember].buffs?.sleep>0)){
         if (testAbility(`active`,  ability.sheerForce.id ) == false || ( testAbility(`active`, ability.sheerForce.id ) && (totalPower==0 || nextMove.unaffectedBy?.includes(ability.sheerForce.id) )  )){
         if (nextMove.hitEffect && (typeEffectiveness(moveType, pkmn[saved.currentPkmn].type)!= 0 || totalPower==0 || testAbility(`active`,  ability.noGuard.id ))) {
+            const evoBuffsBefore = typeof evoPsBuffs === "function" ? evoPsBuffs() : null
             nextMove.hitEffect("wild")
+            if (evoBuffsBefore !== null) evoPsControl(nextMove, evoBuffsBefore) // Evo Playstyle Contrôleur
 
 
             if (team[exploreActiveMember].item == item.luckyPunch.id && nextMove.affectedBy?.includes(ability.ironFist.id)) nextMove.hitEffect("wild")

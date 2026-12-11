@@ -195,13 +195,111 @@ test("Playstyles: only Draft cards have them; captured and older cards have none
   assert.deepEqual(ev(w, `evoCardPs(evoEquippedCard("${sp}"))`), []);
   assert.deepEqual(ev(w, `evoRollCard("${sp}", "limited").ps`), []);
   w.eval(`evoEquip(evoAddCard({ uid: "old", sp: "${sp}", ed: "limited", rank: 1, specs: [], train: 0, ps: [["predateur", "elite"]], tilt: null }))`);
-  assert.equal(w.eval(`evoPsValue(evoEquippedCard("${sp}"), "predateur")`), 0, "an older card keeps its data but no effect");
+  assert.equal(w.eval(`evoPsVal(evoEquippedCard("${sp}"), "predateur")`), 0, "an older card keeps its data but no effect");
   assert.deepEqual(ev(w, `evoGetCard("old").ps`), [["predateur", "elite"]], "save data untouched");
   assert.ok(!w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`).includes("evc-ps "), "no badge on a card without Playstyle");
   assert.ok(w.document.getElementById("menu-item-draft"), "Draft has its own menu button");
   const c = w.eval("evoEdWeek().pools.C[0]"); assert.deepEqual(ev(w, "evoEdWeek().pools.C.map(t => t.ps.length)").filter(Boolean), [], "Reserve C cards have no Playstyle");
   assert.deepEqual(ev(w, `evoCardPs({ src: "x:0:C", ps: [["eclair", "silver"]] })`), [], "Reserve C cards drawn before 7.2.2 lose theirs too");
   for (const k of ["cards", "event", "draft", "journal"]) { w.eval(`evoOpenPanel("${k}")`); assert.equal(w.document.querySelectorAll("#evo-panel .evo-tab").length, 0, "one screen per menu button"); }
+  close();
+});
+
+// Lot 3: a 3-Pokemon battle team, the first one active, with a Draft card (Playstyles) equipped on each.
+function psSetup(w) {
+  const ids = w.eval("Object.keys(pkmn).filter(id => pkmn[id].caught > 0 && pkmn[id].bst).slice(0, 3)");
+  w.eval(`saved.currentArea = "verdantForest"; exploreActiveMember = "slot1"; wildPkmnHp = 100; wildPkmnHpMax = 100; for (const k in wildBuffs) wildBuffs[k] = 0;
+    ${JSON.stringify(ids)}.forEach((id, i) => { team["slot" + (i + 1)] = { pkmn: pkmn[id], buffs: {} }; pkmn[id].playerHp = pkmn[id].playerHpMax = 100; pkmn[id].ability = "none"; pkmn[id].hiddenAbility = undefined; pkmn[id].abilityTemp = undefined })`);
+  w.eval(`saved.currentPkmn = "${ids[0]}"`);
+  return ids;
+}
+function psEquip(w, sp, ps) { w.eval(`evoEquip(evoAddCard({ uid: "ps-${sp}-" + Math.random(), sp: "${sp}", ed: "winter", rank: 1, specs: [], train: 0, tilt: null, src: "t:0:A", ps: ${JSON.stringify(ps)} }))`); }
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+
+test("Playstyles: damage effects follow the catalogue values (Argent / Or / Elite)", async () => {
+  const { window: w, close } = await boot();
+  const [a, b, c] = psSetup(w);
+  const dealt = (mv) => w.eval(`evoPsMult("damageDealt", ${JSON.stringify(mv)})`);
+  const phys = { split: "physical", type: "normal", power: 80 };
+  psEquip(w, a, [["predateur", "silver"]]);
+  assert.equal(dealt(phys), 1, "Predateur: nothing above 50 % foe HP");
+  w.eval("wildPkmnHp = 40"); assert.ok(near(dealt(phys), 1.08));
+  psEquip(w, a, [["predateur", "elite"]]); assert.ok(near(dealt(phys), 1.16));
+  w.eval("wildPkmnHp = 20"); assert.ok(near(dealt(phys), 1.24), "Elite: +24 % below a quarter");
+  w.eval("wildPkmnHp = 100");
+  psEquip(w, a, [["percuteur", "gold"]]); assert.ok(near(dealt(phys), 1.1)); assert.equal(dealt({ ...phys, split: "special" }), 1);
+  w.eval("wildBuffs.defup1 = 3"); assert.ok(near(dealt(phys), 1.1 * 1.5), "ignores one Defense boost level"); w.eval("wildBuffs.defup1 = 0");
+  psEquip(w, a, [["opportuniste", "elite"]]); assert.equal(dealt(phys), 1);
+  w.eval("wildBuffs.burn = 2"); assert.ok(near(dealt(phys), 1.16)); w.eval("wildBuffs.poisoned = 2"); assert.ok(near(dealt(phys), 1.2), "Elite: +20 % with two statuses");
+  w.eval(`pkmn["${a}"].ability = ability.merciless.id`); assert.equal(dealt(phys), 1, "Merciless wins instead"); w.eval(`pkmn["${a}"].ability = "none"; wildBuffs.burn = 0; wildBuffs.poisoned = 0`);
+  psEquip(w, a, [["technicien", "silver"]]); assert.equal(dealt(phys), 1); assert.ok(near(dealt({ ...phys, power: 40 }), 1.2));
+  w.eval(`pkmn["${a}"].ability = ability.technician.id`); assert.equal(dealt({ ...phys, power: 40 }), 1, "Technician ability wins instead"); w.eval(`pkmn["${a}"].ability = "none"`);
+  psEquip(w, a, [["vengeur", "gold"]]); assert.equal(dealt(phys), 1);
+  w.eval(`pkmn["${b}"].playerHp = 0`); assert.ok(near(dealt(phys), 1.15)); w.eval(`pkmn["${c}"].playerHp = 0`); assert.ok(near(dealt(phys), 1.3));
+  w.eval(`pkmn["${b}"].playerHp = 100; pkmn["${c}"].playerHp = 100`);
+  // bench Amplificateur: only with a shared type, Elite also +4 % to anyone; only the best counts
+  psEquip(w, a, []); psEquip(w, b, [["amplificateur", "gold"]]); psEquip(w, c, [["amplificateur", "silver"]]);
+  const shared = w.eval(`pkmn["${b}"].type.some(t => pkmn["${a}"].type.includes(t))`);
+  assert.ok(near(dealt(phys), shared ? 1.06 : 1));
+  w.eval(`pkmn["${b}"].playerHp = 0`); const sharedC = w.eval(`pkmn["${c}"].type.some(t => pkmn["${a}"].type.includes(t))`);
+  assert.ok(near(dealt(phys), sharedC ? 1.04 : 1), "a fainted Amplifier does not count");
+  close();
+});
+
+test("Playstyles: defence, speed, fatigue, weather, entry and random effects", async () => {
+  const { window: w, close } = await boot();
+  const [a, b, c] = psSetup(w);
+  const taken = (mv) => w.eval(`evoPsMult("damageTaken", ${JSON.stringify(mv)})`);
+  const mv = { split: "physical", type: "fire", power: 80 };
+  psEquip(w, a, [["rempart", "elite"]]); assert.ok(near(taken(mv), 0.82), "Elite above 75 % HP");
+  w.eval(`pkmn["${a}"].playerHp = 60`); assert.ok(near(taken(mv), 0.88));
+  w.eval(`pkmn["${a}"].ability = ability.multiscale.id`); assert.equal(taken(mv), 1, "Multiscale wins above half HP"); w.eval(`pkmn["${a}"].ability = "none"; pkmn["${a}"].playerHp = 100`);
+  psEquip(w, a, []); psEquip(w, b, [["protecteur", "silver"]]); psEquip(w, c, [["protecteur", "gold"]]); assert.ok(near(taken(mv), 0.92), "only the best Protector");
+  psEquip(w, a, [["rempart", "elite"]]); psEquip(w, b, [["protecteur", "elite"]]);
+  assert.ok(taken(mv) >= 0.7 - 1e-9, "damage taken never below -30 %");
+  psEquip(w, b, []); psEquip(w, c, []);
+  w.eval(`saved.currentPkmn = "${b}"`);
+  const foeType = w.eval(`pkmn["${b}"].type[0]`);
+  psEquip(w, a, [["adaptable", "gold"]]); assert.ok(near(taken({ ...mv, type: foeType }), 0.85)); assert.equal(taken({ ...mv, type: foeType === "fire" ? "water" : "fire" }), 1);
+  psEquip(w, a, [["eclair", "silver"]]);
+  assert.ok(near(w.eval(`evoPsMult("speed")`), 0.94)); w.eval(`pkmn["${a}"].playerHp = 40`); assert.equal(w.eval(`evoPsMult("speed")`), 1, "only above half HP"); w.eval(`pkmn["${a}"].playerHp = 100`);
+  psEquip(w, a, [["endurant", "gold"]]); assert.ok(near(w.eval(`evoPsMult("fatigue")`), 0.85)); assert.ok(near(w.eval("evoPsWeather()"), 0.75));
+  w.eval(`pkmn["${a}"].ability = ability.stamina.id`); assert.equal(w.eval(`evoPsMult("fatigue")`), 1, "Stamina wins instead"); w.eval(`pkmn["${a}"].ability = "none"`);
+  // Strategist: the first 2 attacks after an entry by switch, then a 10 s cooldown
+  psEquip(w, b, [["stratege", "silver"]]);
+  w.eval(`evoPsRun.tick = 10000; evoPsRun.strategeReady = 0; exploreActiveMember = "slot2"; evoPsOnEntry()`);
+  const d = () => w.eval(`evoPsMult("damageDealt", { split: "special", type: "normal", power: 80 })`);
+  assert.ok(near(d(), 1.15)); assert.ok(near(d(), 1.15)); assert.equal(d(), 1);
+  w.eval(`evoPsOnEntry()`); assert.equal(d(), 1, "cooldown of 10 s between two activations");
+  // Controller: a new chance only for random effects that did not trigger
+  psEquip(w, b, [["controleur", "elite"]]);
+  w.eval(`window.__calls = 0; window.__rnd = Math.random; Math.random = () => 0.1`);
+  w.eval(`evoPsControl({ hitEffect: function () { if (rng(0.1)) {}; __calls++ } }, evoPsBuffs())`); assert.equal(w.eval("__calls"), 1, "random effect rolled again");
+  w.eval(`evoPsControl({ hitEffect: function () { __calls++ } }, evoPsBuffs())`); assert.equal(w.eval("__calls"), 1, "a guaranteed effect is never applied twice");
+  w.eval(`Math.random = __rnd`);
+  close();
+});
+
+test("Playstyles: caps, Battle Factory, card rules, Draft data, Team Roles removed", async () => {
+  const { window: w, close } = await boot();
+  const [a, b, c] = psSetup(w);
+  psEquip(w, a, [["predateur", "elite"], ["technicien", "elite"]]);
+  w.eval(`wildPkmnHp = 10; pkmn["${b}"].playerHp = 0; pkmn["${c}"].playerHp = 0`);
+  assert.equal(w.eval(`evoPsMult("damageDealt", { split: "physical", type: "normal", power: 40 })`), 1.5, "damage dealt capped at x1.5");
+  w.eval(`saved.currentArea = areas.frontierBattleFactory.id`);
+  assert.equal(w.eval(`ceBondMult("damageDealt", { split: "physical", type: "normal", power: 40 })`), 1, "nothing in the Battle Factory");
+  assert.equal(w.eval("evoPsWeather()"), 1);
+  assert.equal(w.eval(`evoPsValidSet([["predateur", "elite"], ["opportuniste", "elite"]])`), false);
+  assert.equal(w.eval(`evoPsValidSet([["eclair", "gold"], ["predateur", "silver"]])`), false, "two of the same family");
+  assert.equal(w.eval(`evoPsValidSet([["eclair", "gold"], ["vengeur", "silver"]])`), true);
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  w.eval(`evoEventData = ${JSON.stringify(data.events)}`);
+  for (const evx of ["evoEventData[0]", "evoAutoEvent(3000)"]) for (const tpl of ev(w, `[].concat(...evoEdDraftOf(${evx}).weeks.map(k => [...k.A, ...k.B]))`)) {
+    assert.ok(w.eval(`evoPsValidSet(${JSON.stringify(tpl.ps)})`), `invalid Playstyles on ${tpl.sp}`);
+    for (const [k] of tpl.ps) { assert.ok(w.eval(`!!EVO_PS["${k}"]`), `unknown Playstyle ${k}`); for (const l of ["en", "fr"]) assert.ok(w.eval(`!!EVO_STRINGS.${l}["ps.${k}.desc"]`), `${k} has no ${l} text`); }
+  }
+  for (const k of ev(w, "Object.keys(EVO_PS)")) for (const l of ["en", "fr"]) assert.ok(w.eval(`!!EVO_STRINGS.${l}["ps.${k}"]`), `${k} has no ${l} name`);
+  assert.equal(w.eval("typeof evoRoles"), "undefined", "Team Roles removed");
   close();
 });
 

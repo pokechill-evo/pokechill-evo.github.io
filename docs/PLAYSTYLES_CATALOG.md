@@ -1,7 +1,7 @@
-# Pokechill — Catalogue des Playstyles (proposition à valider)
+# Pokechill — Catalogue des Playstyles
 
-> Statut : **proposition**. Aucun effet n'est codé avant validation.
-> Les valeurs sont des **bases d'équilibrage**. Elles seront vérifiées par des combats simulés avant d'être figées.
+> Statut : **codé au lot 3** (`scripts/evo/playstyles.js`, branche `evo/lot3-playstyles`), valeurs de ce catalogue telles quelles. Mesure en combat réel : section 7.
+> Décisions du 11/12 : seules les cartes de Draft des Réserves A et B ont un Playstyle (cartes capturées, anciennes cartes et Réserve C : aucun) ; le niveau est fixé sur la carte (ni le rang ni l'entraînement ne le changent) ; **les rôles Gardien et Tacticien sont retirés** (Protecteur et Amplificateur les remplacent).
 > Les caractéristiques ont leur propre catalogue : [`TRAITS_CATALOG.md`](TRAITS_CATALOG.md).
 
 **Un Playstyle est une manière de combattre.** Il dit *quand* un Pokémon est dangereux ou solide : au début d'une rencontre, contre une cible affaiblie, depuis le banc, après la chute d'un allié… Il change les décisions du joueur : qui mettre en tête, qui garder sur le banc, contre quelle zone l'emmener.
@@ -301,3 +301,22 @@ Notation : **Argent → Or → Élite**. « Accroche » renvoie aux codes de la 
    - Éclair + Technicien (proposé : plafond de vitesse de −20 %) ;
    - Rempart actif + Protecteur sur le banc (proposé : plafond de réduction de 30 %).
 4. **Mécaniques absentes du moteur** (soin, achèvement, critiques, précision, priorité) : je ne les utilise pas. Si vous en voulez une, il faut l'ajouter au moteur en tant que tel, avec ses tests. Ce serait un chantier séparé.
+
+---
+
+## 7. Mesure en combat réel (11/12, lot 3)
+
+Outil : `SEED=n PS=nom:niveau,... node tools/measure-gains.js 20 activeVolcano` (vrai moteur, 20 minutes de jeu, équipe de la sauvegarde de test niveau 93-100, **les 6 Pokémon équipés** de la même carte : c'est le pire cas). Victoires par heure, 3 tirages du hasard :
+
+| Équipe | Tirage 1 | Tirage 2 | Tirage 3 | Moyenne | Écart |
+|---|---|---|---|---|---|
+| Sans Playstyle | 826 | 941 | 589 | 785 | — |
+| Prédateur Élite + Technicien Élite | 1021 | 1007 | 851 | 960 | +22 % |
+| Éclair Élite + Vengeur Élite | 1144 | 1208 | 875 | 1076 | +37 % |
+| Rempart Élite + Adaptable Élite | 781 | 732 | 723 | 745 | −5 % |
+
+Lecture :
+- Le hasard d'une partie pèse lourd (589 à 941 sans Playstyle) : ces chiffres donnent un ordre de grandeur, pas une précision au pour cent.
+- Le maximum offensif (6 cartes Élite) reste sous le garde-fou de la section 4 (×2), mais **Éclair + Vengeur est le duo le plus fort**, comme le catalogue l'annonçait.
+- Les Playstyles défensifs n'accélèrent pas une zone que l'équipe domine déjà : ils servent dans les combats où elle tombe (donjons, boss). L'écart de −5 % est dans le bruit de mesure.
+- Pas encore mesuré : donjons, boss d'événement, équipes de début de partie.

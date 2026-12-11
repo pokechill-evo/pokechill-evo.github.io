@@ -20,8 +20,6 @@ const EVO_TRAIN_STEP = 0.005 // per training level, damage dealt and taken
 const evoRankCost = [null, { coins: 500, frags: 10 }, { coins: 1500, frags: 25 }, { coins: 4000, frags: 50 }, { coins: 10000, frags: 100 }, { coins: 25000, frags: 200 }]
 const evoTrainCost = (lvl) => 1 + Math.floor(lvl / 6) // Rare Candies for lvl -> lvl+1
 const evoTrainNeedsLevel = (lvl) => Math.min(100, (lvl + 1) * 3) // the Pokemon itself must keep up
-const EVO_QUALITY = { silver: 1, gold: 1.5, elite: 2, prism: 2.5 }
-const EVO_QUALITY_ORDER = ["silver", "gold", "elite", "prism"]
 
 // Editions: identity and availability. tilt = [boosted stat bonus, lowered stat malus].
 const evoEditions = {
@@ -32,17 +30,6 @@ const evoEditions = {
   event: { tilt: [0.06, 0.03], ps: 1, quality: "gold", transfer: 15 },
   prestige: { tilt: [0.05, 0.03], ps: 2, quality: "gold", transfer: 30 },
   limited: { tilt: [0.05, 0.03], ps: 1, quality: "elite", transfer: 30 },
-}
-
-// Playstyles change WHEN a Pokemon is good, not how big its numbers are. v = base * quality.
-const evoPlaystyles = {
-  eclair: { base: 0.05, kind: "speed" }, // attacks faster while above half HP
-  predateur: { base: 0.08, kind: "offense" }, // more damage to wild Pokemon below half HP
-  rempart: { base: 0.06, kind: "defense" }, // less damage taken while active; stronger Guardian on the bench
-  opportuniste: { base: 0.08, kind: "offense" }, // more damage to a target with a status condition
-  percuteur: { base: 0.07, kind: "offense" }, // physical moves hit harder
-  stratege: { base: 0.06, kind: "support" }, // as Tactician, its coaching is stronger
-  endurant: { base: 0.08, kind: "defense" }, // the whole team tires more slowly
 }
 
 function evoCards() {
@@ -68,9 +55,7 @@ function evoRollCard(sp, ed, r = Math.random) {
   const pick = (arr) => arr[Math.floor(r() * arr.length)]
   const up = e.favour && r() < 0.5 ? e.favour : pick(EVO_STATS)
   const down = pick(EVO_STATS.filter((x) => x !== up))
-  const pool = e.pool || Object.keys(evoPlaystyles)
-  const ps = []
-  void pool // captured and reward cards get no Playstyle (decision of 11/12)
+  const ps = [] // captured and reward cards get no Playstyle (decision of 11/12)
   return { uid: Date.now().toString(36) + Math.floor(r() * 1e9).toString(36), sp, ed, rank: 1, specs: [], train: 0, ps, tilt: [up, down], at: Date.now() }
 }
 
@@ -92,14 +77,8 @@ function evoMutableCard(card) {
 function evoCardsOf(sp) { return [evoEquippedCardIfBase(sp), ...Object.values(evoCards().cards).filter((c) => c.sp === sp)] }
 function evoEquippedCardIfBase(sp) { const s = evoCards(); return s.baseUp?.[sp] ? Object.assign(evoBaseCard(sp), s.baseUp[sp]) : evoBaseCard(sp) }
 
-function evoQuality(card, q) {
-  if (card.rank < EVO_RANK_MAX) return q
-  return EVO_QUALITY_ORDER[Math.min(EVO_QUALITY_ORDER.length - 1, EVO_QUALITY_ORDER.indexOf(q) + 1)] // rank 6: playstyles go up a tier
-}
-function evoPsValue(card, name) {
-  const p = evoCardPs(card).find(([x]) => x === name)
-  return p ? evoPlaystyles[name].base * EVO_QUALITY[evoQuality(card, p[1])] : 0
-}
+// A Playstyle level is fixed on the card: rank and training never change it (decision of 11/12).
+function evoQuality(card, q) { return q }
 
 // Stat multiplier of a card (1 = neutral). Shown to players as bars; used by combat.
 function evoStatMult(card, stat) {
@@ -119,7 +98,6 @@ function evoBattleIvs(p) {
   if (!p?.id || saved.currentArea === areas.training?.id || saved.currentArea === areas.frontierBattleFactory?.id) return p.ivs
   return evoEquippedCard(p.id)?.ivs || p.ivs
 }
-const EVO_STATUSES = ["burn", "poisoned", "paralysis", "confused", "sleep", "freeze"]
 function evoActiveCard() { const id = team[exploreActiveMember]?.pkmn?.id; return id ? evoEquippedCard(id) : null }
 function evoHpRatio(id) { const p = pkmn[id]; return p?.playerHpMax ? p.playerHp / p.playerHpMax : 1 }
 
@@ -127,31 +105,19 @@ function evoCardMult(key, mv) {
   if (saved.currentArea === areas.frontierBattleFactory?.id) return 1
   const card = evoActiveCard()
   if (!card) return 1
-  const id = card.sp
   let m = 1
   if (key === "damageDealt") {
-    if (mv?.split === "physical") m *= evoStatMult(card, "atk") * (1 + evoPsValue(card, "percuteur"))
+    if (mv?.split === "physical") m *= evoStatMult(card, "atk")
     if (mv?.split === "special") m *= evoStatMult(card, "satk")
     m *= 1 + EVO_TRAIN_STEP * card.train
-    if (typeof wildPkmnHp !== "undefined" && wildPkmnHp / wildPkmnHpMax < 0.5) m *= 1 + evoPsValue(card, "predateur")
-    if (EVO_STATUSES.some((st) => wildBuffs[st] > 0)) m *= 1 + evoPsValue(card, "opportuniste")
-    const tac = evoBattleRoles?.tactician
-    if (tac && tac !== id && mv?.type && pkmn[tac].type.includes(mv.type)) m *= 1 + evoPsValue(evoEquippedCard(tac), "stratege")
   }
   if (key === "damageTaken") {
     if (mv?.split === "physical") m *= 2 - evoStatMult(card, "def")
     if (mv?.split === "special") m *= 2 - evoStatMult(card, "sdef")
     m *= 1 - EVO_TRAIN_STEP * card.train
-    m *= 1 - evoPsValue(card, "rempart")
-    const g = evoBattleRoles?.guardian
-    if (g && g !== id) m *= 1 - evoPsValue(evoEquippedCard(g), "rempart")
   }
   if (key === "speed") {
     m /= evoStatMult(card, "spe")
-    if (evoHpRatio(id) > 0.5) m *= 1 - evoPsValue(card, "eclair")
-  }
-  if (key === "fatigue") {
-    for (const tid of ceBattleTeamIds()) m *= 1 - evoPsValue(evoEquippedCard(tid), "endurant")
   }
   return m
 }

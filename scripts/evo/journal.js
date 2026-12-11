@@ -14,7 +14,7 @@ const evoCount = {
   alphaKinds: () => Object.keys(evoState().alphaDex).length,
   expeditions: () => saved.ceExpeditions?.total || 0,
   beaten: (id) => (areas[id]?.defeated ? 1 : 0),
-  roles: () => { const r = evoRoles(); return (r.guardian ? 1 : 0) + (r.tactician ? 1 : 0) },
+  draws: () => evoEd().log.length,
   bond: () => (typeof ceComputeBonds === "function" && ceComputeBonds(Object.values(saved.previewTeams?.[saved.currentPreviewTeam] || {}).map((s) => s?.pkmn).filter(Boolean)).length ? 1 : 0),
   medals: () => evoState().medals,
   weeklyTiers: () => evoWeekly().claimed.length,
@@ -24,7 +24,8 @@ const evoCount = {
 const evoChapters = [
   { id: "first", missions: [["species5", () => evoCount.species(), 5, [["rareCandy", 1]]], ["kills25", () => evoCount.stat("kills"), 25, [["rareCandy", 1]]], ["level10", () => evoCount.maxLevel(), 10, [["bottleCap", 1]]], ["types3", () => evoCount.teamTypes(), 3, [["rareCandy", 2]]]], reward: [["bottleCap", 2]] },
   { id: "explorer", missions: [["species15", () => evoCount.species(), 15, [["rareCandy", 2]]], ["kills150", () => evoCount.stat("kills"), 150, [["bottleCap", 1]]], ["alpha1", () => evoCount.stat("alphas"), 1, [["rareCandy", 3]]], ["brock", () => evoCount.beaten("vsGymLeaderBrock"), 1, [["bottleCap", 2]]]], reward: [["goldenBottleCap", 1]] },
-  { id: "strategist", missions: [["roles2", () => evoCount.roles(), 2, [["rareCandy", 3]]], ["bond1", () => evoCount.bond(), 1, [["bottleCap", 2]]], ["species25", () => evoCount.species(), 25, [["rareCandy", 3]]], ["expedition1", () => evoCount.expeditions(), 1, [["bottleCap", 2]]]], reward: [["abilityCapsule", 1]] },
+  { id: "strategist", missions: [["roles2", () => evoCount.draws(), 1, // id kept from the removed Team Roles so finished chapters stay finished
+ [["rareCandy", 3]]], ["bond1", () => evoCount.bond(), 1, [["bottleCap", 2]]], ["species25", () => evoCount.species(), 25, [["rareCandy", 3]]], ["expedition1", () => evoCount.expeditions(), 1, [["bottleCap", 2]]]], reward: [["abilityCapsule", 1]] },
   { id: "researcher", missions: [["species50", () => evoCount.species(), 50, [["bottleCap", 3]]], ["alpha5", () => evoCount.alphaKinds(), 5, [["goldenBottleCap", 1]]], ["outbreak30", () => evoCount.stat("outbreak"), 30, [["rareCandy", 5]]], ["level50", () => evoCount.maxLevel(), 50, [["bottleCap", 3]]]], reward: [["goldenBottleCap", 1]] },
   { id: "veteran", missions: [["species100", () => evoCount.species(), 100, [["goldenBottleCap", 1]]], ["shiny1", () => evoCount.shinies(), 1, [["bottleCap", 5]]], ["expedition20", () => evoCount.expeditions(), 20, [["goldenBottleCap", 1]]], ["weekly2", () => evoCount.weeklyTiers(), 2, [["abilityCapsule", 1]]]], reward: [["abilityPatch", 1]] },
   { id: "master", missions: [["species250", () => evoCount.species(), 250, [["goldenBottleCap", 2]]], ["alpha25", () => evoCount.alphaKinds(), 25, [["abilityPatch", 1]]], ["shiny10", () => evoCount.shinies(), 10, [["goldenBottleCap", 2]]], ["medal1", () => evoCount.medals(), 1, [["abilityPatch", 1]]], ["level100", () => evoCount.maxLevel(), 100, [["goldenBottleCap", 2]]]], reward: [["abilityPatch", 2]] },
@@ -96,7 +97,7 @@ function evoWelcome() {
   document.getElementById("tooltipMid").style.display = "block"
   document.getElementById("tooltipBottom").style.display = "none"
   document.getElementById("tooltipTitle").innerHTML = t("welcome.title")
-  document.getElementById("tooltipMid").innerHTML = `<div class="evo-welcome">${["cards", "draft", "journal", "alpha", "roles", "weekly"].map((k) => `<div><strong>${t(`welcome.${k}`)}</strong><span>${t(`welcome.${k}.desc`)}</span></div>`).join("")}</div>`
+  document.getElementById("tooltipMid").innerHTML = `<div class="evo-welcome">${["cards", "draft", "journal", "alpha", "weekly"].map((k) => `<div><strong>${t(`welcome.${k}`)}</strong><span>${t(`welcome.${k}.desc`)}</span></div>`).join("")}</div>`
   openTooltip()
 }
 

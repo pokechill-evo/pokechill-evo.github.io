@@ -664,6 +664,7 @@ function switchMember(member){
     const members = document.querySelectorAll('.explore-team-member');
     members.forEach(member => member.classList.add('member-inactive'));
     document.getElementById(`explore-${exploreActiveMember}-member`).classList.remove('member-inactive');
+    if (typeof evoPsOnEntry === "function") evoPsOnEntry() // Evo Playstyles: entry by switch (Stratège, Éclair)
 
 }
 

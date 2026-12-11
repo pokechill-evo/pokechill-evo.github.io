@@ -6890,9 +6890,6 @@ transform: translateY(-1rem);
 .evo-outbreak { display: flex; align-items: center; gap: 0.4rem; background: rgba(138,92,214,.25); border: 1px solid #8a5cd6; border-radius: 0.4rem; padding: 0.2rem 0.6rem; margin-top: 0.3rem; font-size: 0.9rem; }
 .evo-ticket-badge { background: #8a5cd6; color: white; border-radius: 0.3rem; padding: 0 0.4rem; font-size: 0.8rem; width: fit-content; }
 
-.evo-roles { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.3rem; }
-.evo-role { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; background: var(--dark2); border: 1px solid var(--light1); border-radius: 0.4rem; padding: 0.15rem 0.5rem; }
-.evo-role:hover { border-color: var(--light2); } .evo-role em { opacity: .75; font-size: .85em; } .evo-role-guardian svg { color: #7fb0e6 } .evo-role-tactician svg { color: #e6c27f }
 
 .menu-item.evo-pulse { animation: evoPulse 1.4s infinite; }
 @keyframes evoPulse { 50% { filter: brightness(1.5) drop-shadow(0 0 6px var(--accent)); } }
@@ -7169,3 +7166,7 @@ transform: translateY(-1rem);
 /* quest progress bars: visible track, readable count over the bar */
 .evo-bar { background: #0007; box-shadow: inset 0 0 0 1px #ffffff22 }
 .evo-bar em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; text-shadow: 0 1px 2px #000 }
+/* Playstyle line in the card detail (lot 3) */
+.evo-ps-line { display: flex; align-items: center; gap: .6rem; margin: .3rem 0; text-align: left }
+.evc-psline { display: inline-flex; align-items: center; gap: .4rem; flex: 0 0 auto }
+.evc-psline small { opacity: .7 }

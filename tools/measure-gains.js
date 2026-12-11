@@ -1,18 +1,23 @@
 // Measures real combat rhythm headlessly: boots the game with a save, joins a wild area and runs the
 // real combat steps (60 per game second, as gameLoop does) without waiting in real time.
-// Run: [SAVE=starter|midgame] node tools/measure-gains.js [minutes=10] [areaId...]
+// Run: [SAVE=starter|midgame] [SEED=n] [PS=name:level,...] node tools/measure-gains.js [minutes=10] [areaId...]
 const fs = require("fs")
 const path = require("path")
 const { bootGame } = require("./harness")
 
 async function measure(save, areaId, minutes) {
   const { window: w, close } = await bootGame({ save })
+  // SEED=n: same random spawns, levels and rolls for every run, so two setups compare on equal terms.
+  if (process.env.SEED) { let t = Number(process.env.SEED) >>> 0; w.Math.random = () => { t = (t + 0x6d2b79f5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296 } }
   const r = w.eval(`(() => {
     saved.currentArea = ${JSON.stringify(areaId)}; saved.lastAreaJoined = saved.currentArea
     const cur = saved.previewTeams[saved.currentPreviewTeam] // same as the team confirm button (teams.js)
     // A save without a team (the test fixture) gets its 6 highest-level Pokemon.
     if (!cur.slot1?.pkmn) Object.keys(pkmn).filter(id => pkmn[id].caught > 0).sort((a, b) => pkmn[b].level - pkmn[a].level).slice(0, 6).forEach((id, i) => cur["slot" + (i + 1)] = { pkmn: id })
     for (const slot in team) { team[slot].pkmn = pkmn[cur[slot]?.pkmn]; team[slot].item = cur[slot]?.item }
+    // PS=predateur:elite,technicien:elite equips every team member with a Draft card carrying these Playstyles (lot 3).
+    const PS = ${JSON.stringify((process.env.PS || "").split(",").filter(Boolean).map((x) => x.split(":")))}
+    if (PS.length) for (const slot in team) if (team[slot].pkmn) evoEquip(evoAddCard({ uid: "m" + slot, sp: team[slot].pkmn.id, ed: "winter", rank: 1, specs: [], train: 0, tilt: null, src: "measure:0:A", ps: PS }))
     const team0 = Object.values(team).filter(s => s.pkmn).map(s => s.pkmn.id + " L" + s.pkmn.level)
     for (const id of ["team-menu", "vs-menu", "explore-menu", "tooltipBackground", "pkmn-editor"]) { const e = document.getElementById(id); if (e) e.style.display = "none" }
     document.getElementById("content-explore").style.display = "flex"

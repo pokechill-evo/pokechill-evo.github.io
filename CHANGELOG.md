@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié] — lot 3, branche evo/lot3-playstyles
+
+### Ajouté
+- **13 Playstyles en combat** (catalogue `docs/PLAYSTYLES_CATALOG.md`), niveaux Argent / Or / Élite : Éclair, Prédateur, Percuteur, Rempart, Protecteur, Endurant, Stratège, Opportuniste, Contrôleur, Adaptable, Vengeur, Amplificateur, Technicien. Chaque effet est chiffré dans la fiche de la carte.
+- Règles : bonus plafonnés (×1,5 en dégâts infligés, −30 % en dégâts subis, −20 % de durée de barre) ; le talent équivalent l'emporte au lieu de s'additionner (Technicien, Impitoyable, Multiécaille, Endurance, Sérénité) ; un seul Protecteur et un seul Amplificateur comptent ; rien dans l'Usine de Combat.
+- Fiche de carte : badge en métal, nom, niveau et valeurs de chaque Playstyle.
+
+### Retiré
+- **Rôles Gardien et Tacticien** (remplacés par Protecteur et Amplificateur). La quête « Désigner un Gardien et un Tacticien » devient « Faire un tirage de Draft » ; les chapitres déjà terminés le restent.
+- Le rang 6 ne monte plus le niveau des Playstyles (niveau fixé sur la carte).
+
 ## [7.2.2-evo] — 2026-12-11
 
 ### Modifié
