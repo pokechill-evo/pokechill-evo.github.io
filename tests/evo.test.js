@@ -498,3 +498,21 @@ test("league: AI opponents always labelled, points, no relegation out of a divis
   }
   close();
 });
+
+test("friendly and League battles: one voluntary switch every 15 s, fainted Pokémon always replaced", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`saved.currentArea = "evoLeague"; areas.evoLeague = { id: "evoLeague", type: "evoSocial" }
+    const ids = Object.keys(pkmn).filter(id => pkmn[id].caught > 0).slice(0, 3)
+    ids.forEach((id, i) => { team["slot" + (i + 1)].pkmn = pkmn[id]; pkmn[id].playerHp = 100 })
+    exploreActiveMember = "slot1"; evoSocLastSwitch = 0
+    for (const s of ["slot1","slot2","slot3"]) if (!document.getElementById("explore-team-member-" + s + "-spriteData")) document.body.insertAdjacentHTML("beforeend", '<div id="explore-team-member-' + s + '-spriteData"></div>')
+    try { switchMember("slot2") } catch (e) {}`);
+  assert.equal(w.eval("exploreActiveMember"), "slot2", "first switch allowed");
+  w.eval(`try { switchMember("slot3") } catch (e) {}`);
+  assert.equal(w.eval("exploreActiveMember"), "slot2", "second switch too soon");
+  w.eval(`pkmn[team.slot2.pkmn.id].playerHp = 0; try { switchMember("slot3") } catch (e) {}`);
+  assert.equal(w.eval("exploreActiveMember"), "slot3", "fainted: replacement always allowed");
+  w.eval(`pkmn[team.slot2.pkmn.id].playerHp = 100; evoSocLastSwitch = Date.now() - 16000; try { switchMember("slot2") } catch (e) {}`);
+  assert.equal(w.eval("exploreActiveMember"), "slot2", "allowed again after 15 s");
+  close();
+});

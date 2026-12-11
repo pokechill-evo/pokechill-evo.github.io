@@ -20,8 +20,8 @@ function evoState() {
 }
 
 // Short, non-blocking message at the bottom of the screen. Skipped during offline catch-up.
-function evoToast(html, kind = "") {
-  if (typeof afkSeconds !== "undefined" && afkSeconds > 0) return
+function evoToast(html, kind = "", live = false) { // live: answers a click, shown even during catch-up
+  if (!live && typeof afkSeconds !== "undefined" && afkSeconds > 0) return
   let host = document.getElementById("evo-toasts")
   if (!host) { host = document.createElement("div"); host.id = "evo-toasts"; document.body.appendChild(host) }
   const el = document.createElement("div")
