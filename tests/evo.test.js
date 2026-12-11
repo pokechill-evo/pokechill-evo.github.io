@@ -160,3 +160,20 @@ test("languages: official French names, translated descriptions and UI, English 
   assert.deepEqual(keys, [[], []]);
   close();
 });
+
+test("card face v8: GEN matches tools/gen-model, profile and tier gem render, save untouched", async () => {
+  const { window: w, close } = await boot();
+  const { gen } = require("../tools/gen-model");
+  const sp = w.eval(strongest);
+  w.eval(`evoEquippedCard("${sp}")`); // fills Evo defaults first, as the panel does
+  const before = w.eval("JSON.stringify(saved.evo)");
+  const bst = ev(w, `pkmn["${sp}"].bst`), ivs = ev(w, `pkmn["${sp}"].ivs`);
+  const capped = Object.fromEntries(Object.entries(ivs).map(([k, v]) => [k, Math.min(6, v)]));
+  assert.equal(w.eval(`evoGenOf("${sp}").gen`), gen(bst, capped).gen);
+  assert.ok(["atk", "satk", "tank", "spe", "flex"].includes(w.eval(`evoProfileOf("${sp}")`)));
+  const html = w.eval(`evoCardHtml(Object.assign(evoEquippedCard("${sp}"), { rank: 6 }))`);
+  assert.match(html, /class="evc sh-arch ed-std[^"]* p5"/);
+  assert.match(html, />GEN</);
+  assert.equal(w.eval("JSON.stringify(saved.evo)"), before);
+  close();
+});

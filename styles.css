@@ -7026,3 +7026,116 @@ transform: translateY(-1rem);
 }
 @media (prefers-reduced-motion: reduce) { .evo-card, .evo-toast, .evo-reveal, .evo-gem, .ed-prestige.evo-card::after, .ed-limited.evo-card::after, .menu-item.evo-pulse { animation: none !important; transition: none !important; } }
 .evo-coin { width: 1.4rem; height: 1.4rem; flex: none; }
+
+/* ---- Evo card face v8 (scripts/evo/card-face.js) ---- */
+.evo-card.evc-wrap { width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; display: block; position: relative; gap: 0; }
+.evo-card.evc-wrap .evc { zoom: .62; }
+.evo-card.evc-wrap.small .evc { zoom: .5; }
+.evo-card.evc-wrap.selected { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.evo-grid:has(.evc-wrap) { grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); justify-items: center; }
+.evc-count, .evc-lock { position: absolute; top: 4px; right: 4px; z-index: 12; font-size: .8rem; padding: 1px 6px; border-radius: 6px; background: rgba(8,10,14,.85); color: #fff; }
+.evc-lock { right: auto; left: 4px; }
+.evc-train { position: absolute; left: 12%; right: 12%; bottom: -6px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+.evc-train span { display: block; height: 100%; background: #6fd3ff; }
+.evc { font-family: inherit; }
+.evc-gen { margin-bottom: .8rem; } .evc-gen-head { margin-bottom: .4rem; } .evc-gen-head b { color: #fff; font-size: 1.2rem; }
+.evc-sbar { display: grid; grid-template-columns: 4.2rem 2rem 1fr 6rem; gap: .5rem; align-items: center; margin: .3rem 0; font-size: .9rem; }
+.evc-sbar small { opacity: .7; } .evc-sbar .bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; } .evc-sbar .bar span { display: block; height: 100%; background: var(--pc); }
+@media (prefers-reduced-motion: reduce) { .evc *, .evc { animation: none !important; } }
+.evc { --w: 290px; --h: 420px; --t1: #888; --r: 16px; position: relative; width: var(--w); height: var(--h); flex: none; filter: drop-shadow(0 16px 26px rgba(0,0,0,.55)); }
+.evc .shape { position: absolute; inset: 0; border-radius: var(--r); clip-path: var(--clip, none); background: var(--frame); }
+.evc .in { position: absolute; inset: 3px; border-radius: calc(var(--r) - 3px); clip-path: var(--clipi, var(--clip, none)); overflow: hidden; background: var(--inner); }
+.evc .stage { position: absolute; left: var(--sx, 8px); right: var(--sx, 8px); top: var(--sy, 8px); height: var(--sh, 66%); border-radius: calc(var(--r) - 6px); overflow: hidden; background: var(--stagebg); }
+.evc .art { position: absolute; left: 50%; bottom: var(--ab, 6%); width: var(--aw, 230px); transform: translateX(-50%); image-rendering: pixelated; z-index: 3; filter: drop-shadow(0 6px 0 rgba(0,0,0,.22)); }
+.evc .floor { position: absolute; left: 50%; bottom: calc(var(--ab, 6%) + 8px); width: 160px; height: 24px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.5), transparent); z-index: 2; }
+.evc .ovr { position: absolute; left: var(--nx, 20px); top: var(--ny, 16px); z-index: 6; text-align: center; line-height: .88; }
+.evc .ovr b { display: block; font-size: var(--nf, 56px); color: #fff; letter-spacing: -.02em; text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 0 18px rgba(0,0,0,.45); }
+.evc .ovr span { font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.8); } .evc .ovr .prof { display: table; margin: 5px auto 0 !important; font-style: normal; padding: 2px 7px 3px; border-radius: 5px; background: linear-gradient(180deg, #2a3038, #0e1115); box-shadow: 0 0 0 1px #8d96a1, 0 0 0 2px #0b0d10, inset 0 1px 0 rgba(255,255,255,.18); letter-spacing: .14em !important; margin-top: 5px; font-size: 13px; letter-spacing: .08em; font-weight: bold; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.evc .pss { position: absolute; right: var(--px, 12px); top: var(--py, 14px); z-index: 6; display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 6px 4px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(14,17,22,.82), rgba(14,17,22,.62)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1.5px #59616c, 0 0 0 2.5px #15191f, 0 4px 10px rgba(0,0,0,.5); }
+.evc .pss:empty { display: none; }
+.evc .pss::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: #8d96a1; margin-bottom: 1px; }
+.evc.ed-hiver .ovr .prof { box-shadow: 0 0 0 1px #a9cdee, 0 0 0 2px #0b1d3e, inset 0 1px 0 rgba(255,255,255,.2); background: linear-gradient(180deg, #1c3358, #0a1630); }
+.evc.ed-hiver .pss { box-shadow: inset 0 0 0 1px rgba(255,214,140,.25), 0 0 0 1.5px #a9cdee, 0 0 0 2.5px #0b1d3e, 0 4px 10px rgba(0,0,0,.5); } .evc.ed-hiver .pss::before { background: #ffd98a; }
+.evc .plate { position: absolute; left: 12px; right: 12px; top: var(--pt, 70%); z-index: 5; text-align: center; }
+.evc .name { font-size: 23px; font-weight: bold; letter-spacing: .05em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.evc .types { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
+.evc .tchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; border-radius: 999px; font-size: 11px; color: #fff; background: color-mix(in srgb, var(--c) 78%, #000); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.evc .tchip i { width: 14px; height: 14px; background: #fff; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
+
+
+.evc .rib { position: absolute; left: 50%; top: var(--rt, 0); transform: translateX(-50%); z-index: 8; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; padding: 3px 12px 4px; white-space: nowrap; border-radius: var(--rr, 0 0 8px 8px); background: #0c0e12; color: rgba(255,255,255,.75); }
+.evc .fxl { position: absolute; inset: 0; z-index: 9; pointer-events: none; clip-path: var(--clip, none); border-radius: var(--r); overflow: hidden; }
+
+/* Acier & cristal (édition standard) */
+.evc { --frame: linear-gradient(155deg, #d9dee5, #6f7782 18%, #2a2f38 40%, #8a929d 62%, #1c2027 80%, #b6bdc7); --inner: linear-gradient(170deg, #20242c, #0e1014 70%);
+  --stagebg: radial-gradient(120% 90% at 50% 38%, color-mix(in srgb, var(--t1) 75%, white 8%) 0, color-mix(in srgb, var(--t1) 40%, #0f1116) 48%, #0b0d11 100%); }
+.evc.ed-std .stage::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(120deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px); }
+.evc.ed-std .stage::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255,255,255,.16), transparent 35%), linear-gradient(0deg, rgba(10,12,16,.9), transparent 30%); }
+
+/* ---- Formes ---- */
+
+/* Arche corrigée : note et Playstyles posés dans les « épaules » de l'arche, illustration réduite et descendue pour ne plus être recouverte */
+.evc.sh-arch { --r: 0px; --clip: polygon(0 18%, 3% 11%, 9% 5.5%, 17% 2%, 27% .4%, 38% 0, 62% 0, 73% .4%, 83% 2%, 91% 5.5%, 97% 11%, 100% 18%, 100% 100%, 60% 100%, 50% 96%, 40% 100%, 0 100%);
+  --sy: 0px; --sx: 0px; --sh: 75%; --aw: 206px; --ab: 4%; --nx: 20px; --ny: 54px; --nf: 50px; --px: 10px; --py: 50px; --rt: 26px; --rr: 8px; --pt: 77%; }
+.evc.sh-arch .stage { border-radius: 0; }
+
+/* Stats et repère de rang */
+
+
+
+.evc .rkw { position: absolute; left: 0; right: 0; bottom: 3px; z-index: 7; display: flex; justify-content: center; pointer-events: none; }
+
+
+/* Progression 0 à 5 : le cadre gagne en prestige à chaque palier (acier puis cristal, jamais or ni violet) */
+@property --pa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+/* Seul le palier 5 change le cadre : cristal irisé, halo doux, rares étincelles */
+@keyframes pa { to { --pa: 360deg } }
+.evc.p5 .shape { background: conic-gradient(from var(--pa), #ffffff, #8fd8ff, #e8fbff, #9ff0dc, #ffffff, #7cc7ff, #dff4ff, #b9f3ff, #ffffff); animation: pa 7s linear infinite; }
+.evc.p5 .in { inset: 4px; }
+.evc.p5 { filter: drop-shadow(0 16px 26px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(170,228,255,.7)); }
+.evc.p5 .in::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(234,250,255,.8), inset 0 0 26px rgba(170,232,255,.45); }
+.evc .shine { position: absolute; inset: 0; z-index: 9; pointer-events: none; clip-path: var(--clip); opacity: .7; background-image: radial-gradient(circle, #fff 0 1.1px, transparent 2px), radial-gradient(circle, #cdeeff 0 .8px, transparent 1.6px); background-size: 90px 140px, 61px 103px; background-position: 0 0, 30px 40px; animation: rise 9s linear infinite; }
+@keyframes rise { to { background-position: 0 -140px, 30px -63px; } }
+.evc { cursor: pointer; }
+
+
+
+
+/* ---- Finitions ---- */
+.evc.fx-or .fxl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 38%, rgba(255,236,170,.32) 47%, transparent 56%); background-size: 300% 100%; animation: sweep 5s linear infinite; }
+@keyframes sweep { from { background-position: 150% 0 } to { background-position: -50% 0 } }
+.evc.fx-elite { filter: drop-shadow(0 16px 26px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(165,100,255,.6)); }
+.evc.fx-elite .fxl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,140,230,.22) 42%, rgba(140,220,255,.22) 50%, rgba(255,230,150,.2) 58%, transparent 70%); background-size: 260% 260%; animation: holo 5s ease-in-out infinite; mix-blend-mode: screen; }
+@keyframes holo { 50% { background-position: 100% 100% } }
+
+/* ============ ÉDITION HIVER FESTIF (exclusive aux cartes du Draft de l'événement) ============ */
+.evc.ed-hiver { --frame: linear-gradient(155deg, #f6fbff, #a9cdee 13%, #2b4a76 32%, #e8f4ff 50%, #36598a 70%, #cfe6ff 86%, #ffffff);
+  --inner: linear-gradient(180deg, #0c1a38, #070e1d 75%); }
+.evc.ed-hiver .in { box-shadow: inset 0 0 0 1.5px rgba(255,214,140,.7), inset 0 0 0 4px rgba(8,16,34,.95), inset 0 0 0 5px rgba(170,215,255,.4); }
+.evc.ed-hiver .in::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: .07; background: var(--flakes) 0 0/46px 46px; }
+.evc.ed-hiver .stage { background: radial-gradient(circle, #fff 0 .7px, transparent 1.1px) 0 0/37px 31px, radial-gradient(circle, rgba(255,255,255,.7) 0 .5px, transparent .9px) 13px 9px/23px 29px, linear-gradient(180deg, #050b20, #0d1f4b 55%, #1b3a6e); }
+.evc.ed-hiver .aur { position: absolute; left: -35%; width: 170%; border-radius: 50%; filter: blur(9px); mix-blend-mode: screen; z-index: 1; animation: aur 10s ease-in-out infinite alternate; }
+.evc.ed-hiver .a1 { top: 3%; height: 30%; transform: rotate(-9deg); background: linear-gradient(90deg, transparent 5%, rgba(70,255,190,.75) 28%, rgba(90,200,255,.6) 52%, rgba(170,110,255,.6) 74%, transparent 95%); }
+.evc.ed-hiver .a2 { top: 20%; height: 18%; transform: rotate(7deg); animation-duration: 13s; animation-direction: alternate-reverse; background: linear-gradient(90deg, transparent 10%, rgba(160,110,255,.55) 35%, rgba(60,240,200,.5) 66%, transparent 90%); }
+@keyframes aur { from { translate: -9% 0 } to { translate: 9% 5% } }
+.evc.ed-hiver .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: var(--hills) center bottom/cover no-repeat; }
+.evc.ed-hiver .aura { position: absolute; left: 50%; bottom: 8%; width: 230px; height: 200px; transform: translateX(-50%); z-index: 2; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--t1) 70%, transparent), transparent); mix-blend-mode: screen; opacity: .9; }
+.evc.ed-hiver .garland { position: absolute; left: 0; top: 0; width: 100%; height: 56px; z-index: 4; overflow: visible; }
+.evc.ed-hiver .garland circle.b { animation: twinkle 2.2s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .35 } }
+.evc.ed-hiver .snowfx { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .6; background-image: radial-gradient(circle, #fff 0 1.1px, transparent 1.5px), radial-gradient(circle, #fff 0 .7px, transparent 1.1px); background-size: 70px 80px, 45px 55px; animation: snow 10s linear infinite; }
+@keyframes snow { from { background-position: 0 0, 20px 10px } to { background-position: 0 80px, 20px 65px } }
+.evc.ed-hiver .plate::before { content: ""; position: absolute; left: -12px; right: -12px; top: -9px; height: 160px; z-index: -1; background: linear-gradient(180deg, rgba(190,225,255,.12), transparent 55%); border-top: 1px solid rgba(255,214,140,.55); }
+.evc.ed-hiver .name { text-shadow: 0 0 10px rgba(150,210,255,.7), 0 2px 0 rgba(0,0,0,.4); }
+.evc.ed-hiver .name svg { width: 16px; height: 16px; }
+.evc.ed-hiver .rib { background: linear-gradient(90deg, #0b1d3e, #21437a, #0b1d3e); color: #ffe3a6; box-shadow: 0 0 0 1px rgba(255,214,140,.65), 0 0 12px rgba(120,190,255,.4); }
+
+.evc.ed-hiver .ovr b { text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 0 16px rgba(120,190,255,.6); }
+.evc-ps { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; } .evc-ps:hover svg { transform: scale(1.06); } .evc-ps svg { transition: transform .15s; }
+.evc-ps svg { display: block; overflow: visible; }
+.evc-ps.lv-elite svg { animation: glow 2.8s ease-in-out infinite; }
+@keyframes glow { 0%,100% { filter: drop-shadow(0 0 5px rgba(170,100,255,.75)) } 50% { filter: drop-shadow(0 0 13px rgba(220,160,255,1)) } }
+.evc-ps.lv-or svg { filter: drop-shadow(0 0 4px rgba(255,200,80,.45)); }
+.evc-ps.lv-argent svg { filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+.evc-psn { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; font-weight: bold; white-space: nowrap; padding: 1px 6px; border-radius: 5px; background: rgba(8,10,14,.72); }
