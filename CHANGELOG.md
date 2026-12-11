@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Non publié] — lot 3, branche evo/lot3-playstyles
+## [7.3.0-evo] — 2026-12-11 (lot 3)
 
 ### Ajouté
 - **13 Playstyles en combat** (catalogue `docs/PLAYSTYLES_CATALOG.md`), niveaux Argent / Or / Élite : Éclair, Prédateur, Percuteur, Rempart, Protecteur, Endurant, Stratège, Opportuniste, Contrôleur, Adaptable, Vengeur, Amplificateur, Technicien. Chaque effet est chiffré dans la fiche de la carte.
