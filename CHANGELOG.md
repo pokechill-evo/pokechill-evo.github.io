@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.1.0-evo] — 2026-12-11
+
+### Ajouté
+- **Nouvelle carte** (lot 1 de la refonte) : arche acier et cristal, **GEN calculée** (étoiles de l'espèce + IV du Pokémon, formule `tools/gen-model.js`), **profil** (ATT, SPÉ, TANK, VIT, POLY), Playstyles dans un rail, **gemme de palier** (rang 1-6 = palier 0-5, cadre cristal au palier 5), fiche détaillée avec les 6 notes de stats.
+- Affichage seul : combat, sauvegardes, rangs et entraînement inchangés. 1 test de plus (33 au total).
+
 ## [7.0.0-evo] — 2026-12-10
 
 ### Ajouté
