@@ -527,6 +527,13 @@ Calcul : note = note de base (40 + 1,2 × étoiles réelles du jeu) + progressio
 - **La hausse de +1 par rotation** s'obtient en choisissant des espèces ou des progressions de départ un peu plus élevées. Elle reste soumise à la même vérification, qui sera automatisée en test.
 
 
+### 7.13 Marché (codé au lot 5, 11/12)
+
+- **Vente** : une carte de Draft (non équipée, non verrouillée) contre des éclats, prix fixe par réserve : A 600, B 60, C 6. Sa progression est perdue (le jeu le dit avant de confirmer). Les Pokémon capturés ne se vendent jamais.
+- **Achat** : toutes les cartes de tous les Drafts déjà ouverts, événements passés compris, prix fixe : A 3 000, B 300, C 30. Une carte déjà possédée (même espèce, même édition) ne s'achète pas deux fois. Acheter une espèce jamais capturée l'ajoute comme une capture.
+- **Calibrage** : tout revendre rapporte environ 50 éclats par tirage (4,9 % A × 600 + 28,2 % B × 60 + 66,9 % C × 6). Une vedette précise coûte donc environ 60 tirages de ventes, la chance moyenne qu'il faut pour tirer *cette* vedette (1 sur 3 parmi 4,9 %). Le Marché rattrape la malchance sans jamais battre le Draft. Prix de la maquette (A 4 200) jugés trop chers : 84 tirages.
+- Les 100 dernières opérations (achats, ventes) sont gardées dans la sauvegarde (`evo.mkLog`).
+
 ## 8. Recrutement et rencontres classiques
 
 Les Réserves A, B et C font **partie des Drafts**. Le recrutement aléatoire actuel ferait doublon avec eux : je propose de le **retirer**.

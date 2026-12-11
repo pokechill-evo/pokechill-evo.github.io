@@ -7170,3 +7170,6 @@ transform: translateY(-1rem);
 .evo-ps-line { display: flex; align-items: center; gap: .6rem; margin: .3rem 0; text-align: left }
 .evc-psline { display: inline-flex; align-items: center; gap: .4rem; flex: 0 0 auto }
 .evc-psline small { opacity: .7 }
+
+/* Evo Market (lot 5) */
+.evo-mk-from { display: block; opacity: .7; font-size: .75rem; text-align: center; margin: .15rem 0; }

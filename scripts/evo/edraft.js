@@ -159,26 +159,5 @@ function evoEdRetireOldDraft() {
 // Called by the engine on a real trainer victory (scripts/explore.js), never on a retreat.
 function evoOnTrainerWin(area) { if (evoIsBoss(area)) evoCristauxBossWin(area.id) }
 
-// A combat Draft left running in a save gives its Pokemon their real data back; coins and fragments stay.
-function evoEdRetireOldDraft() {
-  const old = evoState().draft
-  if (!old) return
-  for (const sp in old.snapshot || {}) if (pkmn[sp]) Object.assign(pkmn[sp], old.snapshot[sp])
-  if (saved.previewTeams?.evoDraft) { if (saved.currentPreviewTeam === "evoDraft") saved.currentPreviewTeam = old.prevTeam || "preview1"; delete saved.previewTeams.evoDraft }
-  delete evoState().draft
-}
-
-// ---- hooks ----
-{
-  const leave = window.leaveCombat
-  window.leaveCombat = function (...a) {
-    const area = areas[saved.currentArea]
-    const won = evoIsBoss(area) && wildPkmnHp <= 0
-    const r = leave.apply(this, a)
-    if (won) evoCristauxBossWin(area.id)
-    return r
-  }
-}
-
 // A combat Draft left running in an old save is closed once the save is loaded.
 window.addEventListener("load", () => setTimeout(() => { if (saved?.evo) evoEdRetireOldDraft() }, 1500))

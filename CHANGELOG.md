@@ -2,7 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Non publié] — lot 4, branche evo/lot4-paliers
+## [7.5.0-evo] — 2026-12-11 (lots 4 et 5)
+
+### Ajouté — Marché (lot 5)
+- **Marché des cartes** (menu « Marché ») : vendez vos cartes de Draft contre des **éclats**, achetez la carte de votre choix parmi toutes les cartes de tous les Drafts, événements passés compris. Prix fixes : Réserve A 3 000, B 300, C 30 à l'achat ; 600, 60, 6 à la vente. Cartes équipées et verrouillées protégées, confirmation avant chaque opération, historique des 100 dernières.
+
+### Corrigé
+- Les boss d'événement donnaient leurs cristaux **deux fois** par victoire (50 au lieu de 25, puis 10 au lieu de 5). Un test vérifie désormais qu'ils ne paient qu'une fois.
+
+### Lot 4 — paliers
 
 ### Changé
 - **Progression unique des cartes, niveaux 0 à 30, paliers 0 à 5** (un palier tous les 6 niveaux). Elle remplace l'entraînement et les rangs.

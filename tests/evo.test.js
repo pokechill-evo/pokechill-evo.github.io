@@ -208,6 +208,10 @@ test("event Draft: featured GENs follow each other by 1 point, zones are capped 
   const c0 = w.eval("evoState().cristaux");
   w.eval(`evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${w.eval("Object.keys(areas).find(k => areas[k].type === 'wild')")})`);
   assert.equal(w.eval("evoState().cristaux") - c0, 30, "boss: 25 first win of the day, 5 after, nothing outside bosses");
+  // the engine then leaves combat: that must not pay a second time (bug fixed 11/12, bosses paid twice)
+  const c1 = w.eval("evoState().cristaux");
+  w.eval(`saved.currentArea = "${boss}"; wildPkmnHp = 0; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().cristaux"), c1);
   close();
 });
 
@@ -385,5 +389,45 @@ test("card face v8: GEN matches tools/gen-model, profile and tier gem render, sa
   assert.match(html, /class="evc sh-arch ed-std[^"]* p5"/);
   assert.match(html, />GEN</);
   assert.equal(w.eval("JSON.stringify(saved.evo)"), before);
+  close();
+});
+
+test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Draft cards for éclats", async () => {
+  const { window: w, close } = await boot();
+  const cat = ev(w, `evoMkCatalog().map(x => ({ id: x.id, pool: x.tpl.pool, sp: x.tpl.sp, price: x.price, ev: x.ev.id }))`);
+  assert.ok(cat.some((x) => x.pool === "A") && cat.some((x) => x.pool === "B") && cat.some((x) => x.pool === "C"));
+  for (const x of cat) assert.equal(x.price, { A: 3000, B: 300, C: 30 }[x.pool]);
+  assert.equal(new Set(cat.map((x) => x.id)).size, cat.length, "no duplicate offers");
+  // past events stay on sale
+  const past = w.eval(`evoEventData.filter(e => Date.parse(e.end) < Date.now()).map(e => e.id)[0] || ""`);
+  if (past) assert.ok(cat.some((x) => x.ev === past));
+  const a = cat.find((x) => x.pool === "A");
+  w.eval(`evoState().eclats = 2999`);
+  assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "eclats");
+  w.eval(`evoState().eclats = 3100`);
+  const card = ev(w, `evoMkBuy("${a.id}")`);
+  assert.equal(card.sp, a.sp); assert.match(card.src, /:A$/); assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
+  assert.equal(w.eval("evoState().eclats"), 100);
+  assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
+  assert.equal(w.eval(`evoMkBuy("${a.id}")`), null);
+  // selling: protected when equipped or locked, otherwise fixed price and the card leaves (the Pokemon stays)
+  w.eval(`evoEquip(evoGetCard("${card.uid}"))`);
+  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "equipped");
+  w.eval(`evoEquip(evoBaseCard("${a.sp}")); evoGetCard("${card.uid}").lock = true`);
+  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
+  w.eval(`evoGetCard("${card.uid}").lock = false`);
+  assert.equal(w.eval(`evoMkSell("${card.uid}")`), 600);
+  assert.equal(w.eval("evoState().eclats"), 700);
+  assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
+  assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
+  assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
+  assert.equal(ev(w, "evoState().mkLog.map(e => e.op)").join(), "sell,buy");
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("market")`);
+    assert.ok(w.eval(`document.querySelectorAll("#evo-panel .evo-ed-cell").length`) >= cat.length);
+    w.eval(`evoMkView.mine = true; evoRenderPanel()`);
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "Prix fixes" : "Fixed prices"));
+    w.eval(`evoMkView.mine = false`);
+  }
   close();
 });

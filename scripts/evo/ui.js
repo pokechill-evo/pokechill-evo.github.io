@@ -54,7 +54,7 @@ function evoRenderPanel() {
   if (!el || el.style.display === "none") return
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, journal: () => evoJournalHtml() }[evoPanelTab]()
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, journal: () => evoJournalHtml() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
@@ -235,7 +235,8 @@ function evoAddMenus() {
   if (!after || document.getElementById("menu-item-cards")) return
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-cards" onClick="evoOpenPanel('cards')"><img src="img/items/pokeball.png" style="filter:hue-rotate(180deg)"><span>${t("tab.cards")}</span></div>
     <div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
-    <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>`)
+    <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
+    <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>`)
 }
 evoAddMenus()
 setInterval(() => { const n = evoCollectFragments(); if (n && document.getElementById("evo-panel")?.style.display === "flex" && evoPanelTab === "cards" && !document.activeElement?.classList.contains("evo-search")) evoRenderPanel() }, 5000)
