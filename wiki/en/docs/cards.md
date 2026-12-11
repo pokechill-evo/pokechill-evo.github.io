@@ -1,0 +1,77 @@
+# <img class="px" src="/pokechill-evo/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cards and progression
+
+!!! success "Confirmed — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
+
+Every Pokémon you own has a free **base card**. More copies come from the [Draft](draft.md) and the [Market](market.md). A Pokémon always fights with its **equipped** card.
+
+![Cards screen](img/cards.jpg){ .shot }
+
+## Reading a card
+
+| Part | Meaning |
+|---|---|
+| **GEN** (top left) | overall rating, from the species' stars and the IVs |
+| **Profile** (PHY, SPC, TANK, SPD, FLEX) | the role its stats suggest |
+| **Edition** (Classic, Winter…) | where the card comes from; it does not make it "stronger" |
+| **Playstyle rail** | only on Draft cards from reserves A and B |
+| **Gem** (bottom) | its progression tier |
+
+![Card sheet](img/card-detail.jpg){ .shot }
+
+## Levels and tiers
+
+A card goes from **level 0 to level 30**. Every 6 levels it reaches a new **tier** and its gem changes:
+
+| Tier | Gem | Cost of one level in this tier |
+|---|---|---|
+| 0 | <span class="gem g0"></span>empty setting | 100 Chill Coins + 2 fragments |
+| 1 | <span class="gem g1"></span>Emerald | 250 coins + 4 fragments |
+| 2 | <span class="gem g2"></span>Sapphire | 700 coins + 8 fragments |
+| 3 | <span class="gem g3"></span>Ruby | 1,700 coins + 17 fragments |
+| 4 | <span class="gem g4"></span>Diamond | 4,200 coins + 34 fragments |
+| 5 | <span class="gem g5"></span>Prism | maximum level (30) |
+
+From level 0 to level 30: **41,700 Chill Coins and 390 fragments**.
+
+- **Each level**: +0.5% damage dealt and −0.5% damage taken.
+- **Each tier**: you choose a **group**, which gets +1 IV (6 at most):
+
+| Group | Effect |
+|---|---|
+| Power | +1 IV in Attack and Sp. Atk |
+| Resistance | +1 IV in Defense and Sp. Def |
+| Vitality | +1 IV in HP |
+| Speed | +1 IV in Speed |
+
+## Fragments
+
+Every catch of a Pokémon you already own gives a **fragment**. Fragments are **shared across the evolution family**: catching Charmander again levels up a Charizard card.
+
+<img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
+
+## Playstyles
+
+Draft cards from reserves A and B carry one or two **Playstyles**, at **Silver / Gold / Elite** level. Values below are in that order.
+
+| Playstyle | Effect |
+|---|---|
+| Lightning | attack bar 6 / 9 / 12% faster above half HP; Elite: the first bar starts half full |
+| Predator | +8 / 12 / 16% damage to a foe below half HP; Elite: +24% below a quarter |
+| Striker | physical moves +7 / 10 / 14%, ignore 1 Defense boost level (Elite: all) |
+| Bulwark | −6 / 9 / 12% damage taken; Elite: −18% above three quarters HP |
+| Protector | from the bench, the active Pokémon takes −5 / 8 / 11%; Elite: −15% if it shares a type |
+| Enduring | fatigue −10 / 15 / 20%; Gold and Elite: heavy weather −25 / 50% |
+| Strategist | after entering by a switch, 2 / 2 / 3 attacks at +15 / 22 / 30% |
+| Opportunist | +8 / 12 / 16% against a foe with a status; Elite: +20% with two |
+| Controller | a random move effect that missed gets a new 15 / 25 / 35% chance |
+| Adaptable | −10 / 15 / 20% damage from the foe's main type; Elite: both its types |
+| Avenger | +10 / 15 / 20% per fainted ally, twice at most |
+| Amplifier | from the bench, the active Pokémon deals +4 / 6 / 8% if it shares a type; Elite: +4% to any active |
+| Technician | moves of power 60 or less +20 / 30 / 40% |
+
+!!! note "Balance rules"
+    Capped bonuses (×1.5 damage dealt, −30% damage taken). When an ability does the same thing (Technician, Merciless, Multiscale, Stamina, Serene Grace), the ability wins instead of stacking. Only one Protector and one Amplifier count. Nothing applies in the Battle Factory.
+
+## Managing copies
+
+Cards screen → *Manage copies*: multi-select, lock, compare, transfer. Equipped, locked and base cards are never transferred, and a transfer asks for confirmation.

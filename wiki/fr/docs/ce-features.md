@@ -11,8 +11,8 @@ Débloquées à 25 espèces capturées, onglet dans la sélection des zones. Tro
 
 Actifs en zone, pas en Entraînement ni à l'Usine de Combat.
 
-## Carnet
-Six chapitres de missions qui guident vers chaque système, avec récompenses.
+## Quêtes
+Des chapitres de missions qui guident vers chaque système, avec récompenses (menu Quêtes).
 
 ## Sauvegardes
 Copie de sécurité automatique avant migration, import ou effacement ; *Restaurer une sauvegarde* dans les paramètres. Les anciennes sauvegardes 5.0 se chargent telles quelles.

@@ -1,0 +1,42 @@
+# <img class="px" src="/pokechill-evo/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
+
+!!! success "Confirmé — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
+
+**1 ticket = 1 carte au hasard.** Un ticket coûte **100 cristaux** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
+
+![Écran Draft](img/draft.jpg){ .shot }
+
+## Les trois réserves
+
+| Réserve | Contenu | Chance de base | Taux réel avec garanties | Playstyles |
+|---|---|---|---|---|
+| <span class="tag a">A</span> Vedettes | 3 vedettes, les meilleures GEN | 3 % | ≈ 4,9 % | oui |
+| <span class="tag b">B</span> | une douzaine de cartes solides | 22 % | ≈ 28,2 % | oui |
+| <span class="tag c">C</span> | le reste du Draft | 75 % | ≈ 66,9 % | non |
+
+Chaque carte de Draft a **ses propres IV** (meilleurs en réserve B qu'en C), utilisés en combat quand elle est équipée. Une espèce jamais capturée est ajoutée à votre collection.
+
+## Garanties
+
+- **Réserve A garantie** au plus tard au 40e tirage sans vedette (l'une des 3, au hasard).
+- **Réserve B ou mieux** au plus tard au 5e tirage.
+- Les compteurs sont visibles et **gardés d'un Draft à l'autre**.
+
+## Gagner des cristaux
+
+| Source | Cristaux |
+|---|---|
+| Zones sauvages | 1 toutes les 50 victoires, 20 par jour au plus (le temps hors ligne compte) |
+| Boss d'événement | 25 à la première victoire du jour, 5 ensuite |
+| Défi hebdomadaire | 50 par niveau (Bronze, Argent, Or) : 150 par semaine |
+| Objectifs d'événement | selon l'événement |
+
+## Doublons
+
+Une carte de même espèce et même édition déjà possédée devient des **fragments** : 40 (A), 15 (B) ou 5 (C).
+
+## Ce qui est garanti techniquement
+
+- Le tirage est **enregistré avant la révélation** : fermer le jeu au mauvais moment ne fait rien perdre, la révélation revient au chargement.
+- Un double clic ne tire pas deux fois.
+- **Historique** des 100 derniers tirages, **probabilités** affichées carte par carte.

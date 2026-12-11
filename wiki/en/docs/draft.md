@@ -1,0 +1,42 @@
+# <img class="px" src="/pokechill-evo/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
+
+!!! success "Confirmed — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
+
+**1 ticket = 1 random card.** A ticket costs **100 cristaux** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
+
+![Draft screen](img/draft.jpg){ .shot }
+
+## The three reserves
+
+| Reserve | Content | Base chance | Real rate with guarantees | Playstyles |
+|---|---|---|---|---|
+| <span class="tag a">A</span> Featured | 3 featured cards, the best GEN | 3% | ≈ 4.9% | yes |
+| <span class="tag b">B</span> | about a dozen strong cards | 22% | ≈ 28.2% | yes |
+| <span class="tag c">C</span> | the rest of the Draft | 75% | ≈ 66.9% | no |
+
+Each Draft card has **its own IVs** (better in reserve B than in C), used in battle when it is equipped. A species you never caught is added to your collection.
+
+## Guarantees
+
+- **Reserve A guaranteed** by the 40th draw without a featured card (one of the 3, at random).
+- **Reserve B or better** by the 5th draw.
+- Counters are shown and **kept from one Draft to the next**.
+
+## Earning cristaux
+
+| Source | Cristaux |
+|---|---|
+| Wild areas | 1 every 50 wins, 20 a day at most (offline time counts) |
+| Event boss | 25 for the first win of the day, 5 after |
+| Weekly Trial | 50 per tier (Bronze, Silver, Gold): 150 a week |
+| Event objectives | depends on the event |
+
+## Duplicates
+
+A card of the same species and edition you already own turns into **fragments**: 40 (A), 15 (B) or 5 (C).
+
+## Technical guarantees
+
+- A draw is **saved before the reveal**: closing the game at the wrong time loses nothing, the reveal comes back on load.
+- A double click never draws twice.
+- **History** of the last 100 draws, **odds** shown card by card.

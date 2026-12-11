@@ -1,18 +1,69 @@
-# Wiki Pokechill Evo (non officiel)
+---
+hide: [toc]
+---
 
-**Pokechill Evo** est une continuation communautaire de [Pokechill](https://github.com/play-pokechill/play-pokechill.github.io), le jeu idle créé par son auteur original. Ce wiki n'est affilié ni à l'auteur ni à Nintendo / The Pokémon Company.
+<div class="evo-hero" markdown>
+# Pokechill Evo
+Une continuation communautaire de [Pokechill](https://github.com/play-pokechill/play-pokechill.github.io), le jeu idle Pokémon : on garde le jeu tel qu'il est, et on y ajoute des cartes, des Drafts, un Marché, des amis et une Ligue.
 
-- [Systèmes Evo](evo.md) : cartes, rangs, entraînement, Playstyles, Draft, événements, recrutement.
-- [Mécaniques de combat](mechanics.md) : formules lues dans le code.
-- [Expéditions et liens d'équipe](ce-features.md).
-- [Contribuer](contributing.md) : traductions, événements, tests.
+<div class="evo-sprites"><img src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/pikachu.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/arcanine.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/lapras.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/dragonite.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/scizor.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt=""></div>
+
+[Jouer](https://janep888.github.io/pokechill-evo/){ .md-button .md-button--primary } [Nouveautés](https://github.com/janep888/pokechill-evo/blob/main/CHANGELOG.md){ .md-button }
+</div>
+
+## Les systèmes Evo
+
+<div class="grid cards" markdown>
+
+- <img class="px" src="/pokechill-evo/img/pkmn/sprite/incineroar.png" alt=""> **[Cartes et progression](cartes.md)**
+
+    ---
+    Chaque Pokémon combat avec sa carte. Montez-la du niveau 0 au niveau 30, cinq paliers de gemmes, et choisissez où vont ses bonus.
+
+- <img class="px" src="/pokechill-evo/img/items/ticket.png" alt=""> **[Draft](draft.md)**
+
+    ---
+    Un ticket, une carte au hasard parmi trois réserves. Probabilités affichées, garanties, aucun achat réel.
+
+- <img class="px" src="/pokechill-evo/img/items/megaShard.png" alt=""> **[Marché](marche.md)**
+
+    ---
+    Vendez vos cartes de Draft contre des éclats, achetez exactement la carte que vous voulez.
+
+- <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt=""> **[Amis et Ligue](amis-ligue.md)**
+
+    ---
+    Un code ami court, des combats amicaux, et une Ligue IA en six divisions avec saisons mensuelles.
+
+- <img class="px" src="/pokechill-evo/img/pkmn/sprite/snorlax.png" alt=""> **[Mécaniques de combat](mechanics.md)**
+
+    ---
+    Les formules du moteur, lues dans le code.
+
+- <img class="px" src="/pokechill-evo/img/pkmn/sprite/lapras.png" alt=""> **[Expéditions et liens](ce-features.md)**
+
+    ---
+    Escouades en mission, liens d'équipe, Quêtes, sauvegardes.
+
+</div>
+
+## La boucle
+
+<ol class="evo-steps">
+<li><b>Combattre</b> dans les zones, comme dans Pokechill : Pièces Chill, fragments et cristaux tombent en jouant.</li>
+<li><b>Tirer</b> des cartes au Draft avec des tickets (payés en cristaux).</li>
+<li><b>Développer</b> ses cartes : niveaux, paliers, groupes de stats.</li>
+<li><b>Échanger</b> au Marché les cartes en trop contre celle qu'on cherche.</li>
+<li><b>Se mesurer</b> à ses amis et monter dans la Ligue.</li>
+</ol>
 
 ## Fiabilité des informations
 
 !!! success "Confirmé"
-    Lu dans le code du jeu (fichier cité) ou généré automatiquement depuis le code.
+    Lu dans le code du jeu ou généré automatiquement depuis le code. Les pages *Données* sont reconstruites à chaque publication, avec les noms officiels français.
 
 !!! warning "Non confirmé"
     Observation de joueurs, non vérifiée dans le code.
 
-Les pages *Données* sont reconstruites à chaque publication (`node tools/wiki.js`), avec les noms officiels français.
+!!! info "Projet non officiel"
+    Ce wiki n'est affilié ni à l'auteur de Pokechill ni à Nintendo / The Pokémon Company. Les images sont celles du jeu.

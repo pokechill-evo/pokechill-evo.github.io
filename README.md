@@ -20,7 +20,7 @@ Le combat reste le cœur du jeu ; tout s'y branche.
 - **Français / English** : choix par drapeau au premier lancement, modifiable dans *Paramètres → Language / Langue* ; noms officiels français.
 - Hérité de la CE 6.0 : expéditions, liens d'équipe, sauvegardes sûres (vos sauvegardes 5.0 se chargent telles quelles).
 
-Détails : le wiki (pages *Systèmes Evo*) et [CHANGELOG.md](CHANGELOG.md).
+Détails : le wiki (Cartes, Draft, Marché, Amis et Ligue) et [CHANGELOG.md](CHANGELOG.md).
 
 ## Jouer en local
 

@@ -11,8 +11,8 @@ Unlocked at 25 species caught, tab in the area selection. Three slots (1 h, 4 h,
 
 Active in areas, not in Training nor in the Battle Factory.
 
-## Journal
-Six chapters of missions that lead to each system, with rewards.
+## Quests
+Chapters of missions that lead to each system, with rewards (Quests menu).
 
 ## Saves
 Automatic safety copy before migration, import or wipe; *Restore Backup* in the settings. Old 5.0 saves load as they are.

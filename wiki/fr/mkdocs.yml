@@ -3,15 +3,20 @@ docs_dir: docs
 theme:
   name: material
   language: fr
-  palette: { scheme: slate, primary: deep purple }
-markdown_extensions: [admonition, tables, toc]
+  palette: { scheme: slate, primary: blue grey, accent: amber }
+  features: [navigation.instant, navigation.top, content.tabs.link]
+markdown_extensions: [admonition, tables, toc, attr_list, md_in_html]
+extra_css: [stylesheets/evo.css]
 extra:
   alternate:
     - { name: Français, link: /wiki/fr/, lang: fr }
     - { name: English, link: /wiki/en/, lang: en }
 nav:
   - Accueil: index.md
-  - Systèmes Evo: evo.md
+  - Cartes et progression: cartes.md
+  - Draft: draft.md
+  - Marché: marche.md
+  - Amis et Ligue: amis-ligue.md
   - Mécaniques de combat: mechanics.md
   - Expéditions et liens: ce-features.md
   - Contribuer: contributing.md

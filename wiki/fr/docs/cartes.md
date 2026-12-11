@@ -1,0 +1,77 @@
+# <img class="px" src="/pokechill-evo/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cartes et progression
+
+!!! success "Confirmé — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
+
+Chaque Pokémon possédé a une **carte de base** gratuite. D'autres exemplaires viennent du [Draft](draft.md) et du [Marché](marche.md). Un Pokémon combat toujours avec sa carte **équipée**.
+
+![Écran Cartes](img/cards.jpg){ .shot }
+
+## Lire une carte
+
+| Élément | Signification |
+|---|---|
+| **GEN** (en haut à gauche) | note globale, calculée depuis les étoiles de l'espèce et les IV |
+| **Profil** (ATT, SPÉ, TANK, VIT, POLY) | le rôle que suggèrent ses stats |
+| **Édition** (Classique, Hivernale…) | d'où vient la carte ; elle ne la rend pas « plus forte » |
+| **Rail de Playstyles** | uniquement sur les cartes de Draft des réserves A et B |
+| **Gemme** (en bas) | son palier de progression |
+
+![Fiche d'une carte](img/card-detail.jpg){ .shot }
+
+## Niveaux et paliers
+
+Une carte monte du **niveau 0 au niveau 30**. Tous les 6 niveaux, elle passe un **palier** et sa gemme change :
+
+| Palier | Gemme | Coût d'un niveau dans ce palier |
+|---|---|---|
+| 0 | <span class="gem g0"></span>sertissure vide | 100 Pièces Chill + 2 fragments |
+| 1 | <span class="gem g1"></span>Émeraude | 250 pièces + 4 fragments |
+| 2 | <span class="gem g2"></span>Saphir | 700 pièces + 8 fragments |
+| 3 | <span class="gem g3"></span>Rubis | 1 700 pièces + 17 fragments |
+| 4 | <span class="gem g4"></span>Diamant | 4 200 pièces + 34 fragments |
+| 5 | <span class="gem g5"></span>Prisme | niveau maximum (30) |
+
+Total du niveau 0 au niveau 30 : **41 700 Pièces Chill et 390 fragments**.
+
+- **Chaque niveau** : +0,5 % de dégâts infligés et −0,5 % de dégâts subis.
+- **Chaque palier** : vous choisissez un **groupe**, qui gagne +1 IV (6 au maximum) :
+
+| Groupe | Effet |
+|---|---|
+| Puissance | +1 IV en Attaque et Atq. Spé. |
+| Résistance | +1 IV en Défense et Déf. Spé. |
+| Vitalité | +1 IV en PV |
+| Vitesse | +1 IV en Vitesse |
+
+## Fragments
+
+Chaque capture d'un Pokémon déjà possédé donne un **fragment**. Les fragments sont **partagés par famille d'évolution** : recapturer des Salamèche fait monter une carte Dracaufeu.
+
+<img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
+
+## Playstyles
+
+Les cartes de Draft des réserves A et B portent un ou deux **Playstyles**, de niveau **Argent / Or / Élite**. Les valeurs ci-dessous sont dans cet ordre.
+
+| Playstyle | Effet |
+|---|---|
+| Éclair | barre d'attaque 6 / 9 / 12 % plus rapide au-dessus de la moitié des PV ; Élite : la première barre part à moitié remplie |
+| Prédateur | +8 / 12 / 16 % de dégâts contre un adversaire sous la moitié de ses PV ; Élite : +24 % sous le quart |
+| Percuteur | capacités physiques +7 / 10 / 14 %, ignore 1 niveau de hausse de Défense (Élite : tous) |
+| Rempart | −6 / 9 / 12 % de dégâts subis ; Élite : −18 % au-dessus des trois quarts des PV |
+| Protecteur | depuis le banc, l'actif subit −5 / 8 / 11 % ; Élite : −15 % s'il partage un type |
+| Endurant | fatigue −10 / 15 / 20 % ; Or et Élite : météo extrême −25 / 50 % |
+| Stratège | après une entrée par changement, 2 / 2 / 3 attaques à +15 / 22 / 30 % |
+| Opportuniste | +8 / 12 / 16 % contre un adversaire sous statut ; Élite : +20 % avec deux |
+| Contrôleur | un effet aléatoire raté a une nouvelle chance de 15 / 25 / 35 % |
+| Adaptable | −10 / 15 / 20 % de dégâts du type principal adverse ; Élite : ses deux types |
+| Vengeur | +10 / 15 / 20 % par allié K.O., deux fois au plus |
+| Amplificateur | depuis le banc, l'actif fait +4 / 6 / 8 % s'il partage un type ; Élite : +4 % à tout actif |
+| Technicien | capacités de puissance 60 ou moins +20 / 30 / 40 % |
+
+!!! note "Règles d'équilibre"
+    Bonus plafonnés (×1,5 en dégâts infligés, −30 % en dégâts subis). Quand un talent fait la même chose (Technicien, Impitoyable, Multiécaille, Endurance, Sérénité), le talent l'emporte au lieu de s'additionner. Un seul Protecteur et un seul Amplificateur comptent. Rien dans l'Usine de Combat.
+
+## Gérer les exemplaires
+
+Écran Cartes → *Gérer les exemplaires* : sélection multiple, verrouillage, comparaison, transfert. Les cartes équipées, verrouillées et de base ne sont jamais transférées, et le transfert demande confirmation.
