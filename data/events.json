@@ -5,18 +5,259 @@
       "id": "frozen-festival-2026",
       "start": "2026-12-07",
       "end": "2026-12-21",
-      "name": { "en": "Frozen Festival", "fr": "Festival Givré" },
-      "desc": { "en": "Ice Pokemon are everywhere and winter cards can be found in the snow.", "fr": "Les Pokémon Glace sont partout, et des cartes hivernales se cachent dans la neige." },
-      "types": ["ice", "water"],
+      "name": {
+        "en": "Frozen Festival",
+        "fr": "Festival Givré"
+      },
+      "desc": {
+        "en": "Ice Pokemon are everywhere and winter cards can be found in the snow.",
+        "fr": "Les Pokémon Glace sont partout, et des cartes hivernales se cachent dans la neige."
+      },
+      "types": [
+        "ice",
+        "water"
+      ],
       "edition": "winter",
       "rule": "fortress",
-      "draft": { "variant": "type", "type": "ice" },
+      "draft": {
+        "_doc": "Event Draft (docs/GAME_DESIGN_V8.md section 7). Reserve A and B change each week, Reserve C is shared. iv order: hp, atk, def, satk, sdef, spe. Featured GENs follow each other by 1 point.",
+        "weeks": [
+          {
+            "start": "2026-12-07",
+            "A": [
+              {
+                "sp": "arcanine",
+                "iv": [
+                  5,
+                  6,
+                  4,
+                  3,
+                  4,
+                  5
+                ],
+                "ps": [
+                  [
+                    "eclair",
+                    "gold"
+                  ],
+                  [
+                    "vengeur",
+                    "silver"
+                  ]
+                ]
+              },
+              {
+                "sp": "dragonite",
+                "iv": [
+                  6,
+                  5,
+                  4,
+                  3,
+                  4,
+                  4
+                ],
+                "ps": [
+                  [
+                    "rempart",
+                    "silver"
+                  ]
+                ]
+              },
+              {
+                "sp": "scizor",
+                "iv": [
+                  4,
+                  6,
+                  4,
+                  3,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "technicien",
+                    "silver"
+                  ]
+                ]
+              }
+            ],
+            "B": [
+              "lapras",
+              "gyarados",
+              "alakazam",
+              "machamp",
+              "togekiss",
+              "snorlax",
+              "mamoswine",
+              "walrein",
+              "kingdra",
+              "milotic",
+              "weavile",
+              "glaceon"
+            ]
+          },
+          {
+            "start": "2026-12-14",
+            "A": [
+              {
+                "sp": "kyurem",
+                "iv": [
+                  5,
+                  6,
+                  4,
+                  5,
+                  4,
+                  4
+                ],
+                "ps": [
+                  [
+                    "adaptable",
+                    "elite"
+                  ]
+                ]
+              },
+              {
+                "sp": "dragapult",
+                "iv": [
+                  5,
+                  5,
+                  4,
+                  4,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "eclair",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "salamence",
+                "iv": [
+                  5,
+                  6,
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "ps": [
+                  [
+                    "vengeur",
+                    "silver"
+                  ]
+                ]
+              }
+            ],
+            "B": [
+              "cloyster",
+              "starmie",
+              "empoleon",
+              "feraligatr",
+              "primarina",
+              "vanilluxe",
+              "avalugg",
+              "beartic",
+              "mrRime",
+              "slowking",
+              "vaporeon",
+              "froslass"
+            ]
+          }
+        ],
+        "C": [
+          "dewgong",
+          "seaking",
+          "jynx",
+          "qwilfish",
+          "ludicolo",
+          "lumineon",
+          "basculin",
+          "sawsbuckWinter",
+          "jellicent",
+          "cryogonal",
+          "araquanid",
+          "frosmoth",
+          "veluza",
+          "quagsire",
+          "pelipper",
+          "azumarill",
+          "mantine",
+          "whiscash",
+          "crawdaunt",
+          "lanturn",
+          "alolanNinetales",
+          "alolanSandslash",
+          "swanna",
+          "drednaw",
+          "clawitzer",
+          "toxapex",
+          "barraskewda",
+          "cramorant",
+          "octillery",
+          "bibarel"
+        ]
+      },
       "objectives": [
-        { "id": "ice200", "kind": "killsType", "type": "ice", "goal": 200, "reward": { "coins": 1500 } },
-        { "id": "alpha3", "kind": "alphas", "goal": 3, "reward": { "card": "winter" } },
-        { "id": "draft3", "kind": "draftWins", "goal": 3, "reward": { "coins": 2000, "items": [["rareCandy", 5]] } },
-        { "id": "exp3", "kind": "expeditions", "goal": 3, "reward": { "items": [["goldenBottleCap", 1]] } },
-        { "id": "ice1000", "kind": "killsType", "type": "ice", "goal": 1000, "reward": { "card": "winter" } }
+        {
+          "id": "ice200",
+          "kind": "killsType",
+          "type": "ice",
+          "goal": 200,
+          "reward": {
+            "coins": 1500,
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "alpha3",
+          "kind": "alphas",
+          "goal": 3,
+          "reward": {
+            "card": "winter",
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "draws10",
+          "kind": "draftDraws",
+          "goal": 10,
+          "reward": {
+            "cristaux": 50,
+            "items": [
+              [
+                "rareCandy",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "exp3",
+          "kind": "expeditions",
+          "goal": 3,
+          "reward": {
+            "items": [
+              [
+                "goldenBottleCap",
+                1
+              ]
+            ],
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "ice1000",
+          "kind": "killsType",
+          "type": "ice",
+          "goal": 1000,
+          "reward": {
+            "card": "winter",
+            "cristaux": 100
+          }
+        }
       ]
     }
   ]

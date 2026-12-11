@@ -486,7 +486,7 @@ Le temps hors ligne compte comme du combat (`afkSeconds`) : sans plafond, les zo
 | Régulier | 1 849 | 18 | 0,81 | 41 % |
 | Intensif | 3 050 | 30 | 1,39 | 16 % |
 
-**À décider** : combien de vedettes un joueur régulier doit obtenir par événement. Toutes les valeurs ci-dessus se règlent en un seul endroit (`P` dans `tools/economy-sim.js`).
+**Décidé le 11/12** : environ **0,8 vedette par événement pour un joueur régulier**, donc les valeurs simulées ci-dessus sont gardées telles quelles. Elles se règlent en un seul endroit (`P` dans `tools/economy-sim.js`) ; le jeu les reprend dans `EVO_ED` (`scripts/evo/edraft.js`) et un test vérifie qu'elles restent identiques.
 
 ### 7.9 Draft d'événement
 

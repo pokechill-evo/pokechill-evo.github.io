@@ -1,9 +1,9 @@
-// ---- Pokechill Evo: Weekly Events (data driven) + Recruitment ----
+// ---- Pokechill Evo: Weekly Events (data driven) ----
 // Events are read from data/events.json (schedule, rule, types, edition, objectives, rewards).
 // A week without a scheduled event gets an automatic "type week" so there is always something on.
 // An event is played, not shopped: objectives come from fighting (type KOs, Alphas, Draft wins,
 // Expeditions), its rule drives the Weekly Trial, its type drives the Draft variant, and Pokemon of
-// its types can drop event cards. Recruitment uses Chill Coins only, shows its odds, and is capped daily.
+// its types can drop event cards.
 
 const EVO_TYPES = ["normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"]
 const EVO_EVENT_CARD_DROP = 1 / 400
@@ -15,9 +15,9 @@ function evoAutoEvent(week = evoWeekIndex()) {
   return {
     id: "auto-" + week, auto: true, start, end: start + EVO_WEEK_MS, types: [type], edition: "event", rule: evoWeeklyRuleAuto(week), draft: { variant: "type", type },
     objectives: [
-      { id: "kills", kind: "killsType", type, goal: 150, reward: { coins: 1500 } },
+      { id: "kills", kind: "killsType", type, goal: 150, reward: { coins: 1500, cristaux: 50 } },
       { id: "alpha", kind: "alphas", goal: 2, reward: { card: "event" } },
-      { id: "draft", kind: "draftWins", goal: 3, reward: { coins: 2000 } },
+      { id: "draws", kind: "draftDraws", goal: 5, reward: { coins: 2000, cristaux: 100 } },
       { id: "kills2", kind: "killsType", type, goal: 600, reward: { card: "event", items: [["rareCandy", 3]] } },
     ],
   }
@@ -62,6 +62,7 @@ function evoGiveCard(sp, edition) {
 function evoGiveReward(r, ev) {
   if (!r) return
   if (r.coins) evoCoinsGain(r.coins)
+  if (r.cristaux) evoCristauxGain(r.cristaux)
   for (const [id, n] of r.items || []) evoGive(id, n)
   if (r.card) evoGiveCard(evoEventCardSpecies(ev), r.card)
 }
@@ -77,40 +78,3 @@ fetch("data/events.json?t=" + Math.floor(Date.now() / 3600000))
   .then((r) => r.json())
   .then((j) => { evoEventData = Array.isArray(j.events) ? j.events : [] })
   .catch(() => {})
-
-// ---- Recruitment ----
-const EVO_RECRUIT_DAILY = 10
-const evoRecruits = {
-  classic: { cost: 1000, odds: { classic: 85, regional: 10, prestige: 4, limited: 1 }, divisions: ["D", "C", "B", "A"] },
-  event: { cost: 2500, odds: { event: 75, prestige: 20, limited: 5 }, divisions: ["D", "C", "B", "A"], eventTypes: true },
-}
-
-function evoRecruitLeft() {
-  const s = evoCards()
-  const day = Math.floor(Date.now() / 86400000)
-  if (s.recruitDay !== day) { s.recruitDay = day; s.recruitCount = 0 }
-  return EVO_RECRUIT_DAILY - s.recruitCount
-}
-
-function evoRecruitPool(kind) {
-  const def = evoRecruits[kind]
-  const ev = evoCurrentEvent()
-  return Object.keys(pkmn).filter((id) => !pkmn[id].hidden && !/unown|mega|gmax|clone/i.test(id) && def.divisions.includes(returnPkmnDivision(pkmn[id])) && (!def.eventTypes || pkmn[id].type.some((tp) => ev.types.includes(tp))))
-}
-
-function evoRollEdition(odds, r = Math.random) {
-  let x = r() * Object.values(odds).reduce((a, b) => a + b, 0)
-  for (const [ed, w] of Object.entries(odds)) { if ((x -= w) < 0) return ed }
-  return Object.keys(odds)[0]
-}
-
-function evoRecruit(kind) {
-  const def = evoRecruits[kind]
-  const s = evoCards()
-  if (!def || evoRecruitLeft() <= 0 || s.coins < def.cost) return null
-  s.coins -= def.cost
-  s.recruitCount++
-  let ed = evoRollEdition(def.odds)
-  if (ed === "event") ed = evoCurrentEvent().edition || "event"
-  return evoGiveCard(arrayPick(evoRecruitPool(kind)), ed)
-}

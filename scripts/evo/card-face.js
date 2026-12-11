@@ -164,16 +164,16 @@ function rankMark(rank, big = 1) {
 const psName = (k) => { const s = t("ps." + k); return s === "ps." + k ? k : s }
 const QLV = { silver: "argent", gold: "or", elite: "elite", prism: "elite" }
 const GEM_KEYS = ["empty", "emerald", "sapphire", "ruby", "diamond", "prism"]
-const ivsOf = (sp) => Object.fromEntries(STATS.map((s) => [s, Math.min(6, pkmn[sp].ivs?.[s] || 0)]))
-// GEN of a card: species stars + the Pokemon's own IVs (Draft editions will fix their own IVs, lot 2).
-function evoGenOf(sp) { return gen(pkmn[sp].bst, ivsOf(sp)) }
-function evoProfileOf(sp) {
-  const r = evoGenOf(sp).r, s = { atk: r.atk, satk: r.satk, tank: (r.def + r.sdef + r.hp) / 3 + 4, spe: r.spe }
+const ivsOf = (sp, own) => Object.fromEntries(STATS.map((s) => [s, Math.min(6, (own || pkmn[sp].ivs)?.[s] || 0)]))
+// GEN of a card: species stars + its IVs (a Draft card has its own, otherwise the Pokemon's).
+function evoGenOf(sp, own) { return gen(pkmn[sp].bst, ivsOf(sp, own)) }
+function evoProfileOf(sp, own) {
+  const r = evoGenOf(sp, own).r, s = { atk: r.atk, satk: r.satk, tank: (r.def + r.sdef + r.hp) / 3 + 4, spe: r.spe }
   const o = Object.entries(s).sort((a, b) => b[1] - a[1]); return o[0][1] - o[1][1] < 3 ? "flex" : o[0][0]
 }
 const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
 function face(card, opts) {
-  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
+  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, card.ivs), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
   const winter = card.ed === "winter", ps = card.ps.map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent"]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
@@ -183,7 +183,7 @@ function face(card, opts) {
       <div class="plate"><div class="name">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
-    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp))}</em></div>
+    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp, card.ivs))}</em></div>
     <div class="pss">${ps.map(([k, l]) => badge(k, l, 40)).join("")}</div>
     <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
@@ -200,8 +200,8 @@ window.evoCardHtml = function (card, opts = {}) {
 // Detail view: the six stat ratings behind the GEN, before the existing card bonus bars.
 const oldBars = window.evoStatBars
 window.evoStatBars = function (card) {
-  const sp = card.sp, R = evoGenOf(sp), iv = ivsOf(sp), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
-  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
+  const sp = card.sp, R = evoGenOf(sp, card.ivs), iv = ivsOf(sp, card.ivs), pal = Math.max(0, Math.min(5, (card.rank || 1) - 1))
+  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp, card.ivs) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
 // No SVG layout outside a real browser (test harness): fall back to the glyphs' 24-unit box.

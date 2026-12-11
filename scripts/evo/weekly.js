@@ -44,6 +44,7 @@ function evoWeeklyKill() {
     if (w.count < tier.goal || w.claimed.includes(i)) return
     w.claimed.push(i)
     for (const [id, n] of tier.reward) evoGive(id, n)
+    evoCristauxGain(EVO_ED.weekly[i] || 0)
     if (tier.medal) evoState().medals++
     evoToast(`<span>${t("weekly.tier", { tier: t(`weekly.tier${i}`) })}</span>`, "gold")
   })

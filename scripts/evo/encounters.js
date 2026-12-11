@@ -61,6 +61,7 @@ function evoOnWildFaint() {
   s.stats.kills++
   const id = saved.currentPkmn
   evoCoinsGain(1 + Math.floor(wildLevel / 25))
+  evoCristauxZoneWin()
   evoWeeklyKill()
   evoEventKill(id)
   if (evoWild.id !== id) return

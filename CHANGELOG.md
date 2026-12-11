@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié] — lot 2, branche evo/lot2-draft
+
+### Ajouté
+- **Draft d'événement** : 1 ticket = 1 carte au hasard. Réserves A (3 vedettes, GEN qui se suivent d'un point), B et C, probabilités affichées (de base, avec garanties, par carte). Garanties : vedette au 40e tirage sans vedette, Réserve B ou mieux au 5e ; compteurs visibles, gardés d'un événement à l'autre. Historique des 100 derniers tirages.
+- Le tirage est une seule transaction enregistrée **avant** la révélation ; une révélation non vue revient au chargement ; un double clic ne tire pas deux fois.
+- **Cristaux** (gagnés en jouant, jamais achetés) : zones (1 toutes les 50 victoires, 20 par jour au plus, le temps hors ligne compte), boss d'événement (25 à la première victoire du jour, 5 ensuite), défi hebdo (150 par semaine), objectifs d'événement.
+- Festival Givré : Réserves A et B propres à chaque semaine, Réserve C commune, édition Hivernale. Les autres semaines génèrent leur Draft à partir des types de l'événement.
+- Une carte de Draft a **ses propres IV**, utilisés en combat quand elle est équipée ; le Pokémon garde les siens. Une espèce jamais capturée est ajoutée comme une capture. Doublon (même espèce, même édition) → fragments (A 40, B 15, C 5).
+
+### Retiré
+- **Recrutement** et **ancien Draft en combat**. Un ancien Draft resté ouvert dans une sauvegarde est fermé proprement (données des Pokémon rendues) ; pièces et fragments conservés.
+
 ## [7.1.0-evo] — 2026-12-11
 
 ### Ajouté

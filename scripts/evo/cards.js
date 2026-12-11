@@ -122,12 +122,18 @@ function evoStatMult(card, stat) {
 }
 
 // ---- combat ----
+// An equipped Draft card fights with its own IVs (decision of 11/12); the Pokemon keeps its own.
+// Training raises the Pokemon's IVs, and the Battle Factory has its own rules: both keep the Pokemon's.
+function evoBattleIvs(p) {
+  if (!p?.id || saved.currentArea === areas.training?.id || saved.currentArea === areas.frontierBattleFactory?.id) return p.ivs
+  return evoEquippedCard(p.id)?.ivs || p.ivs
+}
 const EVO_STATUSES = ["burn", "poisoned", "paralysis", "confused", "sleep", "freeze"]
 function evoActiveCard() { const id = team[exploreActiveMember]?.pkmn?.id; return id ? evoEquippedCard(id) : null }
 function evoHpRatio(id) { const p = pkmn[id]; return p?.playerHpMax ? p.playerHp / p.playerHpMax : 1 }
 
 function evoCardMult(key, mv) {
-  if (saved.currentArea === areas.frontierBattleFactory?.id && !(typeof evoDraftActive === "function" && evoDraftActive())) return 1
+  if (saved.currentArea === areas.frontierBattleFactory?.id) return 1
   const card = evoActiveCard()
   if (!card) return 1
   const id = card.sp

@@ -1,4 +1,4 @@
-// Tests for Pokechill Evo: cards, ranks, training, transfers, recruitment, events, Draft, saves, languages.
+// Tests for Pokechill Evo: cards, ranks, training, transfers, events, event Draft, saves, languages.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
@@ -82,20 +82,6 @@ test("transfers: equipped, locked and base cards are protected; spares give frag
   close();
 });
 
-test("recruitment: displayed odds add up to 100 %, coins only, 10 a day", async () => {
-  const { window: w, close } = await boot();
-  for (const k of ["classic", "event"]) assert.equal(ev(w, `Object.values(evoRecruits.${k}.odds).reduce((a, b) => a + b, 0)`), 100);
-  w.eval("evoCards().coins = 0");
-  assert.equal(w.eval(`evoRecruit("classic")`), null);
-  w.eval("evoCards().coins = 1e7");
-  let got = 0;
-  for (let i = 0; i < 12; i++) if (w.eval(`!!evoRecruit("classic")`)) got++;
-  assert.equal(got, 10);
-  assert.equal(w.eval("evoRecruitLeft()"), 0);
-  assert.equal(w.eval("evoCards() === saved.evo && evoState() === saved.evo"), true, "state object must stay the same");
-  close();
-});
-
 test("events: data-driven event when scheduled, otherwise an automatic type week with objectives", async () => {
   const { window: w, close } = await boot();
   const auto = ev(w, "evoAutoEvent(3000)");
@@ -110,25 +96,113 @@ test("events: data-driven event when scheduled, otherwise an automatic type week
   close();
 });
 
-test("draft: picks unowned Pokemon, fights at level 50, restores owned Pokemon after each battle", async () => {
+test("event Draft: values are the simulated ones (tools/economy-sim.js, decision of 11/12)", async () => {
+  const { P } = require("../tools/economy-sim");
   const { window: w, close } = await boot();
-  w.eval("evoCards().coins = 0");
-  assert.equal(w.eval(`evoDraftStart("classic")`), true, "first draft of the day is free");
-  for (let i = 0; i < 6; i++) w.eval("evoDraftPick(0)");
-  assert.equal(w.eval("evoDraft().stage"), "battle");
-  // make one drafted Pokemon an owned one, to check its real data comes back
-  const sp = w.eval("evoDraft().picks[0].sp");
-  w.eval(`pkmn["${sp}"].caught = 1; pkmn["${sp}"].level = 7`);
-  w.eval("evoDraftFight()");
-  assert.equal(w.eval(`pkmn["${sp}"].level`), 50);
-  assert.equal(w.eval("saved.currentArea"), "evoDraft");
-  w.eval("areas.evoDraft.defeated = true; evoDraftAfterBattle()");
-  assert.equal(w.eval(`pkmn["${sp}"].level`), 7, "level not restored after battle");
-  assert.equal(w.eval("evoDraft().wins"), 1);
-  assert.ok(w.eval("evoCards().coins") >= 300);
-  w.eval("evoDraftAbandon()");
-  assert.equal(w.eval("evoDraft().active"), false);
-  assert.equal(w.eval(`pkmn["${sp}"].level`), 7);
+  const E = ev(w, "EVO_ED");
+  assert.equal(E.ticket, P.ticket);
+  assert.deepEqual(E.odds, P.draft.odds);
+  assert.deepEqual(E.pity, P.draft.pity);
+  assert.equal(E.zoneWinsPerCristal, P.zoneWinsPerCristal);
+  assert.equal(E.zoneCapPerDay, P.zoneCapPerDay);
+  assert.equal(E.bossFirstWin, P.bossFirstWin);
+  assert.equal(E.bossRepeat, P.bossRepeat);
+  assert.equal(E.weekly.reduce((a, b) => a + b, 0), P.weekly);
+  close();
+});
+
+test("event Draft: one ticket, one card with its own IVs, saved before the reveal; new species added like a capture", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoState().cristaux = 250; evoState().tickets = 0");
+  assert.equal(w.eval("evoEdDraw()"), null, "no ticket, no draw");
+  assert.equal(w.eval("evoEdBuy(3)"), false, "not enough cristaux for 3");
+  assert.equal(w.eval("evoEdBuy(2)"), true);
+  assert.equal(w.eval("evoState().cristaux"), 50);
+  // force a card of a species the save does not own
+  const sp = w.eval("evoEdWeek().pools.C.find(t => !(pkmn[t.sp].caught > 0))?.sp");
+  assert.ok(sp, "fixture should miss at least one Reserve C species");
+  const i = w.eval(`evoEdWeek().pools.C.findIndex(t => t.sp === "${sp}")`), n = w.eval("evoEdWeek().pools.C.length");
+  const seq = [0.99, (i + 0.5) / n]; // C, then that card
+  const e = ev(w, `evoEdDraw((() => { const s = ${JSON.stringify(seq)}; return () => s.shift() })())`);
+  assert.equal(e.pool, "C");
+  assert.equal(e.sp, sp);
+  assert.equal(e.isNew, true);
+  assert.ok(w.eval(`pkmn["${sp}"].caught > 0`), "species added like a capture");
+  const card = ev(w, `evoGetCard("${e.uid}")`);
+  assert.deepEqual(card.ivs, { hp: 3, atk: 3, def: 3, satk: 3, sdef: 3, spe: 3 });
+  assert.equal(w.eval("evoState().tickets"), 1);
+  assert.equal(w.eval("evoEdDraw()"), null, "a pending reveal blocks the next draw");
+  w.eval("evoEdCloseReveal(); evoState().tickets = 1");
+  const frags = w.eval(`evoState().frags?.["${sp}"] || 0`);
+  const dup = ev(w, `evoEdDraw((() => { const s = ${JSON.stringify(seq)}; return () => s.shift() })())`);
+  assert.equal(dup.uid, null, "a duplicate is not a second card");
+  assert.equal(w.eval(`evoState().frags["${sp}"]`), frags + 5, "duplicate of Reserve C gives 5 fragments");
+  w.eval("evoState().tickets = 1");
+  const stored = JSON.parse(w.localStorage.getItem(w.eval("typeof saveKey !== 'undefined' ? saveKey : null") || Object.keys(w.localStorage).find((k) => w.localStorage.getItem(k).includes('"cristaux"'))));
+  assert.ok(JSON.stringify(stored).includes(e.uid), "the card is saved before the reveal");
+  w.eval("evoEdCloseReveal()");
+  assert.ok(w.eval("evoEdDraw()"), "next draw after the reveal");
+  close();
+});
+
+test("event Draft: guarantees (A by the 40th draw, B or better by the 5th) carry over and reset", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoState().tickets = 100");
+  const pools = [];
+  for (let k = 0; k < 45; k++) { pools.push(w.eval("evoEdDraw(() => 0.99).pool")); w.eval("evoEd().pending = null") }
+  assert.equal(pools.indexOf("A"), 39, "featured card on the 40th draw");
+  for (let k = 0; k < 40; k++) if ((k + 1) % 5 === 0 && k !== 39) assert.equal(pools[k], "B", `B guaranteed at draw ${k + 1}`);
+  assert.deepEqual(ev(w, "evoEd().counters"), { A: 5, B: 0 });
+  assert.equal(w.eval("evoEd().log.length"), 45);
+  close();
+});
+
+test("event Draft: equipped Draft card fights with its own IVs, the Pokemon keeps its own", async () => {
+  const { window: w, close } = await boot();
+  const sp = w.eval(strongest);
+  w.eval(`pkmn["${sp}"].ivs = { hp: 1, atk: 1, def: 1, satk: 1, sdef: 1, spe: 1 }`);
+  w.eval(`evoEquip(evoAddCard({ uid: "t1", sp: "${sp}", ed: "winter", rank: 1, specs: [], train: 0, ps: [], ivs: { hp: 6, atk: 6, def: 6, satk: 6, sdef: 6, spe: 6 } }))`);
+  assert.equal(w.eval(`evoBattleIvs(pkmn["${sp}"]).atk`), 6);
+  assert.equal(w.eval(`pkmn["${sp}"].ivs.atk`), 1);
+  assert.ok(w.eval(`evoGenOf("${sp}", evoGetCard("t1").ivs).gen > evoGenOf("${sp}").gen`), "card GEN uses card IVs");
+  w.eval(`evoEquip(evoEquippedCardIfBase("${sp}"))`);
+  assert.equal(w.eval(`evoBattleIvs(pkmn["${sp}"]).atk`), 1);
+  close();
+});
+
+test("event Draft: featured GENs follow each other by 1 point, zones are capped per day", async () => {
+  const { window: w, close } = await boot();
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  w.eval(`evoEventData = ${JSON.stringify(data.events)}`);
+  for (const e of [ev(w, `evoEventData[0].id`), null]) {
+    const gens = ev(w, `evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).weeks.map(wk => wk.A.map(t => evoGenOf(t.sp, t.ivs).gen))`);
+    for (const g of gens) { assert.equal(g.length, 3); assert.deepEqual(g, [g[0], g[0] - 1, g[0] - 2], `GENs ${g}`) }
+    for (const tpl of ev(w, `[].concat(...evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).weeks.map(wk => [...wk.A, ...wk.B]), evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).C)`)) assert.ok(w.eval(`!!pkmn["${tpl.sp}"]`), `unknown species ${tpl.sp}`);
+  }
+  let got = 0;
+  for (let k = 0; k < 50 * 30; k++) got += w.eval("evoCristauxZoneWin()");
+  assert.equal(got, 20);
+  const boss = w.eval("Object.keys(areas).find(k => areas[k].type === 'event' && areas[k].trainer)");
+  const c0 = w.eval("evoState().cristaux");
+  w.eval(`evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${boss}); evoOnTrainerWin(areas.${w.eval("Object.keys(areas).find(k => areas[k].type === 'wild')")})`);
+  assert.equal(w.eval("evoState().cristaux") - c0, 30, "boss: 25 first win of the day, 5 after, nothing outside bosses");
+  close();
+});
+
+test("event Draft: an old combat Draft left running is closed, Pokemon data and coins kept", async () => {
+  const { window: w, close } = await boot();
+  const sp = w.eval(strongest);
+  const lvl = w.eval(`pkmn["${sp}"].level`), coins = w.eval("evoCards().coins");
+  w.eval(`evoState().draft = { active: true, stage: "battle", picks: [{ sp: "${sp}" }], snapshot: { "${sp}": { level: ${lvl} } }, prevTeam: saved.currentPreviewTeam }; pkmn["${sp}"].level = 50; saved.previewTeams.evoDraft = { slot1: { pkmn: "${sp}" } }`);
+  w.eval("evoEdRetireOldDraft()");
+  assert.equal(w.eval(`pkmn["${sp}"].level`), lvl);
+  assert.equal(w.eval("evoState().draft"), undefined);
+  assert.equal(w.eval("!!saved.previewTeams.evoDraft"), false);
+  assert.equal(w.eval("evoCards().coins"), coins);
+  w.eval("evoOpenPanel('draft')");
+  assert.ok(w.document.getElementById("evo-panel").textContent.includes("Draft"));
+  w.eval("evoOpenPanel('recruit')");
+  assert.ok(w.eval("evoPanelTab") === "draft", "old Recruitment links land on the Draft");
   close();
 });
 

@@ -476,6 +476,7 @@ for (let i = 0; i < 4; i++) {
             if ( saved.currentArea == areas.training.id && /move|iv1|iv2|iv3/.test(areas.training.currentTraining) && training[areas.training.currentTraining].condition() != true ) saved.autoRefight = false
 
 
+            if (typeof evoOnTrainerWin === "function") evoOnTrainerWin(areas[saved.currentArea])
             areas[saved.currentArea].defeated = true;
             leaveCombat(); 
             wildPkmnHp = wildPkmnHpMax
@@ -2376,7 +2377,7 @@ function exploreCombatPlayer() {
 
     /*if (afkSeconds > 0) { //afk time
         const increment = 100 / (
-        (moveTimerPlayer * (Math.pow(0.9, pkmn[team[exploreActiveMember].pkmn.id].bst.spe) * Math.pow(0.95, pkmn[team[exploreActiveMember].pkmn.id].ivs.spe)))
+        (moveTimerPlayer * (Math.pow(0.9, pkmn[team[exploreActiveMember].pkmn.id].bst.spe) * Math.pow(0.95, evoBattleIvs(pkmn[team[exploreActiveMember].pkmn.id]).spe)))
         / (1000 / 60)
         );
 
@@ -2391,7 +2392,7 @@ function exploreCombatPlayer() {
         // Consumir segundos exactos en función de lo simulado
         afkSeconds -= simulate / 60;
     } else {
-        barProgressPlayer += 100 / ((moveTimerPlayer * (Math.pow(0.9, pkmn[team[exploreActiveMember].pkmn.id].bst.spe) * Math.pow(0.95, pkmn[team[exploreActiveMember].pkmn.id].ivs.spe) )     ) / (1000 / 60));
+        barProgressPlayer += 100 / ((moveTimerPlayer * (Math.pow(0.9, pkmn[team[exploreActiveMember].pkmn.id].bst.spe) * Math.pow(0.95, evoBattleIvs(pkmn[team[exploreActiveMember].pkmn.id]).spe) )     ) / (1000 / 60));
         barPlayer.style.width = `${barProgressPlayer}%`;
     }*/
 
@@ -2407,7 +2408,7 @@ function exploreCombatPlayer() {
     if (areas[saved.currentArea].id == areas.training.id) speedStars = returnDivisionStars(pkmn[team[exploreActiveMember].pkmn.id])
 
 
-    let speedIvs = pkmn[team[exploreActiveMember].pkmn.id].ivs.spe
+    let speedIvs = evoBattleIvs(pkmn[team[exploreActiveMember].pkmn.id]).spe
     if ( saved.gamemodIvs == true) speedIvs = 6
 
     if (areas[saved.currentArea].fieldEffect?.includes(field.trickField.id)) {speedStars = 7 - speedStars}
@@ -2526,7 +2527,7 @@ function exploreCombatPlayer() {
             //if (saved.weatherTimer>0 && saved.weather=="weirdRoom") defenderStars = Math.max(defenderStars-3,1)
 
             totalPower = 
-            ( movePower + Math.max(0, ( (attackerStars * 30) * Math.pow(1.1, attacker.ivs.atk) ) - (defenderStars * 30) )  )
+            ( movePower + Math.max(0, ( (attackerStars * 30) * Math.pow(1.1, evoBattleIvs(attacker).atk) ) - (defenderStars * 30) )  )
             * ( 1+(attacker.level * 0.1) )        
             * 1;
 
@@ -2555,7 +2556,7 @@ function exploreCombatPlayer() {
             //if (saved.weatherTimer>0 && saved.weather=="weirdRoom") defenderStars = Math.max(defenderStars-3,1)
 
             totalPower = 
-            ( movePower + Math.max(0, ( (attackerStars * 30) * Math.pow(1.1, attacker.ivs.satk) ) - (defenderStars * 30) )  )
+            ( movePower + Math.max(0, ( (attackerStars * 30) * Math.pow(1.1, evoBattleIvs(attacker).satk) ) - (defenderStars * 30) )  )
             * ( 1+(attacker.level * 0.1) )        
             * 1;
 
@@ -2860,7 +2861,7 @@ function exploreCombatPlayer() {
 
             if (zSplit == "physical" || (zSplit == "random" && rng(0.5)) ){
             zTotalPower = 
-            ( zPower + Math.max(0, ( (zUser.bst.atk * 30) * Math.pow(1.1, zUser.ivs.atk) ) - (defender.bst.def * 30) )  )
+            ( zPower + Math.max(0, ( (zUser.bst.atk * 30) * Math.pow(1.1, evoBattleIvs(zUser).atk) ) - (defender.bst.def * 30) )  )
             * ( 1+(zUser.level * 0.1) )        
             * 1;
             
@@ -2874,7 +2875,7 @@ function exploreCombatPlayer() {
 
             } else {
             zTotalPower = 
-            ( zPower + Math.max(0, ( (zUser.bst.satk * 30) * Math.pow(1.1, zUser.ivs.satk) ) - (defender.bst.sdef * 30) )  )
+            ( zPower + Math.max(0, ( (zUser.bst.satk * 30) * Math.pow(1.1, evoBattleIvs(zUser).satk) ) - (defender.bst.sdef * 30) )  )
             * ( 1+(zUser.level * 0.1) )        
             * 1;
             
@@ -3112,7 +3113,7 @@ function exploreCombatPlayer() {
         updateWildPkmn();
 
 
-        const fractionDamage = ( 100 + ((attacker.bst.hp * 30) * Math.pow(1.15, attacker.ivs.hp)) + ((attacker.bst.def * 15) * Math.pow(1.15, attacker.ivs.def)) + ((attacker.bst.sdef * 15) * Math.pow(1.15, attacker.ivs.sdef)) )
+        const fractionDamage = ( 100 + ((attacker.bst.hp * 30) * Math.pow(1.15, evoBattleIvs(attacker).hp)) + ((attacker.bst.def * 15) * Math.pow(1.15, evoBattleIvs(attacker).def)) + ((attacker.bst.sdef * 15) * Math.pow(1.15, evoBattleIvs(attacker).sdef)) )
         let fatigueDamage = attacker.playerHpMax/fractionDamage
 
         if (team[exploreActiveMember].item == item.leftovers.id) fatigueDamage /= item.leftovers.power();
@@ -3424,14 +3425,14 @@ function returnTypeMultipliers(pkmn) {
 
                  if (move[nextMove].split == 'physical') {
                  totalPower = 
-                 ( move[nextMove].power + Math.max(0, (pkmn[ saved.currentPkmn ].bst.atk * 30) - (  (pkmn[ team[exploreActiveMember].pkmn.id ].bst.def * 30) * Math.pow(1.1, pkmn[ team[exploreActiveMember].pkmn.id ].ivs.def)  ) )  )
+                 ( move[nextMove].power + Math.max(0, (pkmn[ saved.currentPkmn ].bst.atk * 30) - (  (pkmn[ team[exploreActiveMember].pkmn.id ].bst.def * 30) * Math.pow(1.1, evoBattleIvs(pkmn[ team[exploreActiveMember].pkmn.id ]).def)  ) )  )
                  * ( 1+(wildLevel * 0.1) )        
                  * 1;
                  }
 
                  if (move[nextMove].split == 'special') {
                  totalPower = 
-                 ( move[nextMove].power +  Math.max(0, (pkmn[ saved.currentPkmn ].bst.satk * 30) - (  (pkmn[ team[exploreActiveMember].pkmn.id ].bst.sdef * 30) * Math.pow(1.1, pkmn[ team[exploreActiveMember].pkmn.id ].ivs.sdef)  ) )  )
+                 ( move[nextMove].power +  Math.max(0, (pkmn[ saved.currentPkmn ].bst.satk * 30) - (  (pkmn[ team[exploreActiveMember].pkmn.id ].bst.sdef * 30) * Math.pow(1.1, evoBattleIvs(pkmn[ team[exploreActiveMember].pkmn.id ]).sdef)  ) )  )
                  * ( 1+(wildLevel * 0.1) )         
                  * 1;
                  }
@@ -3675,7 +3676,7 @@ function exploreCombatWild() {
             if (saved.weatherTimer>0 && saved.weather=="weirdRoom") defenderStars = Math.max(pkmn[ saved.currentPkmn ].bst.def-2,1)
 
             totalPower = 
-            ( move[nextMoveWild].power + Math.max(0, (attackerStars * 30) - (  (defenderStars * 30) * Math.pow(1.1, pkmn[ team[exploreActiveMember].pkmn.id ].ivs.def)  ) )  )
+            ( move[nextMoveWild].power + Math.max(0, (attackerStars * 30) - (  (defenderStars * 30) * Math.pow(1.1, evoBattleIvs(pkmn[ team[exploreActiveMember].pkmn.id ]).def)  ) )  )
             * ( 1+(wildLevel * 0.1) )        
             * 1;
             
@@ -3704,7 +3705,7 @@ function exploreCombatWild() {
             if (saved.weatherTimer>0 && saved.weather=="weirdRoom") defenderStars = Math.max(pkmn[ saved.currentPkmn ].bst.sdef-2,1)
 
             totalPower = 
-            ( move[nextMoveWild].power + Math.max(0, (attackerStars * 30) - (  (defenderStars * 30) * Math.pow(1.1, pkmn[ team[exploreActiveMember].pkmn.id ].ivs.sdef)  ) )  )
+            ( move[nextMoveWild].power + Math.max(0, (attackerStars * 30) - (  (defenderStars * 30) * Math.pow(1.1, evoBattleIvs(pkmn[ team[exploreActiveMember].pkmn.id ]).sdef)  ) )  )
             * ( 1+(wildLevel * 0.1) )        
             * 1;
         
