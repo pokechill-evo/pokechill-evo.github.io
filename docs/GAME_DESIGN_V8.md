@@ -35,7 +35,7 @@
 > - Face de la carte (proposé) : GEN + **profil** (ATT, SPÉ, TANK, VIT, POLY) ; les 6 stats dans la fiche détaillée.
 > - Effets des Playstyles : tous chiffrés et vérifiables en combat (règle confirmée).
 > - v6 (`docs/design/cartes-v6.html`) : profil validé, affiché en plaque d'acier sous la GEN ; ordre des pierres validé ; badges et gemmes en métal éclairé (argent, or) ; symboles toujours jugés « trop IA », à remplacer par des symboles dessinés à la main (voir note).
-> - v7–v8 : diamant bleu glacé validé ; badge **hexagone seul** (losange et médaille abandonnés) ; Prédateur en griffures validé ; Stratège et Amplificateur : 3 symboles candidats chacun dans `docs/design/cartes-v8.html`, choix en attente.
+> - v7–v8 : diamant bleu glacé validé ; badge **hexagone seul** (losange et médaille abandonnés) ; Prédateur en griffures validé ; Stratège et Amplificateur : choix validé : **cavalier** pour Stratège, **anneaux liés** pour Amplificateur.
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.

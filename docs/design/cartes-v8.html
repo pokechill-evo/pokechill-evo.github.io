@@ -324,15 +324,11 @@ const GLY = {
   protecteur: { d: "M12 0l10 3.8v7.4C22 18 17.6 22.6 12 24 6.4 22.6 2 18 2 11.2V3.8zM10.4 6v4.4H6v3.2h4.4V18h3.2v-4.4H18v-3.2h-4.4V6z" },
   endurant: { d: "M4 0h16v3h-1.6c0 4.4-2.6 6.6-4.6 9 2 2.4 4.6 4.6 4.6 9H20v3H4v-3h1.6c0-4.4 2.6-6.6 4.6-9-2-2.4-4.6-4.6-4.6-9H4zM8.6 21h6.8c-.3-2.4-1.8-3.8-3.4-5.4-1.6 1.6-3.1 3-3.4 5.4z" },
   stratege: { d: "M7 21C7 16.5 8.6 14 11.2 12.2L6.2 13.6 4.4 11.4 9.6 5.6 10.2 2.2 12.6 4.4C17 4.6 20 9 19.4 14L18.6 21zM11.4 6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM5 21.6h14V24H5z" }, // cavalier d'échecs
-  stratege_porte: { d: "M4 24V11a8 8 0 0 1 16 0v13h-3.5V11.5a4.5 4.5 0 0 0-9 0V24zM12 12l4 4.5h-2.5V24h-3v-7.5H8z" },
-  stratege_boussole: { d: "M12 1a11 11 0 1 0 .001 0zM12 3.2a8.8 8.8 0 1 1-.001 0zM12 4.5L14 10l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" },
   opportuniste: { d: "M12 4C5.4 4 1 12 1 12s4.4 8 11 8 11-8 11-8-4.4-8-11-8zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z" },
   controleur: { s: "M12 12m-1.4 0a1.4 1.4 0 1 1 2.8 0a3.8 3.8 0 1 1-7.6 0a6.2 6.2 0 1 1 12.4 0a8.6 8.6 0 1 1-17.2 0", w: 2.8 },
   adaptable: { s: "M19.8 10A8.2 8.2 0 0 0 5.4 6L3 8.4M3 2.6v5.8h5.8M4.2 14a8.2 8.2 0 0 0 14.4 4L21 15.6M21 21.4v-5.8h-5.8", w: 3 },
   vengeur: { d: "M12 0c1.6 4.8 7.6 7.4 7.6 14.2a7.6 7.6 0 0 1-15.2 0c0-3.6 1.9-5.8 3.6-7.8.4 2.6 1.6 4 3 4.4-.9-4-.4-7.6 1-10.8z" },
   amplificateur: { d: "M9 5a7 7 0 1 0 0 14A7 7 0 0 0 9 5zm0 2.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zM15 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 2.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2z" }, // anneaux liés : même type
-  amplificateur_aura: { d: "M12 5l1.6 5.4L19 12l-5.4 1.6L12 19l-1.6-5.4L5 12l5.4-1.6zM7 7L2.2 5.2l3-3zM17 7l4.8-1.8-3-3zM17 17l4.8 1.8-3 3zM7 17l-4.8 1.8 3 3z" },
-  amplificateur_onde: { d: "M12 16.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM8.04 15.04a5.6 5.6 0 0 1 7.92 0l-1.2 1.2a3.9 3.9 0 0 0-5.52 0zM5.21 12.21a9.6 9.6 0 0 1 13.58 0l-1.2 1.2a7.9 7.9 0 0 0-11.18 0z" },
   technicien: { d: gearD(12, 12, 8.2, 12, 8, 3.6) },
 }
 const PSN = { eclair: "Éclair", predateur: "Prédateur", percuteur: "Percuteur", rempart: "Rempart", protecteur: "Protecteur", endurant: "Endurant", stratege: "Stratège", opportuniste: "Opportuniste", controleur: "Contrôleur", adaptable: "Adaptable", vengeur: "Vengeur", amplificateur: "Amplificateur", technicien: "Technicien" }
@@ -514,11 +510,8 @@ function renderCartes() {
 function renderHiver() {
   document.getElementById("hiverRow").innerHTML = [C.arcanine, C.dragonite, C.scizor, C.kyurem].map((c, i) => `<div class="cell">${z(card(c), i === 3 ? .82 : .74)}<div class="cap"><b>${c.n}</b> · GEN ${note(c)}<br>${c.ps.map(([k, l]) => PSN[k] + " " + LVL[l].name).join(" + ")}</div></div>`).join("")
 }
-const ALT = [[ "Stratège", "bien entrer en combat", [["stratege", "A · Cavalier"], ["stratege_porte", "B · Porte d'entrée"], ["stratege_boussole", "C · Boussole"]]],
-  [ "Amplificateur", "renforcer depuis le banc les alliés du même type", [["amplificateur", "A · Anneaux liés"], ["amplificateur_aura", "B · Aura"], ["amplificateur_onde", "C · Rayonnement"]]]]
 function renderPS() {
-  document.getElementById("psGrid").innerHTML = `<h2>Deux symboles à choisir <span class="status">votre avis</span></h2><div class="box">${ALT.map(([n, eff, opts]) => `<p style="margin:4px 0 8px"><b>${n}</b> · ${eff}. La carte affiche le A.</p><div class="row" style="gap:22px; margin:0 0 16px">${opts.map(([k, lbl]) => `<div style="text-align:center">${badge(k, "or", 72)}<div class="psn">${lbl}</div></div>`).join("")}</div>`).join("")}</div>
-  <h2>Hexagone <span class="status st-done">affiché sur les cartes</span></h2><div class="box">${LVORD.map(l => `<div class="row" style="gap:14px; margin:6px 0 14px">${Object.keys(PSN).map(k => badge(k, l, 58, true)).join("")}</div>`).join("")}</div>`
+  document.getElementById("psGrid").innerHTML = `<h2>Hexagone <span class="status st-done">affiché sur les cartes</span></h2><div class="box">${LVORD.map(l => `<div class="row" style="gap:14px; margin:6px 0 14px">${Object.keys(PSN).map(k => badge(k, l, 58, true)).join("")}</div>`).join("")}</div>`
 }
 function renderRangs() {
   const L = (r) => ({ ...C.lucario, rank: r, ups: ["Puissance", "Vitesse", "Résistance", "Puissance", "Résistance"].slice(0, r - 1) })

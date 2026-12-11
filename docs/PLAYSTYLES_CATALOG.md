@@ -190,7 +190,7 @@ Notation : **Argent → Or → Élite**. « Accroche » renvoie aux codes de la 
 
 | | |
 |---|---|
-| Emblème | double flèche de relais, violet (Tactique) |
+| Emblème | cavalier d'échecs, violet (Tactique) |
 | Rôle | Tactique · entrée |
 | Effet | frappe plus fort juste après être entré en combat |
 | Condition | **entrée en combat** par changement manuel, K.O. d'un allié ou capacité de relais (accroche E 🔧) |
@@ -260,7 +260,7 @@ Notation : **Argent → Or → Élite**. « Accroche » renvoie aux codes de la 
 
 | | |
 |---|---|
-| Emblème | chevrons montants, vert |
+| Emblème | deux anneaux liés (même type), vert |
 | Rôle | Soutien · banc offensif |
 | Effet | le Pokémon actif inflige plus de dégâts s'il partage un type avec l'Amplificateur |
 | Condition | l'Amplificateur est **sur le banc** (accroche D) |
