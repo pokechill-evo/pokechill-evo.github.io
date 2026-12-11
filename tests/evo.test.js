@@ -392,20 +392,31 @@ test("card face v8: GEN matches tools/gen-model, profile and tier gem render, sa
   close();
 });
 
-test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Draft cards for éclats", async () => {
+test("market: prices follow the card value, buy any Draft card once, sell unequipped unlocked Draft cards for éclats", async () => {
   const { window: w, close } = await boot();
   const cat = ev(w, `evoMkCatalog().map(x => ({ id: x.id, pool: x.tpl.pool, sp: x.tpl.sp, price: x.price, ev: x.ev.id }))`);
   assert.ok(cat.some((x) => x.pool === "A") && cat.some((x) => x.pool === "B") && cat.some((x) => x.pool === "C"));
-  for (const x of cat) assert.equal(x.price, { A: 3000, B: 300, C: 30 }[x.pool]);
+  for (const x of cat) { const b = { A: 3000, B: 300, C: 30 }[x.pool]; assert.ok(x.price >= b * 0.6 - 10 && x.price <= b * 1.8 + 10, x.id + " " + x.price) }
+  // value: a strong suited Playstyle raises the price, an unsuited one less, a weak one lowers it; Reserve C ignores Playstyles
+  const v = (ps, pool = "B") => w.eval(`evoMkValue({ sp: "${cat[0].sp}", ivs: ${JSON.stringify(ev(w, `evoMkCatalog()[0].tpl.ivs`))}, ps: ${JSON.stringify(ps)} }, "${pool}").m`);
+  const prof = w.eval(`evoProfileOf("${cat[0].sp}", {})`), suits = w.eval(`(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex)`), other = w.eval(`Object.keys(EVO_PS_TIER).find(k => !(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex).includes(k) && EVO_PS_TIER[k] === "S")`);
+  assert.ok(v([[suits[0], "gold"]]) > v([[suits[0], "silver"]]), "level counts");
+  const part = (k) => w.eval(`evoMkValue({ sp: "${cat[0].sp}", ivs: {}, ps: [["${k}", "silver"]] }, "B").ps[0].v`);
+  assert.equal(part(other), 0.15, "an unsuited tier S counts half");
+  const sS = suits.find((k) => w.eval(`EVO_PS_TIER["${k}"]`) === "S"); if (sS) assert.equal(part(sS), 0.3, "a suited tier S counts in full");
+  assert.ok(v([["vengeur", "silver"]]) < v([]), "tier C lowers the value");
+  assert.equal(v([["technicien", "elite"]], "C"), v([], "C"));
+  assert.ok(Object.keys(ev(w, "EVO_PS_TIER")).length >= 10);
   assert.equal(new Set(cat.map((x) => x.id)).size, cat.length, "no duplicate offers");
   // past events stay on sale
   const past = w.eval(`evoEventData.filter(e => Date.parse(e.end) < Date.now()).map(e => e.id)[0] || ""`);
   if (past) assert.ok(cat.some((x) => x.ev === past));
   const a = cat.find((x) => x.pool === "A");
-  w.eval(`evoState().eclats = 2999`);
+  w.eval(`evoState().eclats = ${a.price - 1}`);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "eclats");
-  w.eval(`evoState().eclats = 3100`);
+  w.eval(`evoState().eclats = ${a.price + 100}`);
   const card = ev(w, `evoMkBuy("${a.id}")`);
+  assert.equal(w.eval(`evoEquippedCard("${a.sp}").uid`), card.uid, "a bought card is equipped when it is at least as good");
   assert.equal(card.sp, a.sp); assert.match(card.src, /:A$/); assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval("evoState().eclats"), 100);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
@@ -416,8 +427,8 @@ test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Dr
   w.eval(`evoEquip(evoBaseCard("${a.sp}")); evoGetCard("${card.uid}").lock = true`);
   assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
   w.eval(`evoGetCard("${card.uid}").lock = false`);
-  assert.equal(w.eval(`evoMkSell("${card.uid}")`), 600);
-  assert.equal(w.eval("evoState().eclats"), 700);
+  assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 5), "a fifth of the buying price");
+  assert.equal(w.eval("evoState().eclats"), 100 + Math.floor(a.price / 5));
   assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
   assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
@@ -426,7 +437,7 @@ test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Dr
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("market")`);
     assert.ok(w.eval(`document.querySelectorAll("#evo-panel .evo-ed-cell").length`) >= cat.length);
     w.eval(`evoMkView.mine = true; evoRenderPanel()`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "Prix fixes" : "Fixed prices"));
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "un cinquième de son prix" : "a fifth of its buying price"));
     w.eval(`evoMkView.mine = false`);
   }
   close();
@@ -540,5 +551,24 @@ test("admin code: only the right code, backup first, resources and every access"
   assert.equal(w.eval("expeditionsUnlocked()"), true);
   w.eval(`window.prompt = () => "wrong"; evoAdminPrompt()`);
   assert.equal(w.eval("evoState().tickets"), 100, "a wrong code gives nothing");
+  close();
+});
+
+test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 tickets, cards obtained are equipped when better", async () => {
+  const { window: w, close } = await boot();
+  assert.deepEqual(ev(w, "evoEdNextOdds({ A: 39, B: 0 })"), { A: 1, B: 0, C: 0 }, "the 40th draw is 100 % Reserve A");
+  assert.equal(ev(w, "evoEdNextOdds({ A: 0, B: 4 }).C"), 0, "the 5th draw is B or better");
+  assert.deepEqual(ev(w, "evoEdNextOdds({ A: 0, B: 0 })"), ev(w, "EVO_ED.odds"));
+  w.eval("evoState().tickets = 12; evoEd().counters.A = 35; evoEd().pending = null; evoOpenPanel('draft'); evoEdDoDraw(10)");
+  assert.equal(w.eval("evoState().tickets"), 2);
+  assert.equal(w.eval("evoEdView.multi.length"), 10);
+  assert.ok(w.eval("evoEdView.multi.some(e => e.pool === 'A')"), "the guarantee still applies inside ×10");
+  assert.equal(w.eval("evoEd().pending"), null);
+  for (const e of ev(w, "evoEdView.multi.filter(e => e.uid)")) {
+    const eq = ev(w, `evoEquippedCard("${e.sp}")`);
+    assert.ok(eq.uid === e.uid || w.eval(`evoGenOf("${e.sp}", evoCardIvs(evoEquippedCard("${e.sp}"))).gen >= evoGenOf("${e.sp}", evoCardIvs(evoGetCard("${e.uid}"))).gen`), "the better card is equipped: " + e.sp);
+  }
+  w.eval("evoEdRevealNow()");
+  assert.equal(w.eval("document.querySelectorAll('.evo-ed-mcell').length"), 10);
   close();
 });

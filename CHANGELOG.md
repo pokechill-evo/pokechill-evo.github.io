@@ -2,6 +2,20 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.8.0-evo] — 2026-12-12 (lot 8 : retours de jeu)
+
+### Ajouté
+- **Cartes** : une carte de Draft ou du Marché est équipée automatiquement si elle est au moins aussi bonne (GEN) que la carte équipée et qu'on n'a pas fait progresser celle-ci. Les cartes obtenues avant sont rééquipées une fois. Tri par GEN croissant ou décroissant.
+- **Playstyles** : un appui sur un Playstyle ouvre sa fiche (effet, niveau, profils adaptés, tier S/A/B/C). La tier list est une estimation d'après les valeurs des effets, pas encore mesurée en combat.
+- **Marché** : le prix dépend de la valeur de la carte (GEN pour sa réserve, tier et niveau des Playstyles, réduits de moitié s'ils ne vont pas au profil ⚠), de ×0,6 à ×1,8. La revente rapporte un cinquième du prix d'achat.
+- **Draft** : animation de suspense (dos de carte à la couleur de la réserve, appui pour passer), bouton Tirer ×10, et probabilités du prochain tirage (100 % Réserve A au tirage garanti).
+- **Démarrage** : l'avertissement et le tuto se passent en appuyant deux fois (« Appuyez à nouveau pour passer »).
+
+### Corrigé
+- Le bandeau d'apparition massive chevauchait les onglets des zones sur téléphone ; les 4 onglets tiennent maintenant à l'écran.
+- Textes restés en anglais : « Level: 1-10 » et « Defeat … in VS to unlock ».
+- Sur les cartes, les types touchaient la pastille de progression.
+
 ## [7.7.0-evo] — 2026-12-11 (lot 7 : Expéditions)
 
 ### Ajouté

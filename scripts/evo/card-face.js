@@ -174,7 +174,7 @@ function evoProfileOf(sp, own) {
 const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
 function face(card, opts) {
   const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card)), pal = evoTier(card)
-  const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent"]).filter(([k]) => GLY[k])
+  const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent", evoQuality(card, q)]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}">
@@ -184,7 +184,7 @@ function face(card, opts) {
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
     <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
-    <div class="pss">${ps.map(([k, l]) => badge(k, l, 40)).join("")}</div>
+    <div class="pss">${ps.map(([k, l, q]) => `<span class="evc-psbtn" title="${psName(k)}" onclick="event.stopPropagation(); evoPsInfo('${k}', '${q}')">${badge(k, l, 40)}</span>`).join("")}</div>
     <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
 }
@@ -206,7 +206,25 @@ window.evoStatBars = function (card) {
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
 window.evoTierName = (n) => t("tier.name", { n, gem: t("gem." + GEM_KEYS[n]) })
-window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
+window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline" onclick="evoPsInfo('${k}', '${q}')">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
+
+// Playstyle sheet (click a badge): level, estimated tier, effect, which value applies here, which profiles it suits.
+window.evoPsInfo = function (k, q) {
+  document.getElementById("evo-ps-pop")?.remove()
+  const el = document.createElement("div"), tier = EVO_PS_TIER[k] || "C"
+  const nth = { silver: 1, gold: 2, elite: 3, prism: 3 }[q] || 1
+  const fits = Object.keys(EVO_ED_PS).filter((p) => EVO_ED_PS[p].includes(k)).map((p) => t("prof." + p + ".long"))
+  el.id = "evo-ps-pop"
+  el.innerHTML = `<div class="evo-ps-box"><div class="evo-ps-close" title="${t("close")}">✕</div>
+    <div class="evo-ps-top">${badge(k, QLV[q] || "argent", 72)}<div><h3>${psName(k)}</h3><div>${t("q." + q)} · <span class="evo-ps-tier t${tier}">${t("ps.tier", { tier })}</span></div></div></div>
+    <p>${t("ps." + k + ".desc")}</p>
+    <div class="evo-hint">${t("ps.which", { lvl: t("q." + q), n: nth })}</div>
+    <div class="evo-hint">${fits.length ? t("ps.fits", { list: fits.join(", ") }) : t("ps.fitsAll")}</div>
+    <div class="evo-hint">${t("ps.tierInfo." + tier)} ${t("ps.tierEstimate")}</div></div>`
+  el.onclick = (e) => { if (e.target === el || e.target.closest(".evo-ps-close")) el.remove() }
+  document.body.appendChild(el)
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("evo-ps-pop")?.remove() })
 
 // No SVG layout outside a real browser (test harness): fall back to the glyphs' 24-unit box.
 if (typeof SVGGraphicsElement !== "undefined" && SVGGraphicsElement.prototype.getBBox) measureGlyphs()

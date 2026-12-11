@@ -3,7 +3,7 @@ const EVO_PS_ICON = { eclair: "ϟ", predateur: "⟁", rempart: "⛨", opportunis
 const EVO_COIN = `<svg class="evo-coin" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#e3b341" stroke="#8a6a1f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c4" stroke-width="1.5"/><path d="M9 12h6" stroke="#8a6a1f" stroke-width="2"/></svg>`
 const EVO_RANK_COLOR = ["", "#a9b1b8", "#4fbf6a", "#4f9bd1", "#9b5fd1", "#e3b341", "prism"]
 let evoPanelTab = "cards"
-let evoCardsView = { search: "", edition: "", team: false, select: false, chosen: new Set(), detail: null, compare: null }
+let evoCardsView = { search: "", edition: "", sort: "", team: false, select: false, chosen: new Set(), detail: null, compare: null }
 
 function evoEsc(s) { return String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`) }
 
@@ -84,14 +84,17 @@ function evoCardsTab() {
     if (v.edition && !evoCardsOf(sp).some((c) => c.ed === v.edition)) return false
     return true
   }).sort((a, b) => (evoInTeam(b) - evoInTeam(a)) || (Object.values(s.cards).filter((c) => c.sp === b).length - Object.values(s.cards).filter((c) => c.sp === a).length) || format(a).localeCompare(format(b)))
+  const genOf = (c) => evoGenOf(c.sp, evoCardIvs(c)).gen, dir = v.sort === "genUp" ? 1 : -1
+  if (v.sort) { const g = Object.fromEntries(list.map((sp) => [sp, genOf(evoEquippedCard(sp))])); list.sort((a, b) => dir * (g[a] - g[b]) || format(a).localeCompare(format(b))) }
   const spare = Object.values(s.cards).filter((c) => evoCanTransfer(c))
   const shown = list.slice(0, 120)
   const grid = v.select
-    ? spare.filter((c) => list.includes(c.sp)).map((c) => evoCardHtml(c, { small: true, selected: v.chosen.has(c.uid), click: `evoToggleChoose('${c.uid}')` })).join("") || `<div class="evo-empty">${t("cards.noSpare")}</div>`
+    ? spare.filter((c) => list.includes(c.sp)).sort((a, b) => (v.sort ? dir * (genOf(a) - genOf(b)) : 0)).map((c) => evoCardHtml(c, { small: true, selected: v.chosen.has(c.uid), click: `evoToggleChoose('${c.uid}')` })).join("") || `<div class="evo-empty">${t("cards.noSpare")}</div>`
     : shown.map((sp) => evoCardHtml(evoEquippedCard(sp), { small: true, count: evoCardsOf(sp).length, click: `evoShowDetail('${sp}')` })).join("")
   return `<div class="evo-toolbar">
       <input class="evo-search" placeholder="${t("cards.search")}" value="${evoEsc(v.search)}" oninput="evoCardsView.search=this.value; evoRenderPanelKeepFocus()">
       <select onchange="evoCardsView.edition=this.value; evoRenderPanel()"><option value="">${t("cards.allEditions")}</option>${Object.keys(evoEditions).map((e) => `<option value="${e}" ${v.edition === e ? "selected" : ""}>${t("ed." + e)}</option>`).join("")}</select>
+      <select onchange="evoCardsView.sort=this.value; evoRenderPanel()">${["", "genDown", "genUp"].map((k) => `<option value="${k}" ${v.sort === k ? "selected" : ""}>${t("cards.sort." + (k || "default"))}</option>`).join("")}</select>
       <label><input type="checkbox" ${v.team ? "checked" : ""} onchange="evoCardsView.team=this.checked; evoRenderPanel()"> ${t("cards.inTeam")}</label>
       <div class="evo-btn ${v.select ? "on" : ""}" onclick="evoCardsView.select=!evoCardsView.select; evoCardsView.chosen.clear(); evoRenderPanel()">${t("cards.manage")}</div>
       ${v.select ? `<div class="evo-btn" onclick="evoChooseAll()">${t("cards.selectAll")}</div><div class="evo-btn warn ${v.chosen.size ? "" : "off"}" onclick="evoAskTransfer()">${t("cards.transfer", { n: v.chosen.size })}</div>` : ""}
@@ -187,6 +190,7 @@ function evoDraftTab() {
   const ends = Number(new Date(ev.end))
   const pct = (x) => `${Math.round(x * 1000) / 10} %`
   const left = (k) => Math.max(1, EVO_ED.pity[k] - d.counters[k])
+  const nx = evoEdNextOdds(d.counters) // the odds of THE NEXT draw: 100 % A on the guaranteed draw
   const cardsOf = (list, small) => list.map((tpl) => `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(tpl), { small, noShiny: true })}</div>`).join("")
   const canDraw = s.tickets > 0 && !d.pending && !v.busy
   const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th><th>${t("ed.oddsReal")}</th><th>${t("ed.oddsPerCard")}</th></tr>
@@ -198,37 +202,66 @@ function evoDraftTab() {
       <div class="evo-ed-wallet"><span title="${t("ed.tickets")}">${EVO_TICKET} ${s.tickets}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${s.cristaux.toLocaleString()}</span>
         <div class="evo-btn ${s.cristaux >= EVO_ED.ticket ? "" : "off"}" onclick="if(evoEdBuy(1)) evoRenderPanel()">${t("ed.buy")} · ${EVO_ED.ticket} ${EVO_CRISTAL}</div>
         <div class="evo-btn ${s.cristaux >= EVO_ED.ticket * 10 ? "" : "off"}" onclick="if(evoEdBuy(10)) evoRenderPanel()">×10</div></div></div>
-    <h3>${t("ed.reserveA")} <small>${pct(EVO_ED.odds.A)}</small></h3><div class="evo-ed-a">${cardsOf(wk.pools.A, false)}</div>
+    <h3>${t("ed.reserveA")} <small>${pct(nx.A)}${nx.A !== EVO_ED.odds.A ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-ed-a">${cardsOf(wk.pools.A, false)}</div>
     ${wk.next ? `<div class="evo-hint">${t("ed.nextWeek", { time: returnHMS((wk.next.start - Date.now()) / 1000) })}</div>` : ""}
     <div class="evo-ed-draw">
       <div class="evo-ed-pity"><div>${t("ed.pityA", { n: left("A") })}</div><div>${t("ed.pityB", { n: left("B") })}</div></div>
-      <div class="evo-btn big ${canDraw ? "" : "off"}" onclick="evoEdDoDraw()">${t("ed.draw")} · 1 ${EVO_TICKET}</div>
+      <div class="evo-row"><div class="evo-btn big ${canDraw ? "" : "off"}" onclick="evoEdDoDraw()">${t("ed.draw")} · 1 ${EVO_TICKET}</div><div class="evo-btn big ${canDraw && s.tickets >= 2 ? "" : "off"}" onclick="evoEdDoDraw(10)">${t("ed.draw10", { n: Math.min(10, s.tickets) })} ${EVO_TICKET}</div></div>
       <div class="evo-row"><div class="evo-btn" onclick="evoEdView.odds=!evoEdView.odds; evoRenderPanel()">${t("ed.odds")}</div><div class="evo-btn" onclick="evoEdView.all=!evoEdView.all; evoRenderPanel()">${t("ed.all")}</div><div class="evo-btn" onclick="evoEdView.log=!evoEdView.log; evoRenderPanel()">${t("ed.history")}</div></div></div>
     ${odds}
-    <h3>${t("ed.reserveB", { n: wk.pools.B.length })} <small>${pct(EVO_ED.odds.B)}</small></h3><div class="evo-grid">${cardsOf(v.all ? wk.pools.B : wk.pools.B.slice(0, 6), true)}</div>
-    ${v.all ? `<h3>${t("ed.reserveC", { n: wk.pools.C.length })} <small>${pct(EVO_ED.odds.C)}</small></h3><div class="evo-grid">${cardsOf(wk.pools.C, true)}</div>` : ""}
+    <h3>${t("ed.reserveB", { n: wk.pools.B.length })} <small>${pct(nx.B)}${nx.B !== EVO_ED.odds.B ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-grid">${cardsOf(v.all ? wk.pools.B : wk.pools.B.slice(0, 6), true)}</div>
+    ${v.all ? `<h3>${t("ed.reserveC", { n: wk.pools.C.length })} <small>${pct(nx.C)}${nx.C !== EVO_ED.odds.C ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-grid">${cardsOf(wk.pools.C, true)}</div>` : ""}
     ${log}
     <div class="evo-ed-box"><h3>${t("ed.earn")}</h3><div class="evo-hint">${t("ed.earnZones", { got: d.zoneGot, cap: EVO_ED.zoneCapPerDay, wins: EVO_ED.zoneWinsPerCristal })}</div>
       <div class="evo-hint">${t("ed.earnBoss", { first: EVO_ED.bossFirstWin, again: EVO_ED.bossRepeat })}</div><div class="evo-hint">${t("ed.earnWeekly", { n: EVO_ED.weekly.reduce((a, b) => a + b, 0) })}</div></div>
     <div id="evo-ed-reveal"></div>`
 }
-function evoEdDoDraw() {
+// Same rules as evoEdDraw (counters incremented first, then the guarantees).
+function evoEdNextOdds(c) {
+  if (c.A + 1 >= EVO_ED.pity.A) return { A: 1, B: 0, C: 0 }
+  if (c.B + 1 >= EVO_ED.pity.B) { const ab = EVO_ED.odds.A + EVO_ED.odds.B; return { A: EVO_ED.odds.A / ab, B: EVO_ED.odds.B / ab, C: 0 } }
+  return EVO_ED.odds
+}
+// n draws in a row (×10 = as many tickets as you have, up to 10), each one saved like a single draw.
+function evoEdDoDraw(n = 1) {
   if (evoEdView.busy) return
   evoEdView.busy = true // a double click never draws twice
-  const e = evoEdDraw()
+  const got = []
+  for (let i = 0; i < n; i++) { const e = evoEdDraw(); if (!e) break; got.push(e); if (n > 1) evoEd().pending = null }
   evoEdView.busy = false
-  if (e) { evoRenderPanel(); evoEdShowReveal() }
+  if (!got.length) return
+  evoRenderPanel()
+  if (n > 1) { evoEdView.multi = got; saveGame() }
+  evoEdShowReveal()
 }
 // The reveal only shows a result already saved; a reveal left unseen is shown again next time.
+// Suspense first (tap to skip): a card back glowing in the Reserve's colour turns over.
 function evoEdShowReveal() {
-  const d = evoEd(), e = d.pending, host = document.getElementById("evo-ed-reveal")
-  if (!e || !host) return
+  const d = evoEd(), host = document.getElementById("evo-ed-reveal"), multi = evoEdView.multi
+  if (!host || (!d.pending && !multi)) return
+  const best = multi ? (multi.some((x) => x.pool === "A") ? "A" : multi.some((x) => x.pool === "B") ? "B" : "C") : d.pending.pool
+  host.innerHTML = `<div class="evo-ed-reveal r-${best}" onclick="evoEdRevealNow()"><div class="evo-ed-back r-${best}"><span>?</span></div></div>`
+  clearTimeout(evoEdView.timer)
+  evoEdView.timer = setTimeout(evoEdRevealNow, best === "A" ? 1900 : 1200)
+}
+function evoEdRevealNow() {
+  clearTimeout(evoEdView.timer)
+  const d = evoEd(), host = document.getElementById("evo-ed-reveal"), multi = evoEdView.multi
+  if (!host) return
+  if (multi) {
+    host.innerHTML = `<div class="evo-ed-reveal" onclick="evoEdCloseReveal()"><div class="evo-ed-reveal-in evo-ed-multi">
+      <div class="evo-ed-banner">${t("ed.drawsDone", { n: multi.length })}</div><div class="evo-ed-multi-grid">${multi.map((e, i) => { const c = evoGetCard(e.uid); return `<div class="evo-ed-mcell r-${e.pool}" style="animation-delay:${i * 0.08}s">${c ? evoCardHtml(c, { small: true }) : `<div class="evo-ed-dup">${evoSprite(e.sp, 2.5)}<small>${t("ed.dup", { n: e.frags, name: format(e.sp) })}</small></div>`}<b>${t("ed.reserve", { r: e.pool })}</b></div>` }).join("")}</div>
+      <div class="evo-hint">${t("ed.tapClose")}</div></div></div>`
+    return
+  }
+  const e = d.pending
+  if (!e) return
   const card = evoGetCard(e.uid)
   host.innerHTML = `<div class="evo-ed-reveal r-${e.pool}" onclick="evoEdCloseReveal()"><div class="evo-ed-reveal-in">
     <div class="evo-ed-banner">${e.pool === "A" ? t("ed.gotA") : t("ed.reserve", { r: e.pool })}</div>
     ${card ? evoCardHtml(card) : `<div class="evo-ed-dup">${evoSprite(e.sp, 4)}<div>${t("ed.dup", { n: e.frags, name: format(e.sp) })}</div></div>`}${e.isNew ? `<div class="evo-ed-new">${t("ed.newSpecies")}</div>` : ""}<div class="evo-hint">${t("ed.tapClose")}</div></div></div>`
 }
-function evoEdCloseReveal() { evoEd().pending = null; saveGame(); evoRenderPanel() }
+function evoEdCloseReveal() { evoEd().pending = null; evoEdView.multi = null; saveGame(); evoRenderPanel() }
 
 function evoAddMenus() {
   const after = document.getElementById("menu-item-journal") || document.getElementById("menu-item-travel")
@@ -242,3 +275,31 @@ function evoAddMenus() {
 }
 evoAddMenus()
 setInterval(() => { const n = evoCollectFragments(); if (n && document.getElementById("evo-panel")?.style.display === "flex" && evoPanelTab === "cards" && !document.activeElement?.classList.contains("evo-search")) evoRenderPanel() }, 5000)
+
+// ---- skipping the opening screens (feedback of 11/12): tap once, a hint appears, tap again within 3 s ----
+function evoTapTwice(el, done) {
+  let armed = 0
+  el.addEventListener("click", () => {
+    if (Date.now() - armed < 3000) { el.querySelector(".evo-skip-hint")?.remove(); armed = 0; return done() }
+    armed = Date.now()
+    let h = el.querySelector(".evo-skip-hint")
+    if (!h) { h = document.createElement("div"); h.className = "evo-skip-hint"; el.appendChild(h) }
+    h.textContent = t("skip.again")
+    setTimeout(() => { if (Date.now() - armed >= 2900) h.remove() }, 3000)
+  })
+}
+// The disclaimer: same screens as the original intro, with timers that a skip cancels.
+let evoIntroTimers = []
+window.newGameIntro = function () {
+  saved.tutorial = true
+  const d = document.getElementById("disclaimer-menu")
+  d.style.display = "flex"; d.style.opacity = ""
+  evoIntroTimers = [setTimeout(() => { d.style.opacity = "0"; document.getElementById("starter-menu").style.display = "flex" }, 5000), setTimeout(() => { d.style.display = "none" }, 6000)]
+}
+evoTapTwice(document.getElementById("disclaimer-menu"), () => {
+  evoIntroTimers.forEach(clearTimeout)
+  document.getElementById("disclaimer-menu").style.display = "none"
+  document.getElementById("starter-menu").style.display = "flex"
+})
+// The tutorial: its message box becomes tappable; a skip ends the tutorial for good.
+evoTapTwice(document.getElementById("tutorial"), () => { saved.tutorialStep = "none"; document.getElementById("tutorial").style.display = "none"; saveGame?.() })

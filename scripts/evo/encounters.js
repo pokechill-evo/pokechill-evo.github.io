@@ -88,8 +88,8 @@ function evoShowOutbreak() {
   const ob = evoOutbreak()
   if (!ob) return
   const header = document.getElementById("explore-menu-header")
-  if (header && !header.querySelector(".evo-outbreak")) {
-    header.insertAdjacentHTML("beforeend", `<div class="evo-outbreak">${evoSprite(ob.species, 1.6)}<span>${t("outbreak.banner", { name: format(ob.species), area: format(ob.area) })}</span></div>`)
+  if (header && !document.querySelector("#explore-menu .evo-outbreak")) { // below the header, not inside: it overflowed onto the tabs on phones
+    header.insertAdjacentHTML("afterend", `<div class="evo-outbreak">${evoSprite(ob.species, 1.6)}<span>${t("outbreak.banner", { name: format(ob.species), area: format(ob.area) })}</span></div>`)
   }
   for (const ticket of document.querySelectorAll("#explore-listing .explore-ticket")) {
     if (ticket.dataset.evoOb) continue

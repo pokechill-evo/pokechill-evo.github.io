@@ -24,3 +24,6 @@ Selling everything, a draw is worth about 50 éclats on average: a chosen featur
 
 !!! warning "Values to be confirmed"
     Prices are starting values and may change after player feedback.
+
+!!! tip "New in 7.8"
+    Tap a Playstyle to see its sheet and tier (estimate). At the Market, prices follow the card's **value**: GEN for its Reserve and Playstyles (⚠ = does not suit the profile). Selling gives a fifth of the buying price.

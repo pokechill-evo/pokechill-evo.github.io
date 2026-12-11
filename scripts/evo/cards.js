@@ -41,8 +41,25 @@ function evoCards() {
   s.fragSeen ||= {}
   s.coins ||= 0
   if (!s.tiers) { evoMigrateTiers(s); s.tiers = 1 }
+  if (!s.autoEq && typeof evoGenOf === "function") { s.autoEq = 1; for (const c of Object.values(s.cards)) evoAutoEquip(c, s) } // once, for cards obtained before 7.8
   return s
 }
+
+// A new Draft or Market card is equipped (so the Cards screen shows it) when it is at least as good as the
+// equipped card (GEN) and the player has not levelled the base card: never a silent downgrade, never lost work.
+function evoAutoEquip(card, s = evoCards()) {
+  const cur = s.cards[s.equipped[card.sp]] || null
+  if (cur && cur.uid !== card.uid && (cur.train || 0) > 0) return false
+  if (!cur && s.baseUp?.[card.sp]?.train) return false
+  const eq = cur || evoBaseCard(card.sp)
+  if (eq.uid === card.uid || evoGenOf(card.sp, evoCardIvs(card)).gen < evoGenOf(card.sp, evoCardIvs(eq)).gen) return false
+  s.equipped[card.sp] = card.uid
+  return true
+}
+
+// Playstyle tier list: an ESTIMATE from the effect values (11/12), not measured in combat yet.
+// S: large bonus, always on with the right Pokemon · A: on almost all the time · B: about half the time · C: rare conditions.
+const EVO_PS_TIER = { technicien: "S", percuteur: "S", eclair: "A", rempart: "A", protecteur: "A", predateur: "B", adaptable: "B", amplificateur: "B", endurant: "B", opportuniste: "C", stratege: "C", controleur: "C", vengeur: "C" }
 
 // Lot 4: old ranks and trainings become levels, old specialisations become stat groups. Nothing is lost.
 function evoMigrateTiers(s) {

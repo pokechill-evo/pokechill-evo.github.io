@@ -24,3 +24,6 @@ En vendant tout, un tirage rapporte environ 50 éclats en moyenne : une vedette 
 
 !!! warning "Valeurs à valider"
     Les prix sont des valeurs de départ, susceptibles de changer après retours des joueurs.
+
+!!! tip "Nouveau en 7.8"
+    Un appui sur un Playstyle affiche sa fiche et son tier (estimation). Au Marché, le prix suit la **cote** de la carte : GEN pour sa réserve et Playstyles (⚠ = pas adapté au profil). La revente rapporte un cinquième du prix d'achat.
