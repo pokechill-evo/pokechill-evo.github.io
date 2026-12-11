@@ -13,6 +13,14 @@
 > - Un seul système de tirage, le Draft : **le Recrutement (§8) est supprimé**. Tickets achetés avec une monnaie. Un Draft par semaine pendant l'événement (A puis B) : Réserves A et B exclusives à leur semaine, Réserve C commune.
 > - Design de carte exclusif pour les cartes du Draft de l'événement (édition Hiver Festif).
 > - En attente de réponse : niveaux de Playstyle fixés à l'obtention ?, Playstyles des cartes standard et des sauvegardes existantes, Draft Découverte/Élite, monnaie, édition de la Réserve C, garantie entre les semaines, usage des doublons, Draft hors événement, groupes de stats, fusion entraînement/progression.
+>
+> **Réponses du 11 décembre 2026, suite** (maquette : `docs/design/cartes-v3.html` ; formule : `tools/gen-model.js`)
+> - Forme **arche**. Niveau de Playstyle fixé à l'obtention. Cartes capturées et cartes actuelles : **aucun Playstyle**.
+> - Une espèce dans deux éditions = deux cartes distinctes (IV, Playstyles, GEN propres). La GEN est **calculée** à partir des stats de combat (étoiles × IV), plus de valeurs fixes.
+> - Un Draft par événement (plusieurs si des événements se chevauchent), toujours au moins un en rotation ; Réserve C aussi en édition Hiver Festif ; garantie conservée de A à B, remise à zéro à l'obtention d'une vedette.
+> - Doublons : progression ou vente. **Marché** : vente de cartes de Draft contre une monnaie dédiée, achat de la carte de son choix. Nouvelle monnaie de Draft, gagnée notamment sur les boss.
+> - Groupes de stats validés : Puissance, Résistance, Vitalité, Vitesse.
+> - En attente : forme du badge, repère de rang (gemmes rejetées), fusion entraînement/progression, cartes d'événements passés au Marché, noms et sources des monnaies.
 
 Règle directrice : **le combat reste le cœur**. Tout ce qui suit sert la boucle
 COMBATS → RÉCOMPENSES → DÉVELOPPEMENT → ÉQUIPE → STRATÉGIES → COMBATS.
