@@ -432,40 +432,48 @@ test("market: fixed prices, buy any Draft card once, sell unequipped unlocked Dr
   close();
 });
 
-test("friends: codes round-trip, refuse damaged or unsafe data, friendly battles record wins and defeats", async () => {
+test("friends: short codes round-trip, refuse damaged or unsafe data, friendly battles record wins and defeats", async () => {
   const { window: w, close } = await boot();
   w.eval(`const cur = saved.previewTeams[saved.currentPreviewTeam]; Object.keys(pkmn).filter(id => pkmn[id].caught > 0 && pkmn[id].bst).slice(0, 3).forEach((id, i) => cur["slot" + (i + 1)] = { pkmn: id })`);
   w.eval(`evoSetName("<b>Sacha</b>")`);
   assert.equal(w.eval("evoProfile().name"), "bSacha/b", "no markup in names");
   const code = w.eval("evoMyCode()");
-  const me = ev(w, `evoReadCode(${JSON.stringify(code)})`);
-  assert.equal(me.id, w.eval("evoProfile().id")); assert.equal(me.team.length, 3);
+  assert.match(code, /^PK-[A-Z2-9]{5}(-[A-Z2-9]{1,5})+$/); assert.equal(code.replace(/^PK-|-/g, "").length, 19, "3 Pokémon: 19 characters");
+  const me = ev(w, `evoReadCode(${JSON.stringify(code.toLowerCase().replace(/-/g, " "))})`);
+  assert.equal(me.id, w.eval("evoProfile().id.slice(0, 4)")); assert.deepEqual(me.team.map((m) => m.sp), ev(w, "evoMyTeam()").map((m) => m.sp));
   assert.equal(ev(w, `evoAddFriend(${JSON.stringify(code)})`).error, "self");
-  // a friend's code, made by hand like another player's game would
-  const body = (o) => { const b = Buffer.from(JSON.stringify(o)).toString("base64url"); return `PKE1.${b}.${w.eval(`evoHash(${JSON.stringify(b)}).toString(36)`)}`; };
-  const fc = body({ v: 1, id: "ABCDEFGH", name: "Ondine", av: "starmie", at: Date.now() - 1000, team: [{ sp: "starmie", lvl: 40, mv: ["surf", "notAMove"] }, { sp: "psyduck", lvl: 35 }] });
-  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(fc)})`).ok, true);
-  assert.deepEqual(ev(w, `evoState().friends.ABCDEFGH.team[0].mv`), w.eval("move.surf") ? ["surf"] : []);
-  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(fc.slice(0, -2) + "zz")})`).error, "damaged");
-  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(body({ v: 1, id: "ABCDEFGH", name: "x", team: [{ sp: "notAPokemon", lvl: 5 }] }))})`).error, "unknown");
-  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(body({ v: 1, id: "ABCDEFGH", name: "x", team: [{ sp: "pikachu", lvl: 500 }] }))})`).error, "format");
+  // every species gets its own number (the salt was chosen for that)
+  assert.equal(w.eval("Object.keys(pkmn).filter(id => pkmn[id].bst).filter(id => evoSocSpecies(evoSocSpNum(id)) !== id).length"), 0);
+  // a friend's code, made by another game: here, the same game with another ID and team
+  const fc = w.eval(`(() => { const p = evoProfile(), id = p.id, cur = saved.previewTeams[saved.currentPreviewTeam], keep = { ...cur }
+    p.id = "ABCDEFGH"; for (let i = 1; i <= 6; i++) cur["slot" + i] = {}; cur.slot1 = { pkmn: "starmie" }; cur.slot2 = { pkmn: "psyduck" }; pkmn.starmie.level = 40; pkmn.psyduck.level = 35
+    const c = evoMyCode(); p.id = id; Object.assign(cur, keep); return c })()`);
+  assert.equal(fc.replace(/^PK-|-/g, "").length, 15);
+  const r = ev(w, `evoAddFriend(${JSON.stringify(fc)}, "Ondine")`);
+  assert.equal(r.ok, true); assert.equal(r.friend.name, "Ondine"); assert.equal(r.friend.id, "ABCD");
+  assert.deepEqual(r.friend.team.map((m) => [m.sp, m.lvl]), [["starmie", 40], ["psyduck", 40]], "one level for the team, like every trainer");
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(fc)})`).friend.name, "Ondine", "a new code keeps the name");
+  const bad = fc.slice(0, -1) + (fc.endsWith("A") ? "B" : "A");
+  assert.equal(ev(w, `evoAddFriend(${JSON.stringify(bad)})`).error, "damaged");
+  assert.equal(ev(w, `evoAddFriend("PK-ABCDE-0O1I")`).error, "format");
   assert.equal(ev(w, `evoAddFriend("hello")`).error, "format");
   // battle: the engine trainer area gets the friend's team, no reward
   w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
-  assert.equal(w.eval(`evoFriendBattle("ABCDEFGH")`), true);
+  assert.equal(w.eval(`evoFriendBattle("ABCD")`), true);
   assert.equal(w.eval("saved.currentAreaBuffer"), "evoFriend");
   assert.equal(w.eval("areas.evoFriend.team.slot1.id"), "starmie"); assert.equal(w.eval("areas.evoFriend.level"), 40);
+  assert.ok(w.eval("areas.evoFriend.team.slot1Moves.length") >= 1, "moves chosen by the game");
   assert.equal(w.eval("areas.evoFriend.reward.length"), 0);
   w.eval(`evoOnTrainerWin(areas.evoFriend)`);
-  assert.equal(w.eval("evoState().friends.ABCDEFGH.w"), 1);
-  w.eval(`evoFriendBattle("ABCDEFGH"); saved.currentArea = "evoFriend"; try { leaveCombat() } catch {}`);
-  assert.equal(w.eval("evoState().friends.ABCDEFGH.l"), 1, "defeat or retreat");
-  assert.equal(w.eval("evoState().friends.ABCDEFGH.w"), 1, "a win is never counted twice");
+  assert.equal(w.eval("evoState().friends.ABCD.w"), 1);
+  w.eval(`evoFriendBattle("ABCD"); saved.currentArea = "evoFriend"; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().friends.ABCD.l"), 1, "defeat or retreat");
+  assert.equal(w.eval("evoState().friends.ABCD.w"), 1, "a win is never counted twice");
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("friends")`);
     assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes("Ondine"));
   }
-  w.eval(`evoRemoveFriend("ABCDEFGH")`);
+  w.eval(`evoRemoveFriend("ABCD")`);
   assert.equal(w.eval("Object.keys(evoState().friends).length"), 0);
   close();
 });

@@ -10,7 +10,7 @@ Pokechill Evo est une page statique (GitHub Pages) et le projet n'utilise aucun 
 | Demandé dans le brief | Possible sans serveur ? | Ce qui est fait |
 |---|---|---|
 | Profil (pseudo, avatar, équipe, statistiques, titres) | oui | profil local, identifiant unique, titres de Ligue |
-| Ajouter un ami, consulter son profil, comparer les équipes | oui, par **code ami** | coller le code d'un ami l'ajoute ; renvoyer un code met son équipe à jour |
+| Ajouter un ami, consulter son équipe | oui, par **code ami** court | coller le code d'un ami l'ajoute ; renvoyer un code met son équipe à jour |
 | Demandes d'amitié, accepter / refuser, statut en ligne | **non** | dit clairement à l'écran ; prévu avec un serveur (§4) |
 | Défier un ami, sans conséquence sur le classement | oui | combat amical contre son équipe, moteur du jeu, sans récompense |
 | Combats classés contre des joueurs, matchmaking | **non** (il faut valider les résultats côté serveur, brief §13) | — |
@@ -19,9 +19,12 @@ Pokechill Evo est une page statique (GitHub Pages) et le projet n'utilise aucun 
 
 ## 2. Code ami et combat amical
 
-- Le **code ami** (`PKE1.<données>.<contrôle>`) contient : identifiant, pseudo, avatar, date, et l'équipe actuelle (espèce, niveau, attaques, GEN, Playstyles et palier de la carte équipée, pour l'affichage).
-- Un code collé est une **donnée non fiable** : somme de contrôle, format, espèces et attaques connues, niveaux 1-100, pseudo nettoyé (pas de balises). Sinon il est refusé avec un message clair. 50 amis au maximum. Un code plus ancien que celui déjà enregistré est refusé.
-- **Combat amical** : la même voie que cliquer sur un dresseur du jeu (choix de l'équipe, puis combat). L'équipe de l'ami combat **comme un dresseur du jeu** : ses espèces, ses attaques et **un niveau unique** (le plus haut de son équipe), parce que le moteur donne un seul niveau à un dresseur. Ses IV, cartes et Playstyles sont **affichés, pas utilisés** : le moteur n'applique pas d'IV au camp adverse. Aucune récompense, aucun classement ; victoires et défaites sont comptées par ami.
+- Le **code ami** est court (décision du 11/12) : `PK-XXXXX-XXXXX-…`, de 11 caractères (1 Pokémon) à 29 (6 Pokémon), avec 32 symboles sans ambiguïté (pas de 0/O ni 1/I). Il contient : une clé du joueur (4 caractères), le niveau de l'équipe, les espèces, une somme de contrôle. Le pseudo de l'ami se tape à l'ajout ; les attaques sont choisies par le jeu, comme pour tout dresseur.
+- Un code de 5 caractères (type « YGh5K ») demanderait un serveur qui garde l'équipe (§4).
+- Chaque espèce a un numéro tiré d'un hachage avec une graine choisie pour qu'aucune des 1 376 espèces actuelles n'en partage un ; ajouter des espèces ne change pas les numéros existants. Limite connue : une future espèce peut tomber sur le numéro d'une autre (environ 0,5 % par espèce ajoutée) ; un tel code est alors refusé (« Pokémon inconnu ») et il faudra changer la graine.
+- Un code collé est une **donnée non fiable** : longueur, symboles, somme de contrôle, niveau 1-100, espèces connues ; sinon il est refusé avec un message clair. 50 amis au maximum. Recoller le code d'un ami met son équipe à jour et garde son pseudo.
+- **Combat amical** : la même voie que cliquer sur un dresseur du jeu (choix de l'équipe, puis combat). L'équipe de l'ami combat **comme un dresseur du jeu** : ses espèces et **un niveau unique** (le plus haut de son équipe), parce que le moteur donne un seul niveau à un dresseur. Aucune récompense, aucun classement ; victoires et défaites sont comptées par ami.
+- **Changements limités** (décision du 11/12) : en combat amical et en Ligue, un changement volontaire de Pokémon toutes les 15 secondes ; remplacer un Pokémon K.O. reste toujours possible.
 - Pas de « rejouer » automatique ni de ticket de combat automatique dépensé.
 
 ## 3. Ligue IA

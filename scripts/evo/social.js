@@ -7,7 +7,7 @@
 // - the LEAGUE ranks you against AI trainers, always labelled AI (brief §15): divisions, tiers, seasons.
 //   It is a solo ladder until a server exists; its points never count as wins against players.
 
-const EVO_SOC = { prefix: "PKE1", maxFriends: 50, nameMax: 16 }
+const EVO_SOC = { maxFriends: 50, nameMax: 16 }
 const EVO_LG = {
   win: 25, loss: 15, step: 100, // points per tier; a win is worth more than a loss so a 50 % player still climbs slowly
   divs: [
@@ -45,42 +45,59 @@ function evoMyTeam() {
   return out
 }
 
-// ---- friend code: PKE1.<base64url JSON>.<checksum> ----
-// UTF-8 through encodeURIComponent: works in every browser (and in the test DOM, which has no TextEncoder).
-function evoSocB64(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") }
-function evoSocUnB64(b) { return decodeURIComponent(escape(atob(b.replace(/-/g, "+").replace(/_/g, "/")))) }
+// ---- friend code: PK-XXXXX-XXXXX-... (about 20 to 30 characters, decision of 11/12) ----
+// Bits: player key (20) · team level (7) · 1 to 6 species (18 each) · checksum (10), in 32 unambiguous symbols.
+// The name is not in the code (typed when adding); moves are chosen by the game, like any trainer's.
+// A species is numbered by a salted hash, so adding new species never changes the others' numbers.
+// shortcut: a future species may collide with an existing one (about 0.5 % each); such a code then reads as "unknown". Re-salt or move to a server if it happens.
+const EVO_SOC_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", EVO_SOC_SALT = "pk23:"
+const evoSocSpNum = (sp) => evoHash(EVO_SOC_SALT + sp) % 262144
+let evoSocSpMap = null
+function evoSocSpecies(n) {
+  if (!evoSocSpMap) { evoSocSpMap = new Map(); for (const id in pkmn) if (pkmn[id].bst) { const k = evoSocSpNum(id); evoSocSpMap.set(k, evoSocSpMap.has(k) ? null : id) } }
+  return evoSocSpMap.get(n) // null when two species share the number
+}
+const evoSocKey = (id) => id.slice(0, 4) // 20 bits of the 8-character player ID
+const evoSocBits = (n) => 37 + 18 * n
 function evoMyCode() {
-  const p = evoProfile()
-  const body = evoSocB64(JSON.stringify({ v: 1, id: p.id, name: p.name || t("soc.anon"), av: p.av, at: Date.now(), team: evoMyTeam() }))
-  return `${EVO_SOC.prefix}.${body}.${evoHash(body).toString(36)}`
+  const team = evoMyTeam(); if (!team.length) return ""
+  let v = 0n
+  const put = (x, b) => { v = (v << BigInt(b)) | BigInt(x) }
+  for (const c of evoSocKey(evoProfile().id)) put(EVO_SOC_ABC.indexOf(c), 5)
+  put(Math.max(...team.map((m) => m.lvl)), 7)
+  for (const m of team) put(evoSocSpNum(m.sp), 18)
+  put(evoHash(v.toString(36)) % 1024, 10)
+  const len = Math.ceil(evoSocBits(team.length) / 5)
+  let out = ""
+  for (let i = 0; i < len; i++) { out = EVO_SOC_ABC[Number(v & 31n)] + out; v >>= 5n }
+  return "PK-" + out.match(/.{1,5}/g).join("-")
 }
 // A pasted code is untrusted: everything is checked, anything unknown is refused.
 function evoReadCode(code) {
-  const parts = String(code || "").trim().split(".")
-  if (parts.length !== 3 || parts[0] !== EVO_SOC.prefix) return { error: "format" }
-  if (evoHash(parts[1]).toString(36) !== parts[2]) return { error: "damaged" }
-  let d
-  try { d = JSON.parse(evoSocUnB64(parts[1])) } catch { return { error: "damaged" } }
-  if (!d || d.v !== 1 || !/^[A-Z2-9]{8}$/.test(d.id) || !Array.isArray(d.team) || !d.team.length || d.team.length > 6) return { error: "format" }
-  const team = []
-  for (const m of d.team) {
-    if (!pkmn[m?.sp]?.bst) return { error: "unknown" }
-    const lvl = Math.round(Number(m.lvl))
-    if (!(lvl >= 1 && lvl <= 100)) return { error: "format" }
-    const mv = (Array.isArray(m.mv) ? m.mv : []).filter((x) => typeof x === "string" && move[x]).slice(0, 4)
-    const ps = (Array.isArray(m.ps) ? m.ps : []).filter((x) => Array.isArray(x) && EVO_PS[x[0]] && ["silver", "gold", "elite", "prism"].includes(x[1])).slice(0, 2)
-    team.push({ sp: m.sp, lvl, mv, gen: Math.max(0, Math.min(99, Math.round(Number(m.gen) || 0))), ps, tier: Math.max(0, Math.min(5, Math.round(Number(m.tier) || 0))) })
-  }
-  return { id: d.id, name: evoSocCleanName(d.name) || "?", av: pkmn[d.av]?.bst ? d.av : team[0].sp, at: Math.min(Number(d.at) || 0, Date.now()), team }
+  const raw = String(code || "").toUpperCase().replace(/^\s*PK-?/, "").replace(/[\s-]/g, "")
+  const n = [1, 2, 3, 4, 5, 6].find((k) => Math.ceil(evoSocBits(k) / 5) === raw.length)
+  if (!n || [...raw].some((c) => !EVO_SOC_ABC.includes(c))) return { error: "format" }
+  let v = 0n
+  for (const c of raw) v = (v << 5n) | BigInt(EVO_SOC_ABC.indexOf(c))
+  const take = (b) => { const x = Number(v & ((1n << BigInt(b)) - 1n)); v >>= BigInt(b); return x }
+  const check = take(10), body = v
+  if (evoHash(body.toString(36)) % 1024 !== check) return { error: "damaged" }
+  const nums = []; for (let i = 0; i < n; i++) nums.unshift(take(18))
+  const lvl = take(7)
+  let id = ""; for (let i = 0; i < 4; i++) id = EVO_SOC_ABC[take(5)] + id
+  if (v !== 0n || !(lvl >= 1 && lvl <= 100)) return { error: "format" }
+  const team = nums.map((k) => evoSocSpecies(k))
+  if (team.some((sp) => !sp)) return { error: "unknown" }
+  return { id, at: Date.now(), av: team[0], team: team.map((sp) => ({ sp, lvl, mv: [] })) }
 }
-function evoAddFriend(code) {
+function evoAddFriend(code, name) {
   const f = evoReadCode(code)
   if (f.error) return f
   const p = evoProfile(), list = evoState().friends
-  if (f.id === p.id) return { error: "self" }
+  if (f.id === evoSocKey(p.id)) return { error: "self" }
   const old = list[f.id]
   if (!old && Object.keys(list).length >= EVO_SOC.maxFriends) return { error: "full" }
-  if (old && old.at > f.at) return { error: "older" }
+  f.name = evoSocCleanName(name) || old?.name || t("soc.friendN", { id: f.id })
   list[f.id] = { ...f, w: old?.w || 0, l: old?.l || 0, added: old?.added || Date.now() }
   saveGame()
   return { ok: true, updated: !!old, friend: list[f.id] }
@@ -225,10 +242,11 @@ function evoFriendsTab() {
         <div class="evo-hint">${t("soc.id")} <b>${p.id}</b> · ${t("soc.avatar")} <select onchange="evoProfile().av=this.value||null; saveGame(); evoRenderPanel()"><option value="">${t("soc.avatarTeam")}</option>${mine.map((m) => `<option value="${m.sp}" ${p.av === m.sp ? "selected" : ""}>${format(m.sp)}</option>`).join("")}</select></div>
         ${mine.length ? evoSocTeamHtml(mine) : `<div class="evo-hint">${t("soc.noTeam")}</div>`}</div></div>
     <div class="evo-ed-box"><h3>${t("soc.myCode")}</h3><div class="evo-hint">${t("soc.myCodeInfo")}</div>
-      <textarea class="evo-soc-code" readonly onclick="this.select()">${mine.length ? evoMyCode() : ""}</textarea>
+      <input class="evo-soc-code" readonly onclick="this.select()" value="${evoMyCode()}">
       <div class="evo-row"><div class="evo-btn ${mine.length ? "" : "off"}" onclick="navigator.clipboard?.writeText(evoMyCode()).then(() => { evoSocView.msg = t('soc.copied'); evoRenderPanel() })">${t("soc.copy")}</div></div></div>
     <div class="evo-ed-box"><h3>${t("soc.add")}</h3>
-      <textarea class="evo-soc-code" id="evo-soc-paste" placeholder="${EVO_SOC.prefix}.…"></textarea>
+      <input class="evo-soc-code" id="evo-soc-paste" placeholder="PK-XXXXX-XXXXX-…">
+      <label class="evo-hint">${t("soc.friendName")} <input class="evo-search" id="evo-soc-name" maxlength="${EVO_SOC.nameMax}" placeholder="${t("soc.optional")}"></label>
       <div class="evo-row"><div class="evo-btn" onclick="evoSocDoAdd()">${t("soc.addBtn")}</div>${evoSocView.msg ? `<span class="evo-hint">${evoSocView.msg}</span>` : ""}</div></div>
     <h3>${t("soc.friends", { n: list.length, max: EVO_SOC.maxFriends })}</h3>
     ${list.length ? list.map((f) => `<div class="evo-ed-box evo-soc-friend"><div class="evo-soc-av">${evoSprite(f.av, 2.8)}</div>
@@ -238,7 +256,7 @@ function evoFriendsTab() {
     <div class="evo-hint">${t("soc.honest")}</div>`
 }
 function evoSocDoAdd() {
-  const r = evoAddFriend(document.getElementById("evo-soc-paste")?.value)
+  const r = evoAddFriend(document.getElementById("evo-soc-paste")?.value, document.getElementById("evo-soc-name")?.value)
   evoSocView.msg = r.ok ? t(r.updated ? "soc.okUpdated" : "soc.okAdded", { name: r.friend.name }) : t("soc.err." + r.error)
   evoRenderPanel()
 }

@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.6.1-evo] — 2026-12-11
+
+### Modifié
+- **Code ami court** : `PK-XXXXX-XXXXX-…`, 11 à 29 caractères selon la taille de l'équipe (au lieu d'environ 300). Le pseudo de l'ami se tape à l'ajout ; ses attaques sont choisies par le jeu.
+- **Combats amicaux et de Ligue** : un changement volontaire de Pokémon toutes les 15 secondes ; remplacer un Pokémon K.O. reste libre.
+
 ## [7.6.0-evo] — 2026-12-11 (lot 6 : amis et Ligue)
 
 ### Ajouté
