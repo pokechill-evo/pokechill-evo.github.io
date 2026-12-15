@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.1 — 7.20.1-evo] — 2026-12-15
+
+### Modifié
+- **Expédition sauvage : des risques en face des récompenses.** Entrée de 15 cristaux par partie. Une défaite ne garde que la moitié des gains (s'arrêter soi-même garde tout). Après les vagues 5, 15 et 25, un coup dur imposé au hasard : adversaires +3 niveaux jusqu'à la fin, -1 IV pour l'équipe, ou le Pokémon le plus faible s'en va. Nouveau bonus risqué « Pacte » : +6 niveaux pour l'équipe, +4 pour tous les adversaires suivants.
+- **Wiki** : page « Expédition sauvage » illustrée (frise des 30 vagues, bonus, coups durs, gains et risques avec exemples chiffrés) ; accueil avec les Événements, les Failles et l'Expédition.
+
 ## [Evo 1.1 — 7.20.0-evo] — 2026-12-15
 
 ### Ajouté

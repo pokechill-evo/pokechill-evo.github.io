@@ -28,13 +28,4 @@ The 27 starters (Bulbasaur to Quaxly) now appear as rare Pokémon in the wild zo
 
 ## Wild Expedition
 
-A side mode, in the menu (un joueur's idea, roguelike style). Pick 1 Pokémon out of 3 (level 20, the 3 change every day), then clear up to 30 waves of trainers. Every 10th wave is a boss. One loss ends the run.
-
-| After each win, 1 bonus out of 3 |
-|---|
-| Catch a beaten Pokémon (6 in the team at most) |
-| +4 levels for the whole team |
-| +1 IV in every stat for the whole team |
-| +8 levels for the weakest Pokémon |
-
-Your cards, Playstyles and levels do not count: everyone starts equal. Nothing leaves the run except the rewards: for the first finished run of the day, 3 cristaux per wave and 5 Silver Bottle Caps every 5 waves. Reaching wave 10 with a starter gives you that Pokémon for good.
+A side mode with its own page: **[Wild Expedition](wild-expedition.md)**.
