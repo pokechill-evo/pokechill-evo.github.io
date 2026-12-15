@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.10.0-evo] — 2026-12-15 (lot 11 : boss de la semaine, quêtes du jour)
+
+### Ajouté
+- **Boss de la semaine** (onglet Événement) : chaque lundi un dresseur de la liste proposée par la communauté (39 équipes : chefs d'équipe, Maîtres, professeurs, Sacha, joueurs et amis de la communauté), niveau 100, souvent une condition de combat (météo ou terrain permanent) et un 7ᵉ Pokémon caché qui entre avec une réplique. À battre le plus vite possible : chrono, meilleur temps gardé. Première victoire : 200 cristaux et 20 Capsules d'Argent, de ×0,5 à ×2 selon la GEN de l'équipe (une équipe modeste gagne plus).
+- **Classement entre amis sans serveur** : un code de résultat à partager (`BOSS-…`) ; les codes collés s'ajoutent au classement de la semaine. Le code détecte les fautes de frappe, pas la triche.
+- **Quêtes du jour** : 3 quêtes par jour, 30 cristaux chacune, 30 de plus pour les trois (120 par jour).
+
+### Non fait
+- Équipe du meilleur joueur comme boss : demande un serveur. Méga-Carchacrok Z, Superdofin Héros, Ogerpon (Tera) et Éthernatos Infinimax n'existent pas dans le jeu : remplacés par la forme la plus proche ou retirés.
+
 ## [7.9.0-evo] — 2026-12-15 (lot 9 : retours de joueurs, une seule collection, une monnaie de moins)
 
 ### Changé

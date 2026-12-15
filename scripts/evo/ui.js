@@ -175,7 +175,9 @@ function evoEventTab() {
   }).join("")
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
       <div class="evo-hint">${t("event.ends", { time: returnHMS((Number(new Date(ev.end)) - Date.now()) / 1000) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
+    ${typeof evoBossHtml === "function" ? evoBossHtml() : ""}
     <h3>${t("event.objectives")}</h3>${objs}
+    ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
     <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
     ${evoWeeklyHtml()}
 `

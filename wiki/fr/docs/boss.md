@@ -1,0 +1,32 @@
+# Boss de la semaine et quêtes du jour
+
+*Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement**.
+
+## Boss de la semaine
+
+Chaque lundi, un nouveau dresseur attend dans l'onglet Événement : une équipe forte au **niveau 100**, souvent avec une **condition de combat** (soleil, pluie ou grêle permanents, Champ Électrifié, Distorsion…). Beaucoup gardent un **7ᵉ Pokémon caché** : il entre après les six autres, avec une réplique du dresseur (Méga-Mewtwo Y pour Giovanni, Primo-Groudon pour Max, Ultra-Necrozma pour Elsa-Mina…).
+
+Le but : le battre **le plus vite possible**. Le chrono part au début du combat et s'arrête à la victoire.
+
+| | |
+|---|---|
+| Première victoire de la semaine | 200 cristaux et 20 Capsules d'Argent, × le bonus d'équipe |
+| Bonus d'équipe | ×1 pour une équipe de GEN moyenne 45 ; +20 GEN = −0,5, −20 GEN = +0,5 ; entre ×0,5 et ×2 |
+| Victoires suivantes | rien de plus, mais le meilleur temps est gardé |
+
+Une équipe **modeste** rapporte donc plus qu'une équipe de cartes parfaites : battre le boss avec des cartes de GEN 25 double la récompense.
+
+### Classement entre amis
+
+Il n'y a pas de serveur : le classement se fait par **codes**. Après une victoire, l'onglet affiche ton code (`BOSS-semaine-temps-GEN-nom-contrôle`). Envoie-le à tes amis ; colle les leurs dans le champ prévu et leurs temps s'ajoutent au classement de la semaine.
+
+!!! note "Le code n'est pas une preuve"
+    Le contrôle à la fin du code détecte les fautes de frappe, pas la triche. C'est un classement entre amis, pas une compétition officielle.
+
+### Rotation
+
+Les dresseurs viennent de la liste proposée par un joueur : chefs d'équipe (Giovanni, Max, Arthur, Hélio, Ghetis, Lysandre…), Maîtres de la Ligue, professeurs, Sacha, quelques joueurs connus et des amis de la communauté. Les sprites sont ceux du jeu ; quand le jeu n'en a pas, un dresseur générique le remplace. La rotation a commencé le 14/12 avec le Père Noël (grêle permanente).
+
+## Quêtes du jour
+
+Trois quêtes par jour, les mêmes pour tout le monde ce jour-là (vaincre des Pokémon, d'un type donné, ramener des Expéditions, faire un tirage, affronter le boss…). Chacune donne **30 cristaux**, et les trois ensemble **30 de plus** : 120 cristaux par jour, un peu plus d'un tirage de Draft. Elles changent à minuit (UTC).
