@@ -42,4 +42,4 @@ A card of the same species and edition you already own turns into **fragments**:
 - **History** of the last 100 draws, **odds** shown card by card.
 
 !!! tip "New in 7.13"
-    An event's Drafts stay open side by side (Week 1, Week 2 tabs). A draw takes a **Draft ticket** (100 cristaux, bought by 1 or 10); without one it buys it on the spot. Odds and earnings are behind the small "i".
+    An event's Drafts stay open side by side (Week 1, Week 2 tabs); since 7.17, week 1 closes 2 days before the event ends. A draw takes a **Draft ticket** (100 cristaux, bought by 1 or 10); without one it buys it on the spot. Odds and earnings are behind the small "i".

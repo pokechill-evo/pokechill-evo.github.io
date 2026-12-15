@@ -10,8 +10,8 @@ const EVO_WEEK_OFFSET = 345600000 // 1970-01-01 is a Thursday: shift so weeks st
 const EVO_WEEKLY_MIN_LEVEL = 30
 const evoWeeklyTiers = [
   { goal: 100, reward: [["bottleCap", 3]] },
-  { goal: 400, reward: [["goldenBottleCap", 1], ["rareCandy", 3]] },
-  { goal: 1200, reward: [["abilityPatch", 1], ["goldenBottleCap", 1]], medal: true },
+  { goal: 400, reward: [["bottleCap", 10], ["rareCandy", 3]] },
+  { goal: 1200, reward: [["abilityPatch", 1], ["bottleCap", 10]], medal: true },
 ]
 const evoWeeklyRules = {
   mono: (ids) => ids.length > 0 && pkmn[ids[0]].type.some((tp) => ids.every((id) => pkmn[id].type.includes(tp))),

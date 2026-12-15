@@ -102,7 +102,7 @@ function evoRiftsTab() {
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
       <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small>
-        <div class="evo-hint">${t("rift.tier." + i)} · ${t("rift.have", { n: have, total: pool.length })}</div>
+        <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
         <div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`
   }
@@ -140,9 +140,32 @@ const EVO_SHOP_PKMN = typeof shop === "object" ? Object.keys(shop).filter((k) =>
 evoStarterZones(EVO_SHOP_PKMN.map((k) => shop[k].pkmn))
 for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
 
-{ // the menu tile looks locked until the rifts open, like the game's own locked menus
-  const base = openMenu
-  openMenu = function () { const r = base.apply(this, arguments); document.getElementById("menu-item-rifts")?.classList.toggle("menu-item-locked", !evoRiftsUnlocked()); return r }
+// ---- Rifts inside the game's Mega-Dimension (decision 15/12): one place instead of two ----
+// The Mega-Dimension menu (locked until Brendan, like the rifts) shows the game's portals, then the rifts. The
+// game's "Dimensional Rift" areas that only hold Magikarp (never filled in) are hidden. The Rifts menu tile is gone.
+function evoDimRifts() {
+  const list = document.getElementById("dimension-listing")
+  if (!list || document.getElementById("dimension-menu")?.style.display === "none") return
+  let box = document.getElementById("evo-dim-rifts")
+  if (!box) { box = document.createElement("div"); box.id = "evo-dim-rifts"; list.appendChild(box) }
+  box.innerHTML = `<h3 class="evo-dim-title">${t("tab.rifts")}</h3>${evoRiftsTab()}`
+}
+if (typeof updateMegaDimension === "function") {
+  const base = updateMegaDimension
+  updateMegaDimension = function (tier) {
+    const r = base.apply(this, arguments)
+    try {
+      for (const el of document.querySelectorAll("#dimension-listing [data-area]")) { const a = areas[el.dataset.area]; if (a?.spawns?.common?.every?.((p) => p === pkmn.magikarp)) el.remove() }
+      if (tier === undefined) { evoDimRifts(); if (typeof evoTutoShow === "function") evoTutoShow("rifts") }
+    } catch (e) {}
+    return r
+  }
+}
+{ // the rift buttons re-render through evoRenderPanel: refresh the section too; old links to the Rifts panel open the dimension
+  const base = evoRenderPanel
+  evoRenderPanel = function () { if (document.getElementById("evo-dim-rifts")) evoDimRifts(); return base.apply(this, arguments) }
+  const open = evoOpenPanel
+  evoOpenPanel = function (tab) { if (tab === "rifts") { evoClosePanel(); if (typeof switchMenu === "function") switchMenu("dimension"); return } return open.apply(this, arguments) }
 }
 
 // un joueur 15/12: Gigantamax forms are rank SS at most (SSS made them too strong): the highest stat goes down a tier

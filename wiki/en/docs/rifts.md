@@ -1,6 +1,6 @@
 # Mega-dimension rifts
 
-*New in 7.12.* **Rifts** menu. Every day each rift opens on one Pokémon (the same for everyone), fought alone at a high level. Your **first win** over a Pokémon gives it to you. A rift opens once you have won at least once in the one below. Once the Pokémon is yours, the rift's first win of the day pays cristaux.
+*New in 7.12.* In the **Mega-Dimension** menu (under the portals; before 7.17: Rifts menu). Every day each rift opens on one Pokémon (the same for everyone), fought alone at a high level. Your **first win** over a Pokémon gives it to you. A rift opens once you have won at least once in the one below. Once the Pokémon is yours, the rift's first win of the day pays cristaux.
 
 **Access** (7.15): the rifts open with the game's Mega Dimension, after **Legend Trainer Brendan** (VS). **Difficulty** (7.16): like the game's Mega-Showdowns, level 100 and 2 to 4 health bars.
 

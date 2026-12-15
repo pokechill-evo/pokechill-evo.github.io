@@ -7436,3 +7436,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-prof-big { font-weight: 900; font-size: 1.3rem; padding: .5rem .7rem; border-radius: .6rem; background: rgba(255,255,255,.12); letter-spacing: .05em; }
 .evc .prof { cursor: help; }
 .evo-ed-cell .evo-card { cursor: pointer; }
+.evo-gal-pick.locked { opacity: .45; cursor: default; }
+/* Rifts inside the Mega-Dimension menu (decision 15/12) */
+#evo-dim-rifts { width: 100%; max-width: 40rem; margin: 1rem auto 2rem; padding: .8rem; border-radius: 1rem; color: #f3ecdc;
+  background: linear-gradient(160deg, rgba(60,30,90,.85), rgba(20,14,40,.9)); border: 1px solid rgba(200,160,255,.35); box-shadow: 0 0 24px rgba(159,80,181,.35); }
+#evo-dim-rifts .evo-dim-title { margin: 0 0 .4rem; text-align: center; letter-spacing: .08em; text-transform: uppercase; color: #e3c8ff; }
