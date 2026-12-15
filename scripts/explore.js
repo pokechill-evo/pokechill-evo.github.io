@@ -382,6 +382,7 @@ for (let i = 0; i < 4; i++) {
         if (currentTrainerSlot>4) document.getElementById(`team-indicator-slot-4`).style.filter = `brightness(0.5)`
         if (currentTrainerSlot>5) document.getElementById(`team-indicator-slot-5`).style.filter = `brightness(0.5)`
 
+        if (currentTrainerSlot>maxTrainerSlot && typeof evoBossNextPhase === "function" && evoBossNextPhase(areas[saved.currentArea])) { currentTrainerSlot = 1; maxTrainerSlot = 1 } // Evo: a weekly boss's hidden 7th Pokemon
         if (currentTrainerSlot>maxTrainerSlot) { //trainer won
 
 

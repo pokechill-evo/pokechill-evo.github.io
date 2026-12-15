@@ -572,3 +572,55 @@ test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of 
   assert.equal(w.eval("document.querySelectorAll('.evo-ed-mcell').length"), 10);
   close();
 });
+
+test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more, result codes; daily quests pay cristaux", async () => {
+  const { window: w, close } = await boot();
+  assert.deepEqual(ev(w, "EVO_BOSSES.flatMap(b => [...b.team, b.hidden].filter(x => x && !pkmn[x]).map(x => b.id + ':' + x))"), [], "every species exists");
+  assert.deepEqual(ev(w, "EVO_BOSSES.filter(b => b.field && !field[b.field]).map(b => b.id)"), []);
+  assert.equal(new Set(ev(w, "EVO_BOSSES.map(b => b.id)")).size, w.eval("EVO_BOSSES.length"));
+  assert.equal(w.eval("evoBossMult(45)"), 1); assert.equal(w.eval("evoBossMult(25)"), 2); assert.equal(w.eval("evoBossMult(85)"), 0.5);
+  assert.ok(w.eval("evoBossMult(30)") > w.eval("evoBossMult(60)"), "a modest team earns more");
+  w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')
+    evoWeekIndex = () => EVO_BOSS_FIRST_WEEK + EVO_BOSSES.findIndex(b => b.id === "maxie")`);
+  w.eval("evoBossBattle()");
+  assert.equal(w.eval("areas.evoBoss.level"), 100); assert.equal(w.eval("areas.evoBoss.evoHidden"), "groudonPrimal");
+  assert.deepEqual(ev(w, "areas.evoBoss.fieldEffect"), ["harshSun"]);
+  assert.equal(w.eval("evoBossNextPhase(areas.evoBoss)"), true); assert.equal(w.eval("areas.evoBoss.team.slot1.id"), "groudonPrimal");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoBoss)"), false, "the hidden Pokemon comes once");
+  // a win: first win pays, the time is kept, a second win pays nothing more
+  w.eval("evoEd()"); const cr = w.eval("evoState().cristaux"), caps = w.eval("evoCaps()");
+  w.eval("evoState().socRun.start = Date.now() - 61000; evoOnTrainerWin(areas.evoBoss)");
+  const st = ev(w, "evoBossState()");
+  assert.equal(st.won, 1); assert.ok(st.best.ms >= 61000 && st.best.ms < 70000);
+  assert.ok(w.eval("evoState().cristaux") - cr >= Math.round(200 * 0.5)); assert.ok(w.eval("evoCaps()") - caps >= 10);
+  w.eval("evoBossBattle(); evoOnTrainerWin(areas.evoBoss)");
+  assert.equal(w.eval("evoBossState().reward.cr"), st.reward.cr);
+  // a defeat (leaveCombat) closes the run without paying
+  w.eval(`evoBossBattle(); saved.currentArea = "evoBoss"; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().socRun"), null);
+  // result codes: own code reads back, a typo is caught, another week is refused
+  const code = w.eval("evoBossCode()");
+  assert.match(code, /^BOSS-\d+-\d+-\d+-\w+-[0-9A-Z]{2}$/);
+  assert.equal(ev(w, `evoBossReadCode(${JSON.stringify(code)})`).ms, Math.round(st.best.ms / 100) * 100);
+  const fake = w.eval(`(() => { const body = evoBossState().week + "-450-30-Ondine"; return "BOSS-" + body + "-" + (evoHash(body) % 1296).toString(36).toUpperCase().padStart(2, "0") })()`);
+  assert.equal(w.eval(`evoBossAddCode(${JSON.stringify(fake)})`), "ok");
+  assert.equal(w.eval(`evoBossAddCode(${JSON.stringify(fake.slice(0, -1) + (fake.endsWith("A") ? "B" : "A"))})`), "bad");
+  assert.equal(w.eval(`evoBossAddCode(${JSON.stringify(fake.replace(/^BOSS-\d+/, "BOSS-1"))})`), "bad", "the check covers the week too");
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
+    const html = w.eval("evoBossHtml()");
+    assert.ok(html.includes("Ondine") && html.includes("0:45.0"), "friend's time on the board");
+    assert.ok(!/undefined|>[^<]*\bboss\.\w/.test(html), "no untranslated key in the text");
+    assert.ok(!/daily\.\w|undefined/.test(w.eval("evoDailyHtml()")));
+  }
+  // daily quests: three different ones, each 30 cristaux, +30 for all three
+  w.eval("evoDailyDay = () => 20000");
+  const qs = ev(w, "evoDailyQuests()");
+  assert.equal(new Set(qs.map((q) => q.k)).size, 3);
+  const c0 = w.eval("evoState().cristaux");
+  w.eval(`for (const q of evoDailyQuests()) evoDailyProgress(q.k, q.goal, q.type ? [q.type] : [])`);
+  assert.equal(w.eval("evoState().cristaux") - c0, 120);
+  w.eval(`for (const q of evoDailyQuests()) evoDailyProgress(q.k, q.goal, q.type ? [q.type] : [])`);
+  assert.equal(w.eval("evoState().cristaux") - c0, 120, "paid once a day");
+  close();
+});
