@@ -859,6 +859,8 @@ test("lot 20 (15/12): rifts in the Mega-Dimension, silver caps only, Draft week 
   assert.equal(w.eval("!!document.getElementById('menu-item-rifts')"), false, "no separate Rifts tile");
   w.eval("areas.vsLegendTrainerBrendan.defeated = true; saved.currentArea = undefined; switchMenu('dimension')");
   assert.ok(w.eval("!!document.querySelector('#evo-dim-rifts .evo-rift')"), "rifts inside the Mega-Dimension");
+  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .evo-portal').length"), w.eval("evoRiftMythic() ? 6 : 5"), "one portal per rift, the game's 4 portals gone");
+  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .dimension-pokemon:not(.evo-portal)').length"), 0);
   assert.ok(w.eval("![...document.querySelectorAll('#dimension-listing [data-area]')].some(el => areas[el.dataset.area]?.spawns?.common?.every?.(p => p === pkmn.magikarp))"), "no Magikarp-only rift");
   // golden caps become 10 silver caps
   w.eval("item.bottleCap.got = 0; item.goldenBottleCap.got = 3; evoGoldToSilver()");

@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.17.2-evo] — 2026-12-15
+
+### Changé
+- **Méga-Dimension** : les 4 portails d'origine (inachevés : Kyurem Blanc et Méga-Rayquaza donnaient un Magicarpe, Pikachu Gigamax donnait directement le Gigamax) sont retirés. Chaque faille devient un portail dans le même style ; un clic affiche sa faille en dessous. Le compteur de rotation des anciens portails est masqué.
+
 ## [7.17.1-evo] — 2026-12-15
 
 ### Changé
