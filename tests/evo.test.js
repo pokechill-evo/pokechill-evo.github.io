@@ -827,6 +827,8 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
   assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
+  w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 1, sp: 'megaClefable' })");
+  assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a stoneless Z-A Mega gives its normal form");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
   // tutorial: shown once per page, saved, skippable

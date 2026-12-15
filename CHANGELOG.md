@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.17.1-evo] — 2026-12-15
+
+### Changé
+- **Failles ★★** : une Méga de Légendes Z-A sans Méga-Gemme dans le jeu donne sa forme normale (plus la Méga directement), comme l'avait demandé un joueur. Celles qui ont une gemme donnent toujours la gemme + la forme normale.
+
 ## [7.17.0-evo] — 2026-12-15
 
 ### Changé
