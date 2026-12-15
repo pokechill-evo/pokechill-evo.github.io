@@ -19,3 +19,6 @@
 ## Starters in the zones
 
 The 27 starters (Bulbasaur to Quaxly) now appear as rare Pokémon in the wild zones of their type (spread over the 3 easiest zones of each type).
+
+!!! note "Since 7.14.2"
+    The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★★ rifts.

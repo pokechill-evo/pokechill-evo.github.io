@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.14.2-evo] — 2026-12-15
+
+### Changé
+- **Boss Sacha** : son Pikachu est rang S pendant le combat contre Sacha seulement ; partout ailleurs, Pikachu de Sacha garde ses stats du jeu.
+- **Boutique** : les 4 Méga-Gemmes de Légendes Z-A (Barbaracle, Brutalibré, Némélios, Hexadron) ne sont plus vendues ; elles se gagnent dans les failles ★★. Celles déjà achetées restent.
+
 ## [7.14.1-evo] — 2026-12-15
 
 ### Changé

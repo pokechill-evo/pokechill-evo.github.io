@@ -19,3 +19,6 @@
 ## Starters dans les zones
 
 Les 27 starters (Bulbizarre à Coiffeton) apparaissent maintenant comme Pokémon rares dans les zones sauvages de leur type (réparties sur les 3 zones les plus faciles de chaque type).
+
+!!! note "Depuis la 7.14.2"
+    Les Méga-Gemmes de Barbaracle, Brutalibré, Némélios et Hexadron ne sont plus en Boutique : elles se gagnent ici, dans les failles ★★.
