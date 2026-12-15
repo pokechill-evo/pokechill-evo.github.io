@@ -46,3 +46,16 @@ Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones
 ## Quêtes du jour
 
 Trois quêtes par jour, les mêmes pour tout le monde ce jour-là (vaincre des Pokémon, d'un type donné, ramener des Expéditions, faire un tirage, affronter le boss…). Chacune donne **30 cristaux**, et les trois ensemble **30 de plus** : 120 cristaux par jour, un peu plus d'un tirage de Draft. Elles changent à minuit (UTC).
+
+## Galerie de l'événement
+
+Un puzzle par Pokémon : chaque pièce coûte un neuvième du prix en éclats de l'événement (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce et la 9e pièce donne la carte. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.
+
+| Source | Éclats |
+|---|---|
+| Objectif de l'événement | +30 |
+| Boss d'événement (1re victoire par niveau) | +20 / +40 / +60 |
+| Boss d'événement (ensuite, 1 fois par jour) | +5 |
+| Doublon du Draft de l'événement | +30 (A) / +8 (B) / +2 (C) |
+
+À la fin de l'événement, 5 éclats restants = 1 Capsule d'Argent.

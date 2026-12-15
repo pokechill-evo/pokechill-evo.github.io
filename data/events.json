@@ -259,6 +259,13 @@
           }
         }
       ],
+      "shard": {
+        "name": {
+          "en": "Snowflakes",
+          "fr": "Flocons"
+        },
+        "icon": "img/items/neverMeltIce.png"
+      },
       "zone": {
         "name": {
           "en": "Frost Hollow",

@@ -165,10 +165,7 @@ function evoBossHtml() {
     <div class="evo-boss-team">${b.team.filter((sp) => pkmn[sp]).map(evoVsTile).join("")}${b.hidden ? `<span class="evo-boss-hidden" title="${t("boss.hidden")}">?</span>` : ""}</div>
     <div class="evo-hint">${st.won ? t("boss.done", { cr: st.reward?.cr || 0, caps: st.reward?.caps || 0 }) : t("boss.reward", { cr: Math.round(EVO_BOSS_REWARD.cristaux * m), caps: Math.round(EVO_BOSS_REWARD.caps * m), gen, m: m.toLocaleString(evoLang()) })}</div>
     <div class="evo-row"><div class="evo-btn big" onclick="evoBossBattle()">${t("boss.fight")}</div>${st.best ? `<span class="evo-boss-best">${t("boss.best", { time: evoBossTime(st.best.ms) })}</span>` : ""}</div>
-    <h4>${t("boss.board")}</h4>
-    ${board.length ? `<ol class="evo-boss-board">${board.map((x) => `<li class="${x.me ? "me" : ""}"><b>${evoEsc(x.name)}</b> <span>${evoBossTime(x.ms)}</span> <small>GEN ${x.gen}</small></li>`).join("")}</ol>` : `<div class="evo-hint">${t("boss.noBoard")}</div>`}
-    ${st.best ? `<div class="evo-hint">${t("boss.share")}</div><input class="evo-search" readonly value="${evoBossCode()}" onclick="this.select()">` : ""}
-    <div class="evo-row"><input class="evo-search" id="evo-boss-code" placeholder="${t("boss.paste")}"><div class="evo-btn" onclick="const r=evoBossAddCode(document.getElementById('evo-boss-code').value); evoToast(t('boss.code.'+r), '', true); evoRenderPanel()">${t("boss.add")}</div></div>
+    <!-- times board and friend codes hidden (15/12): online features with codes are set aside for now -->
   </div>`
 }
 

@@ -166,7 +166,7 @@ function evoPulse() { const c = document.querySelector("#evo-panel .evo-detail-c
 function evoEventTab() {
   const ev = evoCurrentEvent()
   const st = evoEventState(ev)
-  const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("")
+  const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
   const objs = ev.objectives.map((o) => {
     const cur = Math.min(o.goal, st.progress[o.id] || 0)
     const done = !!st.claimed[o.id]
@@ -176,6 +176,7 @@ function evoEventTab() {
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
       <div class="evo-hint">${t("event.ends", { time: returnHMS((Number(new Date(ev.end)) - Date.now()) / 1000) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
     ${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}
+    ${typeof evoGalHtml === "function" ? evoGalHtml() : ""}
     ${typeof evoBossHtml === "function" ? evoBossHtml() : ""}
     <h3>${t("event.objectives")}</h3>${objs}
     ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
@@ -255,7 +256,7 @@ function evoEdRevealNow() {
   if (!host) return
   if (multi) {
     host.innerHTML = `<div class="evo-ed-reveal" onclick="evoEdCloseReveal()"><div class="evo-ed-reveal-in evo-ed-multi">
-      <div class="evo-ed-banner">${t("ed.drawsDone", { n: multi.length })}</div><div class="evo-ed-multi-grid">${multi.map((e, i) => { const c = evoGetCard(e.uid); return `<div class="evo-ed-mcell r-${e.pool}" style="animation-delay:${i * 0.08}s">${c ? evoCardHtml(c, { small: true }) : `<div class="evo-ed-dup">${evoSprite(e.sp, 2.5)}<small>${t("ed.dup", { n: e.frags, name: format(e.sp) })}</small></div>`}<b>${t("ed.reserve", { r: e.pool })}</b></div>` }).join("")}</div>
+      <div class="evo-ed-banner">${t("ed.drawsDone", { n: multi.length })}</div><div class="evo-ed-multi-grid">${multi.map((e, i) => { const c = evoGetCard(e.uid); return `<div class="evo-ed-mcell r-${e.pool}" style="animation-delay:${i * 0.08}s">${c ? evoCardHtml(c, { small: true }) : `<div class="evo-ed-dup">${evoSprite(e.sp, 2.5)}<small>${t("ed.dup", { n: e.frags, name: format(e.sp) })}${e.shards ? ` · +${e.shards} ${evoGalIcon()}` : ""}</small></div>`}<b>${t("ed.reserve", { r: e.pool })}</b></div>` }).join("")}</div>
       <div class="evo-hint">${t("ed.tapClose")}</div></div></div>`
     return
   }
@@ -264,7 +265,7 @@ function evoEdRevealNow() {
   const card = evoGetCard(e.uid)
   host.innerHTML = `<div class="evo-ed-reveal r-${e.pool}" onclick="evoEdCloseReveal()"><div class="evo-ed-reveal-in">
     <div class="evo-ed-banner">${e.pool === "A" ? t("ed.gotA") : t("ed.reserve", { r: e.pool })}</div>
-    ${card ? evoCardHtml(card) : `<div class="evo-ed-dup">${evoSprite(e.sp, 4)}<div>${t("ed.dup", { n: e.frags, name: format(e.sp) })}</div></div>`}${e.isNew ? `<div class="evo-ed-new">${t("ed.newSpecies")}</div>` : ""}<div class="evo-hint">${t("ed.tapClose")}</div></div></div>`
+    ${card ? evoCardHtml(card) : `<div class="evo-ed-dup">${evoSprite(e.sp, 4)}<div>${t("ed.dup", { n: e.frags, name: format(e.sp) })}${e.shards ? ` · +${e.shards} ${evoGalIcon()}` : ""}</div></div>`}${e.isNew ? `<div class="evo-ed-new">${t("ed.newSpecies")}</div>` : ""}<div class="evo-hint">${t("ed.tapClose")}</div></div></div>`
 }
 function evoEdCloseReveal() { evoEd().pending = null; evoEdView.multi = null; saveGame(); evoRenderPanel() }
 
@@ -279,6 +280,8 @@ function evoAddMenus() {
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()
+// Team is the 2nd tab again, right after Travel, before Quests (feedback 15/12).
+{ const tr = document.getElementById("menu-item-travel"), tm = document.getElementById("menu-item-team"); if (tr && tm) tr.after(tm) }
 setInterval(() => { const n = evoCollectFragments(); if (n && document.getElementById("evo-panel")?.style.display === "flex" && evoPanelTab === "cards" && !document.activeElement?.classList.contains("evo-search")) evoRenderPanel() }, 5000)
 
 // ---- skipping the opening screens (feedback of 11/12): tap once, a hint appears, tap again within 3 s ----
