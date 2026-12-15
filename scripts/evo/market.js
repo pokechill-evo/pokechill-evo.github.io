@@ -100,7 +100,7 @@ function evoMkLog(e) { const s = evoState(); s.mkLog ||= []; s.mkLog.unshift(e);
 
 // ---- screen ----
 const EVO_ECLAT = EVO_CRISTAL
-const evoMkView = { pool: "", mine: false }
+const evoMkView = { pool: "", mine: false, sort: "price-", type: "", prof: "" }
 function evoMarketTab() {
   const v = evoMkView, e = evoEclats()
   const head = `<div class="evo-ed-head"><div><h2>${t("mk.title")}</h2><div class="evo-hint">${t("mk.rule")}</div></div>
@@ -114,9 +114,18 @@ function evoMarketTab() {
       ${mine.length ? `<div class="evo-grid">${mine.map((c) => { const ok = evoMkCanSell(c); return `<div class="evo-ed-cell">${evoCardHtml(c, { small: true })}${evoMkValueHtml(c, evoMkPool(c))}
         <div class="evo-btn ${ok === true ? "" : "off"}" title="${ok === true ? "" : why[ok] || ""}" onclick="evoMkDoSell('${c.uid}')">${t("mk.sell")} · ${evoMkSellPrice(c)} ${EVO_ECLAT}</div></div>` }).join("")}</div>` : `<div class="evo-hint">${t("mk.noneToSell")}</div>`}`
   }
-  const list = evoMkCatalog().filter((x) => !v.pool || x.tpl.pool === v.pool)
+  // sorting and filters (feedback 15/12): price or GEN, high to low by default; type and profile
+  const gen = (x) => evoGenOf(x.tpl.sp, x.tpl.ivs).gen
+  const key = { price: (x) => x.price, gen }[v.sort.slice(0, -1)], dir = v.sort.endsWith("-") ? -1 : 1
+  const list = evoMkCatalog().filter((x) => (!v.pool || x.tpl.pool === v.pool) && (!v.type || pkmn[x.tpl.sp].type.includes(v.type)) && (!v.prof || evoProfileOf(x.tpl.sp, x.tpl.ivs) === v.prof))
+    .sort((a, b) => dir * (key(a) - key(b)) || (a.tpl.sp < b.tpl.sp ? -1 : 1))
+  const types = [...new Set(evoMkCatalog().flatMap((x) => pkmn[x.tpl.sp].type))].sort()
+  const sel = (k, opts) => `<select class="evo-search" onchange="evoMkView.${k}=this.value; evoRenderPanel()">${opts.map(([val, label]) => `<option value="${val}" ${v[k] === val ? "selected" : ""}>${label}</option>`).join("")}</select>`
+  const tools = `<div class="evo-toolbar evo-mk-tools">${sel("sort", [["price-", t("mk.sortPrice") + " ↓"], ["price+", t("mk.sortPrice") + " ↑"], ["gen-", "GEN ↓"], ["gen+", "GEN ↑"]])}
+    ${sel("type", [["", t("mk.anyType")], ...types.map((tp) => [tp, format(tp)])])}${sel("prof", [["", t("mk.anyProf")], ...["atk", "satk", "tank", "spe", "flex"].map((p) => [p, t("prof." + p)])])}
+    <span class="evo-hint">${t("mk.count", { n: list.length })}</span></div>`
   const why = { owned: t("mk.whyOwned"), eclats: t("mk.whyEclats") }
-  return head + `<div class="evo-grid">${list.map((x) => { const ok = evoMkCanBuy(x); return `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(x.tpl), { small: true, noShiny: true })}
+  return head + tools + `<div class="evo-grid">${list.map((x) => { const ok = evoMkCanBuy(x); return `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(x.tpl), { small: true, noShiny: true })}
       <small class="evo-mk-from">${t("ed.reserve", { r: x.tpl.pool })} · ${evoEsc(evoEventName(x.ev))}</small>${evoMkValueHtml(x.tpl, x.tpl.pool)}
       <div class="evo-btn ${ok === true ? "" : "off"}" title="${ok === true ? "" : why[ok] || ""}" onclick="evoMkDoBuy('${x.id}')">${ok === "owned" ? t("mk.owned") : `${t("mk.buy")} · ${x.price.toLocaleString()} ${EVO_ECLAT}`}</div></div>` }).join("")}</div>`
 }

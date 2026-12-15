@@ -7318,3 +7318,31 @@ transform: translateY(-1rem);
 .evo-rift-gmax { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
 .evo-rift-pick { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: .3rem; border-radius: .4rem; background: rgba(255,255,255,.06); }
 .evo-rift-pick:hover { background: rgba(255,255,255,.15); }
+/* ---- Evo lot 14: team cards (right click / long press reach the Pokemon box again) ---- */
+.evo-teamcard, .evo-teamcard * { pointer-events: none; }
+#team-preview .explore-sprite.evo-has-card { display: flex !important; align-items: center; justify-content: center; align-self: center; left: 0 !important; translate: none !important; }
+.evo-teamcard .evo-card.evc-wrap.small .evc { zoom: .44; }
+#pkmn-editor-side-content.evo-editor-has-card .sprite-box { animation: none !important; margin: 0 0 .5rem !important; display: flex; justify-content: center; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; }
+#pkmn-editor-side-content.evo-editor-has-card .sprite-box > img { display: none; }
+#evo-editor-cardface .evo-card.evc-wrap.small .evc { zoom: .62; }
+#shop-currency-gold { display: none !important; } /* one cap currency since 7.9: gold caps become 10 Bottle Caps */
+/* ---- Evo lot 14: Draft screen (several Drafts, guarantee pills, odds behind i) ---- */
+.evo-ed-tabs { display: flex; gap: .4rem; margin-bottom: .5rem; flex-wrap: wrap; }
+.evo-ed-tab { padding: .35rem .8rem; border-radius: .4rem; background: rgba(255,255,255,.07); cursor: pointer; font-weight: 700; }
+.evo-ed-tab.on { background: linear-gradient(135deg, #6a4bd8, #3a2a88); color: #fff; }
+.evo-ed-tab b { font-size: .7rem; color: #ffd76a; margin-left: .3rem; }
+.evo-ed-i { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: .8rem; font-style: italic; cursor: pointer; vertical-align: middle; margin-left: .4rem; opacity: .8; }
+.evo-ed-pool { display: inline-block; margin: .5rem 0 .3rem; padding: .1rem .7rem; border-radius: 1rem; background: #f0a030; color: #1a1020; font-weight: 700; font-size: .85rem; }
+.evo-ed-pills { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; margin: .6rem 0; }
+.evo-ed-pill { padding: .25rem .8rem; border-radius: 1rem; font-size: .85rem; font-weight: 700; }
+.evo-ed-pill.b { background: linear-gradient(90deg, #b14ce0, #6a2a9a); color: #fff; }
+.evo-ed-pill.a { background: linear-gradient(90deg, #f0a030, #c07010); color: #1a1020; }
+.evo-ed-draws { justify-content: center; }
+.evo-ed-store { justify-content: flex-end; margin: .4rem 0; }
+.evo-ed-wallet { display: flex; gap: .7rem; }
+.evo-boss-team { gap: .5rem; }
+.evo-vs-tile { cursor: pointer; border-radius: .5rem; background: rgba(255,255,255,.06); transition: transform .15s; }
+.evo-vs-tile:hover { transform: translateY(-3px); background: rgba(255,255,255,.14); }
+.evo-vs-tile img { animation: pkmn-active 0.5s infinite; animation-play-state: paused; }
+.evo-vs-tile:hover img { animation-play-state: running; }
+.evo-ed-tab { text-transform: capitalize; }

@@ -2,7 +2,7 @@
 
 !!! success "Confirmé — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 tirage = 1 carte au hasard.** Un tirage coûte **100 cristaux** (les tickets ont été convertis en cristaux en 7.9) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
+**1 tirage = 1 carte au hasard.** Un tirage coûte **1 ticket de Draft** (100 cristaux) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
 
 ![Écran Draft](img/draft.jpg){ .shot }
 
@@ -40,3 +40,6 @@ Une carte de même espèce et même édition déjà possédée devient des **fra
 - Le tirage est **enregistré avant la révélation** : fermer le jeu au mauvais moment ne fait rien perdre, la révélation revient au chargement.
 - Un double clic ne tire pas deux fois.
 - **Historique** des 100 derniers tirages, **probabilités** affichées carte par carte.
+
+!!! tip "Nouveau en 7.13"
+    Les Drafts d'un même événement restent ouverts en même temps (onglets Semaine 1, Semaine 2). Un tirage prend un **ticket de Draft** (100 cristaux, achat par 1 ou 10) ; sans ticket, il l'achète directement. Les probabilités et les gains sont derrière le petit « i ».

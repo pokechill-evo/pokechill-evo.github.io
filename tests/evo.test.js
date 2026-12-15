@@ -693,3 +693,44 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.ok(ev(w, `Object.entries(${JSON.stringify(st)}).every(([sp, a]) => areas[a].spawns.rare.includes(pkmn[sp]) && areas[a].spawns.rare.filter(p => p === pkmn[sp]).length === 1)`));
   close();
 });
+
+test("feedback 15/12 (lot 14): Draft tickets, Drafts side by side, Market sort and filters, admin opens every lock", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoDailyProgress = () => {}; evoEd(); evoState().cristaux = 1000; evoState().tickets = 0; evoEd().pending = null");
+  // tickets: bought with cristaux, a draw takes one first, then pays cristaux
+  assert.equal(w.eval("evoEdBuy(2)"), true); assert.equal(w.eval("evoState().tickets"), 2); assert.equal(w.eval("evoState().cristaux"), 800);
+  assert.equal(w.eval("evoEdBuy(100)"), false);
+  w.eval("evoEdDraw(); evoEd().pending = null");
+  assert.equal(w.eval("evoState().tickets"), 1); assert.equal(w.eval("evoState().cristaux"), 800, "a ticket was used, not cristaux");
+  w.eval("evoEdDraw(); evoEd().pending = null; evoEdDraw(); evoEd().pending = null");
+  assert.equal(w.eval("evoState().tickets"), 0); assert.ok(w.eval("evoState().cristaux") <= 700, "no ticket left: the draw buys one");
+  // time left: days while 3 days or more remain, then hours
+  w.eval(`localStorage.setItem(EVO_LANG_KEY, "fr")`);
+  assert.equal(w.eval("evoEdLeft(6.5 * 86400000)"), "6 jours"); assert.equal(w.eval("evoEdLeft(47.2 * 3600000)"), "48 h");
+  // every started week of a Draft stays open; the selected one is drawn from
+  const open = ev(w, "evoEdOpenWeeks(evoCurrentEvent(), Date.parse('2026-12-15'))");
+  assert.ok(open.includes(0));
+  w.eval("evoEdView.sel = 0");
+  assert.equal(w.eval("evoEdWeek().index"), 0);
+  w.eval("evoEdView.sel = 99");
+  assert.equal(w.eval("evoEdWeek().index"), w.eval("evoEdOpenWeeks().slice(-1)[0]"), "an unknown week falls back to the latest");
+  w.eval("evoEdView.sel = null");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("draft")`); assert.ok(!/undefined|>[^<]*\bed\.\w/.test(w.eval("evoDraftTab()"))) }
+  // market: GEN high to low, type and profile filters
+  w.eval(`evoMkView.mine = false; evoMkView.sort = "gen-"; evoMkView.type = ""; evoMkView.prof = ""`);
+  const html = w.eval("evoMarketTab()");
+  assert.ok(/evo-mk-tools/.test(html));
+  const gens = ev(w, "evoMkCatalog().map(x => evoGenOf(x.tpl.sp, x.tpl.ivs).gen)");
+  assert.ok(gens.length > 3);
+  w.eval(`evoMkView.type = "ice"`);
+  assert.ok(!/undefined/.test(w.eval("evoMarketTab()")));
+  w.eval(`evoMkView.type = ""; evoMkView.sort = "price-"`);
+  // admin: every zone lock opens, rifts and event boss levels too
+  const locked = w.eval("Object.values(areas).filter(a => typeof a.unlockRequirement === 'function' && !a.unlockRequirement()).length");
+  assert.ok(locked > 0);
+  assert.equal(w.eval("evoRiftOpen(4)"), false);
+  w.eval("evoAdminGrant()");
+  assert.equal(w.eval("Object.values(areas).filter(a => typeof a.unlockRequirement === 'function' && !a.unlockRequirement()).length"), 0);
+  assert.equal(w.eval("evoRiftOpen(4)"), true); assert.equal(w.eval("evoEvbUnlocked(2)"), true);
+  close();
+});

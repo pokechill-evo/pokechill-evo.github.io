@@ -5,7 +5,7 @@
 | Faille | Pokémon | Niveau | Récompense | Ensuite, par jour |
 |---|---|---|---|---|
 | ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 80 | le Pokémon | 10 cristaux |
-| ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran et les Méga Z) | 90 | la Méga-Gemme et le Pokémon de base si le jeu a la gemme, sinon la Méga | 20 |
+| ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 90 | la Méga-Gemme et le Pokémon de base si le jeu a la gemme, sinon la Méga | 20 |
 | ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 | la forme Gigamax + 1 Champi Max | 30 |
 | ★★★★ | Fusions : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi | 110 | le Pokémon fusionné | 40 |
 | ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma | 120 | le Pokémon | 50 |

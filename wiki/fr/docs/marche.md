@@ -27,3 +27,6 @@ Ces prix sont multipliés par la **cote** de la carte (×0,6 à ×1,8). Une vede
 
 !!! tip "Nouveau en 7.8"
     Un appui sur un Playstyle affiche ce qu'il fait, avec la valeur de **cette** carte. Au Marché, le prix suit la **cote** de la carte : GEN pour sa réserve et Playstyles (⚠ = pas adapté au profil).
+
+!!! tip "Nouveau en 7.13"
+    Tri par prix ou GEN (décroissant par défaut) et filtres par type et par profil.

@@ -96,19 +96,23 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
   Object.defineProperty(ev, "__ed", { value: out, enumerable: false })
   return out
 }
-function evoEdWeek(ev = evoCurrentEvent(), now = Date.now()) {
+// Every week already started stays open until the event ends (feedback 15/12: Drafts run side by side, as in FC).
+function evoEdOpenWeeks(ev = evoCurrentEvent(), now = Date.now()) { const d = evoEdDraftOf(ev); return d.weeks.map((w, k) => k).filter((k) => k === 0 || d.weeks[k].start <= now) }
+function evoEdWeek(ev = evoCurrentEvent(), now = Date.now(), sel = typeof evoEdView === "object" ? evoEdView.sel : undefined) {
   const d = evoEdDraftOf(ev)
   let i = 0
   d.weeks.forEach((w, k) => { if (w.start <= now) i = k })
+  if (sel !== undefined && sel !== null && evoEdOpenWeeks(ev, now).includes(sel)) i = sel
   return { index: i, week: d.weeks[i], next: d.weeks[i + 1], pools: { A: d.weeks[i].A, B: d.weeks[i].B, C: d.C } }
 }
 
-// ---- draws (a draw costs EVO_ED.ticket cristaux; tickets were merged into cristaux on 15/12) ----
+// ---- draws: a draw takes a Draft ticket; without one it buys it on the spot for EVO_ED.ticket cristaux ----
 // One transaction: check, pay, draw, update guarantees, add the card, log, save. The reveal only shows it.
 function evoEdDraw(rnd = Math.random) {
   const s = evoState(), d = evoEd()
   if (d.pending) return null // the previous card has not been revealed yet
-  if (s.cristaux < EVO_ED.ticket) return null
+  s.tickets ||= 0
+  if (s.tickets < 1 && s.cristaux < EVO_ED.ticket) return null // a draw takes a ticket, or buys one with cristaux
   const ev = evoCurrentEvent(), { pools, index } = evoEdWeek(ev)
   const c = d.counters
   c.A++; c.B++
@@ -120,7 +124,7 @@ function evoEdDraw(rnd = Math.random) {
   if (pool === "B") c.B = 0
   const list = pools[pool]
   const tpl = list[Math.floor(rnd() * list.length)]
-  s.cristaux -= EVO_ED.ticket
+  if (s.tickets >= 1) s.tickets--; else s.cristaux -= EVO_ED.ticket
   const isNew = !(pkmn[tpl.sp].caught > 0)
   if (isNew) givePkmn(pkmn[tpl.sp], 1) // same as a capture: the Draft can hold Pokemon found nowhere else
   const dup = Object.values(evoCards().cards).some((c) => c.sp === tpl.sp && c.ed === tpl.ed)
@@ -151,3 +155,7 @@ function evoOnTrainerWin(area) { if (evoIsBoss(area)) evoCristauxBossWin(area.id
 
 // A combat Draft left running in an old save is closed once the save is loaded.
 window.addEventListener("load", () => setTimeout(() => { if (saved?.evo) evoEdRetireOldDraft() }, 1500))
+
+// Draft tickets are back (feedback 15/12): bought with cristaux, 100 each, or won in event objectives.
+function evoEdBuy(n = 1) { const s = evoState(); if (s.cristaux < n * EVO_ED.ticket) return false; s.cristaux -= n * EVO_ED.ticket; s.tickets = (s.tickets || 0) + n; saveGame(); return true }
+function evoEdLeft(ms) { return ms >= 3 * 86400000 ? t("ed.daysLeft", { n: Math.floor(ms / 86400000) }) : t("ed.hoursLeft", { n: Math.max(1, Math.ceil(ms / 3600000)) }) }

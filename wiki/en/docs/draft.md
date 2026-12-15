@@ -2,7 +2,7 @@
 
 !!! success "Confirmed — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 draw = 1 random card.** A draw costs **100 cristaux** (tickets became cristaux in 7.9) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
+**1 draw = 1 random card.** A draw costs **1 Draft ticket** (100 cristaux) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
 
 ![Draft screen](img/draft.jpg){ .shot }
 
@@ -40,3 +40,6 @@ A card of the same species and edition you already own turns into **fragments**:
 - A draw is **saved before the reveal**: closing the game at the wrong time loses nothing, the reveal comes back on load.
 - A double click never draws twice.
 - **History** of the last 100 draws, **odds** shown card by card.
+
+!!! tip "New in 7.13"
+    An event's Drafts stay open side by side (Week 1, Week 2 tabs). A draw takes a **Draft ticket** (100 cristaux, bought by 1 or 10); without one it buys it on the spot. Odds and earnings are behind the small "i".

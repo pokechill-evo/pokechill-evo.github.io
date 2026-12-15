@@ -25,3 +25,24 @@ function evoAdminPrompt() {
   saveGame()
   alert(t("admin.ok"))
 }
+
+// Admin opens everything (feedback 15/12): every zone, dungeon and event lock, the rift tiers and the event
+// boss levels. Zone locks are functions: wrapped, not replaced, so they work again if admin is ever removed.
+function evoIsAdmin() { return !!evoState().admin }
+function evoAdminOpen() {
+  for (const id in areas) {
+    const a = areas[id]
+    if (typeof a.unlockRequirement !== "function" || a.unlockRequirement.evoAdmin) continue
+    const base = a.unlockRequirement
+    a.unlockRequirement = function () { return evoIsAdmin() || base.apply(this, arguments) }
+    a.unlockRequirement.evoAdmin = true
+  }
+  if (evoIsAdmin() && areas.vsTeamLeaderGiovanni) areas.vsTeamLeaderGiovanni.defeated = true // the Events category waits for this win
+}
+{
+  const grant = evoAdminGrant
+  evoAdminGrant = function () { const r = grant.apply(this, arguments); evoAdminOpen(); return r }
+}
+window.addEventListener("load", () => { try { evoAdminOpen() } catch (e) {} })
+if (typeof evoRiftOpen === "function") { const b = evoRiftOpen; evoRiftOpen = function () { return evoIsAdmin() || b.apply(this, arguments) } }
+if (typeof evoEvbUnlocked === "function") { const b = evoEvbUnlocked; evoEvbUnlocked = function () { return evoIsAdmin() || b.apply(this, arguments) } }

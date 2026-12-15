@@ -85,7 +85,7 @@ function evoEvbHtml() {
   return `<div class="evo-boss evo-evb">
     <div class="evo-boss-head"><img class="evo-boss-trainer" src="img/trainers/${evoEvbSprite(ev)}.png" alt=""><div>
       <h3>${evoEsc(evoEvbName(ev))}</h3><div class="evo-hint">${t("evb.rule")}</div></div></div>
-    <div class="evo-boss-team">${team.map((sp) => evoSprite(sp, 2.6)).join("")}</div>
+    <div class="evo-boss-team">${team.map(evoVsTile).join("")}</div>
     ${rows}</div>`
 }
 

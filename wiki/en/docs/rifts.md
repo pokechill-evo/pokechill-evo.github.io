@@ -5,7 +5,7 @@
 | Rift | Pokémon | Level | Reward | Then, per day |
 |---|---|---|---|---|
 | ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 80 | the Pokémon | 10 cristaux |
-| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran nor the Z Megas) | 90 | the Mega Stone and the base Pokémon when the game has the stone, otherwise the Mega | 20 |
+| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 90 | the Mega Stone and the base Pokémon when the game has the stone, otherwise the Mega | 20 |
 | ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 | the Gigantamax form + 1 Max Mushroom | 30 |
 | ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 110 | the fused Pokémon | 40 |
 | ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 120 | the Pokémon | 50 |
