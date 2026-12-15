@@ -163,6 +163,13 @@ function evoCardDetail({ sp, uid }) {
 function evoPulse() { const c = document.querySelector("#evo-panel .evo-detail-card .evo-card"); if (c) { c.classList.remove("pulse"); void c.offsetWidth; c.classList.add("pulse") } }
 
 // ---------- Event ----------
+// The Event tab in 3 parts (feedback 15/12: too much on one page): objectives, bosses, Gallery.
+const evoEventView = { sec: "goals" }
+function evoEventSubTabs(ev, st) {
+  const done = ev.objectives.filter((o) => st.claimed[o.id]).length
+  const tab = (k, label, badge) => `<div class="evo-ed-tab ${evoEventView.sec === k ? "on" : ""}" onclick="evoEventView.sec='${k}'; evoRenderPanel()">${label}${badge !== "" ? ` <b>${badge}</b>` : ""}</div>`
+  return `<div class="evo-ed-tabs evo-event-tabs">${tab("goals", t("event.secGoals"), `${done}/${ev.objectives.length}`)}${tab("boss", t("event.secBoss"), "")}${typeof evoGalHtml === "function" ? tab("gallery", t("event.secGallery"), `${evoGalState(ev).n} ${evoGalIcon(ev)}`) : ""}</div>`
+}
 function evoEventTab() {
   const ev = evoCurrentEvent()
   const st = evoEventState(ev)
@@ -174,14 +181,16 @@ function evoEventTab() {
       <span class="evo-bar small"><span style="width:${(done ? 1 : cur / o.goal) * 100}%"></span><em>${done ? o.goal : cur}/${o.goal}</em></span>${reward(o.reward)}</div>`
   }).join("")
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
-      <div class="evo-hint">${t("event.ends", { time: returnHMS((Number(new Date(ev.end)) - Date.now()) / 1000) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
-    ${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}
-    ${typeof evoGalHtml === "function" ? evoGalHtml() : ""}
-    ${typeof evoBossHtml === "function" ? evoBossHtml() : ""}
-    <h3>${t("event.objectives")}</h3>${objs}
-    ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
-    <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
-    ${evoWeeklyHtml()}
+      <div class="evo-hint">${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
+    ${evoEventSubTabs(ev, st)}
+    ${{
+      goals: () => `<h3>${t("event.objectives")}</h3>${objs}
+        <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
+        ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
+        ${evoWeeklyHtml()}`,
+      boss: () => `${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
+      gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
+    }[evoEventView.sec]()}
 `
 }
 
@@ -280,6 +289,9 @@ function evoAddMenus() {
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()
+// The game's sheets (Pokemon, item, move) live inside the main screen, under the Evo panels: moved to the page's
+// top level so a sheet opened from a panel shows above it (feedback 15/12).
+{ const tb = document.getElementById("tooltipBackground"); if (tb && tb.parentElement !== document.body) document.body.appendChild(tb) }
 // Team is the 2nd tab again, right after Travel, before Quests (feedback 15/12).
 { const tr = document.getElementById("menu-item-travel"), tm = document.getElementById("menu-item-team"); if (tr && tm) tr.after(tm) }
 setInterval(() => { const n = evoCollectFragments(); if (n && document.getElementById("evo-panel")?.style.display === "flex" && evoPanelTab === "cards" && !document.activeElement?.classList.contains("evo-search")) evoRenderPanel() }, 5000)

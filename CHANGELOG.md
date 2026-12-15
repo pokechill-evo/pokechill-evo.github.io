@@ -2,6 +2,20 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.15.0-evo] — 2026-12-15
+
+### Ajouté
+- **Tutoriel express** : la première fois qu'on ouvre Événement, Draft, Marché, Failles ou Quêtes, 2 ou 3 cartes expliquent la page. Un clic passe à la suivante, « Passer » ferme. Il ne revient plus ensuite.
+
+### Changé
+- **Événement** rangé en 3 onglets : Objectifs (objectifs, quotidiennes, épreuve de la semaine), Boss (boss de l'événement et de la semaine) et Galerie. Textes raccourcis ; les chiffres détaillés sont sur le wiki.
+- **Failles** : elles s'ouvrent avec la Méga-Dimension (Dresseur Légende Brice battu). Niveaux +20 (100 à 140) et le Pokémon se relève une fois.
+- **Objet tenu** : petit rond dans le coin haut-droit de la carte, il ne cache plus la GEN.
+- **Quitter le combat** reste visible en bas de l'écran, même avec 6 Pokémon.
+
+### Corrigé
+- Toucher un Pokémon d'une équipe de boss ouvre sa fiche **au-dessus** de l'onglet, une seule fois.
+
 ## [7.14.2-evo] — 2026-12-15
 
 ### Changé

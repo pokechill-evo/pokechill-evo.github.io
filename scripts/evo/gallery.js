@@ -127,7 +127,7 @@ function evoGalHtml() {
         <div class="evo-gal-picks">${picks}</div>
       </div>
     </div>
-    <div class="evo-hint evo-gal-how">${t("gal.how", { obj: EVO_GAL.obj, boss: EVO_GAL.evb.join("/"), daily: EVO_GAL.evbDaily, a: EVO_GAL.dup.A, b: EVO_GAL.dup.B, caps: EVO_GAL.capsPer })}</div>
+    <div class="evo-hint evo-gal-how">${t("gal.how", { name: evoEsc(evoGalName(ev)) })}</div>
   </div>`
 }
 function evoGalDoPiece(sp) {

@@ -9,13 +9,13 @@
 // Event rift: one mythical Pokemon per week. After a Pokemon is yours, the tier's first win of the day pays cristaux.
 
 const EVO_RIFTS = [
-  { lvl: 80, cr: 10, pool: ["mewtwo", "lugia", "hoOh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
-  { lvl: 90, cr: 20, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
-  { lvl: 100, cr: 30, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
-  { lvl: 110, cr: 40, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow"] },
-  { lvl: 120, cr: 50, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma"] },
+  { lvl: 100, cr: 10, pool: ["mewtwo", "lugia", "hoOh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
+  { lvl: 110, cr: 20, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
+  { lvl: 120, cr: 30, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 130, cr: 40, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow"] },
+  { lvl: 140, cr: 50, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma"] },
 ]
-const EVO_RIFT_EVENT = { lvl: 100, cr: 30, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
+const EVO_RIFT_EVENT = { lvl: 120, cr: 30, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
 const EVO_MUSH_FOR_GMAX = 3
 const EVO_MUSH_ICO = `<img class="evo-ico" src="img/items/mixedMushrooms.png" alt="">`
 
@@ -26,7 +26,10 @@ function evoRiftToday(i) {
   const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], pool = evoRiftPool(r)
   return pool[evoHash(i === "ev" ? `ev:${evoWeekIndex()}` : `${i}:${evoEdDay()}`) % pool.length]
 }
-function evoRiftOpen(i, st = evoRiftState()) { return i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1]) }
+// Feedback 15/12 ("too easy, and no requirement"): the rifts open with the game's Mega-Dimension (Brendan beaten),
+// levels went up by 20 and the rift Pokemon gets back up once at full health (two lives).
+function evoRiftsUnlocked() { return !!areas.vsLegendTrainerBrendan?.defeated || !!evoState().admin }
+function evoRiftOpen(i, st = evoRiftState()) { return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
 // The Mega stone of a Mega, when the game has one (it then evolves the base Pokemon).
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
 
@@ -36,6 +39,7 @@ function evoRiftBattle(i) {
   const area = evoSocArea("evoRift", t("rift.name", { name: format(sp) }), "shadow")
   evoSocFill(area, [{ sp, lvl: r.lvl, mv: [] }])
   area.background = "dimension1"
+  area.evoLives = { sp, lvl: r.lvl, n: 1 }
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay() })
   return true
 }
@@ -94,6 +98,7 @@ function evoRiftsTab() {
   }
   const gmaxList = evoRiftPool(EVO_RIFTS[2]).filter((sp) => !(pkmn[sp].caught > 0))
   const gmax = evoRiftView.gmax && st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-rift-gmax">${gmaxList.map((sp) => `<div class="evo-rift-pick" onclick="evoMushTrade('${sp}'); evoRiftView.gmax = false; evoRenderPanel()">${evoSprite(sp, 3)}<small>${format(sp)}</small></div>`).join("")}</div>` : ""
+  if (!evoRiftsUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/dimensionalStatue.png" alt=""><h3>${t("tab.rifts")}</h3><p>${t("rift.needDim")}</p></div>`
   return `<div class="evo-hint">${t("rift.intro")}</div>
     ${[0, 1, 2, 3, 4].map(row).join("")}${row("ev")}
     <div class="evo-rift-mush">${EVO_MUSH_ICO} ${t("rift.mush", { n: st.mush, need: EVO_MUSH_FOR_GMAX })}
@@ -119,3 +124,21 @@ function evoStarterZones() {
   return out
 }
 evoStarterZones()
+
+{ // second life: when the rift Pokemon falls, it comes back once at full health (same hook as the bosses' 7th)
+  const base = evoBossNextPhase
+  evoBossNextPhase = function (area) {
+    if (area?.id === "evoRift" && area.evoLives?.n > 0) {
+      const l = area.evoLives
+      l.n--
+      evoSocFill(area, [{ sp: l.sp, lvl: l.lvl, mv: [] }])
+      evoBossBanner(format(l.sp), t("rift.again"), l.sp)
+      return true
+    }
+    return base.apply(this, arguments)
+  }
+}
+{ // the menu tile looks locked until the rifts open, like the game's own locked menus
+  const base = openMenu
+  openMenu = function () { const r = base.apply(this, arguments); document.getElementById("menu-item-rifts")?.classList.toggle("menu-item-locked", !evoRiftsUnlocked()); return r }
+}

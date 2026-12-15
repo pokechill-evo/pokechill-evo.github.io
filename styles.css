@@ -7399,3 +7399,27 @@ transform: translateY(-1rem);
 /* the Pokemon's name stays secret until the puzzle is complete (feedback 15/12) */
 .evo-gal-puzzle:not(.done) .evc .plate .name { visibility: hidden; position: relative; }
 .evo-gal-puzzle:not(.done) .evc .plate .name::after { content: "? ? ?"; visibility: visible; position: absolute; inset: 0; display: grid; place-items: center; color: #dfeaff; -webkit-text-fill-color: #dfeaff; }
+/* held item: a small round badge at the card's top-right corner instead of a big icon over the GEN (feedback 15/12) */
+#team-preview .team-held-item { top: .55rem; left: 5.1rem; width: 1.9rem; flex-direction: column; height: auto; padding: 0; scale: none; transform: none; }
+#team-preview .team-held-item img { width: 1.7rem !important; height: 1.7rem !important; scale: none !important; padding: .15rem; border-radius: 50% !important; background: rgba(20,18,30,.85) !important; border: 1.5px solid rgba(255,255,255,.55); }
+.evo-event-tabs { margin: .7rem 0 .3rem; position: sticky; top: 0; z-index: 5; background: var(--dark1, #2a2622); padding: .35rem 0; }
+.evo-event-tabs .evo-ed-tab { flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: .3rem; }
+.evo-event-tabs .evo-ed-tab b { color: inherit; opacity: .75; display: inline-flex; align-items: center; gap: .15rem; }
+.evo-rift-lock { text-align: center; padding: 2rem 1rem; opacity: .9; }
+.evo-rift-lock img { height: 4rem; image-rendering: pixelated; filter: grayscale(1) brightness(.7); }
+/* ---- Evo: first-visit tutorial ---- */
+#evo-tuto { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); animation: evoFade .2s; padding: 1rem; }
+.evo-tuto-card { width: min(22rem, 100%); padding: 1.2rem 1.2rem .9rem; border-radius: 1rem; text-align: center; cursor: pointer; color: #f3ecdc;
+  background: linear-gradient(160deg, #3a3550, #231f30); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: evo-tuto-in .25s ease-out; }
+@keyframes evo-tuto-in { from { transform: translateY(12px) scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
+.evo-tuto-card img { height: 3.2rem; image-rendering: pixelated; }
+.evo-tuto-card h3 { margin: .4rem 0; }
+.evo-tuto-card p { margin: 0 0 .8rem; line-height: 1.35; }
+.evo-tuto-dots { display: flex; justify-content: center; gap: .35rem; margin-bottom: .7rem; }
+.evo-tuto-dots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.25); }
+.evo-tuto-dots span.on { background: #ffd76a; }
+.evo-tuto-foot { display: flex; justify-content: space-between; align-items: center; }
+.evo-tuto-skip { opacity: .7; text-decoration: underline; padding: .2rem; }
+.evo-tuto-foot b { color: #ffd76a; }
+/* "Leave combat" stays in view with a team of 6 (feedback 15/12: it fell below the screen) */
+#explore-leave { position: sticky; bottom: .5rem; z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
