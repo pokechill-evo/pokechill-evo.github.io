@@ -12,7 +12,7 @@
 | ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une forme Gigamax au choix ; les Gigamax sont rang SS au plus) | 30 |
 | ★★★★ | Fusions : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi | 100 · 3 barres | le Pokémon fusionné | 40 |
 | ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma | 100 · 4 barres | le Pokémon | 50 |
-| Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré) ; pas de faille si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 30 |
+| Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 30 |
 
 **Champis Max** : 3 Champis Max donnent la forme Gigamax de ton choix (parmi celles que tu n'as pas).
 

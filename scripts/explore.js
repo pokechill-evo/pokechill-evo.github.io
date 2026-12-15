@@ -5230,6 +5230,7 @@ function updatePokedex(){
         
         
         if (document.getElementById(`pokedex-filter-division`).value !== "all" && returnPkmnDivision(pkmn[i]) !=  document.getElementById(`pokedex-filter-division`).value   ) continue
+        if (typeof evoBoxRoleOk === "function" && !evoBoxRoleOk(i)) continue // Evo: role filter (ATT, SPÉ...)
         //if (document.getElementById(`pokedex-filter-tag`).value !== "all" && document.getElementById(`pokedex-filter-tag`).value !== "none" && pkmn[i].tag!==document.getElementById(`pokedex-filter-tag`).value ) continue
         //if (document.getElementById(`pokedex-filter-tag`).value == "none" && pkmn[i].tag!=undefined ) continue
         if (document.getElementById(`pokedex-filter-ribbon`).value !== "all" && pkmn[i].ribbons==undefined ) continue
@@ -5294,6 +5295,7 @@ function updatePokedex(){
     const sort = document.getElementById("pokedex-sort-filter").value
 if (sort !== "default") {
     sortedPokemon.sort((b, a) => {
+        if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
         if (sort === "level")
             return a.level - b.level
         if (sort.endsWith("Total")) {
@@ -5333,6 +5335,7 @@ if (document.getElementById("pokedex-search").value!="") {
  // shitty hack, refilter after search
     if (sort !== "default") {
         sortedPokemon.sort((b, a) => {
+            if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
             if (sort === "level")
                 return a.level - b.level
             if (sort.endsWith("Total")) {

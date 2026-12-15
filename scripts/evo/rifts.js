@@ -34,7 +34,7 @@ function evoRiftToday(i) {
 // and are fought like the game's own Mega-Showdowns: level 100, 2 to 4 health bars (the game's tier2-4 difficulty).
 const EVO_RIFT_DIFF = { 2: typeof tier2difficulty !== "undefined" ? tier2difficulty : 70, 3: typeof tier3difficulty !== "undefined" ? tier3difficulty : 200, 4: typeof tier4difficulty !== "undefined" ? tier4difficulty : 600 }
 function evoRiftsUnlocked() { return !!areas.vsLegendTrainerBrendan?.defeated || !!evoState().admin }
-function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev" && !evoRiftMythic()) return false; return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
+function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev") return !!evoRiftMythic() /* open to all, in the Event panel (decision 15/12) */; return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
 // The Mega stone of a Mega, when the game has one (it then evolves the base Pokemon).
 function evoMegaBase(mega) { if (!/^mega/.test(mega)) return null; const b = mega.replace(/^mega/, "").replace(/[XY]$/, ""), id = b[0].toLowerCase() + b.slice(1); return pkmn[id] ? id : null }
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
@@ -96,7 +96,7 @@ function evoMushTrade(sp) {
 window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoRift") saved.lastAreaJoined = undefined })
 
 let evoRiftView = { gmax: false }
-function evoRiftsTab() {
+function evoRiftsTab(only) {
   const st = evoRiftState()
   const row = (i) => {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
@@ -111,11 +111,12 @@ function evoRiftsTab() {
         <div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`
   }
+  if (only === "ev") return evoRiftMythic() ? row("ev") : ""
   const gmaxList = evoRiftPool(EVO_RIFTS[2]).filter((sp) => !(pkmn[sp].caught > 0))
   const gmax = evoRiftView.gmax && st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-rift-gmax">${gmaxList.map((sp) => `<div class="evo-rift-pick" onclick="evoMushTrade('${sp}'); evoRiftView.gmax = false; evoRenderPanel()">${evoSprite(sp, 3)}<small>${format(sp)}</small></div>`).join("")}</div>` : ""
   if (!evoRiftsUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/dimensionalStatue.png" alt=""><h3>${t("tab.rifts")}</h3><p>${t("rift.needDim")}</p></div>`
   return `<div class="evo-hint">${t("rift.intro")}</div>
-    ${[0, 1, 2, 3, 4].map(row).join("")}${evoRiftMythic() ? row("ev") : ""}
+    ${[0, 1, 2, 3, 4].map(row).join("")}
     <div class="evo-rift-mush">${EVO_MUSH_ICO} ${t("rift.mush", { n: st.mush, need: EVO_MUSH_FOR_GMAX })}
       ${st.mush >= EVO_MUSH_FOR_GMAX && gmaxList.length ? `<div class="evo-btn" onclick="evoRiftView.gmax = !evoRiftView.gmax; evoRenderPanel()">${t("rift.choose")}</div>` : ""}</div>${gmax}`
 }
@@ -154,7 +155,7 @@ const EVO_PORTAL_HUE = { 0: 100, 1: 0, 2: 200, 3: 300, 4: 250, ev: 50 }
 function evoDimRifts() {
   const list = document.getElementById("dimension-listing")
   if (!list || document.getElementById("dimension-menu")?.style.display === "none") return
-  const st = evoRiftState(), tiers = [0, 1, 2, 3, 4].concat(evoRiftMythic() ? ["ev"] : [])
+  const st = evoRiftState(), tiers = [0, 1, 2, 3, 4]
   if (!tiers.includes(evoRiftView.sel)) evoRiftView.sel = 0
   const sel = evoRiftView.sel, wrap = document.getElementById("dimension-portal-wrapper")
   if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<div class="dimension-pokemon evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" onclick="evoRiftView.sel=${i === "ev" ? "'ev'" : i}; evoDimRifts()">

@@ -188,7 +188,7 @@ function evoEventTab() {
         <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
         ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
         ${evoWeeklyHtml()}`,
-      boss: () => `${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
+      boss: () => `${typeof evoRiftsTab === "function" && evoRiftMythic() ? `<div class="evo-rift-ev">${evoRiftsTab("ev")}</div>` : ""}${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
       gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
     }[evoEventView.sec]()}
 `
@@ -208,8 +208,8 @@ function evoDraftTab() {
   evoCardPopList = []
   const cardsOf = (list, small) => list.map((tpl) => { const c = evoEdCardOf(tpl); evoCardPopList.push(c); return `<div class="evo-ed-cell">${evoCardHtml(c, { small, noShiny: true, click: `evoCardPop(${evoCardPopList.length - 1})` })}</div>` }).join("")
   const can = Math.min(10, Math.floor(s.cristaux / EVO_ED.ticket)), canDraw = can > 0 && !d.pending && !v.busy
-  const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th><th>${t("ed.oddsReal")}</th><th>${t("ed.oddsPerCard")}</th></tr>
-      ${["A", "B", "C"].map((k) => `<tr><td>${t("ed.reserve", { r: k })}</td><td>${pct(EVO_ED.odds[k])}</td><td>≈ ${EVO_ED.realRates[k]} %</td><td>${pct(EVO_ED.odds[k] / wk.pools[k].length)}</td></tr>`).join("")}</table>
+  const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th></tr>
+      ${["A", "B", "C"].map((k) => `<tr><td>${t("ed.reserve", { r: k })}</td><td>${pct(EVO_ED.odds[k])}</td></tr>`).join("")}</table>
       <div class="evo-hint">${t("ed.oddsHow", { a: EVO_ED.pity.A, b: EVO_ED.pity.B, a1: EVO_ED.pity.A - 1, b1: EVO_ED.pity.B - 1 })}</div>
       <h3>${t("ed.earn")}</h3><div class="evo-hint">${t("ed.earnZones", { got: d.zoneGot, cap: EVO_ED.zoneCapPerDay, wins: EVO_ED.zoneWinsPerCristal })}</div>
       <div class="evo-hint">${t("ed.earnBoss", { first: EVO_ED.bossFirstWin, again: EVO_ED.bossRepeat })}</div><div class="evo-hint">${t("ed.earnWeekly", { n: EVO_ED.weekly.reduce((a, b) => a + b, 0) })}</div></div>` : ""
