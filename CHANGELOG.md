@@ -2,6 +2,21 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.0 — 7.19.0-evo] — 2026-12-15
+
+À partir d'ici, les grosses mises à jour portent un numéro **Evo** visible des joueurs (Evo 1.0, 1.1…). Le numéro technique reste à côté.
+
+### Ajouté
+- **Paliers de l'événement** (idée reprise des « milestones » de FC Mobile) : tout ce que tu fais pendant un événement rapporte des points (KO de ses types, Expéditions, Alphas, boss d'événement, tirages de Draft, les 3 quêtes du jour). 12 paliers, chacun paie une fois et tout seul : 200 cristaux, 70 Capsules d'Argent et 3 tickets de Draft en tout (environ 2 semaines de jeu régulier pour tout atteindre). Gratuit, sans piste payante. Les points repartent de zéro à chaque événement (et commencent à zéro pour l'événement en cours).
+- **Popup « Nouveautés »** : elle s'ouvre une seule fois après chaque grosse mise à jour (les nouveautés en 4 points courts, un bouton pour passer). Le lien « Pokechill Evo 1.0 · Nouveautés », sous le menu, la rouvre. L'onglet Guide du jeu d'origine reste.
+
+### Corrigé
+- **Récompenses en Capsule d'Or** (Frontière de Combat, certains combats) : depuis la 7.17, une Capsule d'Or de récompense devenait 1 seule Capsule d'Argent au lieu de 10. Elle redonne bien 10 Capsules d'Argent (l'icône d'or reste dans l'aperçu).
+
+### Changé
+- **Failles** : les cristaux de la première victoire du jour sont divisés par 2 (5, 10, 15, 20, 25 ; 15 pour le fabuleux). Une simulation de toute l'économie (`tools/economy-sim-1215.js`) montrait que les failles étaient devenues la plus grosse source de cristaux en fin de jeu (180 par jour). Avec Evo 1.0, sur un événement de 14 jours : environ 0,8 vedette pour un débutant, 1,5 pour un joueur régulier, 2,4 en fin de jeu (6 vedettes par événement).
+- **Draft** : dans une même Réserve, la carte la plus forte (GEN) est **2 fois plus rare** que la plus faible ; les autres sont entre les deux. Les garanties ne changent pas.
+
 ## [7.18.0-evo] — 2026-12-15
 
 ### Ajouté

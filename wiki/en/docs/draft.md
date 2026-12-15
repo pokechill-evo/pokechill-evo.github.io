@@ -18,7 +18,8 @@ Each Draft card has **its own IVs** (better in reserve B than in C), used in bat
 
 ## Guarantees
 
-- **Reserve A guaranteed** by the 40th draw without a featured card (one of the 3, at random).
+- **Reserve A guaranteed** by the 40th draw without a featured card (one of the 3).
+- **Inside a Reserve**, the strongest card (GEN) is **2 times rarer** than the weakest; the others are in between.
 - **Reserve B or better** by the 5th draw.
 - Counters are shown and **kept from one Draft to the next**.
 

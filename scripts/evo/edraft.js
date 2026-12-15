@@ -109,6 +109,20 @@ function evoEdWeek(ev = evoCurrentEvent(), now = Date.now(), sel = typeof evoEdV
   return { index: i, week: d.weeks[i], next: d.weeks[i + 1], pools: { A: d.weeks[i].A, B: d.weeks[i].B, C: d.C } }
 }
 
+// Inside a Reserve the strongest card (by GEN) is 2× rarer than the weakest, the others in between (decision 15/12).
+function evoEdGenTpl(tpl) { try { return evoGenOf(tpl.sp, evoCardIvs({ sp: tpl.sp, ivs: tpl.ivs, train: 0, ups: [] })).gen } catch (e) { return 0 } }
+function evoEdWeights(list) {
+  const g = list.map(evoEdGenTpl), order = [...g.keys()].sort((a, b) => g[a] - g[b] || a - b), w = []
+  order.forEach((k, r) => { w[k] = list.length > 1 ? 1 - 0.5 * r / (list.length - 1) : 1 })
+  return w
+}
+function evoEdPickTpl(list, rnd = Math.random) {
+  const w = evoEdWeights(list), tot = w.reduce((a, b) => a + b, 0)
+  let x = rnd() * tot
+  for (let i = 0; i < list.length; i++) { x -= w[i]; if (x < 0) return list[i] }
+  return list[list.length - 1]
+}
+
 // ---- draws: a draw takes a Draft ticket; without one it buys it on the spot for EVO_ED.ticket cristaux ----
 // One transaction: check, pay, draw, update guarantees, add the card, log, save. The reveal only shows it.
 function evoEdDraw(rnd = Math.random) {
@@ -126,7 +140,7 @@ function evoEdDraw(rnd = Math.random) {
   if (pool === "A") { c.A = 0; c.B = 0 }
   if (pool === "B") c.B = 0
   const list = pools[pool]
-  const tpl = list[Math.floor(rnd() * list.length)]
+  const tpl = evoEdPickTpl(list, rnd)
   if (s.tickets >= 1) s.tickets--; else s.cristaux -= EVO_ED.ticket
   const isNew = !(pkmn[tpl.sp].caught > 0)
   if (isNew) givePkmn(pkmn[tpl.sp], 1) // same as a capture: the Draft can hold Pokemon found nowhere else

@@ -1,0 +1,41 @@
+// ---- Pokechill Evo: "What's new" popup (decision 15/12) ----
+// Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
+// Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
+const EVO_NEWS = [
+  { v: "1.0", items: [
+    { ico: "ticket", fr: ["Cartes et Draft", "Chaque Pokémon a sa carte : GEN, rôle, style de jeu. Tire de nouvelles cartes avec les cristaux, dans le menu Draft."],
+      en: ["Cards and Draft", "Every Pokémon has its card: GEN, role, Playstyle. Draw new cards with cristaux in the Draft menu."] },
+    { ico: "festivalTicket", fr: ["Événements", "Objectifs, paliers à points, boss, puzzle et le fabuleux de l'événement, ouverts à tous, dans le menu Événement."],
+      en: ["Events", "Goals, point milestones, bosses, a puzzle and the event's mythical, open to everyone, in the Event menu."] },
+    { ico: "dimensionalStatue", fr: ["Failles", "Dans la Méga-Dimension : chaque jour, un Pokémon puissant à battre pour le garder."],
+      en: ["Rifts", "In the Mega Dimension: each day, a strong Pokémon to beat and keep."] },
+    { ico: "megaShard", fr: ["Boîte et Marché", "Trie tes Pokémon par GEN ou par rôle. Au Marché, achète la carte précise que tu veux ou vends celles qui ne te servent pas."],
+      en: ["Box and Market", "Sort your Pokémon by GEN or role. At the Market, buy the exact card you want or sell the ones you don't use."] },
+  ] },
+]
+const EVO_NEWS_V = EVO_NEWS[0].v
+function evoNewsShow(force) {
+  const s = evoState()
+  if (!force && s.newsSeen === EVO_NEWS_V) return false
+  if (!force && document.getElementById("evo-tuto")) return false // never on top of a tutorial
+  const lang = evoLang() === "fr" ? "fr" : "en", n = EVO_NEWS[0]
+  document.getElementById("evo-news")?.remove()
+  const el = document.createElement("div")
+  el.id = "evo-news"
+  el.innerHTML = `<div class="evo-tuto-card evo-news-card" onclick="event.stopPropagation()">
+    <h3>${t("news.title", { v: n.v })}</h3>
+    ${n.items.map((it) => `<div class="evo-news-item"><img src="img/items/${it.ico}.png" alt=""><div><b>${it[lang][0]}</b><p>${it[lang][1]}</p></div></div>`).join("")}
+    <div class="evo-tuto-foot"><a class="evo-tuto-skip" href="https://github.com/janep888/pokechill-evo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">${t("news.more")}</a><b class="evo-btn" onclick="evoNewsClose()">${t("news.ok")}</b></div>
+  </div>`
+  el.onclick = evoNewsClose
+  document.body.appendChild(el)
+  return true
+}
+function evoNewsClose() { evoState().newsSeen = EVO_NEWS_V; document.getElementById("evo-news")?.remove(); saveGame() }
+function evoNewsLine() {
+  const menu = document.getElementById("menu-item-guide")?.parentElement
+  if (!menu || document.getElementById("evo-news-line")) return
+  menu.insertAdjacentHTML("afterend", `<div id="evo-news-line" onclick="evoNewsShow(true)">Pokechill Evo ${EVO_NEWS_V} · ${t("news.link")}</div>`)
+}
+evoNewsLine()
+setTimeout(() => { try { evoNewsShow() } catch (e) {} }, 4000)

@@ -47,6 +47,21 @@ During an event, a temporary wild zone is listed first in Wild Areas, with the e
 
 Three quests a day, the same for everyone that day (defeat Pokémon, of a given type, bring back Expeditions, make a draw, fight the boss…). Each gives **30 cristaux**, and all three **30 more**: 120 cristaux a day, a bit more than one Draft draw. They change at midnight (UTC).
 
+## Event milestones
+
+Everything you do during an event earns **points**; each milestone reached pays once, by itself. Points go back to zero with each event.
+
+| Action | Points |
+|---|---|
+| 200 KOs of Pokémon of the event's types (10 points a day at most) | 1 |
+| Draft draw | 2 |
+| Finished Expedition | 5 |
+| Alpha beaten | 5 |
+| Event boss beaten | 10 |
+| All 3 daily quests done | 10 |
+
+12 milestones (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points): **200 cristaux, 70 Silver Caps and 3 Draft tickets** in all. Free, no paid track.
+
 ## Event Gallery
 
 A 9-piece puzzle per Pokemon, paid in event shards; each piece costs more than the last (24 → 64 for the best one, 400 in all; 10 → 26 for the smallest). The name stays hidden until the end (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. Since 7.17 the Pokemon unlock in order, the best one last. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.

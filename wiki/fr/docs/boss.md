@@ -47,6 +47,21 @@ Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones
 
 Trois quêtes par jour, les mêmes pour tout le monde ce jour-là (vaincre des Pokémon, d'un type donné, ramener des Expéditions, faire un tirage, affronter le boss…). Chacune donne **30 cristaux**, et les trois ensemble **30 de plus** : 120 cristaux par jour, un peu plus d'un tirage de Draft. Elles changent à minuit (UTC).
 
+## Paliers de l'événement
+
+Tout ce que tu fais pendant un événement rapporte des **points** ; chaque palier atteint paie une fois, tout seul. Les points repartent de zéro à chaque événement.
+
+| Action | Points |
+|---|---|
+| 200 KO de Pokémon des types de l'événement (10 points par jour au plus) | 1 |
+| Tirage de Draft | 2 |
+| Expédition terminée | 5 |
+| Alpha vaincu | 5 |
+| Boss d'événement vaincu | 10 |
+| Les 3 quêtes du jour faites | 10 |
+
+12 paliers (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points) : **200 cristaux, 70 Capsules d'Argent et 3 tickets de Draft** en tout. Gratuit, sans piste payante.
+
 ## Galerie de l'événement
 
 Un puzzle de 9 pièces par Pokémon, payées en éclats de l'événement ; chaque pièce coûte plus que la précédente (24 → 64 pour le meilleur, 400 en tout ; 10 → 26 pour le plus petit). Le nom reste caché jusqu'à la fin (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce, et la 9e pièce donne la carte. Depuis la 7.17, les Pokémon se débloquent dans l'ordre, le meilleur en dernier. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.

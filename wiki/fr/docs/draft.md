@@ -18,7 +18,8 @@ Chaque carte de Draft a **ses propres IV** (meilleurs en réserve B qu'en C), ut
 
 ## Garanties
 
-- **Réserve A garantie** au plus tard au 40e tirage sans vedette (l'une des 3, au hasard).
+- **Réserve A garantie** au plus tard au 40e tirage sans vedette (l'une des 3).
+- **Dans une Réserve**, la carte la plus forte (GEN) est **2 fois plus rare** que la plus faible ; les autres sont entre les deux.
 - **Réserve B ou mieux** au plus tard au 5e tirage.
 - Les compteurs sont visibles et **gardés d'un Draft à l'autre**.
 
