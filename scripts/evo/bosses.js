@@ -189,8 +189,9 @@ function evoBossHtml() {
   </div>`
 }
 
-// A boss's team as in the VS team preview (feedback 15/12): game tiles, tap one for its sheet (moves, stats).
-function evoVsTile(sp) { return `<div class="area-preview evo-vs-tile" data-pkmn="${sp}" onclick="tooltipData('pkmn', '${sp}')" title="${format(sp)}"><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>` }
+// A boss's team as in the VS team preview (feedback 15/12): game tiles; a click opens its sheet (the game's
+// own handler only answers a right click / long press, on the same data-pkmn).
+function evoVsTile(sp) { return `<div class="area-preview evo-vs-tile" data-pkmn="${sp}" onclick="event.stopPropagation(); tooltipData('pkmn', '${sp}')" title="${format(sp)}"><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>` }
 
 // The 4 Z-A Megas of the shop (Barbaracle, Hawlucha, Pyroar, Falinks) are won in the ★★ rifts now (un joueur, 15/12).
 // Hidden, not deleted, so saves that hold their stock still load.

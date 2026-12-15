@@ -663,11 +663,14 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   const { window: w, close } = await boot();
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   for (const i of [0, 1, 2, 3, 4, "'ev'"]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
+  assert.equal(w.eval("evoRiftBattle(0)"), false, "closed until Brendan (Mega Dimension) is beaten");
+  assert.match(w.eval("evoRiftsTab()"), /evo-rift-lock/);
+  w.eval("areas.vsLegendTrainerBrendan.defeated = true");
   assert.equal(w.eval("evoRiftBattle(1)"), false, "2★ closed before a 1★ win");
   assert.equal(w.eval("evoRiftBattle('ev')"), false);
   w.eval("evoRiftBattle(0)");
   const sp = w.eval("evoState().socRun.sp");
-  assert.equal(w.eval("areas.evoRift.level"), 80); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
+  assert.equal(w.eval("areas.evoRift.level"), 100); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
   const caught = w.eval(`pkmn["${sp}"].caught`);
   w.eval("evoOnTrainerWin(areas.evoRift)");
   assert.equal(w.eval(`pkmn["${sp}"].caught`), caught + 1, "the first win gives the Pokemon");
@@ -728,6 +731,7 @@ test("feedback 15/12 (lot 14): Draft tickets, Drafts side by side, Market sort a
   // admin: every zone lock opens, rifts and event boss levels too
   const locked = w.eval("Object.values(areas).filter(a => typeof a.unlockRequirement === 'function' && !a.unlockRequirement()).length");
   assert.ok(locked > 0);
+  w.eval("areas.vsLegendTrainerBrendan.defeated = false");
   assert.equal(w.eval("evoRiftOpen(4)"), false);
   w.eval("evoAdminGrant()");
   assert.equal(w.eval("Object.values(areas).filter(a => typeof a.unlockRequirement === 'function' && !a.unlockRequirement()).length"), 0);
@@ -794,5 +798,34 @@ test("un joueur 15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z
   for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) assert.equal(w.eval(`shop.${k}.condition()`), false, k);
   const rift = ev(w, "evoRiftPool(EVO_RIFTS[1])");
   for (const sp of ["megaBarbaracle", "megaHawlucha", "megaPyroar", "megaFalinks"]) assert.ok(rift.includes(sp), sp + " in the ★★ rifts");
+  close();
+});
+
+test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get back up once, first-visit tutorial", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  assert.equal(w.eval("document.getElementById('tooltipBackground').parentElement === document.body"), true);
+  assert.match(w.eval("evoVsTile('pikachu')"), /stopPropagation\(\); tooltipData\('pkmn'/);
+  // Event: one part at a time
+  w.eval(`evoEventView.sec = "goals"`); let h = w.eval("evoEventTab()");
+  assert.ok(h.includes("evo-event-tabs") && !h.includes("evo-gal-puzzle") && !h.includes("evo-evb"));
+  w.eval(`evoEventView.sec = "gallery"`); h = w.eval("evoEventTab()");
+  assert.ok(h.includes("evo-gal-puzzle") && !h.includes("evo-mission "));
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/\+30|\(A\)/.test(w.eval("evoGalHtml()")), "no numbers soup in the Gallery text") }
+  // rifts: a second life
+  w.eval("areas.vsLegendTrainerBrendan.defeated = true; evoRiftBattle(0)");
+  const sp = w.eval("evoState().socRun.sp");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), true, "gets back up once");
+  assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
+  assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "only once");
+  w.eval(`document.getElementById("evo-boss-banner")?.remove()`);
+  // tutorial: shown once per page, saved, skippable
+  w.eval("delete evoState().tuto; evoOpenPanel('market')");
+  assert.ok(w.eval("!!document.getElementById('evo-tuto')"));
+  w.eval("document.querySelector('.evo-tuto-skip').click()");
+  assert.ok(w.eval("!document.getElementById('evo-tuto') && !!evoState().tuto.market"));
+  w.eval("evoClosePanel(); evoOpenPanel('market')");
+  assert.ok(w.eval("!document.getElementById('evo-tuto')"), "not again");
+  for (const tab of ["event", "draft", "market", "rifts", "journal"]) for (let i = 0; i < w.eval(`EVO_TUTO.${tab}`); i++) for (const k of ["t", "p"]) assert.ok(!w.eval(`t("tuto.${tab}.${k}${i}")`).startsWith("tuto."), `tuto.${tab}.${k}${i}`);
   close();
 });
