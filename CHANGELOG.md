@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.12.0-evo] — 2026-12-15 (lot 13 : failles de la Méga-dimension, starters)
+
+### Ajouté
+- **Failles** (nouveau menu) : 5 failles de ★ à ★★★★★ et une faille d'événement. Chaque jour, chaque faille s'ouvre sur un Pokémon à affronter seul (niveau 80 à 120) ; la première victoire le donne (Méga-Gemme + Pokémon de base quand le jeu a la gemme). Une faille s'ouvre après une victoire dans celle du dessous ; ensuite, la première victoire du jour paie 10 à 50 cristaux.
+- **Champis Max** : chaque nouvelle forme Gigamax gagnée en faille ★★★ donne un Champi Max ; 3 Champis = un Gigamax au choix.
+- **Starters dans les zones** : les 27 starters apparaissent comme Pokémon rares dans les zones de leur type.
+
+### Non fait
+- Objets de fusion et Éthernatos Infinimax : absents du jeu. La faille ★★★★ donne directement le Pokémon fusionné.
+
 ## [7.11.0-evo] — 2026-12-15 (lot 12 : événement)
 
 ### Ajouté

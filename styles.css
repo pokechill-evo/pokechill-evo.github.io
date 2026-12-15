@@ -7308,3 +7308,13 @@ transform: translateY(-1rem);
 .evo-evb-row.locked { opacity: .55; }
 .evo-zone-ticket { outline: 2px solid #7fc8ff; }
 .exp-how { order: -1; width: 100%; padding: .5rem .7rem; margin-bottom: .4rem; border-radius: .4rem; background: rgba(0,0,0,.25); font-size: .9rem; line-height: 1.3; }
+/* ---- Evo lot 13: rifts ---- */
+.evo-rift { display: flex; align-items: center; gap: .7rem; padding: .6rem; margin: .5rem 0; border-radius: .6rem; background: linear-gradient(120deg, rgba(120,60,200,.28), rgba(20,10,40,.5)); border: 1px solid rgba(190,140,255,.35); }
+.evo-rift.locked { opacity: .5; filter: grayscale(.6); }
+.evo-rift-stars { width: 4.2rem; text-align: center; color: #ffd76a; font-weight: 700; flex: none; }
+.evo-rift-sp { flex: none; }
+.evo-rift-info { flex: 1; min-width: 0; }
+.evo-rift-mush { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.evo-rift-gmax { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.evo-rift-pick { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: .3rem; border-radius: .4rem; background: rgba(255,255,255,.06); }
+.evo-rift-pick:hover { background: rgba(255,255,255,.15); }
