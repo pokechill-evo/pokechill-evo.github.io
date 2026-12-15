@@ -772,6 +772,7 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   assert.ok(Math.abs(total - c.price) <= 4, "the pieces add up to the price");
   w.eval("evoGalState().n = 0");
   assert.equal(w.eval(`evoGalPiece("${c.sp}")`), null);
+  w.eval("evoGalState().n = 9999"); assert.equal(w.eval(`evoGalPiece("${cards[0].sp}")`), null, "fixed order: the best one comes last"); w.eval("evoGalState().n = 0");
   w.eval(`evoGalState().n = ${total + 5}`);
   for (let i = 1; i < 9; i++) assert.equal(ev(w, `evoGalPiece("${c.sp}")`).k, i);
   assert.equal(w.eval(`!!evoCards().cards && Object.values(evoCards().cards).some(x => x.src && x.src.endsWith(":gal"))`), false, "no card before the last piece");
@@ -848,5 +849,20 @@ test("lot 19 (15/12): Draft card and role sheets, gem info, Fairy week out of th
   assert.ok(w.eval("!!document.querySelector('#evo-ps-pop .evo-prof-big')"), "role sheet");
   for (const p of ["atk", "satk", "tank", "spe", "flex"]) assert.ok(!w.eval(`t("prof.${p}.desc")`).startsWith("prof."));
   assert.ok(!ev(w, "evoMkCatalog(Date.parse('2026-12-15')).map(x => x.ev.id)").includes("auto-2969"), "no Fairy week 30/11");
+  close();
+});
+
+test("lot 20 (15/12): rifts in the Mega-Dimension, silver caps only, Draft week 1 closes 2 days early", async () => {
+  const { window: w, close } = await boot();
+  assert.equal(w.eval("!!document.getElementById('menu-item-rifts')"), false, "no separate Rifts tile");
+  w.eval("areas.vsLegendTrainerBrendan.defeated = true; saved.currentArea = undefined; switchMenu('dimension')");
+  assert.ok(w.eval("!!document.querySelector('#evo-dim-rifts .evo-rift')"), "rifts inside the Mega-Dimension");
+  assert.ok(w.eval("![...document.querySelectorAll('#dimension-listing [data-area]')].some(el => areas[el.dataset.area]?.spawns?.common?.every?.(p => p === pkmn.magikarp))"), "no Magikarp-only rift");
+  // golden caps become 10 silver caps
+  w.eval("item.bottleCap.got = 0; item.goldenBottleCap.got = 3; evoGoldToSilver()");
+  assert.equal(w.eval("item.bottleCap.got"), 30); assert.equal(w.eval("item.goldenBottleCap.got"), 0);
+  // Draft weeks: with 2 weeks, week 1 ends 2 days before the event
+  const ends = ev(w, "(() => { const e = evoCurrentEvent(), d = evoEdDraftOf(e); return d.weeks.map((x, k) => Number(new Date(e.end)) - evoEdWeekEnd(e, k)) })()");
+  assert.equal(ends[ends.length - 1], 0); if (ends.length > 1) assert.equal(ends[ends.length - 2], 2 * 86400000);
   close();
 });

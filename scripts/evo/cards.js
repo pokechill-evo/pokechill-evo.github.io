@@ -191,6 +191,21 @@ function evoMergeCurrencies() {
   }
   if (item.goldenBottleCap.got > 0) { evoGive("bottleCap", item.goldenBottleCap.got * 10); item.goldenBottleCap.got = 0; item.goldenBottleCap.newItem = 0 }
 }
+// Silver caps only (decision 15/12): golden caps the game still hands out (arena, frontier, dungeons, weekly trial)
+// become 10 silver caps as they come in, summary included; reward previews show silver caps.
+function evoGoldToSilver() {
+  const g = item.goldenBottleCap
+  if (!(g.got > 0)) return
+  item.bottleCap.got += g.got * 10
+  item.bottleCap.newItem = (item.bottleCap.newItem || 0) + (g.newItem || 0) * 10
+  g.got = 0; g.newItem = 0
+}
+setInterval(() => { try { evoGoldToSilver() } catch (e) {} }, 1000)
+for (const id in areas) {
+  const a = areas[id]
+  if (Array.isArray(a.reward)) a.reward = a.reward.map((r) => (r === item.goldenBottleCap ? item.bottleCap : r))
+  for (const k in a.itemReward || {}) if (a.itemReward[k].item === item.goldenBottleCap.id) Object.assign(a.itemReward[k], { item: item.bottleCap.id, amount: a.itemReward[k].amount * 10 })
+}
 // Shop items priced in golden caps cost 10 times as many caps.
 // (The golden-to-silver exchanges become pointless and are removed.)
 for (const k in shop) if (shop[k].currency === item.goldenBottleCap.id) { if (shop[k].icon === item.bottleCap.id) delete shop[k]; else { shop[k].currency = item.bottleCap.id; shop[k].price *= 10 } }

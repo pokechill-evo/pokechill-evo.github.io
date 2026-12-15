@@ -42,4 +42,4 @@ Une carte de même espèce et même édition déjà possédée devient des **fra
 - **Historique** des 100 derniers tirages, **probabilités** affichées carte par carte.
 
 !!! tip "Nouveau en 7.13"
-    Les Drafts d'un même événement restent ouverts en même temps (onglets Semaine 1, Semaine 2). Un tirage prend un **ticket de Draft** (100 cristaux, achat par 1 ou 10) ; sans ticket, il l'achète directement. Les probabilités et les gains sont derrière le petit « i ».
+    Les Drafts d'un même événement restent ouverts en même temps (onglets Semaine 1, Semaine 2) ; depuis la 7.17, la semaine 1 ferme 2 jours avant la fin de l'événement. Un tirage prend un **ticket de Draft** (100 cristaux, achat par 1 ou 10) ; sans ticket, il l'achète directement. Les probabilités et les gains sont derrière le petit « i ».

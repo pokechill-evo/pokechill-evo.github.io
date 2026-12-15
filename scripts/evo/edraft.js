@@ -97,7 +97,10 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
   return out
 }
 // Every week already started stays open until the event ends (feedback 15/12: Drafts run side by side, as in FC).
-function evoEdOpenWeeks(ev = evoCurrentEvent(), now = Date.now()) { const d = evoEdDraftOf(ev); return d.weeks.map((w, k) => k).filter((k) => k === 0 || d.weeks[k].start <= now) }
+// Decision 15/12: an older week closes 2 days before the next one (week 1 of 2: 5 days left when week 2 opens
+// with 7); the last week runs to the end of the event.
+function evoEdWeekEnd(ev, k) { const d = evoEdDraftOf(ev); return Number(new Date(ev.end)) - 2 * 86400000 * (d.weeks.length - 1 - k) }
+function evoEdOpenWeeks(ev = evoCurrentEvent(), now = Date.now()) { const d = evoEdDraftOf(ev); return d.weeks.map((w, k) => k).filter((k) => (k === 0 || d.weeks[k].start <= now) && (k === d.weeks.length - 1 || now < evoEdWeekEnd(ev, k))) }
 function evoEdWeek(ev = evoCurrentEvent(), now = Date.now(), sel = typeof evoEdView === "object" ? evoEdView.sel : undefined) {
   const d = evoEdDraftOf(ev)
   let i = 0

@@ -1,6 +1,6 @@
 # Failles de la Méga-dimension
 
-*Nouveau en 7.12.* Menu **Failles**. Chaque jour, chaque faille s'ouvre sur un Pokémon (le même pour tout le monde), à affronter seul à haut niveau. Ta **première victoire** sur un Pokémon te le donne. Une faille s'ouvre quand tu as gagné au moins une fois dans celle du dessous. Une fois le Pokémon obtenu, la première victoire du jour dans la faille rapporte des cristaux.
+*Nouveau en 7.12.* Dans le menu **Méga-Dimension** (sous les portails ; avant la 7.17 : menu Failles). Chaque jour, chaque faille s'ouvre sur un Pokémon (le même pour tout le monde), à affronter seul à haut niveau. Ta **première victoire** sur un Pokémon te le donne. Une faille s'ouvre quand tu as gagné au moins une fois dans celle du dessous. Une fois le Pokémon obtenu, la première victoire du jour dans la faille rapporte des cristaux.
 
 **Accès** (7.15) : les failles s'ouvrent avec la Méga-Dimension du jeu, après le **Dresseur Légende Brice** (VS). **Difficulté** (7.16) : comme les Méga-Confrontations du jeu, niveau 100 et 2 à 4 barres de vie.
 

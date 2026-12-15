@@ -42,9 +42,17 @@ const EVO_GAL_PIECES = 9
 function evoGalPieceCost(tpl, k = 0) { return Math.max(2, 2 * Math.round((tpl.price * (k + 5)) / 81 / 2)) }
 function evoGalLeft(tpl, k) { let n = 0; for (let i = k; i < EVO_GAL_PIECES; i++) n += evoGalPieceCost(tpl, i); return n }
 function evoGalOrder(sp) { return [...Array(EVO_GAL_PIECES).keys()].sort((a, b) => evoEdHash(sp + a) - evoEdHash(sp + b)) }
+// Fixed order (decision 15/12): the Pokemon come one after another, the best one last. A puzzle already started
+// (older saves) is finished first.
+function evoGalQueue(ev) { return evoGalCards(ev).slice().reverse() }
+function evoGalNext(ev = evoCurrentEvent(), st = evoGalState(ev)) {
+  const q = evoGalQueue(ev).filter((c) => !st.got[c.sp])
+  return q.find((c) => (st.pieces || {})[c.sp] > 0) || q[0] || null
+}
 function evoGalPiece(sp) {
   const ev = evoCurrentEvent(), st = evoGalState(ev), tpl = evoGalCards(ev).find((x) => x.sp === sp)
   st.pieces ||= {}
+  if (evoGalNext(ev, st)?.sp !== sp) return null
   const cost = tpl && evoGalPieceCost(tpl, st.pieces[sp] || 0)
   if (!tpl || st.got[sp] || st.n < cost) return null
   st.n -= cost
@@ -105,14 +113,15 @@ function evoGalHtml() {
   const ev = evoCurrentEvent(), st = evoGalState(ev), cards = evoGalCards(ev)
   if (!cards.length) return ""
   st.pieces ||= {}
-  const cur = cards.find((c) => c.sp === evoGalView.sel) || cards.find((c) => !st.got[c.sp]) || cards[0]
+  const next = evoGalNext(ev, st), queue = evoGalQueue(ev)
+  const cur = queue.find((c) => c.sp === evoGalView.sel && st.got[c.sp]) || next || queue[queue.length - 1]
   const k = st.got[cur.sp] ? EVO_GAL_PIECES : st.pieces[cur.sp] || 0, order = evoGalOrder(cur.sp), shown = new Set(order.slice(0, k))
   const cost = evoGalPieceCost(cur, k), can = !st.got[cur.sp] && st.n >= cost, fresh = evoGalView.last
   evoGalView.last = -1
   const tiles = [...Array(EVO_GAL_PIECES).keys()].map((i) => `<div class="evo-gal-tile ${shown.has(i) ? "on" : ""} ${i === fresh ? "pop" : ""}"><span>?</span></div>`).join("")
-  const picks = cards.map((c) => { const n = st.got[c.sp] ? EVO_GAL_PIECES : st.pieces[c.sp] || 0
-    return `<div class="evo-gal-pick ${c === cur ? "on" : ""} ${st.got[c.sp] ? "got" : ""}" onclick="evoGalView.sel='${c.sp}'; evoRenderPanel()" title="${st.got[c.sp] ? format(c.sp) : "???"}">
-      <img class="${st.got[c.sp] ? "" : "shadow"}" src="img/pkmn/sprite/${c.sp}.png" alt=""><small>${n}/${EVO_GAL_PIECES}</small></div>` }).join("")
+  const picks = queue.map((c) => { const n = st.got[c.sp] ? EVO_GAL_PIECES : st.pieces[c.sp] || 0, open = st.got[c.sp] || c === next
+    return `<div class="evo-gal-pick ${c === cur ? "on" : ""} ${st.got[c.sp] ? "got" : ""} ${open ? "" : "locked"}" ${open ? `onclick="evoGalView.sel='${c.sp}'; evoRenderPanel()"` : ""} title="${st.got[c.sp] ? format(c.sp) : "???"}">
+      <img class="${st.got[c.sp] ? "" : "shadow"}" src="img/pkmn/sprite/${c.sp}.png" alt=""><small>${open ? `${n}/${EVO_GAL_PIECES}` : "🔒"}</small></div>` }).join("")
   return `<div class="evo-gal ed-${ev.edition || "event"}">
     <div class="evo-gal-head"><div><h3>${t("gal.title")}</h3><div class="evo-hint">${t("gal.rule")}</div></div>
       <div class="evo-gal-wallet">${evoGalIcon(ev)}<b>${st.n}</b><small>${evoEsc(evoGalName(ev))}</small></div></div>

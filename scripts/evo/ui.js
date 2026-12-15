@@ -201,7 +201,7 @@ const EVO_TICKET = `<img class="evo-ico" src="img/items/ticket.png" alt="">`
 function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps, ivs: tpl.ivs, tilt: null, src: "preview" } }
 function evoDraftTab() {
   const s = evoState(), d = evoEdDaily(), ev = evoCurrentEvent(), wk = evoEdWeek(ev), v = evoEdView
-  const ends = Number(new Date(ev.end))
+  const ends = evoEdWeekEnd(ev, wk.index)
   const pct = (x) => `${Math.round(x * 1000) / 10} %`
   const left = (k) => Math.max(1, EVO_ED.pity[k] - d.counters[k])
   const nx = evoEdNextOdds(d.counters) // the odds of THE NEXT draw: 100 % A on the guaranteed draw
@@ -286,7 +286,6 @@ function evoAddMenus() {
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
-    <div class="menu-item" id="menu-item-rifts" onClick="evoOpenPanel('rifts')"><img src="img/items/dimensionalStatue.png"><span>${t("tab.rifts")}</span></div>
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()

@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.17.0-evo] — 2026-12-15
+
+### Changé
+- **Failles dans la Méga-Dimension** : les failles sont maintenant une section du menu Méga-Dimension du jeu, sous ses portails. Le menu « Failles » séparé disparaît. Les « Failles dimensionnelles » du jeu qui ne contenaient que des Magicarpe sont masquées.
+- **Capsules** : une seule monnaie, la Capsule d'Argent. Les Capsules d'Or que le jeu donne encore (arène, frontière, donjons, épreuve de la semaine) deviennent 10 Capsules d'Argent dès qu'on les reçoit.
+- **Galerie** : les Pokémon du puzzle se débloquent dans l'ordre, le meilleur en dernier. Un puzzle déjà commencé se termine d'abord.
+- **Draft** : la semaine 1 ferme 2 jours avant la fin de l'événement (5 jours quand la semaine 2 s'ouvre avec 7).
+
 ## [7.16.0-evo] — 2026-12-15
 
 ### Changé
