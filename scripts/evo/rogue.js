@@ -15,6 +15,8 @@ const EVO_RG = { waves: 30, start: 20, cr: 3, caps: 5, boss: 10, iv: 3, fee: 15,
   starters: ["eevee", "vulpix", "riolu", "pichu", "charmander", "squirtle", "bulbasaur", "dratini", "larvitar", "gible", "ralts", "beldum", "growlithe", "magikarp", "abra", "togepi"],
   sprites: ["youngster", "bugCatcher", "hiker", "birdkeeper", "battlegirl", "swimmer", "pokemaniac"], bossSprites: ["brock", "misty", "roark", "erika"] }
 
+// Endgame mode (feedback 15/12): opens after the game's last VS trainer, Professor Oak (or with admin).
+function evoRgUnlocked() { return !!areas.vsPokemonProfessorOak?.defeated || !!evoState().admin }
 function evoRg() { const s = evoState(); return (s.rogue ||= { run: null, day: -1, best: 0, starters: {} }) }
 function evoRgStarters(day = evoEdDay()) { const l = EVO_RG.starters.filter((id) => pkmn[id]?.bst); return [0, 1, 2].map((i) => l[(evoHash(`rg:${day}`) + i * 5) % l.length]) }
 function evoRgPool(w) {
@@ -33,7 +35,7 @@ function evoRgFoes(run, w = run.wave) {
 
 function evoRgStart(sp) {
   const g = evoRg()
-  if (g.run || !evoRgStarters().includes(sp) || (evoState().cristaux || 0) < EVO_RG.fee) return false
+  if (!evoRgUnlocked() || g.run || !evoRgStarters().includes(sp) || (evoState().cristaux || 0) < EVO_RG.fee) return false
   evoState().cristaux -= EVO_RG.fee
   g.run = { seed: Date.now() % 1e9, wave: 1, team: [{ sp, lvl: EVO_RG.start, iv: EVO_RG.iv }], starter: sp, offer: null, snap: {} }
   saveGame(); evoRenderPanel()
@@ -138,6 +140,7 @@ function evoRgEnd(lost = false) {
 function evoRgQuit() { if (!evoRg().run) return; evoRgRestore(); evoRgEnd() }
 
 function evoRogueHtml() {
+  if (!evoRgUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/oldMap.png" alt=""><h3>${t("tab.rogue")}</h3><p>${t("rg.locked", { name: format("oak") })}</p></div>`
   const g = evoRg(), run = g.run, paid = g.day === evoEdDay()
   const team = (l) => `<div class="evo-soc-team">${l.map((m) => `<span title="${format(m.sp)} · ${t("soc.lvl", { n: m.lvl })} · IV ${m.iv}">${evoSprite(m.sp, 2.6)}<small>${m.lvl}</small></span>`).join("")}</div>`
   const head = `<div class="evo-hint">${t("rg.how", { waves: EVO_RG.waves, lvl: EVO_RG.start })}</div><div class="evo-hint">${t(paid ? "rg.paid" : "rg.reward", { cr: EVO_RG.cr, caps: EVO_RG.caps })} · ${t("rg.best", { n: g.best || 0 })}</div>

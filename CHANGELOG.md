@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.1 — 7.20.3-evo] — 2026-12-15
+
+### Modifié
+- **Expédition sauvage = mode de fin de jeu** : elle s'ouvre après avoir battu le dernier dresseur VS, le Professeur Chen.
+
 ## [Evo 1.1 — 7.20.2-evo] — 2026-12-15
 
 ### Modifié

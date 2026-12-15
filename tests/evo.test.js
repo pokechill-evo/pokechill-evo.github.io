@@ -983,6 +983,10 @@ test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle paci
 test("lot 26: Wild Expedition, a run that never changes the real save", async () => {
   const { window: w, close } = await boot();
   w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay(); evoEd()");
+  w.eval("areas.vsPokemonProfessorOak.defeated = false; delete evoState().admin; evoState().cristaux = 100");
+  assert.equal(w.eval("evoRgStart(evoRgStarters()[0])"), false, "endgame: locked before Professor Oak");
+  assert.match(w.eval("evoRogueHtml()"), /evo-rift-lock/);
+  w.eval("areas.vsPokemonProfessorOak.defeated = true");
   const st = ev(w, "evoRgStarters()");
   assert.equal(st.length, 3); assert.equal(new Set(st).size, 3);
   assert.equal(w.eval("evoRgStart('mewtwo')"), false, "only today's starters");
