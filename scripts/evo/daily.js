@@ -1,4 +1,4 @@
-// ---- Pokechill Evo: daily quests (player feedback, 15/12: "more ways to earn cristaux") ----
+// ---- Pokechill Evo: daily quests (15/12: "more ways to earn cristaux") ----
 // Three quests a day, the same for everyone that day (picked from the day number), each worth 30 cristaux,
 // plus 30 when all three are done: 120 cristaux a day, a bit more than one Draft draw.
 // They count what the game already reports: wild KOs (by type), zone wins, Expeditions, Draft draws, boss wins.

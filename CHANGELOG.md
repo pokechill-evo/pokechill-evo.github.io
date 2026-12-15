@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.1 — 7.20.2-evo] — 2026-12-15
+
+### Modifié
+- **Zone d'événement ouverte à tous** : plus besoin de battre le Champion Pierre. Niveau 10 avant Pierre, niveau 30 après.
+- Les textes du projet ne citent plus de noms de joueurs (le boss « Storm Trainer » devient « Dresseur de l'orage »).
+
 ## [Evo 1.1 — 7.20.1-evo] — 2026-12-15
 
 ### Modifié
@@ -59,7 +65,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [7.17.1-evo] — 2026-12-15
 
 ### Changé
-- **Failles ★★** : une Méga de Légendes Z-A sans Méga-Gemme dans le jeu donne sa forme normale (plus la Méga directement), comme l'avait demandé un joueur. Celles qui ont une gemme donnent toujours la gemme + la forme normale.
+- **Failles ★★** : une Méga de Légendes Z-A sans Méga-Gemme dans le jeu donne sa forme normale (plus la Méga directement), comme demandé par des joueurs. Celles qui ont une gemme donnent toujours la gemme + la forme normale.
 
 ## [7.17.0-evo] — 2026-12-15
 

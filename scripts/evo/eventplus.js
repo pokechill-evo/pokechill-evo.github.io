@@ -1,4 +1,4 @@
-// ---- Pokechill Evo: event boss and event zone (player feedback, 15/12) ----
+// ---- Pokechill Evo: event boss and event zone (15/12) ----
 // Event boss: in the Event tab (not a floating window), a trainer whose team uses the event's types,
 // three difficulties fought in order. Each difficulty pays once per event; after that, the first win
 // of the day pays a little. The Extreme difficulty adds the type's weather and pays an event card.
@@ -100,7 +100,9 @@ function evoZoneSpawns(ev = evoCurrentEvent()) {
 }
 function evoZoneSync() {
   const ev = evoCurrentEvent()
-  const a = (areas.evoEventZone ||= { id: "evoEventZone", type: "wild", evoZone: true, level: wildAreaLevel2, unlockDescription: "", unlockRequirement: () => areas.vsGymLeaderBrock?.defeated })
+  const a = (areas.evoEventZone ||= { id: "evoEventZone", type: "wild", evoZone: true, level: wildAreaLevel2, unlockDescription: "", unlockRequirement: () => true })
+  // Open to everyone (feedback 15/12): level of the first wild areas until Brock is beaten, then of the second ones.
+  a.level = areas.vsGymLeaderBrock?.defeated ? wildAreaLevel2 : wildAreaLevel1
   if (a.ev === ev.id) return a
   const rareItems = { fire: wildRareItemsFire, water: wildRareItemsWater, electric: wildRareItemsElectric, grass: wildRareItemsGrass, ice: wildRareItemsIce, fighting: wildRareItemsFighting, poison: wildRareItemsPoison, ground: wildRareItemsGround, flying: wildRareItemsFlying, psychic: wildRareItemsPsychic, bug: wildRareItemsBug, rock: wildRareItemsRock, ghost: wildRareItemsGhost, dragon: wildRareItemsDragon, dark: wildRareItemsDark, steel: wildRareItemsSteel, normal: wildRareItemsNormal, fairy: wildRareItemsFairy }[ev.types[0]] || []
   Object.assign(a, { ev: ev.id, spawns: evoZoneSpawns(ev), drops: { common: [item.mysteryEgg], rare: rareItems }, background: ev.zone?.background || (ev.types.includes("ice") ? "snow" : ev.types.includes("water") ? "lake" : "forest") })

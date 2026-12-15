@@ -25,7 +25,7 @@ There is no server: the ranking works with **codes**. After a win the tab shows 
 
 ### Rotation
 
-The trainers come from a list suggested by a player: team leaders (Giovanni, Maxie, Archie, Cyrus, Ghetsis, Lysandre…), Champions, professors, Ash, a few known players and friends from the community. Sprites are the game's own; where the game has none, a generic trainer stands in. The rotation started on 14/12 with Santa Claus (permanent hail).
+The trainers come from a list suggested by players: team leaders (Giovanni, Maxie, Archie, Cyrus, Ghetsis, Lysandre…), Champions, professors, Ash, a few known players and friends from the community. Sprites are the game's own; where the game has none, a generic trainer stands in. The rotation started on 14/12 with Santa Claus (permanent hail).
 
 ## Event boss
 
@@ -41,7 +41,7 @@ After that, the first win of the day pays 25 cristaux.
 
 ## Event zone
 
-During an event, a temporary wild zone is listed first in Wild Areas, with the event's types (Frost Hollow in winter: mostly ice, some water). It unlocks like the level-30 zones (Gym Leader Brock). Its fights count like any other (objectives, cristaux, quests).
+During an event, a temporary wild zone is listed first in Wild Areas, with the event's types (Frost Hollow in winter: mostly ice, some water). It is open to everyone: level 10 until Gym Leader Brock is beaten, then level 30. Its fights count like any other (objectives, cristaux, quests).
 
 ## Daily quests
 

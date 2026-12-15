@@ -25,7 +25,7 @@ Il n'y a pas de serveur : le classement se fait par **codes**. Après une victoi
 
 ### Rotation
 
-Les dresseurs viennent de la liste proposée par un joueur : chefs d'équipe (Giovanni, Max, Arthur, Hélio, Ghetis, Lysandre…), Maîtres de la Ligue, professeurs, Sacha, quelques joueurs connus et des amis de la communauté. Les sprites sont ceux du jeu ; quand le jeu n'en a pas, un dresseur générique le remplace. La rotation a commencé le 14/12 avec le Père Noël (grêle permanente).
+Les dresseurs viennent de la liste proposée par des joueurs : chefs d'équipe (Giovanni, Max, Arthur, Hélio, Ghetis, Lysandre…), Maîtres de la Ligue, professeurs, Sacha, quelques joueurs connus et des amis de la communauté. Les sprites sont ceux du jeu ; quand le jeu n'en a pas, un dresseur générique le remplace. La rotation a commencé le 14/12 avec le Père Noël (grêle permanente).
 
 ## Boss d'événement
 
@@ -41,7 +41,7 @@ Ensuite, la première victoire du jour rapporte 25 cristaux.
 
 ## Zone d'événement
 
-Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones sauvages, avec les types de l'événement (Combe Givrée pour l'hiver : surtout glace, un peu d'eau). Elle se débloque comme les zones de niveau 30 (Champion Pierre). Ses combats comptent comme ailleurs (objectifs, cristaux, quêtes).
+Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones sauvages, avec les types de l'événement (Combe Givrée pour l'hiver : surtout glace, un peu d'eau). Elle est ouverte à tous : niveau 10 tant que le Champion Pierre n'est pas battu, puis niveau 30. Ses combats comptent comme ailleurs (objectifs, cristaux, quêtes).
 
 ## Quêtes du jour
 
