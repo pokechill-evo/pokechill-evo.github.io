@@ -185,7 +185,7 @@ function evoEventTab() {
 }
 
 // ---------- Draft (event Draft, scripts/evo/edraft.js) ----------
-let evoEdView = { all: false, odds: false, log: false, busy: false }
+let evoEdView = { all: false, odds: false, log: false, busy: false, sel: null }
 const EVO_CRISTAL = `<img class="evo-ico" src="img/items/iceGem.png" alt="">`
 const EVO_TICKET = `<img class="evo-ico" src="img/items/ticket.png" alt="">`
 function evoEdCardOf(tpl) { return { sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps, ivs: tpl.ivs, tilt: null, src: "preview" } }
@@ -199,23 +199,26 @@ function evoDraftTab() {
   const can = Math.min(10, Math.floor(s.cristaux / EVO_ED.ticket)), canDraw = can > 0 && !d.pending && !v.busy
   const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th><th>${t("ed.oddsReal")}</th><th>${t("ed.oddsPerCard")}</th></tr>
       ${["A", "B", "C"].map((k) => `<tr><td>${t("ed.reserve", { r: k })}</td><td>${pct(EVO_ED.odds[k])}</td><td>≈ ${EVO_ED.realRates[k]} %</td><td>${pct(EVO_ED.odds[k] / wk.pools[k].length)}</td></tr>`).join("")}</table>
-      <div class="evo-hint">${t("ed.oddsHow", { a: EVO_ED.pity.A, b: EVO_ED.pity.B, a1: EVO_ED.pity.A - 1, b1: EVO_ED.pity.B - 1 })}</div></div>` : ""
+      <div class="evo-hint">${t("ed.oddsHow", { a: EVO_ED.pity.A, b: EVO_ED.pity.B, a1: EVO_ED.pity.A - 1, b1: EVO_ED.pity.B - 1 })}</div>
+      <h3>${t("ed.earn")}</h3><div class="evo-hint">${t("ed.earnZones", { got: d.zoneGot, cap: EVO_ED.zoneCapPerDay, wins: EVO_ED.zoneWinsPerCristal })}</div>
+      <div class="evo-hint">${t("ed.earnBoss", { first: EVO_ED.bossFirstWin, again: EVO_ED.bossRepeat })}</div><div class="evo-hint">${t("ed.earnWeekly", { n: EVO_ED.weekly.reduce((a, b) => a + b, 0) })}</div></div>` : ""
   const log = v.log ? `<div class="evo-ed-box"><h3>${t("ed.history")}</h3>${d.log.length ? d.log.slice(0, 30).map((e) => `<div class="evo-ed-log">${evoSprite(e.sp, 1.6)}<span>${format(e.sp)}</span><b class="r-${e.pool}">${e.pool}</b>${e.frags ? `<em>+${e.frags}</em>` : ""}<small>${new Date(e.at).toLocaleString()}</small></div>`).join("") : `<div class="evo-hint">${t("ed.historyEmpty")}</div>`}</div>` : ""
-  return `<div class="evo-ed-head ed-${ev.edition || "event"}"><div><h2>${t("ed.title", { name: evoEsc(evoEventName(ev)) })}${evoEdDraftOf(ev).weeks.length > 1 ? ` · ${t("ed.week", { n: wk.index + 1 })}` : ""}</h2>
-      <div class="evo-hint">${t("ed.rule")} · ${t("ed.ends", { time: returnHMS((ends - Date.now()) / 1000) })}</div></div>
-      <div class="evo-ed-wallet"><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${s.cristaux.toLocaleString()}</span></div></div>
-    <h3>${t("ed.reserveA")} <small>${pct(nx.A)}${nx.A !== EVO_ED.odds.A ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-ed-a">${cardsOf(wk.pools.A, false)}</div>
-    ${wk.next ? `<div class="evo-hint">${t("ed.nextWeek", { time: returnHMS((wk.next.start - Date.now()) / 1000) })}</div>` : ""}
-    <div class="evo-ed-draw">
-      <div class="evo-ed-pity"><div>${t("ed.pityA", { n: left("A") })}</div><div>${t("ed.pityB", { n: left("B") })}</div></div>
-      <div class="evo-row"><div class="evo-btn big ${canDraw ? "" : "off"}" onclick="evoEdDoDraw()">${t("ed.draw")} · ${EVO_ED.ticket} ${EVO_CRISTAL}</div><div class="evo-btn big ${canDraw && can >= 2 ? "" : "off"}" onclick="evoEdDoDraw(10)">${t("ed.draw10", { n: Math.max(2, can) })} · ${Math.max(2, can) * EVO_ED.ticket} ${EVO_CRISTAL}</div></div>
-      <div class="evo-row"><div class="evo-btn" onclick="evoEdView.odds=!evoEdView.odds; evoRenderPanel()">${t("ed.odds")}</div><div class="evo-btn" onclick="evoEdView.all=!evoEdView.all; evoRenderPanel()">${t("ed.all")}</div><div class="evo-btn" onclick="evoEdView.log=!evoEdView.log; evoRenderPanel()">${t("ed.history")}</div></div></div>
+  const open = evoEdOpenWeeks(ev), tk = s.tickets || 0
+  const tabs = open.length > 1 ? `<div class="evo-ed-tabs">${open.slice().reverse().map((k) => `<div class="evo-ed-tab ${k === wk.index ? "on" : ""}" onclick="evoEdView.sel=${k}; evoRenderPanel()">${t("ed.week", { n: k + 1 })}${k === open[open.length - 1] ? ` <b>${t("ed.new")}</b>` : ""}</div>`).join("")}</div>` : ""
+  const cost = (n) => { const fromT = Math.min(tk, n), rest = n - fromT; return [fromT ? `${fromT} ${EVO_TICKET}` : "", rest ? `${rest * EVO_ED.ticket} ${EVO_CRISTAL}` : ""].filter(Boolean).join(" + ") }
+  const can2 = Math.min(10, tk + Math.floor(s.cristaux / EVO_ED.ticket)), canD = can2 > 0 && !d.pending && !v.busy
+  return `${tabs}<div class="evo-ed-head ed-${ev.edition || "event"}"><div><h2>${t("ed.title", { name: evoEsc(evoEventName(ev)) })}${evoEdDraftOf(ev).weeks.length > 1 ? ` · ${t("ed.week", { n: wk.index + 1 })}` : ""}
+      <span class="evo-ed-i" onclick="evoEdView.odds=!evoEdView.odds; evoRenderPanel()" title="${t("ed.odds")}">i</span></h2>
+      <div class="evo-hint">⏱ ${t("ed.endsIn", { time: evoEdLeft(ends - Date.now()) })}</div></div>
+      <div class="evo-ed-wallet"><span title="${t("ed.tickets")}">${EVO_TICKET} ${tk}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${s.cristaux.toLocaleString()}</span></div></div>
     ${odds}
-    <h3>${t("ed.reserveB", { n: wk.pools.B.length })} <small>${pct(nx.B)}${nx.B !== EVO_ED.odds.B ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-grid">${cardsOf(v.all ? wk.pools.B : wk.pools.B.slice(0, 6), true)}</div>
-    ${v.all ? `<h3>${t("ed.reserveC", { n: wk.pools.C.length })} <small>${pct(nx.C)}${nx.C !== EVO_ED.odds.C ? " · " + t("ed.nextDraw") : ""}</small></h3><div class="evo-grid">${cardsOf(wk.pools.C, true)}</div>` : ""}
+    <div class="evo-ed-pool">${t("ed.reserve", { r: "A" })}</div><div class="evo-ed-a">${cardsOf(wk.pools.A, false)}</div>
+    <div class="evo-ed-pills"><span class="evo-ed-pill b">${t("ed.guarB", { n: left("B") })}</span><span class="evo-ed-pill a">${t("ed.guarA", { n: left("A") })}</span></div>
+    <div class="evo-row evo-ed-draws"><div class="evo-btn big ${canD ? "" : "off"}" onclick="evoEdDoDraw()">${t("ed.draw1")} · ${cost(1)}</div><div class="evo-btn big ${canD && can2 >= 2 ? "" : "off"}" onclick="evoEdDoDraw(10)">${t("ed.drawN", { n: Math.max(2, can2) })} · ${cost(Math.max(2, can2))}</div></div>
+    <div class="evo-row evo-ed-store"><span class="evo-hint">${t("ed.store")}</span><div class="evo-btn ${s.cristaux >= EVO_ED.ticket ? "" : "off"}" onclick="evoEdBuy(1) && evoRenderPanel()">+1 ${EVO_TICKET} · ${EVO_ED.ticket} ${EVO_CRISTAL}</div><div class="evo-btn ${s.cristaux >= 10 * EVO_ED.ticket ? "" : "off"}" onclick="evoEdBuy(10) && evoRenderPanel()">+10 ${EVO_TICKET} · ${10 * EVO_ED.ticket} ${EVO_CRISTAL}</div></div>
+    <div class="evo-row"><div class="evo-btn" onclick="evoEdView.all=!evoEdView.all; evoRenderPanel()">${t("ed.all")}</div><div class="evo-btn" onclick="evoEdView.log=!evoEdView.log; evoRenderPanel()">${t("ed.history")}</div></div>
+    ${v.all ? `<h3>${t("ed.reserveB", { n: wk.pools.B.length })}</h3><div class="evo-grid">${cardsOf(wk.pools.B, true)}</div><h3>${t("ed.reserveC", { n: wk.pools.C.length })}</h3><div class="evo-grid">${cardsOf(wk.pools.C, true)}</div>` : ""}
     ${log}
-    <div class="evo-ed-box"><h3>${t("ed.earn")}</h3><div class="evo-hint">${t("ed.earnZones", { got: d.zoneGot, cap: EVO_ED.zoneCapPerDay, wins: EVO_ED.zoneWinsPerCristal })}</div>
-      <div class="evo-hint">${t("ed.earnBoss", { first: EVO_ED.bossFirstWin, again: EVO_ED.bossRepeat })}</div><div class="evo-hint">${t("ed.earnWeekly", { n: EVO_ED.weekly.reduce((a, b) => a + b, 0) })}</div></div>
     <div id="evo-ed-reveal"></div>`
 }
 // Same rules as evoEdDraw (counters incremented first, then the guarantees).

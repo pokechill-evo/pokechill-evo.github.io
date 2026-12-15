@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.13.0-evo] — 2026-12-15 (lot 14 : retours de jeu)
+
+### Changé
+- **Draft** : écran plus léger, comme FC Mobile : les Drafts d'un événement restent ouverts en même temps (semaine 1 et semaine 2 du Festival Givré), vedettes de la Réserve A, deux pastilles de garantie, probabilités et gains derrière le petit « i ». Temps restant en jours tant qu'il reste 3 jours ou plus, puis en heures.
+- **Tickets de Draft** de retour : 1 ticket = 100 cristaux (achat par 1 ou 10). Un tirage prend un ticket ; sans ticket, il l'achète directement en cristaux.
+- **Marché** : tri par prix ou GEN (décroissant par défaut), filtres par type et par profil.
+- **Équipe** : cartes mieux placées ; le clic droit / l'appui long rouvre la fiche du Pokémon. Dans la fiche, la carte remplace le sprite au lieu de s'empiler dessous.
+- **Boss** : leurs équipes s'affichent comme l'aperçu des VS ; un appui sur un Pokémon ouvre sa fiche.
+- **Capsules** : le compteur de Capsules d'Or disparaît de la boutique (une seule monnaie depuis la 7.9, les Capsules d'Or reçues deviennent 10 Capsules d'Argent).
+- **Code admin** : ouvre toutes les zones, les événements, toutes les failles et tous les niveaux de boss d'événement.
+- **Failles ★★** : Méga-Darkrai et Méga-Magearna retirés (fabuleux).
+
 ## [7.12.0-evo] — 2026-12-15 (lot 13 : failles de la Méga-dimension, starters)
 
 ### Ajouté

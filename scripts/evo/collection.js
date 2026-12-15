@@ -42,14 +42,17 @@ function evoTeamCards() {
 const evoOrigUpdatePreviewTeam = updatePreviewTeam
 updatePreviewTeam = function () { const r = evoOrigUpdatePreviewTeam.apply(this, arguments); evoTeamCards(); return r }
 
-// Pokemon sheet: the card and its progression, under the sprite.
+// Pokemon sheet: the card in place of the sprite, its progression under the types.
 function evoEditorCard(id) {
   const host = document.getElementById("pkmn-editor-side-content")
   if (!host || !pkmn[id]) return
   document.getElementById("evo-editor-card")?.remove()
+  document.getElementById("evo-editor-cardface")?.remove()
   const card = evoEquippedCard(id), n = evoCardsOf(id).length
+  // the card takes the sprite's place (feedback 15/12: card + sprite looked odd); the sprite stays in the page, hidden
+  host.classList.add("evo-editor-has-card")
+  host.querySelector(".sprite-box")?.insertAdjacentHTML("beforeend", `<div id="evo-editor-cardface">${evoCardHtml(card, { small: true, click: `evoEditorOpenCard('${id}')` })}</div>`)
   host.insertAdjacentHTML("beforeend", `<div id="evo-editor-card">
-    ${evoCardHtml(card, { small: true, click: `evoEditorOpenCard('${id}')` })}
     <div class="evo-editor-prog"><b>${t("card.level")} ${card.train}/${EVO_TRAIN_MAX}</b><div class="evo-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>
     <small>${t("res.frags", { n: evoFamFrags(id) })} · ${t("card.copies", { n })}</small></div>
     <div class="evo-btn" onclick="evoEditorOpenCard('${id}')">${t("card.open")}</div></div>`)
@@ -65,3 +68,11 @@ function evoDexManageButton() {
   at.insertAdjacentHTML("afterend", `<div id="evo-dex-manage" class="evo-btn" onclick="evoCardsView.select=true; evoCardsView.detail=null; evoCardsView.chosen.clear(); evoOpenPanel('cards')">${t("cards.manage")}</div>`)
 }
 evoDexManageButton()
+
+// Right click / long press on a team card opens the Pokemon sheet, as on the original sprite (feedback 15/12):
+// the original handler only looks one element up, and the card sits deeper than that.
+document.addEventListener("contextmenu", (e) => {
+  const box = e.target.closest?.("#team-preview .explore-sprite.evo-has-card[data-pkmn-editor]")
+  if (!box || e.target === box || e.target.dataset?.item !== undefined || e.target.parentElement === box && e.target.dataset?.pkmnEditor) return
+  tooltipData("pkmnEditor", box.dataset.pkmnEditor)
+})

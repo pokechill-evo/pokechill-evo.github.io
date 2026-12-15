@@ -27,3 +27,6 @@ These prices are multiplied by the card's **value** (×0.6 to ×1.8). A chosen f
 
 !!! tip "New in 7.8"
     Tap a Playstyle to see what it does, with the value of **this** card. At the Market, prices follow the card's **value**: GEN for its Reserve and Playstyles (⚠ = does not suit the profile).
+
+!!! tip "New in 7.13"
+    Sort by price or GEN (high to low by default), filter by type and profile.
