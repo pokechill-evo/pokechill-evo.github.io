@@ -1,4 +1,4 @@
-# Boss de la semaine et quêtes du jour
+# Boss, zone d'événement et quêtes du jour
 
 *Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement**.
 
@@ -26,6 +26,22 @@ Il n'y a pas de serveur : le classement se fait par **codes**. Après une victoi
 ### Rotation
 
 Les dresseurs viennent de la liste proposée par un joueur : chefs d'équipe (Giovanni, Max, Arthur, Hélio, Ghetis, Lysandre…), Maîtres de la Ligue, professeurs, Sacha, quelques joueurs connus et des amis de la communauté. Les sprites sont ceux du jeu ; quand le jeu n'en a pas, un dresseur générique le remplace. La rotation a commencé le 14/12 avec le Père Noël (grêle permanente).
+
+## Boss d'événement
+
+*Nouveau en 7.11.* En haut de l'onglet Événement : un dresseur dont l'équipe reprend les types de l'événement (pour le Festival Givré : Olga, glace et eau). Trois niveaux, à battre dans l'ordre :
+
+| Niveau | Équipe | Première victoire de l'événement |
+|---|---|---|
+| Normal | niveau 50 | 100 cristaux |
+| Difficile | niveau 80 | 200 cristaux, 20 Capsules d'Argent |
+| Extrême | niveau 100, météo du type (grêle pour la glace) | 300 cristaux, 40 Capsules d'Argent, une carte d'événement |
+
+Ensuite, la première victoire du jour rapporte 25 cristaux.
+
+## Zone d'événement
+
+Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones sauvages, avec les types de l'événement (Combe Givrée pour l'hiver : surtout glace, un peu d'eau). Elle se débloque comme les zones de niveau 30 (Champion Pierre). Ses combats comptent comme ailleurs (objectifs, cristaux, quêtes).
 
 ## Quêtes du jour
 

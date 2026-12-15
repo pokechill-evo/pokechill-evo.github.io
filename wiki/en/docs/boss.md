@@ -1,4 +1,4 @@
-# Boss of the week and daily quests
+# Bosses, event zone and daily quests
 
 *New in 7.10.* Everything is in the **Event** tab.
 
@@ -26,6 +26,22 @@ There is no server: the ranking works with **codes**. After a win the tab shows 
 ### Rotation
 
 The trainers come from a list suggested by a player: team leaders (Giovanni, Maxie, Archie, Cyrus, Ghetsis, Lysandre…), Champions, professors, Ash, a few known players and friends from the community. Sprites are the game's own; where the game has none, a generic trainer stands in. The rotation started on 14/12 with Santa Claus (permanent hail).
+
+## Event boss
+
+*New in 7.11.* At the top of the Event tab: a trainer whose team uses the event's types (for the Frozen Festival: Lorelei, ice and water). Three levels, beaten in order:
+
+| Level | Team | First win of the event |
+|---|---|---|
+| Normal | level 50 | 100 cristaux |
+| Hard | level 80 | 200 cristaux, 20 Bottle Caps |
+| Extreme | level 100, the type's weather (hail for ice) | 300 cristaux, 40 Bottle Caps, an event card |
+
+After that, the first win of the day pays 25 cristaux.
+
+## Event zone
+
+During an event, a temporary wild zone is listed first in Wild Areas, with the event's types (Frost Hollow in winter: mostly ice, some water). It unlocks like the level-30 zones (Gym Leader Brock). Its fights count like any other (objectives, cristaux, quests).
 
 ## Daily quests
 

@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.11.0-evo] — 2026-12-15 (lot 12 : événement)
+
+### Ajouté
+- **Boss d'événement dans l'onglet Événement** : équipe aux types de l'événement, trois niveaux à battre dans l'ordre (50 / 80 / 100). Chacun paie une fois par événement (100, 200 + 20 capsules, 300 + 40 capsules + une carte d'événement), puis 25 cristaux à la première victoire du jour. Le niveau Extrême ajoute la météo du type.
+- **Zone d'événement** : une zone sauvage temporaire, en tête des Zones sauvages, aux types de l'événement. L'hiver : la Combe Givrée (glace, un peu d'eau).
+
+### Changé
+- **Expéditions** : 2 / 5 / 9 objets par voyage au lieu de 3 / 8 / 15 (≈ 26 objets rares par jour, c'était trop rapide). Au-delà de 20 exemplaires, un objet tenu devient une Capsule d'Argent, comme dans les zones. Une ligne explique les règles en haut de l'écran.
+
 ## [7.10.0-evo] — 2026-12-15 (lot 11 : boss de la semaine, quêtes du jour)
 
 ### Ajouté
