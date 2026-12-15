@@ -258,7 +258,21 @@
             "cristaux": 100
           }
         }
-      ]
+      ],
+      "zone": {
+        "name": {
+          "en": "Frost Hollow",
+          "fr": "Combe Givrée"
+        },
+        "background": "snow"
+      },
+      "boss": {
+        "name": {
+          "en": "Lorelei, Keeper of the Festival",
+          "fr": "Olga, gardienne du Festival"
+        },
+        "sprite": "lorelei"
+      }
     }
   ]
 }

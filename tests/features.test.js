@@ -36,7 +36,7 @@ test("expeditions: send, lock the squad, return with rare items, once per day", 
   w.eval("saved.ceExpeditions.runs[3].end = Date.now() - 1");
   const loot = ev(w, "claimExpedition(3)");
   const n = Object.values(loot).reduce((a, b) => a + b, 0);
-  assert.ok(n >= 15 && n <= 19, `unexpected loot size ${n}`);
+  assert.ok(n >= 9 && n <= 11, `unexpected loot size ${n}`);
   for (const id in loot) assert.equal(w.eval(`item.${id}.got`), before[id] + loot[id]);
   assert.equal(ev(w, "[...expeditionAwayMembers()]").length, 0, "squad still away after claim");
   assert.equal(w.eval(`sendExpedition(3, ${JSON.stringify(squad)})`), false, "same destination twice in a day");

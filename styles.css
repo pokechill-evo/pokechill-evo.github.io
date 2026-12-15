@@ -7302,3 +7302,9 @@ transform: translateY(-1rem);
 #evo-boss-banner > div { display: flex; align-items: center; gap: .6rem; }
 #evo-boss-banner p { margin: 0; }
 @keyframes evoBossIn { from { opacity: 0; transform: translate(-50%, -1rem); } }
+/* ---- Evo lot 12: event boss rows ---- */
+.evo-evb-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .4rem .2rem; border-top: 1px solid rgba(255,255,255,.08); }
+.evo-evb-row.done b { color: #8fd18f; }
+.evo-evb-row.locked { opacity: .55; }
+.evo-zone-ticket { outline: 2px solid #7fc8ff; }
+.exp-how { order: -1; width: 100%; padding: .5rem .7rem; margin-bottom: .4rem; border-radius: .4rem; background: rgba(0,0,0,.25); font-size: .9rem; line-height: 1.3; }

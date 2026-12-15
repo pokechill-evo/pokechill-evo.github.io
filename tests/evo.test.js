@@ -626,3 +626,35 @@ test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more,
   assert.equal(w.eval("evoState().cristaux") - c0, 120, "paid once a day");
   close();
 });
+
+test("event boss (15/12): in the Event tab, three levels in order, each pays once per event; event zone with the event's types", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  const team = ev(w, "evoEvbTeam()");
+  assert.equal(team.length, 6); assert.ok(ev(w, `${JSON.stringify(team)}.every(sp => pkmn[sp].type.some(tp => evoCurrentEvent().types.includes(tp)))`));
+  assert.equal(w.eval("evoEvbBattle(1)"), false, "Hard is locked before Normal");
+  assert.equal(w.eval("evoEvbBattle(0)"), true); assert.equal(w.eval("areas.evoEventBoss.level"), 50);
+  const cr = w.eval("evoState().cristaux");
+  w.eval("evoOnTrainerWin(areas.evoEventBoss)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 100);
+  w.eval("evoEvbBattle(0); evoOnTrainerWin(areas.evoEventBoss)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 125, "then the first win of the day pays 25");
+  w.eval("evoEvbBattle(0); evoOnTrainerWin(areas.evoEventBoss)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 125, "once a day");
+  assert.equal(w.eval("evoEvbBattle(2)"), false);
+  w.eval("evoEvbBattle(1); evoOnTrainerWin(areas.evoEventBoss)");
+  const cards = w.eval("Object.keys(evoState().cards).length");
+  w.eval("evoEvbBattle(2)");
+  assert.equal(w.eval("areas.evoEventBoss.level"), 100);
+  w.eval("evoOnTrainerWin(areas.evoEventBoss)");
+  assert.equal(w.eval("Object.keys(evoState().cards).length"), cards + 1, "Extreme pays an event card");
+  w.eval(`evoEvbBattle(0); saved.currentArea = "evoEventBoss"; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().socRun"), null);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/undefined|>[^<]*\b(evb|zone|boss)\.\w/.test(w.eval("evoEvbHtml()"))) }
+  // zone: the event's types, kept out of Expeditions, listed first in Wild Areas
+  const z = ev(w, "Object.values(evoZoneSync().spawns).flat().map(p => p.id)");
+  assert.ok(z.length >= 4); assert.ok(ev(w, `${JSON.stringify(z)}.every(sp => pkmn[sp].type.some(tp => evoCurrentEvent().types.includes(tp)))`));
+  assert.equal(w.eval("evoEligibleArea('evoEventZone')"), true, "its KOs count like a wild zone");
+  assert.ok(!ev(w, "Object.values(expeditionDestinations(20000)).map(d => d.area)").includes("evoEventZone"));
+  close();
+});

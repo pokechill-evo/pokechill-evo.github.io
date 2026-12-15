@@ -11,9 +11,9 @@
 
 const EXPEDITION_UNLOCK_SPECIES = 25
 const expeditionSlots = {
-  1: { hours: 1, minLevel: 1, rolls: 3 },
-  2: { hours: 4, minLevel: 30, rolls: 8 },
-  3: { hours: 9, minLevel: 70, rolls: 15 },
+  1: { hours: 1, minLevel: 1, rolls: 2 },
+  2: { hours: 4, minLevel: 30, rolls: 5 },
+  3: { hours: 9, minLevel: 70, rolls: 9 }, // Evo 7.11: was 3/8/15 (≈26 rare items a day, too much too fast)
 }
 
 function expeditionState() {
@@ -42,7 +42,7 @@ function expeditionAreaType(areaId) {
 
 // Same destinations for everyone on a given day (like the rest of the rotations)
 function expeditionDestinations(day) {
-  const pool = Object.keys(areas).filter((a) => areas[a].type === "wild" && Array.isArray(areas[a].drops?.rare) && areas[a].drops.rare.length && areas[a].spawns && areas[a].background)
+  const pool = Object.keys(areas).filter((a) => areas[a].type === "wild" && !areas[a].evoZone && Array.isArray(areas[a].drops?.rare) && areas[a].drops.rare.length && areas[a].spawns && areas[a].background)
   const rand = mulberry32(day * 7919 + 17)
   const picked = []
   while (picked.length < 3 && picked.length < pool.length) {
@@ -112,8 +112,9 @@ function claimExpedition(slot) {
   for (let n = 0; n < expeditionRolls(run) && pool.length; n++) {
     const it = arrayPick(pool)
     if (!it?.id || !item[it.id]) continue
-    item[it.id].got++
-    loot[it.id] = (loot[it.id] || 0) + 1
+    const id = item[it.id].type === "held" && item[it.id].got >= 20 && !item[it.id].heldBonusPkmn ? "bottleCap" : it.id // same cap as zone drops
+    item[id].got++
+    loot[id] = (loot[id] || 0) + 1
   }
   st.runs[slot] = undefined
   st.claimed[slot] = true
@@ -140,6 +141,7 @@ function setExpeditionAreas() {
     <div class="rotation-timer"><strong>${expeditionIcon} ${t("exp.newIn")}</strong><div class="time-counter-expedition">${returnHMS((86400000 - Date.now() % 86400000) / 1000)}</div></div>`
   document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/forest.png)"
   setExpeditionSelector()
+  if (typeof t === "function") document.getElementById("explore-listing").insertAdjacentHTML("beforeend", `<div class="exp-how">${t("exp.how")}</div>`)
 
   const dests = expeditionDestinations(st.day)
   const unlocked = expeditionsUnlocked()
