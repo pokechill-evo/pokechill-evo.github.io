@@ -28,13 +28,4 @@ Les 27 starters (Bulbizarre à Coiffeton) apparaissent maintenant comme Pokémon
 
 ## Expédition sauvage
 
-Un mode à part, dans le menu (façon roguelike). Tu choisis 1 Pokémon parmi 3 (niveau 20, les 3 changent chaque jour), puis tu enchaînes jusqu'à 30 vagues de dresseurs. Une vague sur 10 est un boss. Une défaite arrête la partie.
-
-| Après chaque victoire, 1 bonus parmi 3 |
-|---|
-| Capturer un Pokémon vaincu (6 dans l'équipe au maximum) |
-| +4 niveaux pour toute l'équipe |
-| +1 IV dans chaque stat pour toute l'équipe |
-| +8 niveaux pour le Pokémon le plus faible |
-
-Tes cartes, styles de jeu et niveaux ne comptent pas : tout le monde part à égalité. Rien ne sort de la partie, sauf les récompenses : pour la première partie terminée du jour, 3 cristaux par vague et 5 Capsules d'Argent toutes les 5 vagues. Atteindre la vague 10 avec un Pokémon de départ te le donne pour de bon.
+Un mode à part, avec sa propre page : **[Expédition sauvage](expedition-sauvage.md)**.

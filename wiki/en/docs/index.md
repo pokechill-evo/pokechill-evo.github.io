@@ -30,6 +30,21 @@ A community continuation of [Pokechill](https://github.com/play-pokechill/play-p
     ---
     Sell your Draft cards for cristaux, buy exactly the card you want.
 
+- <img class="px" src="/pokechill-evo/img/items/festivalTicket.png" alt=""> **[Events and bosses](boss.md)**
+
+    ---
+    Goals, chapters, point milestones, login streak, weekly and event bosses.
+
+- <img class="px" src="/pokechill-evo/img/items/dimensionalStatue.png" alt=""> **[Rifts](rifts.md)**
+
+    ---
+    Each day, a strong Pokémon to beat and keep: legendaries, Z-A Megas with their stone, Gigantamax.
+
+- <img class="px" src="/pokechill-evo/img/items/oldMap.png" alt=""> **[Wild Expedition](wild-expedition.md)**
+
+    ---
+    The roguelike mode: one Pokémon, 30 waves, a bonus after each win. Will you stop in time?
+
 - <img class="px" src="/pokechill-evo/img/pkmn/sprite/snorlax.png" alt=""> **[Battle mechanics](mechanics.md)**
 
     ---

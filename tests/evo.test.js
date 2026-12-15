@@ -982,7 +982,9 @@ test("lot 26: Wild Expedition, a run that never changes the real save", async ()
   assert.equal(st.length, 3); assert.equal(new Set(st).size, 3);
   assert.equal(w.eval("evoRgStart('mewtwo')"), false, "only today's starters");
   const sp = st[0], before = w.eval(`JSON.stringify({ l: pkmn.${sp}.level, c: pkmn.${sp}.caught, iv: pkmn.${sp}.ivs, m: pkmn.${sp}.moves })`);
-  w.eval(`evoRgStart("${sp}")`);
+  w.eval("evoState().cristaux = 10"); assert.equal(w.eval(`evoRgStart("${sp}")`), false, "entry fee: 15 cristaux");
+  w.eval("evoState().cristaux = 100"); w.eval(`evoRgStart("${sp}")`);
+  assert.equal(w.eval("evoState().cristaux"), 85, "the fee is paid");
   // waves grow: more foes, higher levels, the 10th is a boss
   const f1 = ev(w, "evoRgFoes(evoRg().run, 1)"), f9 = ev(w, "evoRgFoes(evoRg().run, 9)"), f10 = ev(w, "evoRgFoes(evoRg().run, 10)");
   assert.ok(f1.length === 1 && f1[0].lvl === 20); assert.ok(f10.length > f9.length && f10[0].lvl > f9[0].lvl);
@@ -1003,15 +1005,28 @@ test("lot 26: Wild Expedition, a run that never changes the real save", async ()
   else if (lv >= 0) { w.eval(`evoRgPick(${lv})`); assert.equal(w.eval("evoRg().run.team[0].lvl"), 24); }
   else w.eval("evoRgPick(0)");
   assert.equal(w.eval("evoRg().run.offer"), null);
+  // setbacks after waves 5, 15, 25; the Pact raises the foes too
+  const lv5 = ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl;
+  w.eval("evoRg().run.foeLv = 0; evoRgSetback(evoRg().run, () => 0)"); // "foes"
+  assert.equal(ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl, lv5 + 3);
+  w.eval("evoRg().run.offer = [{ k: 'pact' }]; const L = evoRg().run.team[0].lvl; evoRgPick(0); globalThis.__L = L");
+  assert.equal(w.eval("evoRg().run.team[0].lvl - __L"), 6); assert.equal(w.eval("evoRg().run.foeLv"), 7);
+  w.eval("evoRg().run.wave = 5; evoRgLoadout(evoRg().run); evoRgAfter(true)");
+  assert.ok(w.eval("evoRg().run.setback && evoRg().run.offer.length > 0"), "a setback comes with the bonuses after wave 5");
+  w.eval("evoRgPick(0)"); w.eval("evoRg().run.foeLv = 0");
   // reaching wave 10 keeps the starter; the first run of the day pays, the next one does not
   w.eval(`pkmn.${sp}.caught = 0; evoRg().run.wave = 11`);
   const cr = w.eval("evoState().cristaux");
   w.eval("evoRgQuit()");
-  assert.equal(w.eval("evoState().cristaux") - cr, 30, "10 waves x 3 cristaux");
+  assert.equal(w.eval("evoState().cristaux") - cr, 30, "stopped by yourself: 10 waves x 3 cristaux, all kept");
   assert.ok(w.eval(`pkmn.${sp}.caught > 0`), "the starter is yours after wave 10");
   assert.equal(w.eval("evoRg().best"), 10);
   w.eval(`evoRgStart("${st[1]}"); evoRg().run.wave = 6; evoRgQuit()`);
-  assert.equal(w.eval("evoState().cristaux") - cr, 30, "one paid run a day");
+  assert.equal(w.eval("evoState().cristaux") - cr, 15, "one paid run a day (the second run only cost its fee)");
+  // a loss keeps half
+  w.eval(`evoRg().day = -1; evoRgStart("${st[2]}"); evoRg().run.wave = 11; evoRgLoadout(evoRg().run); evoRgAfter(false)`);
+  assert.equal(w.eval("evoState().cristaux") - cr, 15 - 15 + 15, "lost after 10 waves: 15 cristaux, half of 30");
+  assert.equal(w.eval("evoRg().last.lost"), true);
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); w.eval("evoOpenPanel('rogue')"); assert.ok(!/undefined|rg\.\w|tab\.rogue/.test(w.eval("document.getElementById('evo-panel').innerHTML")), l); }
   close();
 });
