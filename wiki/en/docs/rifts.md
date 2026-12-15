@@ -8,7 +8,7 @@
 | Rift | Pokémon | Level | Reward | Then, per day |
 |---|---|---|---|---|
 | ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 5 cristaux |
-| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | the Mega Stone and the base Pokémon when the game has the stone, otherwise the base Pokémon alone | 10 |
+| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | the Mega Stone and the base Pokémon (since Evo 1.1 every Z-A Mega has its stone) | 10 |
 | ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 15 |
 | ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 20 |
 | ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 25 |
@@ -25,3 +25,16 @@ The 27 starters (Bulbasaur to Quaxly) now appear as rare Pokémon in the wild zo
 
 !!! note "Since 7.14.2"
     The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★★ rifts.
+
+## Wild Expedition
+
+A side mode, in the menu (un joueur's idea, roguelike style). Pick 1 Pokémon out of 3 (level 20, the 3 change every day), then clear up to 30 waves of trainers. Every 10th wave is a boss. One loss ends the run.
+
+| After each win, 1 bonus out of 3 |
+|---|
+| Catch a beaten Pokémon (6 in the team at most) |
+| +4 levels for the whole team |
+| +1 IV in every stat for the whole team |
+| +8 levels for the weakest Pokémon |
+
+Your cards, Playstyles and levels do not count: everyone starts equal. Nothing leaves the run except the rewards: for the first finished run of the day, 3 cristaux per wave and 5 Silver Bottle Caps every 5 waves. Reaching wave 10 with a starter gives you that Pokémon for good.

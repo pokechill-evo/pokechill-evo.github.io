@@ -36,6 +36,10 @@ Chaque carte de Draft a **ses propres IV** (meilleurs en réserve B qu'en C), ut
 
 Une carte de même espèce et même édition déjà possédée devient des **fragments** : 40 (A), 15 (B) ou 5 (C).
 
+## Échange d'événement
+
+5 cartes de Réserve B de l'événement en trop (ni équipées ni verrouillées) s'échangent contre 1 carte de Réserve A de la semaine ouverte, tirée comme au Draft. Les 5 plus faibles partent, après confirmation. 2 échanges par événement. Une carte A s'obtient en ~20 tirages, 5 cartes B en ~18 : l'échange est équitable, sans dépasser le Draft.
+
 ## Ce qui est garanti techniquement
 
 - Le tirage est **enregistré avant la révélation** : fermer le jeu au mauvais moment ne fait rien perdre, la révélation revient au chargement.

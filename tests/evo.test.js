@@ -557,7 +557,7 @@ test("admin code: only the right code, backup first, resources and every access"
 
 test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of cristaux, cards obtained are equipped when better", async () => {
   const { window: w, close } = await boot();
-  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay()"); // exact balances below: event milestones off (own test: lot 24)
   w.eval("evoDailyProgress = () => {}"); // daily quests (a draw quest pays 30) are tested on their own
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 39, B: 0 })"), { A: 1, B: 0, C: 0 }, "the 40th draw is 100 % Reserve A");
   assert.equal(ev(w, "evoEdNextOdds({ A: 0, B: 4 }).C"), 0, "the 5th draw is B or better");
@@ -578,7 +578,7 @@ test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of 
 
 test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more, result codes; daily quests pay cristaux", async () => {
   const { window: w, close } = await boot();
-  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay()"); // exact balances below: event milestones off (own test: lot 24)
   assert.deepEqual(ev(w, "EVO_BOSSES.flatMap(b => [...b.team, b.hidden].filter(x => x && !pkmn[x]).map(x => b.id + ':' + x))"), [], "every species exists");
   assert.deepEqual(ev(w, "EVO_BOSSES.filter(b => b.field && !field[b.field]).map(b => b.id)"), []);
   assert.equal(new Set(ev(w, "EVO_BOSSES.map(b => b.id)")).size, w.eval("EVO_BOSSES.length"));
@@ -631,7 +631,7 @@ test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more,
 
 test("event boss (15/12): in the Event tab, three levels in order, each pays once per event; event zone with the event's types", async () => {
   const { window: w, close } = await boot();
-  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay()"); // exact balances below: event milestones off (own test: lot 24)
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   const team = ev(w, "evoEvbTeam()");
   assert.equal(team.length, 6); assert.ok(ev(w, `${JSON.stringify(team)}.every(sp => pkmn[sp].type.some(tp => evoCurrentEvent().types.includes(tp)))`));
@@ -664,7 +664,7 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
 
 test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first win gives the Pokemon, Max Mushrooms; starters in zones", async () => {
   const { window: w, close } = await boot();
-  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay()"); // exact balances below: event milestones off (own test: lot 24)
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   for (const i of [0, 1, 2, 3, 4]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
   w.eval(`var evoCE0 = evoCurrentEvent; evoCurrentEvent = () => ({ id: "x", riftMythic: "manaphy", types: ["water"], objectives: [] })`);
@@ -832,7 +832,8 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
   assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
   w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 1, sp: 'megaClefable' })");
-  assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a stoneless Z-A Mega gives its normal form");
+  assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
+  assert.ok(w.eval("item.clefablite.got > 0"), "and its Z-A stone (lot 25)");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
   // tutorial: shown once per page, saved, skippable
@@ -920,3 +921,97 @@ test("lot 24 (15/12): reserve weights by GEN, What's new popup", async () => {
   close();
 });
 
+
+test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle pacing, themed frame", async () => {
+  const { window: w, close } = await boot();
+  // Z-A stones: defined like the game's, evolve the base form, an icon file each
+  const ids = ev(w, "Object.keys(EVO_ZA_STONES).filter(k => item[k])");
+  assert.ok(ids.length >= 20, "stones defined: " + ids.length);
+  for (const id of ids) {
+    assert.ok(require("fs").existsSync(require("path").join(__dirname, "..", "img", "items", id + ".png")), id + ".png");
+    assert.equal(w.eval(`pkmn[item.${id}.heldBonusPkmn()].id.startsWith("mega")`), true);
+  }
+  assert.equal(w.eval("pkmn.clefable.evolve()[1].item.id"), "clefablite");
+  assert.equal(w.eval("evoMegaStone('megaClefable')"), "clefablite");
+  assert.equal(w.eval("item.barbaracite.heldBonusPkmn()"), "megaBarbaracle", "the game's own stones are untouched");
+  // login streak: once a day, day 7 gives a ticket, a missed day only pauses
+  w.eval("evoState().streak = { n: 0, day: -1 }; evoEd()");
+  const cr = w.eval("evoState().cristaux || 0");
+  w.eval("evoStreakCheck(1000)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 10);
+  assert.equal(w.eval("evoStreakCheck(1000)"), null, "once a day");
+  w.eval("evoStreakCheck(1005)"); assert.equal(w.eval("evoStreakState().n"), 2, "5 days off: the streak goes on");
+  const tk = w.eval("evoState().tickets || 0");
+  for (let d = 1006; d < 1011; d++) w.eval(`evoStreakCheck(${d})`);
+  assert.equal(w.eval("evoState().tickets") - tk, 1, "day 7: a ticket");
+  assert.ok(!/undefined|streak\./.test(w.eval("evoStreakHtml()")));
+  // event exchange: 5 spare Reserve B cards -> 1 Reserve A card, capped
+  const evid = w.eval("evoCurrentEvent().id");
+  w.eval(`const bs = evoEdWeek(evoCurrentEvent()).pools.B; for (let i = 0; i < 11; i++) evoAddCard({ uid: "swp" + i, sp: bs[i % bs.length].sp, ed: "x", train: 0, ups: [], ps: [], tilt: null, ivs: {}, src: "${evid}:0:B", at: 1 })`);
+  w.eval("for (const c of evoSwapCards()) if (evoIsEquipped(c)) c.lock = true");
+  const n0 = w.eval("evoSwapCards().length");
+  assert.ok(n0 >= 5, "spare B cards: " + n0);
+  const got = ev(w, "evoSwap(() => 0)");
+  assert.ok(got && w.eval(`evoEdWeek(evoCurrentEvent()).pools.A.some(t => t.sp === "${got.sp}")`), "a Reserve A card");
+  assert.equal(w.eval("evoSwapCards().length"), n0 - 5);
+  w.eval(`evoEventState().swaps = EVO_SWAP.cap`); assert.equal(w.eval("evoSwap()"), null, "capped per event");
+  assert.ok(w.eval("evoDraftTab()").includes("evo-swap"));
+  // chapters: an objective of chapter 2 counts only once chapter 2 has started
+  w.eval("const E0 = evoCurrentEvent(); evoCurrentEvent = () => E0"); // an automatic event is rebuilt on each call
+  w.eval(`const e = evoCurrentEvent(); e.chapters = [{ start: "2000-01-01", title: { en: "A" }, text: { en: "a" } }, { start: "2999-01-01", title: { en: "B" }, text: { en: "b" } }];
+    e.objectives.push({ id: "tch", kind: "expeditions", goal: 1, chapter: 2, reward: { cristaux: 1 } })`);
+  w.eval("evoEventProgress('expeditions', 1)");
+  assert.ok(!w.eval("evoEventState().progress.tch"), "chapter 2 not open yet");
+  assert.match(w.eval("evoEventTab()"), /evo-chapter[\s\S]*locked/);
+  // Playstyle pacing: an elite Playstyle in the data becomes gold unless the event allows it
+  const dr = (extra) => `evoEdDraftOf({ id: "t${extra}", edition: "event", start: "2000-01-01", ${extra}draft: { weeks: [{ start: "2000-01-01", A: [{ sp: "pikachu", iv: [3, 3, 3, 3, 3, 3], ps: [["eclair", "elite"]] }], B: ["pichu"] }], C: ["pichu"] } }).weeks[0].A[0].ps[0][1]`;
+  assert.equal(w.eval(dr("")), "gold");
+  assert.equal(w.eval(dr("elitePs: true, ")), "elite", "an event can allow it");
+  // themed frame: a new edition from the data, with its name and colours
+  w.eval(`evoRegisterFrame({ edition: "spring", frame: { c1: "#ffb7d5", c2: "#4fa86b", motif: "stars", name: { en: "Spring", fr: "Printemps" } } })`);
+  assert.equal(w.eval("t('ed.spring')"), "Spring");
+  assert.match(w.eval(`evoCardHtml({ sp: "pikachu", ed: "spring", train: 0, ups: [], ps: [], ivs: {} })`), /ed-theme m-stars[\s\S]*--e1:#ffb7d5/);
+  w.eval(`evoRegisterFrame({ edition: "bad", frame: { c1: "red;x", c2: "#000000" } })`); assert.equal(w.eval("evoFrames.bad"), undefined, "colours are checked");
+  close();
+});
+
+test("lot 26: Wild Expedition, a run that never changes the real save", async () => {
+  const { window: w, close } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay(); evoEd()");
+  const st = ev(w, "evoRgStarters()");
+  assert.equal(st.length, 3); assert.equal(new Set(st).size, 3);
+  assert.equal(w.eval("evoRgStart('mewtwo')"), false, "only today's starters");
+  const sp = st[0], before = w.eval(`JSON.stringify({ l: pkmn.${sp}.level, c: pkmn.${sp}.caught, iv: pkmn.${sp}.ivs, m: pkmn.${sp}.moves })`);
+  w.eval(`evoRgStart("${sp}")`);
+  // waves grow: more foes, higher levels, the 10th is a boss
+  const f1 = ev(w, "evoRgFoes(evoRg().run, 1)"), f9 = ev(w, "evoRgFoes(evoRg().run, 9)"), f10 = ev(w, "evoRgFoes(evoRg().run, 10)");
+  assert.ok(f1.length === 1 && f1[0].lvl === 20); assert.ok(f10.length > f9.length && f10[0].lvl > f9[0].lvl);
+  assert.equal(JSON.stringify(ev(w, "evoRgFoes(evoRg().run, 4)")), JSON.stringify(ev(w, "evoRgFoes(evoRg().run, 4)")), "a wave is the same on retry");
+  // a battle loadout, then the real data comes back
+  w.eval("evoRgLoadout(evoRg().run)");
+  assert.equal(w.eval(`pkmn.${sp}.level`), 20); assert.equal(w.eval(`pkmn.${sp}.ivs.atk`), 3);
+  w.eval("saved.currentArea = 'evoRogue'");
+  assert.equal(JSON.stringify(ev(w, `evoEquippedCard("${sp}").ps`)), "[]", "no Playstyle in a run");
+  const caught = w.eval(`pkmn.${sp}.caught`); w.eval(`givePkmn(pkmn.${sp}, 5)`); assert.equal(w.eval(`pkmn.${sp}.caught`), caught, "nothing leaves the run");
+  w.eval("saved.currentArea = null; evoRgAfter(true)");
+  assert.equal(w.eval(`JSON.stringify({ l: pkmn.${sp}.level, c: pkmn.${sp}.caught, iv: pkmn.${sp}.ivs, m: pkmn.${sp}.moves })`), before, "real data restored");
+  assert.equal(w.eval("evoRg().run.wave"), 2);
+  const offer = ev(w, "evoRg().run.offer");
+  assert.ok(offer.length >= 2 && offer.length <= 3);
+  const ci = offer.findIndex((o) => o.k === "catch"), lv = offer.findIndex((o) => o.k === "lvlTeam");
+  if (ci >= 0) { w.eval(`evoRgPick(${ci})`); assert.equal(w.eval("evoRg().run.team.length"), 2); }
+  else if (lv >= 0) { w.eval(`evoRgPick(${lv})`); assert.equal(w.eval("evoRg().run.team[0].lvl"), 24); }
+  else w.eval("evoRgPick(0)");
+  assert.equal(w.eval("evoRg().run.offer"), null);
+  // reaching wave 10 keeps the starter; the first run of the day pays, the next one does not
+  w.eval(`pkmn.${sp}.caught = 0; evoRg().run.wave = 11`);
+  const cr = w.eval("evoState().cristaux");
+  w.eval("evoRgQuit()");
+  assert.equal(w.eval("evoState().cristaux") - cr, 30, "10 waves x 3 cristaux");
+  assert.ok(w.eval(`pkmn.${sp}.caught > 0`), "the starter is yours after wave 10");
+  assert.equal(w.eval("evoRg().best"), 10);
+  w.eval(`evoRgStart("${st[1]}"); evoRg().run.wave = 6; evoRgQuit()`);
+  assert.equal(w.eval("evoState().cristaux") - cr, 30, "one paid run a day");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); w.eval("evoOpenPanel('rogue')"); assert.ok(!/undefined|rg\.\w|tab\.rogue/.test(w.eval("document.getElementById('evo-panel').innerHTML")), l); }
+  close();
+});

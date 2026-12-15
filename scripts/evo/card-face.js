@@ -180,7 +180,8 @@ function face(card, opts) {
   const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent", evoQuality(card, q)]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
-  return `<div class="evc sh-arch ${winter ? "ed-hiver" : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}">
+  const th = !winter && typeof evoFrames === "object" && evoFrames[card.ed]
+  return `<div class="evc sh-arch ${winter ? "ed-hiver" : th ? "ed-std ed-theme m-" + th.motif : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}${th ? `; --e1:${th.c1}; --e2:${th.c2}` : ""}">
     <div class="shape"></div><div class="in">
       <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
       <div class="plate"><div class="name${format(sp).length > 13 ? " long" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>

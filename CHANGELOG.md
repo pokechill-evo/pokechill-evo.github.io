@@ -2,6 +2,19 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.1 — 7.20.0-evo] — 2026-12-15
+
+### Ajouté
+- **Expédition sauvage** (façon roguelike, nouveau menu) : tu pars avec 1 Pokémon parmi 3 (niveau 20, les 3 changent chaque jour), puis jusqu'à 30 vagues de dresseurs dans le vrai moteur de combat. Après chaque victoire, 1 bonus parmi 3 : capturer un Pokémon vaincu (6 au maximum), +4 niveaux pour l'équipe, +1 IV pour l'équipe, +8 niveaux pour le plus faible. Une vague sur 10 est un boss. Une défaite arrête la partie. Les cartes et niveaux du joueur ne comptent pas, et rien ne sort de la partie (données réelles sauvegardées avant chaque combat et restaurées juste après). Récompenses, pour la première partie terminée du jour : 3 cristaux par vague et 5 capsules toutes les 5 vagues ; atteindre la vague 10 donne le Pokémon de départ.
+- **Pierres Méga de Légendes Z-A** : les 25 Mégas Z-A qui n'avaient pas de pierre en ont une (icône : une pierre du jeu recolorée selon le type, `tools/za-stones.py`). Elles marchent comme les pierres du jeu (méga-évolution, bonus de dégâts tenue). La faille ★★ donne la pierre et la forme normale.
+- **Série de connexion** : une récompense chaque nouveau jour où tu ouvres le jeu (cristaux, capsules, un ticket de Draft le 7e jour). Un jour manqué met la série en pause, elle ne repart jamais à zéro. Onglet Objectifs de l'événement.
+- **Échange d'événement** (onglet Draft) : 5 cartes de Réserve B en trop de l'événement deviennent 1 carte de Réserve A de la semaine ouverte. Les plus faibles partent ; jamais une carte équipée ou verrouillée. 2 échanges par événement.
+- **Chapitres d'événement** : un événement peut se raconter en étapes (`chapters` dans `data/events.json`), et un objectif peut attendre son chapitre. Festival Givré : « La première neige » puis « Le grand gel », avec un nouvel objectif (vaincre 5 fois le boss de l'événement, 50 cristaux).
+- **Cadre de carte à thème** : un événement avec une nouvelle édition peut décrire son cadre dans `data/events.json` (`frame` : deux couleurs, un motif, un nom), sans code.
+
+### Modifié
+- **Rythme des styles de jeu** : un style violet (élite) dans les données d'un Draft devient or, sauf si l'événement l'autorise (`"elitePs": true`).
+
 ## [Evo 1.0 — 7.19.0-evo] — 2026-12-15
 
 À partir d'ici, les grosses mises à jour portent un numéro **Evo** visible des joueurs (Evo 1.0, 1.1…). Le numéro technique reste à côté.
