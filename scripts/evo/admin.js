@@ -37,7 +37,9 @@ function evoAdminOpen() {
     a.unlockRequirement = function () { return evoIsAdmin() || base.apply(this, arguments) }
     a.unlockRequirement.evoAdmin = true
   }
-  if (evoIsAdmin() && areas.vsTeamLeaderGiovanni) areas.vsTeamLeaderGiovanni.defeated = true // the Events category waits for this win
+  // The game's menus (Genetics, Wonder Trade, Mega-Dimension, Training, Shop...) and the Events category open on
+  // these wins: admin marks them won (the save was backed up before the code).
+  if (evoIsAdmin()) for (const id of ["vsTeamLeaderGiovanni", "vsGymLeaderBrock", "vsGymLeaderMisty", "vsEliteFourLance", "vsMasterTrainerGeeta", "vsLegendTrainerBrendan"]) if (areas[id]) areas[id].defeated = true
 }
 {
   const grant = evoAdminGrant

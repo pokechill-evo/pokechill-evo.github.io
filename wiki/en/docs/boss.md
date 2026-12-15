@@ -46,3 +46,16 @@ During an event, a temporary wild zone is listed first in Wild Areas, with the e
 ## Daily quests
 
 Three quests a day, the same for everyone that day (defeat Pokémon, of a given type, bring back Expeditions, make a draw, fight the boss…). Each gives **30 cristaux**, and all three **30 more**: 120 cristaux a day, a bit more than one Draft draw. They change at midnight (UTC).
+
+## Event Gallery
+
+One puzzle per Pokemon: each piece costs a ninth of the price in event shards (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.
+
+| Source | Shards |
+|---|---|
+| Event objective | +30 |
+| Event boss (first win per level) | +20 / +40 / +60 |
+| Event boss (then once a day) | +5 |
+| Duplicate from the event Draft | +30 (A) / +8 (B) / +2 (C) |
+
+At the end of the event, 5 leftover shards = 1 Bottle Cap.

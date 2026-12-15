@@ -2,6 +2,26 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.14.0-evo] — 2026-12-15 (lot 15 : Galerie et Marché en Capsules)
+
+### Ajouté
+- **Galerie de l'événement** (onglet Événement) : un vrai puzzle. Avec les éclats de l'événement (les **Flocons** pour le Festival Givré), on pose des pièces une à une et le Pokémon apparaît petit à petit ; la 9e pièce donne la carte. 4 Pokémon des types de l'événement qui ne sont pas dans son Draft, le meilleur au niveau de la 3e vedette (jamais au-dessus), sans légendaire ni fabuleux.
+- Les éclats se gagnent avec les objectifs de l'événement (+30), le boss d'événement (+20/40/60 à la première victoire de chaque niveau, puis +5 par jour) et les doublons du Draft de l'événement (+30 A, +8 B, +2 C). Ceux qui restent à la fin de l'événement deviennent des Capsules d'Argent (5 pour 1).
+- Fiche Pokémon : ligne **Playstyles** sous la carte (ou « aucun » pour une carte classique).
+
+### Changé
+- **Marché en Capsules d'Argent** (comme les pièces de FC Mobile) : les cristaux servent au Draft, les capsules au Marché et à la Boutique. Prix divisés par 10 (vedette A ≈ 600 capsules), revente 1/25.
+- Menu : **Équipe** revient en 2e position, juste avant Quêtes.
+- Code admin : ouvre aussi Génétique, Échange Miracle, Méga-Dimension, Entraînement et Boutique.
+- Boss de la semaine : tableau des temps et codes d'amis retirés pour l'instant (fonctions « en ligne » mises de côté).
+- Failles : la ligne des Champis Max dit comment en gagner.
+
+### Corrigé
+- Cartes : le Pokémon est de nouveau centré dans l'équipe et la fiche.
+- Expéditions : le texte d'aide est lisible (texte clair sur fond sombre).
+- Objectifs : l'étiquette « Hivernale » ne se coupe plus en une seule lettre.
+- Failles : « Événement » ne chevauche plus le Pokémon.
+
 ## [7.13.1-evo] — 2026-12-15
 
 ### Corrigé

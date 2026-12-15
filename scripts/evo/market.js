@@ -7,7 +7,9 @@
 // evens out bad luck and never beats drawing. Selling gives back 1/25 of the buying price: about 20 cristaux
 // per draw on average (4.9 % A, 28.2 % B, 66.9 % C), a fifth of a draw, so selling never pays for drawing.
 
-const EVO_MK = { sell: { A: 240, B: 24, C: 2 }, buy: { A: 6000, B: 600, C: 60 }, sellShare: 25, genRef: { A: 54, B: 49, C: 38 } } // genRef: median GEN of each Reserve (measured 15/12, linear GEN)
+// Since 15/12 (evening) the Market is paid in Bottle Caps, like FC Mobile coins: cristaux are only for the Draft,
+// prices are the cristaux prices / 10 (the rate of the boss rewards, 200 cristaux next to 20 caps).
+const EVO_MK = { sell: { A: 24, B: 3, C: 1 }, buy: { A: 600, B: 60, C: 6 }, sellShare: 25, genRef: { A: 54, B: 49, C: 38 } } // genRef: median GEN of each Reserve (measured 15/12, linear GEN)
 
 // Card value (11/12, ESTIMATE): the Reserve price times a rating. GEN against the Reserve's usual GEN
 // (±5 % a point), plus each Playstyle by its tier and level, halved when it does not suit the card's profile.
@@ -23,7 +25,7 @@ function evoMkValue(card, pool) {
   const m = Math.min(1.8, Math.max(0.6, 1 + g + ps.reduce((a, x) => a + x.v, 0)))
   return { m: Math.round(m * 100) / 100, gen, g, ps }
 }
-function evoMkPrice(card, pool) { const b = EVO_MK.buy[pool]; return Math.max(5, Math.round((b * evoMkValue(card, pool).m) / (b >= 300 ? 10 : 1)) * (b >= 300 ? 10 : 1)) }
+function evoMkPrice(card, pool) { const b = EVO_MK.buy[pool], r = b >= 300 ? 10 : 1; return Math.max(3, Math.round((b * evoMkValue(card, pool).m) / r) * r) }
 function evoMkSellPrice(card) { const pool = evoMkPool(card); return Math.max(1, Math.floor(evoMkPrice(card, pool) / EVO_MK.sellShare)) }
 // One line for the player: "Value ×1.2 · GEN 63 (+2) · Technicien S".
 function evoMkValueHtml(card, pool) {
@@ -32,7 +34,8 @@ function evoMkValueHtml(card, pool) {
   return `<small class="evo-mk-val ${cls}">${t("mk.value", { m: v.m.toLocaleString(undefined, { minimumFractionDigits: 2 }) })} · GEN ${v.gen} (${d >= 0 ? "+" : ""}${d})${v.ps.map((x) => ` · ${t("ps." + x.k)}${x.fit ? "" : " ⚠"}`).join("")}</small>`
 }
 
-function evoEclats() { evoEd(); return evoState().cristaux } // the Market pays in cristaux since 15/12
+function evoCapsPay(n) { item.bottleCap.got -= n } // outside evoMkBuy, where "item" is the offer
+function evoEclats() { return item.bottleCap?.got || 0 } // the Market pays in Bottle Caps since 15/12 (evening)
 const evoMkPool = (card) => card?.src?.split(":")[2]
 
 // Catalogue: the Drafts of every event that has started (newest first), only the weeks already open.
@@ -69,7 +72,7 @@ function evoMkBuy(id) {
   const item = evoMkCatalog().find((x) => x.id === id)
   if (evoMkCanBuy(item) !== true) return null
   const s = evoState(), tpl = item.tpl
-  s.cristaux -= item.price
+  evoCapsPay(item.price)
   if (!(pkmn[tpl.sp].caught > 0)) givePkmn(pkmn[tpl.sp], 1)
   const card = evoAddCard({ uid: Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36), sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps.map((p) => [...p]), tilt: null, ivs: { ...tpl.ivs }, src: `${item.ev.id}:${item.wk}:${tpl.pool}`, at: Date.now() })
   evoAutoEquip(card)
@@ -90,7 +93,7 @@ function evoMkSell(uid) {
   if (evoMkCanSell(card) !== true) return 0
   const n = evoMkSellPrice(card)
   delete evoCards().cards[uid]
-  evoCristauxGain(n)
+  evoGive("bottleCap", n)
   evoMkLog({ at: Date.now(), op: "sell", sp: card.sp, pool: evoMkPool(card), n, train: card.train || 0 })
   saveGame()
   return n
@@ -99,12 +102,12 @@ function evoMkSell(uid) {
 function evoMkLog(e) { const s = evoState(); s.mkLog ||= []; s.mkLog.unshift(e); s.mkLog.length = Math.min(s.mkLog.length, 100) }
 
 // ---- screen ----
-const EVO_ECLAT = EVO_CRISTAL
+const EVO_ECLAT = `<img class="evo-ico" src="img/items/bottleCap.png" alt="">`
 const evoMkView = { pool: "", mine: false, sort: "price-", type: "", prof: "" }
 function evoMarketTab() {
   const v = evoMkView, e = evoEclats()
   const head = `<div class="evo-ed-head"><div><h2>${t("mk.title")}</h2><div class="evo-hint">${t("mk.rule")}</div></div>
-    <div class="evo-ed-wallet"><span title="${t("ed.cristaux")}">${EVO_ECLAT} ${e.toLocaleString()}</span></div></div>
+    <div class="evo-ed-wallet"><span title="${t("mk.capsTitle")}">${EVO_ECLAT} ${e.toLocaleString()}</span></div></div>
     <div class="evo-row"><div class="evo-btn ${v.mine ? "" : "on"}" onclick="evoMkView.mine=false; evoRenderPanel()">${t("mk.buyTab")}</div><div class="evo-btn ${v.mine ? "on" : ""}" onclick="evoMkView.mine=true; evoRenderPanel()">${t("mk.sellTab")}</div>
     ${v.mine ? "" : ["", "A", "B", "C"].map((p) => `<div class="evo-btn small ${v.pool === p ? "on" : ""}" onclick="evoMkView.pool='${p}'; evoRenderPanel()">${p ? t("ed.reserve", { r: p }) : t("mk.all")}</div>`).join("")}</div>`
   if (v.mine) {

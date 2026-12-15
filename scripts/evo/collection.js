@@ -55,6 +55,7 @@ function evoEditorCard(id) {
   host.insertAdjacentHTML("beforeend", `<div id="evo-editor-card">
     <div class="evo-editor-prog"><b>${t("card.level")} ${card.train}/${EVO_TRAIN_MAX}</b><div class="evo-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>
     <small>${t("res.frags", { n: evoFamFrags(id) })} · ${t("card.copies", { n })}</small></div>
+    <div class="evo-editor-ps"><b>${t("card.psTitle")}</b>${evoCardPs(card).length ? evoCardPs(card).map(evoPsBadge).join("") : `<small>${t("card.psNone")}</small>`}</div>
     <div class="evo-btn" onclick="evoEditorOpenCard('${id}')">${t("card.open")}</div></div>`)
 }
 function evoEditorOpenCard(id) { closePkmnEditor(); evoOpenPanel("cards"); evoShowDetail(id) }

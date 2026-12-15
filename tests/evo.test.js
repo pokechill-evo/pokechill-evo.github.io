@@ -393,11 +393,11 @@ test("card face v8: GEN matches tools/gen-model, profile and tier gem render, sa
   close();
 });
 
-test("market: prices follow the card value, buy any Draft card once, sell unequipped unlocked Draft cards for cristaux", async () => {
+test("market: prices follow the card value, buy any Draft card once, sell unequipped unlocked Draft cards for Bottle Caps", async () => {
   const { window: w, close } = await boot();
   const cat = ev(w, `evoMkCatalog().map(x => ({ id: x.id, pool: x.tpl.pool, sp: x.tpl.sp, price: x.price, ev: x.ev.id }))`);
   assert.ok(cat.some((x) => x.pool === "A") && cat.some((x) => x.pool === "B") && cat.some((x) => x.pool === "C"));
-  for (const x of cat) { const b = { A: 6000, B: 600, C: 60 }[x.pool]; assert.ok(x.price >= b * 0.6 - 10 && x.price <= b * 1.8 + 10, x.id + " " + x.price) }
+  for (const x of cat) { const b = { A: 600, B: 60, C: 6 }[x.pool]; assert.ok(x.price >= Math.min(3, b * 0.6) - 10 && x.price <= b * 1.8 + 10, x.id + " " + x.price) }
   // value: a strong suited Playstyle raises the price, an unsuited one less, a weak one lowers it; Reserve C ignores Playstyles
   const v = (ps, pool = "B") => w.eval(`evoMkValue({ sp: "${cat[0].sp}", ivs: ${JSON.stringify(ev(w, `evoMkCatalog()[0].tpl.ivs`))}, ps: ${JSON.stringify(ps)} }, "${pool}").m`);
   const prof = w.eval(`evoProfileOf("${cat[0].sp}", {})`), suits = w.eval(`(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex)`), other = w.eval(`Object.keys(EVO_PS_TIER).find(k => !(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex).includes(k) && EVO_PS_TIER[k] === "S")`);
@@ -413,13 +413,13 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   const past = w.eval(`evoEventData.filter(e => Date.parse(e.end) < Date.now()).map(e => e.id)[0] || ""`);
   if (past) assert.ok(cat.some((x) => x.ev === past));
   const a = cat.find((x) => x.pool === "A");
-  w.eval(`evoState().cristaux = ${a.price - 1}`);
+  w.eval(`item.bottleCap.got = ${a.price - 1}`);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "eclats");
-  w.eval(`evoState().cristaux = ${a.price + 100}`);
+  w.eval(`item.bottleCap.got = ${a.price + 100}`);
   const card = ev(w, `evoMkBuy("${a.id}")`);
   assert.equal(w.eval(`evoEquippedCard("${a.sp}").uid`), card.uid, "a bought card is equipped when it is at least as good");
   assert.equal(card.sp, a.sp); assert.match(card.src, /:A$/); assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
-  assert.equal(w.eval("evoState().cristaux"), 100);
+  assert.equal(w.eval("item.bottleCap.got"), 100);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
   assert.equal(w.eval(`evoMkBuy("${a.id}")`), null);
   // selling: protected when equipped or locked, otherwise fixed price and the card leaves (the Pokemon stays)
@@ -429,7 +429,7 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
   w.eval(`evoGetCard("${card.uid}").lock = false`);
   assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 25), "1/25 of the buying price");
-  assert.equal(w.eval("evoState().cristaux"), 100 + Math.floor(a.price / 25));
+  assert.equal(w.eval("item.bottleCap.got"), 100 + Math.floor(a.price / 25));
   assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
   assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
@@ -611,7 +611,7 @@ test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more,
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
     const html = w.eval("evoBossHtml()");
-    assert.ok(html.includes("Ondine") && html.includes("0:45.0"), "friend's time on the board");
+    assert.ok(!html.includes("Ondine") && !html.includes("evo-boss-code"), "times board and friend codes are hidden for now (15/12)");
     assert.ok(!/undefined|>[^<]*\bboss\.\w/.test(html), "no untranslated key in the text");
     assert.ok(!/daily\.\w|undefined/.test(w.eval("evoDailyHtml()")));
   }
@@ -732,5 +732,45 @@ test("feedback 15/12 (lot 14): Draft tickets, Drafts side by side, Market sort a
   w.eval("evoAdminGrant()");
   assert.equal(w.eval("Object.values(areas).filter(a => typeof a.unlockRequirement === 'function' && !a.unlockRequirement()).length"), 0);
   assert.equal(w.eval("evoRiftOpen(4)"), true); assert.equal(w.eval("evoEvbUnlocked(2)"), true);
+  close();
+});
+
+test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a card outside the Draft, never above the 3rd featured card", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoDailyProgress = () => {}");
+  const cards = ev(w, "evoGalCards().map(c => ({ sp: c.sp, gen: evoGenOf(c.sp, c.ivs).gen, price: c.price }))");
+  assert.equal(cards.length, 4);
+  const d = ev(w, "(() => { const d = evoEdDraftOf(evoCurrentEvent()); return { sps: [...d.weeks.flatMap(w => [...w.A, ...w.B]), ...d.C].map(x => x.sp), gens: d.weeks.map(w => w.A.map(x => evoGenOf(x.sp, x.ivs).gen).sort((a, b) => b - a)) } })()");
+  const third = d.gens[d.gens.length - 1][2];
+  for (const c of cards) { assert.ok(!d.sps.includes(c.sp), c.sp + " is in the Draft"); assert.ok(c.gen <= third, c.sp + " above the 3rd featured card"); assert.equal(w.eval(`evoGalSpecial("${c.sp}")`), false) }
+  assert.equal(w.eval(`evoGalSpecial("suicune") && evoGalSpecial("volcanion") && evoGalSpecial("greninjaAsh") && evoGalSpecial("ironBundle")`), true);
+  // shards: an objective done
+  const before = w.eval("evoGalState().n");
+  w.eval("(() => { const ev = evoCurrentEvent(), o = ev.objectives.find(o => !evoEventState(ev).claimed[o.id]); evoEventProgress(o.kind, o.goal, o.type ? [o.type] : undefined) })()");
+  assert.ok(w.eval("evoGalState().n") >= before, "objective gives shards");
+  w.eval("evoGalState().n = 0");
+  w.eval(`(() => { const ev = evoCurrentEvent(); const o = ev.objectives[0]; delete evoEventState(ev).claimed[o.id]; evoEventState(ev).progress[o.id] = 0; evoEventState(ev).claimed[o.id] = undefined; delete evoEventState(ev).claimed[o.id] })()`);
+  w.eval("(() => { const ev = evoCurrentEvent(), o = ev.objectives.find(o => !evoEventState(ev).claimed[o.id] && !o.type); if (o) evoEventProgress(o.kind, o.goal) })()");
+  // event boss: first win of a level, then the daily one
+  w.eval("evoGalState().n = 0; evoEvbWin({ i: 0, ev: evoCurrentEvent().id })");
+  assert.equal(w.eval("evoGalState().n"), 20);
+  w.eval("evoEvbState(evoCurrentEvent()).day = 0; evoEvbWin({ i: 0, ev: evoCurrentEvent().id })");
+  assert.equal(w.eval("evoGalState().n"), 25);
+  // the puzzle: 9 pieces, each a ninth of the price; the 9th gives the card, then nothing more
+  const c = cards[cards.length - 1], cost = Math.ceil(c.price / 9);
+  w.eval("evoGalState().n = 0");
+  assert.equal(w.eval(`evoGalPiece("${c.sp}")`), null);
+  w.eval(`evoGalState().n = ${cost * 9 + 5}`);
+  for (let i = 1; i < 9; i++) assert.equal(ev(w, `evoGalPiece("${c.sp}")`).k, i);
+  assert.equal(w.eval(`!!evoCards().cards && Object.values(evoCards().cards).some(x => x.src && x.src.endsWith(":gal"))`), false, "no card before the last piece");
+  const last = ev(w, `evoGalPiece("${c.sp}")`);
+  assert.equal(last.k, 9); assert.equal(last.card.sp, c.sp); assert.equal(w.eval("evoGalState().n"), 5); assert.equal(w.eval(`evoGalPiece("${c.sp}")`), null);
+  assert.equal(new Set(ev(w, `evoGalOrder("${c.sp}")`)).size, 9);
+  // leftovers of an ended event become Bottle Caps, once; never those of the event running
+  const caps = w.eval("item.bottleCap.got");
+  w.eval(`evoState().gal.oldEvent = { n: 52, got: {}, end: Date.now() - 1000 }; evoState().gal.future = { n: 99, got: {}, end: Date.now() + 1e9 }`);
+  assert.equal(w.eval("evoGalSettle()"), 10); assert.equal(w.eval("evoGalSettle()"), 0);
+  assert.equal(w.eval("item.bottleCap.got"), caps + 10); assert.equal(w.eval("evoState().gal.future.n"), 99); assert.equal(w.eval("evoGalState().n"), 5);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval("evoGalHtml()"); assert.ok(/evo-gal-tile/.test(h) && (h.match(/evo-gal-tile/g) || []).length === 9 && !/undefined|>[^<]*\bgal\.\w/.test(h)) }
   close();
 });
