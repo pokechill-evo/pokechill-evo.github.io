@@ -1,10 +1,10 @@
-// ---- Pokechill Evo: Weekly Boss (player feedback, 15/12) ----
+// ---- Pokechill Evo: Weekly Boss (15/12) ----
 // Every week (Monday, UTC) one trainer waits in the Event tab: a strong team at level 100, often a battle
 // condition (permanent weather or field, the game's own field effects), and sometimes a hidden 7th Pokemon
 // sent after the six others with a line of its trainer. Beat it as fast as you can:
 // - the first win of the week pays cristaux and Bottle Caps, more when your team is modest (low GEN);
 // - your best time is kept, and a short result code can be shared so friends compare times (no server).
-// Teams: the trainer's usual team, changed as un joueur asked. Sprites: the game's own; a generic trainer
+// Teams: the trainer's usual team, changed after player feedback. Sprites: the game's own; a generic trainer
 // sprite stands in when the game has none (never made-up art). Missing forms (Eternamax) are left out.
 
 const EVO_BOSS_LEVEL = 100
@@ -39,19 +39,19 @@ const EVO_BOSSES = [
   { id: "volo", name: evoN("Percupio", "Volo"), sprite: "gentleman", team: ["spiritomb", "hisuianArcanine", "lucario", "togekiss", "garchomp", "giratina"], hidden: "giratinaOrigin", field: "reverseField", line: evoN("Le monde distordu s'ouvre enfin. Giratina, montre-toi !", "The distorted world opens at last. Giratina, come forth!") },
   { id: "hop", name: evoN("Nabil", "Hop"), sprite: "youngster", team: ["dubwool", "corviknight", "snorlax", "inteleon", "zacian", "zamazenta"], hidden: "corviknightGmax", line: evoN("Mon frère m'a appris à ne jamais lâcher. Gigamax !", "My brother taught me to never give up. Gigantamax!") },
   { id: "ashGalar", name: evoN("Sacha", "Ash"), sprite: "ash", team: ["dragonite", "sirfetchd", "dracovish", "megaLucario", "gengarGmax", "pikachuGmax"], hidden: "pikachuAsh", line: evoN("On a parcouru le monde ensemble. Pikachu, c'est le moment !", "We travelled the world together. Pikachu, it's time!") },
-  { id: "lucius", name: evoN("Sky Master", "Sky Master"), sprite: "veteran", team: ["salamence", "noivern", "tyranitar", "altaria", "goodra", "rayquaza"], hidden: "megaRayquaza", field: "deltaStream", line: evoN("Le ciel m'appartient. Rayquaza, Méga-évolution !", "The sky is mine. Rayquaza, Mega Evolve!") },
+  { id: "skyMaster", name: evoN("Maître du ciel", "Sky Master"), sprite: "veteran", team: ["salamence", "noivern", "tyranitar", "altaria", "goodra", "rayquaza"], hidden: "megaRayquaza", field: "deltaStream", line: evoN("Le ciel m'appartient. Rayquaza, Méga-évolution !", "The sky is mine. Rayquaza, Mega Evolve!") },
   { id: "ashPrime", name: evoN("Sacha (ses meilleurs)", "Ash (all-time best)"), sprite: "ash", team: ["charizard", "sceptile", "infernape", "megaLucario", "greninjaAsh", "pikachuAsh"], hidden: "pikachuGmax", line: evoN("Tous mes amis sont là. On ne lâche rien !", "All my friends are here. We never give up!") },
   { id: "tobias", name: evoN("Tobias", "Tobias"), sprite: "veteran", team: ["darkrai", "latios"], line: null },
   { id: "goh", name: evoN("Goh", "Goh"), sprite: "schoolKid", team: ["inteleon", "cinderace", "scizor", "suicune", "regieleki", "eternatus"], line: null },
-  { id: "wolfe", name: evoN("Tournament Champion", "Tournament Champion"), sprite: "veteran", team: ["incineroar", "kingambit", "hisuianSneasler", "rillaboom", "megaFloette", "charizard"], hidden: "megaCharizardY", line: evoN("Le tournoi n'est fini qu'au dernier tour.", "The tournament is only over on the last turn.") },
+  { id: "worldChampion", name: evoN("Champion de tournoi", "Tournament Champion"), sprite: "veteran", team: ["incineroar", "kingambit", "hisuianSneasler", "rillaboom", "megaFloette", "charizard"], hidden: "megaCharizardY", line: evoN("Le tournoi n'est fini qu'au dernier tour.", "The tournament is only over on the last turn.") },
   { id: "stormTrainer", name: evoN("Dresseur de l'orage", "Storm Trainer"), sprite: "aceTrainerSnowM", team: ["pelipper", "hisuianSneasler", "sinistcha", "basculegionM", "archaludon", "swampert"], hidden: "megaSwampert", field: "heavyRain", line: evoN("Sous la pluie, personne ne m'arrête.", "In the rain, nobody stops me.") },
-  { id: "zuttion", name: evoN("Seasoned Hiker", "Seasoned Hiker"), sprite: "hiker", team: ["golem", "reuniclus", "aerodactyl", "bruxish", "venusaur", "eeveeGmax"], hidden: "megaVenusaur", line: evoN("Tu pensais avoir tout vu ? Florizarre, Méga-évolution !", "You thought you had seen it all? Venusaur, Mega Evolve!") },
-  { id: "lucien", name: evoN("Medium", "Medium"), sprite: "psychic", team: ["hypno", "cofagrigus", "kabutops", "xatu", "escavalier", "drifblim"], line: null },
-  { id: "batista", name: evoN("Scientist", "Scientist"), sprite: "scientist", team: ["polteageist", "unownA", "porygonZ", "galarianWeezing", "corviknight"], hidden: "corviknightGmax", line: evoN("Calcul terminé. Corvaillus, Gigamax.", "Computation done. Corviknight, Gigantamax.") },
-  { id: "poveda", name: evoN("Karate Master", "Karate Master"), sprite: "blackBelt", team: ["oricorioPomPom", "machamp", "floatzel", "throh", "crobat", "medicham"], hidden: "megaMedicham", line: evoN("Respire… et frappe. Charmina, Méga-évolution !", "Breathe… and strike. Medicham, Mega Evolve!") },
-  { id: "frechou", name: evoN("Site Foreman", "Site Foreman"), sprite: "worker", team: ["magnezone", "minior", "sableye", "rotomHeat", "volcanion", "snorlax"], hidden: "snorlaxGmax", line: evoN("Ronflex s'est réveillé. Et il a faim.", "Snorlax woke up. And he is hungry.") },
-  { id: "braitberg", name: evoN("Artist", "Artist"), sprite: "artist", team: ["smeargle", "grafaiai", "claydol", "trevenant"], line: null },
-  { id: "macron", name: evoN("Gentleman", "Gentleman"), sprite: "gentleman", team: ["gholdengo", "palafin", "klefki", "braviary", "empoleon", "pyroar"], hidden: "megaPyroar", line: evoN("En même temps… Némélios, Méga-évolution !", "At the same time… Pyroar, Mega Evolve!") },
+  { id: "seasonedHiker", name: evoN("Randonneur aguerri", "Seasoned Hiker"), sprite: "hiker", team: ["golem", "reuniclus", "aerodactyl", "bruxish", "venusaur", "eeveeGmax"], hidden: "megaVenusaur", line: evoN("Tu pensais avoir tout vu ? Florizarre, Méga-évolution !", "You thought you had seen it all? Venusaur, Mega Evolve!") },
+  { id: "medium", name: evoN("Médium", "Medium"), sprite: "psychic", team: ["hypno", "cofagrigus", "kabutops", "xatu", "escavalier", "drifblim"], line: null },
+  { id: "scientist", name: evoN("Scientifique", "Scientist"), sprite: "scientist", team: ["polteageist", "unownA", "porygonZ", "galarianWeezing", "corviknight"], hidden: "corviknightGmax", line: evoN("Calcul terminé. Corvaillus, Gigamax.", "Computation done. Corviknight, Gigantamax.") },
+  { id: "karateMaster", name: evoN("Maître karatéka", "Karate Master"), sprite: "blackBelt", team: ["oricorioPomPom", "machamp", "floatzel", "throh", "crobat", "medicham"], hidden: "megaMedicham", line: evoN("Respire… et frappe. Charmina, Méga-évolution !", "Breathe… and strike. Medicham, Mega Evolve!") },
+  { id: "foreman", name: evoN("Chef de chantier", "Site Foreman"), sprite: "worker", team: ["magnezone", "minior", "sableye", "rotomHeat", "volcanion", "snorlax"], hidden: "snorlaxGmax", line: evoN("Ronflex s'est réveillé. Et il a faim.", "Snorlax woke up. And he is hungry.") },
+  { id: "artist", name: evoN("Artiste", "Artist"), sprite: "artist", team: ["smeargle", "grafaiai", "claydol", "trevenant"], line: null },
+  { id: "gentleman", name: evoN("Gentleman", "Gentleman"), sprite: "gentleman", team: ["gholdengo", "palafin", "klefki", "braviary", "empoleon", "pyroar"], hidden: "megaPyroar", line: evoN("Un peu de tenue, je vous prie. Némélios, Méga-évolution !", "A little decorum, please. Pyroar, Mega Evolve!") },
 ]
 
 function evoBossOfWeek(week = evoWeekIndex()) { const n = EVO_BOSSES.length; return EVO_BOSSES[(((week - EVO_BOSS_FIRST_WEEK) % n) + n) % n] }
@@ -96,7 +96,7 @@ function evoBossBanner(who, line, sp) {
   setTimeout(() => el.remove(), 5000)
 }
 // The clock starts with the fight (checked twice a second) and stops on the win.
-// Ash's Pikachu is rank S in Ash's boss fights only (un joueur, 15/12); everywhere else it keeps the game's stats.
+// Ash's Pikachu is rank S in Ash's boss fights only (player feedback, 15/12); everywhere else it keeps the game's stats.
 // The engine reads one shared object per species, so the boost is put on while the fight runs and taken off as
 // soon as the player is out of it (win, loss, retreat). Not saved: the stats come from the dictionary on load.
 const EVO_BOSS_BOOST = { pikachuAsh: { hp: 3, atk: 3, def: 3, satk: 4, sdef: 2, spe: 5 } } // sum 20 = rank S
@@ -202,6 +202,6 @@ function evoBossHtml() {
 // own handler only answers a right click / long press, on the same data-pkmn).
 function evoVsTile(sp) { return `<div class="area-preview evo-vs-tile" data-pkmn="${sp}" onclick="event.stopPropagation(); tooltipData('pkmn', '${sp}')" title="${format(sp)}"><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>` }
 
-// The 4 Z-A Megas of the shop (Barbaracle, Hawlucha, Pyroar, Falinks) are won in the ★★ rifts now (un joueur, 15/12).
+// The 4 Z-A Megas of the shop (Barbaracle, Hawlucha, Pyroar, Falinks) are won in the ★★ rifts now (player feedback, 15/12).
 // Hidden, not deleted, so saves that hold their stock still load.
 for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) if (typeof shop === "object" && shop[k]) shop[k].condition = () => false

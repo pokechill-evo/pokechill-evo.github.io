@@ -658,6 +658,11 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
   const z = ev(w, "Object.values(evoZoneSync().spawns).flat().map(p => p.id)");
   assert.ok(z.length >= 4); assert.ok(ev(w, `${JSON.stringify(z)}.every(sp => pkmn[sp].type.some(tp => evoCurrentEvent().types.includes(tp)))`));
   assert.equal(w.eval("evoEligibleArea('evoEventZone')"), true, "its KOs count like a wild zone");
+  w.eval("areas.vsGymLeaderBrock.defeated = false; evoZoneSync()");
+  assert.equal(w.eval("areas.evoEventZone.unlockRequirement()"), true, "open to everyone (lot 27)");
+  assert.equal(w.eval("areas.evoEventZone.level"), w.eval("wildAreaLevel1"), "level 10 before Brock");
+  w.eval("areas.vsGymLeaderBrock.defeated = true; evoZoneSync()");
+  assert.equal(w.eval("areas.evoEventZone.level"), w.eval("wildAreaLevel2"));
   assert.ok(!ev(w, "Object.values(expeditionDestinations(20000)).map(d => d.area)").includes("evoEventZone"));
   close();
 });
@@ -793,7 +798,7 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   close();
 });
 
-test("un joueur 15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z-A Megas left the shop for the ★★ rifts", async () => {
+test("15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z-A Megas left the shop for the ★★ rifts", async () => {
   const { window: w, close } = await boot();
   const base = w.eval("returnPkmnDivision(pkmn.pikachuAsh)");
   w.eval(`evoBossOfWeek = () => EVO_BOSSES.find(b => b.id === "ashGalar")`);
@@ -822,7 +827,7 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   w.eval(`evoEventView.sec = "gallery"`); h = w.eval("evoEventTab()");
   assert.ok(h.includes("evo-gal-puzzle") && !h.includes("evo-mission "));
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/\+30|\(A\)/.test(w.eval("evoGalHtml()")), "no numbers soup in the Gallery text") }
-  // rifts: health bars like the game's Mega-Showdowns (un joueur: "beat it twice" was the old second life)
+  // rifts: health bars like the game's Mega-Showdowns (feedback: "beat it twice" was the old second life)
   w.eval("areas.vsLegendTrainerBrendan.defeated = true; evoRiftBattle(0)");
   assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");

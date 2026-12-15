@@ -42,6 +42,6 @@
 ## Reste à faire
 
 - Le wiki : fait (7.6.2).
-- Le message pour un joueur.
+- Le message de retour aux joueurs.
 - Le code admin : fait (7.6.2).
 - Les bugs graphiques, à voir ensemble.

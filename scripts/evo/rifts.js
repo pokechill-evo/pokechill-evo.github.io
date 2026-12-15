@@ -1,4 +1,4 @@
-// ---- Pokechill Evo: Mega-dimension rifts (player feedback, 15/12) ----
+// ---- Pokechill Evo: Mega-dimension rifts (15/12) ----
 // Five tiers of rifts, plus an event rift. Each day every tier opens on one Pokemon (the same for everyone);
 // you fight it alone, at a high level. The first win over a Pokemon gives it to you (for a Mega with a stone
 // in the game: the stone and the base Pokemon); a tier opens after a win in the tier below.
@@ -23,7 +23,7 @@ const EVO_MUSH_ICO = `<img class="evo-ico" src="img/items/mixedMushrooms.png" al
 function evoRiftPool(r) { return r.pool.filter((id) => pkmn[id]?.bst) }
 function evoRiftState() { const s = evoState(); s.rifts ||= { won: {}, tiers: {}, day: -1, paid: {}, mush: 0 }; const r = s.rifts; if (r.day !== evoEdDay()) Object.assign(r, { day: evoEdDay(), paid: {} }); return r }
 // Today's Pokemon of a tier (event rift: this week's), the same for everyone.
-// un joueur 15/12: the event rift holds the mythical its event names (data/events.json "riftMythic": Manaphy for
+// 15/12: the event rift holds the mythical its event names (data/events.json "riftMythic": Manaphy for
 // winter...); an event without one has no event rift.
 function evoRiftMythic() { try { const sp = evoCurrentEvent()?.riftMythic; return pkmn[sp] ? sp : null } catch (e) { return null } }
 function evoRiftToday(i) {
@@ -62,11 +62,11 @@ function evoRiftWin(run) {
       const base = sp.replace(/^mega/, "").replace(/[XY]$/, ""), baseId = base[0].toLowerCase() + base.slice(1)
       evoGive(stone, 1); got.push(format(stone))
       if (pkmn[baseId] && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); got.push(format(baseId)) }
-    } else if (run.i === 1 && evoMegaBase(sp)) { // un joueur 15/12: a Z-A Mega with no stone in the game gives its normal form only
+    } else if (run.i === 1 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
       const b = evoMegaBase(sp)
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
       got.push(format(b))
-    } else if (/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // un joueur 15/12: the base form, the Gigantamax form comes from Max Mushrooms
+    } else if (/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // 15/12: the base form, the Gigantamax form comes from Max Mushrooms
       const b = sp.replace(/Gmax$/, "")
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
       got.push(format(b))
@@ -185,7 +185,7 @@ if (typeof updateMegaDimension === "function") {
   evoOpenPanel = function (tab) { if (tab === "rifts") { evoClosePanel(); if (typeof switchMenu === "function") switchMenu("dimension"); return } return open.apply(this, arguments) }
 }
 
-// un joueur 15/12: Gigantamax forms are rank SS at most (SSS made them too strong): the highest stat goes down a tier
+// 15/12: Gigantamax forms are rank SS at most (SSS made them too strong): the highest stat goes down a tier
 // at a time until the total is 23 (SS). Applied once at load, like the game's own data.
 for (const sp of EVO_RIFTS[2].pool) {
   const b = pkmn[sp]?.bst
