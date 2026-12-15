@@ -4,6 +4,8 @@ hide: [toc]
 
 <div class="evo-hero" markdown>
 # Wild Expedition
+<span class="tag ai">Endgame</span> Opens once you beat the last VS trainer, **Professor Oak**.
+
 A roguelike mode tied to the game: you start with **one single Pokémon**, clear wave after wave of trainers, and pick a bonus after each win. How far will you dare to go?
 
 <div class="evo-sprites"><img class="px" src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/riolu.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/gible.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/ralts.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/dratini.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/beldum.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/larvitar.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/togepi.png" alt=""></div>

@@ -4,6 +4,8 @@ hide: [toc]
 
 <div class="evo-hero" markdown>
 # Expédition sauvage
+<span class="tag ai">Fin de jeu</span> S'ouvre après avoir battu le dernier dresseur VS, le **Professeur Chen**.
+
 Un mode « roguelike » rattaché au jeu : tu pars avec **un seul Pokémon**, tu enchaînes les vagues de dresseurs, et tu choisis un bonus après chaque victoire. Jusqu'où oseras-tu aller ?
 
 <div class="evo-sprites"><img class="px" src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/riolu.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/gible.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/ralts.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/dratini.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/beldum.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/larvitar.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/togepi.png" alt=""></div>
