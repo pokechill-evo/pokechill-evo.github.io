@@ -122,7 +122,7 @@ function evoZoneSync() {
     div.innerHTML = `${open ? "" : `<span class="ticket-unlock"><span>${t("zone.locked")}</span></span>`}<span class="hitbox"></span>
       <div style="width: 100%;"><span class="explore-ticket-left">
         <span style="font-size:1.2rem">${evoEsc(a.name)}</span>
-        <span><strong style="background:#4f9bd1">${t("zone.until", { time: returnHMS((Number(new Date(ev.end)) - Date.now()) / 1000) })}</strong>
+        <span><strong style="background:#4f9bd1">${t("zone.until", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })}</strong>
         <strong style="background:#B18451">${t("zone.level", { a: Math.max(1, a.level - 10), b: a.level })}</strong></span></span></div>
       <div style="width: 8rem;" class="explore-ticket-right">
         <span class="explore-ticket-bg" style="background-image: url(img/bg/${a.background}.png);"></span>

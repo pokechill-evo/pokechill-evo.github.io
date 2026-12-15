@@ -32,6 +32,8 @@ function evoToast(html, kind = "", live = false) { // live: answers a click, sho
   setTimeout(() => el.remove(), 4400)
 }
 
-function evoGive(id, n = 1) { if (!item[id]) return; item[id].got += n; item[id].newItem = (item[id].newItem || 0) + n }
+// newItem feeds the end-of-fight summary: only counted during a fight, or gifts outside one (admin code, Market,
+// Draft) showed up later as "+10001" at the end of the next fight (un joueur, 15/12; nothing was given twice).
+function evoGive(id, n = 1) { if (!item[id]) return; item[id].got += n; if (saved.currentArea) item[id].newItem = (item[id].newItem || 0) + n }
 
 function evoSprite(id, h = 2) { return `<img class="sprite-trim" style="height:${h}rem;image-rendering:pixelated" src="img/pkmn/sprite/${id}.png">` }

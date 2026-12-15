@@ -9,37 +9,43 @@
 // Event rift: one mythical Pokemon per week. After a Pokemon is yours, the tier's first win of the day pays cristaux.
 
 const EVO_RIFTS = [
-  { lvl: 100, cr: 10, pool: ["mewtwo", "lugia", "hoOh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
-  { lvl: 110, cr: 20, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
-  { lvl: 120, cr: 30, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
-  { lvl: 130, cr: 40, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow"] },
-  { lvl: 140, cr: 50, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma"] },
+  { lvl: 100, bars: 2, cr: 10, pool: ["mewtwo", "lugia", "hoOh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
+  { lvl: 100, bars: 2, cr: 20, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
+  { lvl: 100, bars: 3, cr: 30, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 100, bars: 3, cr: 40, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow"] },
+  { lvl: 100, bars: 4, cr: 50, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma"] },
 ]
-const EVO_RIFT_EVENT = { lvl: 120, cr: 30, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
+const EVO_RIFT_EVENT = { lvl: 100, bars: 3, cr: 30, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
 const EVO_MUSH_FOR_GMAX = 3
 const EVO_MUSH_ICO = `<img class="evo-ico" src="img/items/mixedMushrooms.png" alt="">`
 
 function evoRiftPool(r) { return r.pool.filter((id) => pkmn[id]?.bst) }
 function evoRiftState() { const s = evoState(); s.rifts ||= { won: {}, tiers: {}, day: -1, paid: {}, mush: 0 }; const r = s.rifts; if (r.day !== evoEdDay()) Object.assign(r, { day: evoEdDay(), paid: {} }); return r }
 // Today's Pokemon of a tier (event rift: this week's), the same for everyone.
+// un joueur 15/12: the event rift holds the mythical its event names (data/events.json "riftMythic": Manaphy for
+// winter...); an event without one has no event rift.
+function evoRiftMythic() { try { const sp = evoCurrentEvent()?.riftMythic; return pkmn[sp] ? sp : null } catch (e) { return null } }
 function evoRiftToday(i) {
-  const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], pool = evoRiftPool(r)
+  if (i === "ev") return evoRiftMythic()
+  const r = EVO_RIFTS[i], pool = evoRiftPool(r)
   return pool[evoHash(i === "ev" ? `ev:${evoWeekIndex()}` : `${i}:${evoEdDay()}`) % pool.length]
 }
 // Feedback 15/12 ("too easy, and no requirement"): the rifts open with the game's Mega-Dimension (Brendan beaten),
-// levels went up by 20 and the rift Pokemon gets back up once at full health (two lives).
+// and are fought like the game's own Mega-Showdowns: level 100, 2 to 4 health bars (the game's tier2-4 difficulty).
+const EVO_RIFT_DIFF = { 2: typeof tier2difficulty !== "undefined" ? tier2difficulty : 70, 3: typeof tier3difficulty !== "undefined" ? tier3difficulty : 200, 4: typeof tier4difficulty !== "undefined" ? tier4difficulty : 600 }
 function evoRiftsUnlocked() { return !!areas.vsLegendTrainerBrendan?.defeated || !!evoState().admin }
-function evoRiftOpen(i, st = evoRiftState()) { return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
+function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev" && !evoRiftMythic()) return false; return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
 // The Mega stone of a Mega, when the game has one (it then evolves the base Pokemon).
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
 
 function evoRiftBattle(i) {
   if (!evoRiftOpen(i)) return false
   const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i)
+  if (!sp) return false
   const area = evoSocArea("evoRift", t("rift.name", { name: format(sp) }), "shadow")
   evoSocFill(area, [{ sp, lvl: r.lvl, mv: [] }])
   area.background = "dimension1"
-  area.evoLives = { sp, lvl: r.lvl, n: 1 }
+  area.difficulty = EVO_RIFT_DIFF[r.bars]
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay() })
   return true
 }
@@ -54,6 +60,10 @@ function evoRiftWin(run) {
       const base = sp.replace(/^mega/, "").replace(/[XY]$/, ""), baseId = base[0].toLowerCase() + base.slice(1)
       evoGive(stone, 1); got.push(format(stone))
       if (pkmn[baseId] && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); got.push(format(baseId)) }
+    } else if (/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // un joueur 15/12: the base form, the Gigantamax form comes from Max Mushrooms
+      const b = sp.replace(/Gmax$/, "")
+      if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
+      got.push(format(b))
     } else { givePkmn(pkmn[sp], 1); pkmn[sp].newPokemon = true; got.push(format(sp)) }
     if (r.mush) { st.mush++; got.push(t("rift.mush1")) }
   } else if (!st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
@@ -86,7 +96,7 @@ function evoRiftsTab() {
   const row = (i) => {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
-    const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
+    const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
@@ -100,20 +110,21 @@ function evoRiftsTab() {
   const gmax = evoRiftView.gmax && st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-rift-gmax">${gmaxList.map((sp) => `<div class="evo-rift-pick" onclick="evoMushTrade('${sp}'); evoRiftView.gmax = false; evoRenderPanel()">${evoSprite(sp, 3)}<small>${format(sp)}</small></div>`).join("")}</div>` : ""
   if (!evoRiftsUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/dimensionalStatue.png" alt=""><h3>${t("tab.rifts")}</h3><p>${t("rift.needDim")}</p></div>`
   return `<div class="evo-hint">${t("rift.intro")}</div>
-    ${[0, 1, 2, 3, 4].map(row).join("")}${row("ev")}
+    ${[0, 1, 2, 3, 4].map(row).join("")}${evoRiftMythic() ? row("ev") : ""}
     <div class="evo-rift-mush">${EVO_MUSH_ICO} ${t("rift.mush", { n: st.mush, need: EVO_MUSH_FOR_GMAX })}
       ${st.mush >= EVO_MUSH_FOR_GMAX && gmaxList.length ? `<div class="evo-btn" onclick="evoRiftView.gmax = !evoRiftView.gmax; evoRenderPanel()">${t("rift.choose")}</div>` : ""}</div>${gmax}`
 }
 
 // ---- starters in the zones: each starter joins the rare spawns of one of the 3 easiest wild areas of its type ----
 const EVO_STARTERS = ["bulbasaur", "charmander", "squirtle", "chikorita", "cyndaquil", "totodile", "treecko", "torchic", "mudkip", "turtwig", "chimchar", "piplup", "snivy", "tepig", "oshawott", "chespin", "fennekin", "froakie", "rowlet", "litten", "popplio", "grookey", "scorbunny", "sobble", "sprigatito", "fuecoco", "quaxly"]
-function evoStarterZones() {
+function evoStarterZones(list = EVO_STARTERS) {
   const wild = Object.keys(areas).filter((a) => areas[a].type === "wild" && !areas[a].evoZone && areas[a].spawns && areas[a].rotation !== undefined)
   const out = {}, seen = {}
-  for (const sp of EVO_STARTERS) {
+  for (const sp of list) {
     if (!pkmn[sp]) continue
-    const homes = wild.filter((a) => expeditionAreaType(a) === pkmn[sp].type[0]).sort((a, b) => areas[a].level - areas[b].level || (a < b ? -1 : 1))
-    const n = (seen[pkmn[sp].type[0]] = (seen[pkmn[sp].type[0]] || 0) + 1) - 1
+    const tp = pkmn[sp].type.find((x) => wild.some((a) => expeditionAreaType(a) === x)) // no Flying zone: 2nd type
+    const homes = wild.filter((a) => expeditionAreaType(a) === tp).sort((a, b) => areas[a].level - areas[b].level || (a < b ? -1 : 1))
+    const n = (seen[tp] = (seen[tp] || 0) + 1) - 1
     const home = homes[n % Math.max(1, Math.min(3, homes.length))] // spread over the 3 easiest zones of the type
     if (!home) continue
     const sp_ = areas[home].spawns
@@ -124,21 +135,21 @@ function evoStarterZones() {
   return out
 }
 evoStarterZones()
+// The 13 regional forms the shop sold (feedback 15/12): now rare spawns in zones of their type, and gone from the shop.
+const EVO_SHOP_PKMN = typeof shop === "object" ? Object.keys(shop).filter((k) => shop[k].pkmn && shop[k].category === "pokemon") : []
+evoStarterZones(EVO_SHOP_PKMN.map((k) => shop[k].pkmn))
+for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
 
-{ // second life: when the rift Pokemon falls, it comes back once at full health (same hook as the bosses' 7th)
-  const base = evoBossNextPhase
-  evoBossNextPhase = function (area) {
-    if (area?.id === "evoRift" && area.evoLives?.n > 0) {
-      const l = area.evoLives
-      l.n--
-      evoSocFill(area, [{ sp: l.sp, lvl: l.lvl, mv: [] }])
-      evoBossBanner(format(l.sp), t("rift.again"), l.sp)
-      return true
-    }
-    return base.apply(this, arguments)
-  }
-}
 { // the menu tile looks locked until the rifts open, like the game's own locked menus
   const base = openMenu
   openMenu = function () { const r = base.apply(this, arguments); document.getElementById("menu-item-rifts")?.classList.toggle("menu-item-locked", !evoRiftsUnlocked()); return r }
+}
+
+// un joueur 15/12: Gigantamax forms are rank SS at most (SSS made them too strong): the highest stat goes down a tier
+// at a time until the total is 23 (SS). Applied once at load, like the game's own data.
+for (const sp of EVO_RIFTS[2].pool) {
+  const b = pkmn[sp]?.bst
+  if (!b) continue
+  let sum = Object.values(b).reduce((a, x) => a + x, 0)
+  while (sum > 23) { const k = Object.keys(b).reduce((m, x) => (b[x] > b[m] ? x : m)); b[k]--; sum-- }
 }

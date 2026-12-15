@@ -183,12 +183,12 @@ function face(card, opts) {
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}">
     <div class="shape"></div><div class="in">
       <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
-      <div class="plate"><div class="name">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
+      <div class="plate"><div class="name${format(sp).length > 13 ? " long" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
-    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
+    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
     <div class="pss">${ps.map(([k, l, q]) => `<span class="evc-psbtn" title="${psName(k)}" onclick="event.stopPropagation(); evoPsInfo('${k}', '${q}')">${badge(k, l, 40)}</span>`).join("")}</div>
-    <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}">${rankMark(pal + 1, 1.15)}</div>
+    <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}" onclick="event.stopPropagation(); evoGemInfo(${pal})">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
 }
 window.evoGenOf = evoGenOf
@@ -208,6 +208,8 @@ window.evoStatBars = function (card) {
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
+// Tap the gem (feedback 15/12: the colour alone said nothing): its tier and the whole ladder.
+window.evoGemInfo = (n) => evoToast(`<span><b>${t("tier.name", { n, gem: t("gem." + GEM_KEYS[n]) })}</b> / 5<br>${t("gem.info", { ladder: GEM_KEYS.map((k, i) => (i === n ? `<b>${t("gem." + k)}</b>` : t("gem." + k))).join(" → ") })}</span>`, "gold", true)
 window.evoTierName = (n) => t("tier.name", { n, gem: t("gem." + GEM_KEYS[n]) })
 window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline" onclick="evoPsInfo('${k}', '${q}')">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
 
@@ -223,6 +225,28 @@ window.evoPsInfo = function (k, q) {
     <p>${evoPsText(k, q)}</p>
     <div class="evo-hint">${t("ps.thisCard", { lvl: t("q." + q) })} ${t("ps.levels")}</div>
     <div class="evo-hint">${fits.length ? t("ps.fits", { list: fits.join(", ") }) : t("ps.fitsAll")}</div></div>`
+  el.onclick = (e) => { if (e.target === el || e.target.closest(".evo-ps-close")) el.remove() }
+  document.body.appendChild(el)
+}
+// Role sheet (feedback 15/12: tap POLY, ATT...): what the role means and the Playstyles that suit it.
+window.evoProfInfo = function (prof) {
+  const list = (EVO_ED_PS[prof] || []).map(psName).join(", ")
+  evoPop(`<div class="evo-ps-top"><div class="evo-prof-big">${t("prof." + prof)}</div><div><h3>${t("prof." + prof + ".long")}</h3></div></div>
+    <p>${t("prof." + prof + ".desc")}</p>${list ? `<div class="evo-hint">${t("prof.suits", { list })}</div>` : ""}`)
+}
+// Card sheet from the Draft (feedback 15/12): the card, the six ratings behind its GEN, its Playstyles.
+window.evoCardPopList = []
+window.evoCardPop = function (i) {
+  const card = evoCardPopList[i]
+  if (!card) return
+  evoPop(`<div class="evo-cardpop">${evoCardHtml(card)}</div>${evoStatBars(card)}
+    ${(card.ps || []).length ? `<div class="evo-hint">${t("card.psTitle")}</div><div class="evo-psrow">${card.ps.map((x) => evoPsBadge(x)).join("")}</div>` : ""}`, "wide")
+}
+window.evoPop = function (html, cls = "") {
+  document.getElementById("evo-ps-pop")?.remove()
+  const el = document.createElement("div")
+  el.id = "evo-ps-pop"
+  el.innerHTML = `<div class="evo-ps-box ${cls}"><div class="evo-ps-close" title="${t("close")}">✕</div>${html}</div>`
   el.onclick = (e) => { if (e.target === el || e.target.closest(".evo-ps-close")) el.remove() }
   document.body.appendChild(el)
 }

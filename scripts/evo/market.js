@@ -39,7 +39,7 @@ function evoEclats() { return item.bottleCap?.got || 0 } // the Market pays in B
 const evoMkPool = (card) => card?.src?.split(":")[2]
 
 // Catalogue: the Drafts of every event that has started (newest first), only the weeks already open.
-const EVO_MK_FIRST = Date.parse("2026-11-30"), evoMkAuto = {} // first week with a Draft in Pokechill Evo
+const EVO_MK_FIRST = Date.parse("2026-12-07"), evoMkAuto = {} // first Draft actually played (the Frozen Festival): the 30/11 Fairy week never had one (feedback 15/12)
 function evoMkCatalog(now = Date.now()) {
   const evs = evoEventData.filter((e) => Date.parse(e.start) <= now)
   const cur = evoCurrentEvent(now)

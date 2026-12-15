@@ -662,7 +662,10 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
 test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first win gives the Pokemon, Max Mushrooms; starters in zones", async () => {
   const { window: w, close } = await boot();
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
-  for (const i of [0, 1, 2, 3, 4, "'ev'"]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
+  for (const i of [0, 1, 2, 3, 4]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
+  w.eval(`var evoCE0 = evoCurrentEvent; evoCurrentEvent = () => ({ id: "x", riftMythic: "manaphy", types: ["water"], objectives: [] })`);
+  assert.equal(w.eval("evoRiftToday('ev')"), "manaphy", "the event's own mythical");
+  w.eval("evoCurrentEvent = evoCE0");
   assert.equal(w.eval("evoRiftBattle(0)"), false, "closed until Brendan (Mega Dimension) is beaten");
   assert.match(w.eval("evoRiftsTab()"), /evo-rift-lock/);
   w.eval("areas.vsLegendTrainerBrendan.defeated = true");
@@ -691,6 +694,8 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.equal(w.eval("evoState().socRun"), null);
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoRiftView.gmax = true; evoRiftState().mush = 3`); assert.ok(!/undefined|>[^<]*\b(rift|evb)\.\w/.test(w.eval("evoRiftsTab()"))) }
   // starters: each one spawns in a wild zone of its type
+  assert.equal(w.eval("EVO_SHOP_PKMN.length"), 13);
+  assert.ok(w.eval("EVO_SHOP_PKMN.every(k => shop[k].condition() === false && Object.values(areas).some(a => a.spawns?.rare?.some?.(p => p.id === shop[k].pkmn)))"), "shop Pokemon now spawn in zones");
   const st = ev(w, "evoStarterZones()");
   assert.ok(Object.keys(st).length >= 20);
   assert.ok(ev(w, `Object.entries(${JSON.stringify(st)}).every(([sp, a]) => areas[a].spawns.rare.includes(pkmn[sp]) && areas[a].spawns.rare.filter(p => p === pkmn[sp]).length === 1)`));
@@ -812,13 +817,17 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   w.eval(`evoEventView.sec = "gallery"`); h = w.eval("evoEventTab()");
   assert.ok(h.includes("evo-gal-puzzle") && !h.includes("evo-mission "));
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/\+30|\(A\)/.test(w.eval("evoGalHtml()")), "no numbers soup in the Gallery text") }
-  // rifts: a second life
+  // rifts: health bars like the game's Mega-Showdowns (un joueur: "beat it twice" was the old second life)
   w.eval("areas.vsLegendTrainerBrendan.defeated = true; evoRiftBattle(0)");
-  const sp = w.eval("evoState().socRun.sp");
-  assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), true, "gets back up once");
-  assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
-  assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "only once");
-  w.eval(`document.getElementById("evo-boss-banner")?.remove()`);
+  assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
+  assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
+  w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier4difficulty"));
+  // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
+  w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
+  assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
+  // shop gifts outside a fight no longer show in the next fight's summary
+  w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
   // tutorial: shown once per page, saved, skippable
   w.eval("delete evoState().tuto; evoOpenPanel('market')");
   assert.ok(w.eval("!!document.getElementById('evo-tuto')"));
@@ -827,5 +836,17 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   w.eval("evoClosePanel(); evoOpenPanel('market')");
   assert.ok(w.eval("!document.getElementById('evo-tuto')"), "not again");
   for (const tab of ["event", "draft", "market", "rifts", "journal"]) for (let i = 0; i < w.eval(`EVO_TUTO.${tab}`); i++) for (const k of ["t", "p"]) assert.ok(!w.eval(`t("tuto.${tab}.${k}${i}")`).startsWith("tuto."), `tuto.${tab}.${k}${i}`);
+  close();
+});
+
+test("lot 19 (15/12): Draft card and role sheets, gem info, Fairy week out of the Market, event zone in days", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoEd(); evoOpenPanel('draft'); document.getElementById('evo-tuto')?.remove()");
+  w.eval("document.querySelector('#evo-panel .evo-ed-cell .evo-card').click()");
+  assert.ok(w.eval("!!document.querySelector('#evo-ps-pop .evo-cardpop')"), "Draft card sheet");
+  w.eval("document.querySelector('#evo-ps-pop .evc .prof').click()");
+  assert.ok(w.eval("!!document.querySelector('#evo-ps-pop .evo-prof-big')"), "role sheet");
+  for (const p of ["atk", "satk", "tank", "spe", "flex"]) assert.ok(!w.eval(`t("prof.${p}.desc")`).startsWith("prof."));
+  assert.ok(!ev(w, "evoMkCatalog(Date.parse('2026-12-15')).map(x => x.ev.id)").includes("auto-2969"), "no Fairy week 30/11");
   close();
 });

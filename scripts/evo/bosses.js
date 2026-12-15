@@ -181,7 +181,7 @@ function evoBossHtml() {
   return `<div class="evo-boss">
     <div class="evo-boss-head"><img class="evo-boss-trainer" src="img/trainers/${b.sprite}.png" alt=""><div>
       <h3>${t("boss.title")} — ${evoEsc(evoBossName(b))}</h3>
-      <div class="evo-hint">${t("boss.rule", { lvl: EVO_BOSS_LEVEL })} · ${t("weekly.ends", { time: returnHMS((ends - Date.now()) / 1000) })}</div>${f}</div></div>
+      <div class="evo-hint">${t("boss.rule", { lvl: EVO_BOSS_LEVEL })} · ${t("weekly.ends", { time: evoEdLeft(ends - Date.now()) })}</div>${f}</div></div>
     <div class="evo-boss-team">${b.team.filter((sp) => pkmn[sp]).map(evoVsTile).join("")}${b.hidden ? `<span class="evo-boss-hidden" title="${t("boss.hidden")}">?</span>` : ""}</div>
     <div class="evo-hint">${st.won ? t("boss.done", { cr: st.reward?.cr || 0, caps: st.reward?.caps || 0 }) : t("boss.reward", { cr: Math.round(EVO_BOSS_REWARD.cristaux * m), caps: Math.round(EVO_BOSS_REWARD.caps * m), gen, m: m.toLocaleString(evoLang()) })}</div>
     <div class="evo-row"><div class="evo-btn big" onclick="evoBossBattle()">${t("boss.fight")}</div>${st.best ? `<span class="evo-boss-best">${t("boss.best", { time: evoBossTime(st.best.ms) })}</span>` : ""}</div>
