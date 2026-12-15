@@ -96,7 +96,27 @@ function evoBossBanner(who, line, sp) {
   setTimeout(() => el.remove(), 5000)
 }
 // The clock starts with the fight (checked twice a second) and stops on the win.
-setInterval(() => { const r = evoState?.().socRun; if (r?.kind === "boss" && !r.start && saved.currentArea === "evoBoss") r.start = Date.now() }, 500)
+// Ash's Pikachu is rank S in Ash's boss fights only (un joueur, 15/12); everywhere else it keeps the game's stats.
+// The engine reads one shared object per species, so the boost is put on while the fight runs and taken off as
+// soon as the player is out of it (win, loss, retreat). Not saved: the stats come from the dictionary on load.
+const EVO_BOSS_BOOST = { pikachuAsh: { hp: 3, atk: 3, def: 3, satk: 4, sdef: 2, spe: 5 } } // sum 20 = rank S
+let evoBossBoosted = null
+function evoBossBoost(on) {
+  if (on && !evoBossBoosted) {
+    const b = evoBossOfWeek(), sps = [...b.team, b.hidden].filter((sp) => EVO_BOSS_BOOST[sp] && pkmn[sp])
+    if (!sps.length) return
+    evoBossBoosted = Object.fromEntries(sps.map((sp) => [sp, { ...pkmn[sp].bst }]))
+    for (const sp of sps) Object.assign(pkmn[sp].bst, EVO_BOSS_BOOST[sp])
+  } else if (!on && evoBossBoosted) {
+    for (const sp in evoBossBoosted) Object.assign(pkmn[sp].bst, evoBossBoosted[sp])
+    evoBossBoosted = null
+  }
+}
+setInterval(() => {
+  const r = evoState?.().socRun
+  if (r?.kind === "boss" && !r.start && saved.currentArea === "evoBoss") r.start = Date.now()
+  evoBossBoost(saved.currentArea === "evoBoss")
+}, 500)
 
 function evoBossWin(run) {
   const st = evoBossState()
@@ -171,3 +191,7 @@ function evoBossHtml() {
 
 // A boss's team as in the VS team preview (feedback 15/12): game tiles, tap one for its sheet (moves, stats).
 function evoVsTile(sp) { return `<div class="area-preview evo-vs-tile" data-pkmn="${sp}" onclick="tooltipData('pkmn', '${sp}')" title="${format(sp)}"><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>` }
+
+// The 4 Z-A Megas of the shop (Barbaracle, Hawlucha, Pyroar, Falinks) are won in the ★★ rifts now (un joueur, 15/12).
+// Hidden, not deleted, so saves that hold their stock still load.
+for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) if (typeof shop === "object" && shop[k]) shop[k].condition = () => false

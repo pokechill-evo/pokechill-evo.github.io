@@ -778,3 +778,21 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval("evoGalHtml()"); assert.ok(/evo-gal-puzzle "/.test(h) && !h.includes(`title="${w.eval(`format("${cards[0].sp}")`)}"`), "unfinished: no name in the picker"); assert.ok(/evo-gal-tile/.test(h) && (h.match(/evo-gal-tile/g) || []).length === 9 && !/undefined|>[^<]*\bgal\.\w/.test(h)) }
   close();
 });
+
+test("un joueur 15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z-A Megas left the shop for the ★★ rifts", async () => {
+  const { window: w, close } = await boot();
+  const base = w.eval("returnPkmnDivision(pkmn.pikachuAsh)");
+  w.eval(`evoBossOfWeek = () => EVO_BOSSES.find(b => b.id === "ashGalar")`);
+  w.eval("evoBossBoost(true)");
+  assert.equal(w.eval("returnPkmnDivision(pkmn.pikachuAsh)"), "S");
+  w.eval("evoBossBoost(true)"); // twice changes nothing
+  w.eval("evoBossBoost(false)");
+  assert.equal(w.eval("returnPkmnDivision(pkmn.pikachuAsh)"), base, "back to the game's stats after the fight");
+  w.eval(`evoBossOfWeek = () => EVO_BOSSES.find(b => b.id === "giovanni"); evoBossBoost(true)`);
+  assert.equal(w.eval("returnPkmnDivision(pkmn.pikachuAsh)"), base, "no boost against another boss");
+  w.eval("evoBossBoost(false)");
+  for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) assert.equal(w.eval(`shop.${k}.condition()`), false, k);
+  const rift = ev(w, "evoRiftPool(EVO_RIFTS[1])");
+  for (const sp of ["megaBarbaracle", "megaHawlucha", "megaPyroar", "megaFalinks"]) assert.ok(rift.includes(sp), sp + " in the ★★ rifts");
+  close();
+});
