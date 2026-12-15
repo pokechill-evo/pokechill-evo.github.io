@@ -47,6 +47,14 @@ During an event, a temporary wild zone is listed first in Wild Areas, with the e
 
 Three quests a day, the same for everyone that day (defeat Pokémon, of a given type, bring back Expeditions, make a draw, fight the boss…). Each gives **30 cristaux**, and all three **30 more**: 120 cristaux a day, a bit more than one Draft draw. They change at midnight (UTC).
 
+## Login streak
+
+Each new day you open the game: day 1 10 cristaux, day 2 5 Silver Bottle Caps, day 3 15 cristaux, day 4 10 caps, day 5 20 cristaux, day 6 10 caps, day 7 1 Draft ticket, then it starts again. A missed day pauses the streak; it never resets.
+
+## Chapters
+
+An event can tell its story in chapters (usually one per week). The current chapter's text shows above the goals; a goal marked 🔒 opens with its chapter.
+
 ## Event milestones
 
 Everything you do during an event earns **points**; each milestone reached pays once, by itself. Points go back to zero with each event.

@@ -36,11 +36,13 @@ function evoEventState(ev = evoCurrentEvent()) {
   return (s.events[ev.id] ||= { progress: {}, claimed: {} })
 }
 
+// An objective with "chapter": n counts only once that chapter of the event has started (scripts/evo/fcplus.js).
+function evoObjOpen(ev, o, now = Date.now()) { const c = o.chapter && ev.chapters?.[o.chapter - 1]; return !c || Date.parse(c.start) <= now }
 function evoEventProgress(kind, n = 1, detail) {
   const ev = evoCurrentEvent()
   const st = evoEventState(ev)
   for (const o of ev.objectives) {
-    if (o.kind !== kind || st.claimed[o.id]) continue
+    if (o.kind !== kind || st.claimed[o.id] || !evoObjOpen(ev, o)) continue
     if (kind === "killsType" && !(detail || []).includes(o.type)) continue
     st.progress[o.id] = (st.progress[o.id] || 0) + n
     if (st.progress[o.id] >= o.goal) { st.claimed[o.id] = Date.now(); evoGiveReward(o.reward, ev); evoToast(`<span>${t("event.objDone", { name: evoEventName(ev) })}</span>`, "gold") }
@@ -76,5 +78,17 @@ function evoEventKill(id) {
 
 fetch("data/events.json?t=" + Math.floor(Date.now() / 3600000))
   .then((r) => r.json())
-  .then((j) => { evoEventData = Array.isArray(j.events) ? j.events : [] })
+  .then((j) => { evoEventData = Array.isArray(j.events) ? j.events : []; evoEventData.forEach(evoRegisterFrame) })
   .catch(() => {})
+
+// Themed card frame (proposal 2, 15/12): an event with a new "edition" can describe its frame in data/events.json:
+// "frame": { "c1": "#hex", "c2": "#hex", "motif": "flakes" | "stars" | "none", "name": { "en": "...", "fr": "..." } }
+// The edition then exists like the built-in ones (same rules as "event"), with its own colours and name.
+const evoFrames = {}
+function evoRegisterFrame(ev) {
+  const f = ev.frame, ed = ev.edition
+  if (!f || !ed || ed === "winter" || !/^#[0-9a-f]{6}$/i.test(f.c1 || "") || !/^#[0-9a-f]{6}$/i.test(f.c2 || "")) return
+  evoFrames[ed] = { c1: f.c1, c2: f.c2, motif: ["flakes", "stars"].includes(f.motif) ? f.motif : "none" }
+  evoEditions[ed] ||= { ...evoEditions.event }
+  for (const l in EVO_STRINGS) if (f.name?.[l] || f.name?.en) EVO_STRINGS[l]["ed." + ed] ??= f.name[l] || f.name.en
+}

@@ -36,6 +36,10 @@ Each Draft card has **its own IVs** (better in reserve B than in C), used in bat
 
 A card of the same species and edition you already own turns into **fragments**: 40 (A), 15 (B) or 5 (C).
 
+## Event exchange
+
+5 spare Reserve B cards of the event (not equipped, not locked) can be exchanged for 1 Reserve A card of the open week, drawn as in the Draft. The 5 weakest go, after you confirm. 2 exchanges per event. A Reserve A card takes ~20 draws, 5 Reserve B cards ~18: a fair trade that never beats the Draft.
+
 ## Technical guarantees
 
 - A draw is **saved before the reveal**: closing the game at the wrong time loses nothing, the reveal comes back on load.

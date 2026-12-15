@@ -2,6 +2,16 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.1", items: [
+    { ico: "oldMap", fr: ["Expédition sauvage", "Nouveau mode (menu) : pars avec 1 Pokémon, enchaîne jusqu'à 30 vagues et choisis un bonus après chaque victoire. Vague 10 : le Pokémon est à toi."],
+      en: ["Wild Expedition", "New mode (menu): start with 1 Pokémon, clear up to 30 waves and pick a bonus after each win. Wave 10: the Pokémon is yours."] },
+    { ico: "clefablite", fr: ["Pierres Méga Z-A", "Les 25 Mégas de Légendes Z-A ont leur pierre. La faille ★★ la donne avec le Pokémon."],
+      en: ["Z-A Mega Stones", "The 25 Legends Z-A Megas have their stone. The ★★ rift gives it with the Pokémon."] },
+    { ico: "festivalTicket", fr: ["Série de connexion", "Un cadeau chaque jour où tu joues, un ticket de Draft le 7e jour. Un jour manqué ne remet pas la série à zéro."],
+      en: ["Login streak", "A gift each day you play, a Draft ticket on day 7. A missed day never resets the streak."] },
+    { ico: "ticket", fr: ["Échange et chapitres", "Dans le Draft : 5 cartes de Réserve B en trop contre 1 carte A. L'événement se raconte en chapitres."],
+      en: ["Exchange and chapters", "In the Draft: 5 spare Reserve B cards for 1 A card. Events now tell a story in chapters."] },
+  ] },
   { v: "1.0", items: [
     { ico: "ticket", fr: ["Cartes et Draft", "Chaque Pokémon a sa carte : GEN, rôle, style de jeu. Tire de nouvelles cartes avec les cristaux, dans le menu Draft."],
       en: ["Cards and Draft", "Every Pokémon has its card: GEN, role, Playstyle. Draw new cards with cristaux in the Draft menu."] },

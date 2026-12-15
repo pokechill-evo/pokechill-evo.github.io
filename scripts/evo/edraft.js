@@ -81,7 +81,9 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
   const ed = ev.edition || "event"
   let weeks, C
   if (ev.draft?.weeks) {
-    weeks = ev.draft.weeks.map((w) => ({ start: Date.parse(w.start), A: w.A.map((c) => evoEdTemplate(c.sp, ed, "A", c.iv, c.ps)), B: w.B.map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B)) }))
+    // Playstyle pacing (decision 15/12): no purple (elite) Playstyle in a Draft unless the event sets "elitePs": true.
+    const pace = (ps) => ps && !ev.elitePs ? ps.map(([k, q]) => [k, q === "elite" || q === "prism" ? "gold" : q]) : ps
+    weeks = ev.draft.weeks.map((w) => ({ start: Date.parse(w.start), A: w.A.map((c) => evoEdTemplate(c.sp, ed, "A", c.iv, pace(c.ps))), B: w.B.map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B)) }))
     C = ev.draft.C.map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C, []))
   } else {
     const strong = evoEdSpeciesOfTypes(ev.types, ["A", "S"]).sort((a, b) => evoGenOf(b, evoEdIvs([5, 5, 4, 4, 4, 5])).gen - evoGenOf(a, evoEdIvs([5, 5, 4, 4, 4, 5])).gen)

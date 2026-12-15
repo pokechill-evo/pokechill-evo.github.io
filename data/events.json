@@ -19,6 +19,12 @@
       ],
       "edition": "winter",
       "rule": "fortress",
+      "chapters": [
+        { "start": "2026-12-07", "title": { "en": "The first snow", "fr": "La première neige" },
+          "text": { "en": "Snow has covered the routes overnight. Ice Pokemon come down from the mountains and winter cards glitter in the snow.", "fr": "La neige a recouvert les routes en une nuit. Les Pokémon Glace descendent des montagnes, et des cartes hivernales brillent dans la neige." } },
+        { "start": "2026-12-14", "title": { "en": "The deep frost", "fr": "Le grand gel" },
+          "text": { "en": "The cold gets stronger: a new Draft week opens and the event boss stirs. Manaphy was seen in a rift.", "fr": "Le froid se renforce : une nouvelle semaine de Draft s'ouvre et le boss de l'événement se réveille. Manaphy a été vu dans une faille." } }
+      ],
       "draft": {
         "_doc": "Event Draft (docs/GAME_DESIGN_V8.md section 7). Reserve A and B change each week, Reserve C is shared. iv order: hp, atk, def, satk, sdef, spe. Featured GENs follow each other by 1 point.",
         "weeks": [
@@ -248,6 +254,7 @@
             "cristaux": 50
           }
         },
+        { "id": "boss5", "kind": "eventBoss", "goal": 5, "chapter": 2, "reward": { "cristaux": 50 } },
         {
           "id": "ice1000",
           "kind": "killsType",

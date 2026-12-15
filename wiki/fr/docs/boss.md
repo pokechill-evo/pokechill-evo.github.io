@@ -47,6 +47,14 @@ Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones
 
 Trois quêtes par jour, les mêmes pour tout le monde ce jour-là (vaincre des Pokémon, d'un type donné, ramener des Expéditions, faire un tirage, affronter le boss…). Chacune donne **30 cristaux**, et les trois ensemble **30 de plus** : 120 cristaux par jour, un peu plus d'un tirage de Draft. Elles changent à minuit (UTC).
 
+## Série de connexion
+
+Chaque nouveau jour où tu ouvres le jeu : jour 1 10 cristaux, jour 2 5 Capsules d'Argent, jour 3 15 cristaux, jour 4 10 capsules, jour 5 20 cristaux, jour 6 10 capsules, jour 7 1 ticket de Draft, puis on recommence. Un jour manqué met la série en pause, elle ne repart jamais à zéro.
+
+## Chapitres
+
+Un événement peut se raconter en chapitres (un par semaine en général). Le texte du chapitre en cours s'affiche en haut des objectifs ; un objectif marqué 🔒 s'ouvre avec son chapitre.
+
 ## Paliers de l'événement
 
 Tout ce que tu fais pendant un événement rapporte des **points** ; chaque palier atteint paie une fois, tout seul. Les points repartent de zéro à chaque événement.

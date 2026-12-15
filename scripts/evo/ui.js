@@ -55,7 +55,7 @@ function evoRenderPanel() {
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
   if (evoPanelTab === "friends" || evoPanelTab === "league") evoPanelTab = "cards"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), journal: () => evoJournalHtml() }[evoPanelTab]()
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
@@ -176,15 +176,15 @@ function evoEventTab() {
   const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
   const objs = ev.objectives.map((o) => {
     const cur = Math.min(o.goal, st.progress[o.id] || 0)
-    const done = !!st.claimed[o.id]
-    return `<div class="evo-mission ${done ? "done" : ""}"><span class="evo-check">${done ? "✔" : ""}</span><span class="evo-mission-text">${t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" })}</span>
+    const done = !!st.claimed[o.id], shut = typeof evoObjOpen === "function" && !evoObjOpen(ev, o)
+    return `<div class="evo-mission ${done ? "done" : ""} ${shut ? "locked" : ""}"><span class="evo-check">${done ? "✔" : shut ? "🔒" : ""}</span><span class="evo-mission-text">${shut ? t("chap.lock", { n: o.chapter }) + " · " : ""}${t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" })}</span>
       <span class="evo-bar small"><span style="width:${(done ? 1 : cur / o.goal) * 100}%"></span><em>${done ? o.goal : cur}/${o.goal}</em></span>${reward(o.reward)}</div>`
   }).join("")
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
       <div class="evo-hint">${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
     ${evoEventSubTabs(ev, st)}
     ${{
-      goals: () => `<h3>${t("event.objectives")}</h3>${objs}
+      goals: () => `${typeof evoChapterHtml === "function" ? evoChapterHtml(ev) : ""}<h3>${t("event.objectives")}</h3>${objs}
         ${typeof evoPassHtml === "function" ? evoPassHtml(ev) : ""}
         <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
         ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
@@ -287,6 +287,7 @@ function evoAddMenus() {
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
+    <div class="menu-item" id="menu-item-rogue" onClick="evoOpenPanel('rogue')"><img src="img/items/oldMap.png"><span>${t("tab.rogue")}</span></div>
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()
