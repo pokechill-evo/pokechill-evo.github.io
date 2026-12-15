@@ -136,6 +136,7 @@ test("event Draft: values are the simulated ones (tools/economy-sim.js, decision
 
 test("event Draft: one draw (100 cristaux), one card with its own IVs, saved before the reveal; new species added like a capture", async () => {
   const { window: w, close } = await boot();
+  w.eval("evoDailyProgress = () => {}"); // daily quests (a draw quest pays 30) are tested on their own
   w.eval("evoState().cristaux = 99");
   assert.equal(w.eval("evoEdDraw()"), null, "not enough cristaux, no draw");
   w.eval("evoState().cristaux = 250");
@@ -556,6 +557,7 @@ test("admin code: only the right code, backup first, resources and every access"
 
 test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of cristaux, cards obtained are equipped when better", async () => {
   const { window: w, close } = await boot();
+  w.eval("evoDailyProgress = () => {}"); // daily quests (a draw quest pays 30) are tested on their own
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 39, B: 0 })"), { A: 1, B: 0, C: 0 }, "the 40th draw is 100 % Reserve A");
   assert.equal(ev(w, "evoEdNextOdds({ A: 0, B: 4 }).C"), 0, "the 5th draw is B or better");
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 0, B: 0 })"), ev(w, "EVO_ED.odds"));
