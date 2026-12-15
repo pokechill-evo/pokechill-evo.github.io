@@ -36,6 +36,7 @@ const EVO_RIFT_DIFF = { 2: typeof tier2difficulty !== "undefined" ? tier2difficu
 function evoRiftsUnlocked() { return !!areas.vsLegendTrainerBrendan?.defeated || !!evoState().admin }
 function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev" && !evoRiftMythic()) return false; return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
 // The Mega stone of a Mega, when the game has one (it then evolves the base Pokemon).
+function evoMegaBase(mega) { if (!/^mega/.test(mega)) return null; const b = mega.replace(/^mega/, "").replace(/[XY]$/, ""), id = b[0].toLowerCase() + b.slice(1); return pkmn[id] ? id : null }
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
 
 function evoRiftBattle(i) {
@@ -60,6 +61,10 @@ function evoRiftWin(run) {
       const base = sp.replace(/^mega/, "").replace(/[XY]$/, ""), baseId = base[0].toLowerCase() + base.slice(1)
       evoGive(stone, 1); got.push(format(stone))
       if (pkmn[baseId] && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); got.push(format(baseId)) }
+    } else if (run.i === 1 && evoMegaBase(sp)) { // un joueur 15/12: a Z-A Mega with no stone in the game gives its normal form only
+      const b = evoMegaBase(sp)
+      if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
+      got.push(format(b))
     } else if (/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // un joueur 15/12: the base form, the Gigantamax form comes from Max Mushrooms
       const b = sp.replace(/Gmax$/, "")
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
@@ -96,7 +101,7 @@ function evoRiftsTab() {
   const row = (i) => {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
-    const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
+    const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
