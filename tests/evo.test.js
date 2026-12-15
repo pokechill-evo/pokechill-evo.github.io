@@ -10,16 +10,17 @@ const ev = (w, expr) => JSON.parse(w.eval(`JSON.stringify(${expr})`));
 async function boot() { const g = await bootGame({ save: midgame }); assert.deepEqual(g.errors, []); return g; }
 const strongest = "Object.keys(pkmn).filter(id => pkmn[id].caught > 0).sort((a, b) => pkmn[b].level - pkmn[a].level)[0]";
 
-test("progression: levels 0-30 cost coins and family fragments, need the Pokemon's level, a stat group at each tier", async () => {
+test("progression: levels 0-30 cost Bottle Caps and family fragments (missing ones paid in caps), need the Pokemon's level, a stat group at each tier", async () => {
   const { window: w, close } = await boot();
   w.eval(`pkmn.charmander.caught ||= 1; pkmn.charizard.caught ||= 1; pkmn.charizard.level = 100`);
   const sp = "charizard";
   assert.equal(w.eval(`evoEquippedCard("${sp}").base`), true);
   assert.deepEqual(ev(w, `evoFamily("charizard").sort()`).filter((x) => /^char/.test(x)).slice(0, 3), ["charizard", "charmander", "charmeleon"]);
-  w.eval(`evoCards().coins = 0; const f = evoCards().frags; for (const id of evoFamily("${sp}")) f[id] = 0`);
+  w.eval(`item.bottleCap.got = 5; const f = evoCards().frags; for (const id of evoFamily("${sp}")) f[id] = 0`);
+  assert.equal(w.eval(`evoLevelPay(evoEquippedCard("${sp}")).caps`), 1 + 5, "1 cap + 1 missing fragment paid 5 caps");
   assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), "coins");
-  w.eval(`evoCards().coins = 100000`);
-  assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), "frags");
+  w.eval(`item.bottleCap.got = 100000`);
+  assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), true, "missing fragments are paid with caps");
   w.eval(`evoCards().frags.charmander = 1000`); // fragments of the pre-evolution pay for Charizard
   const ivs0 = ev(w, `pkmn.${sp}.ivs`);
   const groups = ["pow", "spe", "res", "vit", "pow"];
@@ -33,8 +34,8 @@ test("progression: levels 0-30 cost coins and family fragments, need the Pokemon
   assert.deepEqual(card.ups, groups);
   assert.equal(w.eval(`evoTier(evoEquippedCard("${sp}"))`), 5);
   assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), "max");
-  assert.equal(w.eval("evoCards().coins"), 100000 - 41700);
-  assert.equal(w.eval("evoCards().frags.charmander"), 1000 - 390);
+  assert.equal(w.eval("item.bottleCap.got"), 100000 - 6 * (1 + 3 + 7 + 17 + 42));
+  assert.equal(w.eval("evoCards().frags.charmander"), 1000 - 6 * (1 + 2 + 4 + 8 + 17));
   const iv = ev(w, `evoCardIvs(evoEquippedCard("${sp}"))`);
   assert.equal(iv.atk, Math.min(6, ivs0.atk + 2)); assert.equal(iv.spe, Math.min(6, ivs0.spe + 1)); assert.equal(iv.hp, Math.min(6, ivs0.hp + 1));
   assert.deepEqual(ev(w, `pkmn.${sp}.ivs`), ivs0, "the Pokemon keeps its own IVs");
@@ -59,7 +60,7 @@ test("progression: old ranks, specialisations and trainings convert without loss
   assert.equal(w.eval(`evoPickUp(evoEquippedCard("${sp}"), "vit") && evoPickUp(evoEquippedCard("${sp}"), "spe")`), true);
   assert.equal(w.eval(`evoPickUp(evoEquippedCard("${sp}"), "spe")`), false);
   // owned (non-base) card reaching a tier keeps its group
-  w.eval(`pkmn["${sp}"].level = 100; evoCards().coins = 1e6; evoCards().frags["${sp}"] = 1e4; evoGetCard("old1").train = 23`);
+  w.eval(`pkmn["${sp}"].level = 100; item.bottleCap.got = 1e6; evoCards().frags["${sp}"] = 1e4; evoGetCard("old1").train = 23`);
   assert.equal(w.eval(`evoTrain(evoGetCard("old1"), "vit")`), true);
   assert.deepEqual(ev(w, `evoGetCard("old1").ups`), ["pow", "pow", "spe", "vit"]);
   for (const l of ["fr", "en"]) {
@@ -88,7 +89,7 @@ test("balance: a fully upgraded card stays a bonus, never a different game", asy
   close();
 });
 
-test("transfers: equipped, locked and base cards are protected; spares give fragments and coins", async () => {
+test("transfers: equipped, locked and base cards are protected; spares give fragments and Bottle Caps", async () => {
   const { window: w, close } = await boot();
   const sp = w.eval(strongest);
   w.eval(`window.a = evoAddCard(evoRollCard("${sp}", "classic")); window.b = evoAddCard(evoRollCard("${sp}", "regional")); window.c = evoAddCard(evoRollCard("${sp}", "classic")); evoEquip(b); c.lock = true`);
@@ -96,10 +97,10 @@ test("transfers: equipped, locked and base cards are protected; spares give frag
   assert.equal(w.eval("evoCanTransfer(b)"), false, "equipped card transferable");
   assert.equal(w.eval("evoCanTransfer(c)"), false, "locked card transferable");
   assert.equal(w.eval(`evoCanTransfer(evoGetCard("base:${sp}") || {base: true})`), false, "base card transferable");
-  const coins = w.eval("evoCards().coins"), frags = w.eval(`evoState().frags["${sp}"] || 0`);
+  const coins = w.eval("item.bottleCap.got"), frags = w.eval(`evoState().frags["${sp}"] || 0`);
   const r = ev(w, `evoTransfer([a.uid, b.uid, c.uid])`);
   assert.ok(w.eval("!!evoGetCard(b.uid) && !!evoGetCard(c.uid) && !evoGetCard(a.uid)"));
-  assert.equal(w.eval("evoCards().coins"), coins + r.coins);
+  assert.equal(w.eval("item.bottleCap.got"), coins + r.coins);
   assert.equal(w.eval(`evoState().frags["${sp}"]`), frags + r.frags);
   close();
 });
@@ -133,13 +134,11 @@ test("event Draft: values are the simulated ones (tools/economy-sim.js, decision
   close();
 });
 
-test("event Draft: one ticket, one card with its own IVs, saved before the reveal; new species added like a capture", async () => {
+test("event Draft: one draw (100 cristaux), one card with its own IVs, saved before the reveal; new species added like a capture", async () => {
   const { window: w, close } = await boot();
-  w.eval("evoState().cristaux = 250; evoState().tickets = 0");
-  assert.equal(w.eval("evoEdDraw()"), null, "no ticket, no draw");
-  assert.equal(w.eval("evoEdBuy(3)"), false, "not enough cristaux for 3");
-  assert.equal(w.eval("evoEdBuy(2)"), true);
-  assert.equal(w.eval("evoState().cristaux"), 50);
+  w.eval("evoState().cristaux = 99");
+  assert.equal(w.eval("evoEdDraw()"), null, "not enough cristaux, no draw");
+  w.eval("evoState().cristaux = 250");
   // force a card of a species the save does not own
   const sp = w.eval("evoEdWeek().pools.C.find(t => !(pkmn[t.sp].caught > 0))?.sp");
   assert.ok(sp, "fixture should miss at least one Reserve C species");
@@ -152,14 +151,14 @@ test("event Draft: one ticket, one card with its own IVs, saved before the revea
   assert.ok(w.eval(`pkmn["${sp}"].caught > 0`), "species added like a capture");
   const card = ev(w, `evoGetCard("${e.uid}")`);
   assert.deepEqual(card.ivs, { hp: 3, atk: 3, def: 3, satk: 3, sdef: 3, spe: 3 });
-  assert.equal(w.eval("evoState().tickets"), 1);
+  assert.equal(w.eval("evoState().cristaux"), 150);
   assert.equal(w.eval("evoEdDraw()"), null, "a pending reveal blocks the next draw");
-  w.eval("evoEdCloseReveal(); evoState().tickets = 1");
+  w.eval("evoEdCloseReveal(); evoState().cristaux = 100");
   const frags = w.eval(`evoState().frags?.["${sp}"] || 0`);
   const dup = ev(w, `evoEdDraw((() => { const s = ${JSON.stringify(seq)}; return () => s.shift() })())`);
   assert.equal(dup.uid, null, "a duplicate is not a second card");
   assert.equal(w.eval(`evoState().frags["${sp}"]`), frags + 5, "duplicate of Reserve C gives 5 fragments");
-  w.eval("evoState().tickets = 1");
+  w.eval("evoState().cristaux = 100");
   const stored = JSON.parse(w.localStorage.getItem(w.eval("typeof saveKey !== 'undefined' ? saveKey : null") || Object.keys(w.localStorage).find((k) => w.localStorage.getItem(k).includes('"cristaux"'))));
   assert.ok(JSON.stringify(stored).includes(e.uid), "the card is saved before the reveal");
   w.eval("evoEdCloseReveal()");
@@ -169,7 +168,7 @@ test("event Draft: one ticket, one card with its own IVs, saved before the revea
 
 test("event Draft: guarantees (A by the 40th draw, B or better by the 5th) carry over and reset", async () => {
   const { window: w, close } = await boot();
-  w.eval("evoState().tickets = 100");
+  w.eval("evoState().cristaux = 1e6");
   const pools = [];
   for (let k = 0; k < 45; k++) { pools.push(w.eval("evoEdDraw(() => 0.99).pool")); w.eval("evoEd().pending = null") }
   assert.equal(pools.indexOf("A"), 39, "featured card on the 40th draw");
@@ -192,13 +191,14 @@ test("event Draft: equipped Draft card fights with its own IVs, the Pokemon keep
   close();
 });
 
-test("event Draft: featured GENs follow each other by 1 point, zones are capped per day", async () => {
+test("event Draft: featured GENs are in order (by 1 point when automatic), zones are capped per day", async () => {
   const { window: w, close } = await boot();
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
   w.eval(`evoEventData = ${JSON.stringify(data.events)}`);
   for (const e of [ev(w, `evoEventData[0].id`), null]) {
     const gens = ev(w, `evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).weeks.map(wk => wk.A.map(t => evoGenOf(t.sp, t.ivs).gen))`);
-    for (const g of gens) { assert.equal(g.length, 3); assert.deepEqual(g, [g[0], g[0] - 1, g[0] - 2], `GENs ${g}`) }
+    // Automatic Drafts are tuned to follow by 1 point; hand-made ones only keep the order (GEN scale changed on 15/12).
+    for (const g of gens) { assert.equal(g.length, 3); if (e) assert.ok(g[0] >= g[1] && g[1] >= g[2], `GENs ${g}`); else assert.deepEqual(g, [g[0], g[0] - 1, g[0] - 2], `GENs ${g}`) }
     for (const tpl of ev(w, `[].concat(...evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).weeks.map(wk => [...wk.A, ...wk.B]), evoEdDraftOf(${e ? "evoEventData[0]" : "evoAutoEvent(3000)"}).C)`)) assert.ok(w.eval(`!!pkmn["${tpl.sp}"]`), `unknown species ${tpl.sp}`);
   }
   let got = 0;
@@ -392,11 +392,11 @@ test("card face v8: GEN matches tools/gen-model, profile and tier gem render, sa
   close();
 });
 
-test("market: prices follow the card value, buy any Draft card once, sell unequipped unlocked Draft cards for éclats", async () => {
+test("market: prices follow the card value, buy any Draft card once, sell unequipped unlocked Draft cards for cristaux", async () => {
   const { window: w, close } = await boot();
   const cat = ev(w, `evoMkCatalog().map(x => ({ id: x.id, pool: x.tpl.pool, sp: x.tpl.sp, price: x.price, ev: x.ev.id }))`);
   assert.ok(cat.some((x) => x.pool === "A") && cat.some((x) => x.pool === "B") && cat.some((x) => x.pool === "C"));
-  for (const x of cat) { const b = { A: 3000, B: 300, C: 30 }[x.pool]; assert.ok(x.price >= b * 0.6 - 10 && x.price <= b * 1.8 + 10, x.id + " " + x.price) }
+  for (const x of cat) { const b = { A: 6000, B: 600, C: 60 }[x.pool]; assert.ok(x.price >= b * 0.6 - 10 && x.price <= b * 1.8 + 10, x.id + " " + x.price) }
   // value: a strong suited Playstyle raises the price, an unsuited one less, a weak one lowers it; Reserve C ignores Playstyles
   const v = (ps, pool = "B") => w.eval(`evoMkValue({ sp: "${cat[0].sp}", ivs: ${JSON.stringify(ev(w, `evoMkCatalog()[0].tpl.ivs`))}, ps: ${JSON.stringify(ps)} }, "${pool}").m`);
   const prof = w.eval(`evoProfileOf("${cat[0].sp}", {})`), suits = w.eval(`(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex)`), other = w.eval(`Object.keys(EVO_PS_TIER).find(k => !(EVO_ED_PS["${prof}"] || EVO_ED_PS.flex).includes(k) && EVO_PS_TIER[k] === "S")`);
@@ -412,13 +412,13 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   const past = w.eval(`evoEventData.filter(e => Date.parse(e.end) < Date.now()).map(e => e.id)[0] || ""`);
   if (past) assert.ok(cat.some((x) => x.ev === past));
   const a = cat.find((x) => x.pool === "A");
-  w.eval(`evoState().eclats = ${a.price - 1}`);
+  w.eval(`evoState().cristaux = ${a.price - 1}`);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "eclats");
-  w.eval(`evoState().eclats = ${a.price + 100}`);
+  w.eval(`evoState().cristaux = ${a.price + 100}`);
   const card = ev(w, `evoMkBuy("${a.id}")`);
   assert.equal(w.eval(`evoEquippedCard("${a.sp}").uid`), card.uid, "a bought card is equipped when it is at least as good");
   assert.equal(card.sp, a.sp); assert.match(card.src, /:A$/); assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
-  assert.equal(w.eval("evoState().eclats"), 100);
+  assert.equal(w.eval("evoState().cristaux"), 100);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
   assert.equal(w.eval(`evoMkBuy("${a.id}")`), null);
   // selling: protected when equipped or locked, otherwise fixed price and the card leaves (the Pokemon stays)
@@ -427,8 +427,8 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   w.eval(`evoEquip(evoBaseCard("${a.sp}")); evoGetCard("${card.uid}").lock = true`);
   assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
   w.eval(`evoGetCard("${card.uid}").lock = false`);
-  assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 5), "a fifth of the buying price");
-  assert.equal(w.eval("evoState().eclats"), 100 + Math.floor(a.price / 5));
+  assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 25), "1/25 of the buying price");
+  assert.equal(w.eval("evoState().cristaux"), 100 + Math.floor(a.price / 25));
   assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
   assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
@@ -437,7 +437,7 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("market")`);
     assert.ok(w.eval(`document.querySelectorAll("#evo-panel .evo-ed-cell").length`) >= cat.length);
     w.eval(`evoMkView.mine = true; evoRenderPanel()`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "un cinquième de son prix" : "a fifth of its buying price"));
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "1/25 de son prix" : "1/25 of its buying price"));
     w.eval(`evoMkView.mine = false`);
   }
   close();
@@ -482,7 +482,8 @@ test("friends: short codes round-trip, refuse damaged or unsafe data, friendly b
   assert.equal(w.eval("evoState().friends.ABCD.w"), 1, "a win is never counted twice");
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("friends")`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes("Ondine"));
+    assert.equal(w.eval("evoPanelTab"), "cards", "the Friends tab is paused (15/12)");
+    assert.ok(w.eval("evoFriendsTab()").includes("Ondine"));
   }
   w.eval(`evoRemoveFriend("ABCD")`);
   assert.equal(w.eval("Object.keys(evoState().friends).length"), 0);
@@ -513,7 +514,8 @@ test("league: AI opponents always labelled, points, no relegation out of a divis
   assert.equal(w.eval("areas.evoLeague.level"), 115); assert.equal(w.eval("Object.keys(areas.evoLeague.team).filter(k => !/Moves/.test(k)).length"), 6);
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("league")`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "Combattre (IA)" : "Fight (AI)"));
+    assert.equal(w.eval("evoPanelTab"), "cards", "the League tab is paused (15/12)");
+    assert.ok(w.eval("evoLeagueTab()").includes(l === "fr" ? "Combattre (IA)" : "Fight (AI)"));
   }
   close();
 });
@@ -541,26 +543,24 @@ test("admin code: only the right code, backup first, resources and every access"
   assert.equal(w.eval(`evoAdminCheck("nope")`), false);
   assert.equal(w.eval(`evoAdminCheck(" chill-yr3gg6lv ")`), true, "case and spaces do not matter");
   assert.ok(!require("fs").readFileSync(require("path").join(__dirname, "..", "scripts", "evo", "admin.js"), "utf8").includes("YR3GG6LV"), "only the hash is public");
-  const before = ev(w, "({ coins: evoCards().coins, cr: evoState().cristaux || 0, exp: expeditionsUnlocked() })");
+  const before = ev(w, "({ caps: item.bottleCap.got, cr: evoState().cristaux || 0, exp: expeditionsUnlocked() })");
   w.eval(`saveGame(); localStorage.removeItem("gameData_backup"); window.prompt = () => "CHILL-YR3GG6LV"; window.confirm = () => true; window.alert = () => {}; evoAdminPrompt()`);
   assert.ok(w.eval(`localStorage.getItem("gameData_backup")`), "backup made before granting");
-  assert.equal(w.eval("evoCards().coins"), before.coins + 1000000);
+  assert.equal(w.eval("item.bottleCap.got"), before.caps + 10000);
   assert.equal(w.eval("evoState().cristaux"), before.cr + 100000);
-  assert.equal(w.eval("evoState().tickets"), 100);
-  assert.equal(w.eval("evoEclats()"), 100000);
   assert.equal(w.eval("expeditionsUnlocked()"), true);
   w.eval(`window.prompt = () => "wrong"; evoAdminPrompt()`);
-  assert.equal(w.eval("evoState().tickets"), 100, "a wrong code gives nothing");
+  assert.equal(w.eval("evoState().cristaux"), before.cr + 100000, "a wrong code gives nothing");
   close();
 });
 
-test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 tickets, cards obtained are equipped when better", async () => {
+test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of cristaux, cards obtained are equipped when better", async () => {
   const { window: w, close } = await boot();
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 39, B: 0 })"), { A: 1, B: 0, C: 0 }, "the 40th draw is 100 % Reserve A");
   assert.equal(ev(w, "evoEdNextOdds({ A: 0, B: 4 }).C"), 0, "the 5th draw is B or better");
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 0, B: 0 })"), ev(w, "EVO_ED.odds"));
-  w.eval("evoState().tickets = 12; evoEd().counters.A = 35; evoEd().pending = null; evoOpenPanel('draft'); evoEdDoDraw(10)");
-  assert.equal(w.eval("evoState().tickets"), 2);
+  w.eval("evoState().cristaux = 1200; evoEd().counters.A = 35; evoEd().pending = null; evoOpenPanel('draft'); evoEdDoDraw(10)");
+  assert.ok(w.eval("evoState().cristaux") <= 300, "10 draws paid (an event objective may give 100 back)");
   assert.equal(w.eval("evoEdView.multi.length"), 10);
   assert.ok(w.eval("evoEdView.multi.some(e => e.pool === 'A')"), "the guarantee still applies inside ×10");
   assert.equal(w.eval("evoEd().pending"), null);

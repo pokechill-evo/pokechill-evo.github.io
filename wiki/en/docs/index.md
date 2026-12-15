@@ -4,7 +4,7 @@ hide: [toc]
 
 <div class="evo-hero" markdown>
 # Pokechill Evo
-A community continuation of [Pokechill](https://github.com/play-pokechill/play-pokechill.github.io), the idle Pokémon game: the game stays as it is, with cards, Drafts, a Market, friends and a League added on top.
+A community continuation of [Pokechill](https://github.com/play-pokechill/play-pokechill.github.io), the idle Pokémon game: the game stays as it is, with cards, Drafts and a Market added on top.
 
 <div class="evo-sprites"><img src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/pikachu.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/arcanine.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/lapras.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/dragonite.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/scizor.png" alt=""><img src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt=""></div>
 
@@ -23,17 +23,12 @@ A community continuation of [Pokechill](https://github.com/play-pokechill/play-p
 - <img class="px" src="/pokechill-evo/img/items/ticket.png" alt=""> **[Draft](draft.md)**
 
     ---
-    One ticket, one random card from three reserves. Odds shown, guarantees, no real-money purchase.
+    One draw (100 cristaux), one random card from three reserves. Odds shown, guarantees, no real-money purchase.
 
 - <img class="px" src="/pokechill-evo/img/items/megaShard.png" alt=""> **[Market](market.md)**
 
     ---
-    Sell your Draft cards for éclats, buy exactly the card you want.
-
-- <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt=""> **[Friends and League](friends-league.md)**
-
-    ---
-    A short friend code, friendly battles, and an AI League with six divisions and monthly seasons.
+    Sell your Draft cards for cristaux, buy exactly the card you want.
 
 - <img class="px" src="/pokechill-evo/img/pkmn/sprite/snorlax.png" alt=""> **[Battle mechanics](mechanics.md)**
 
@@ -50,11 +45,10 @@ A community continuation of [Pokechill](https://github.com/play-pokechill/play-p
 ## The loop
 
 <ol class="evo-steps">
-<li><b>Battle</b> in the areas, as in Pokechill: Chill Coins, fragments and cristaux drop as you play.</li>
-<li><b>Draw</b> cards in the Draft with tickets (paid in cristaux).</li>
+<li><b>Battle</b> in the areas, as in Pokechill: Bottle Caps, fragments and cristaux drop as you play.</li>
+<li><b>Draw</b> cards in the Draft with cristaux.</li>
 <li><b>Grow</b> your cards: levels, tiers, stat groups.</li>
 <li><b>Trade</b> spare cards at the Market for the one you are after.</li>
-<li><b>Compete</b> with your friends and climb the League.</li>
 </ol>
 
 ## How reliable is this

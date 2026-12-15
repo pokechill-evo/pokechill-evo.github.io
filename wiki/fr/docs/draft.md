@@ -2,7 +2,7 @@
 
 !!! success "Confirmé — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 ticket = 1 carte au hasard.** Un ticket coûte **100 cristaux** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
+**1 tirage = 1 carte au hasard.** Un tirage coûte **100 cristaux** (les tickets ont été convertis en cristaux en 7.9) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
 
 ![Écran Draft](img/draft.jpg){ .shot }
 

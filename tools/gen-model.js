@@ -7,14 +7,17 @@ const STATS = ["hp", "atk", "def", "satk", "sdef", "spe"]
 const SPE_IV = Math.log(0.95) / Math.log(0.9) // one speed IV is worth ~0.49 speed star
 
 // Effective strength of one stat, in "stars", exactly as combat scales it.
+// IVs count half (15/12): GEN ranks species first, since the stars also stand for their moves and abilities.
+const IV_W = 0.5
 function eff(stat, stars, iv) {
-  if (stat === "spe") return stars + SPE_IV * iv
-  return stars * Math.pow(stat === "hp" ? 1.15 : 1.1, iv)
+  if (stat === "spe") return stars + SPE_IV * iv * IV_W
+  return stars * Math.pow(stat === "hp" ? 1.15 : 1.1, iv * IV_W)
 }
 const MAX = Object.fromEntries(STATS.map((s) => [s, eff(s, 6, 6)]))
-// Stat rating 1-99 shown on the card: 99 x square root of the share of the best possible value
-// (6 stars, 6 IVs). The square root keeps gaps readable: weak stats land in the 40s, not near 0.
-const statRating = (stat, stars, iv) => Math.round(99 * Math.sqrt(eff(stat, stars, iv) / MAX[stat]))
+// Stat rating 1-99 shown on the card: 99 x the share of the best possible value (6 stars, 6 IVs).
+// Linear since 15/12: the species' stars weigh more than IVs, so a higher GEN means a stronger Pokemon
+// (with the old square root a 6-IV Pidgey rated like a 0-IV Dragonite).
+const statRating = (stat, stars, iv) => Math.max(1, Math.round(99 * eff(stat, stars, iv) / MAX[stat]))
 
 // GEN = weighted mean: the attack the Pokemon uses counts double, the other one little
 // (a Pokemon hits with its best split), speed counts 1.5 because it sets the attack rhythm.
@@ -28,9 +31,10 @@ const flat = (n) => Object.fromEntries(STATS.map((s) => [s, n]))
 
 if (typeof require !== "undefined" && require.main === module) {
   const assert = require("assert")
-  // checks: monotonic in stars and IVs, max is 99, a 1-star 0-IV mon is in the 40s
+  // checks: monotonic in stars and IVs, max is 99, a strong species beats a weak one whatever the IVs
   assert.strictEqual(gen(flat(6), flat(6)).gen, 99)
-  assert.ok(gen(flat(1), flat(0)).gen < 45)
+  assert.ok(gen(flat(1), flat(0)).gen < 20)
+  assert.ok(gen(flat(4), flat(0)).gen > gen(flat(2), flat(6)).gen)
   assert.ok(gen(flat(4), flat(3)).gen > gen(flat(4), flat(2)).gen)
   assert.ok(gen(flat(5), flat(0)).gen > gen(flat(4), flat(0)).gen)
   ;(async () => {

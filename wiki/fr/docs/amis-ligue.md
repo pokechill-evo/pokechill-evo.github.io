@@ -1,5 +1,8 @@
 # <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt="" style="height:1.4em;vertical-align:middle"> Amis et Ligue
 
+!!! warning "En pause depuis la 7.9"
+    Les onglets Amis et Ligue sont retirés du jeu pour l'instant : un combat contre l'équipe d'un ami n'est pas un vrai jeu ensemble, et la Ligue demande de vrais joueurs. Les codes et les résultats déjà enregistrés sont gardés dans la sauvegarde.
+
 !!! success "Confirmé — `scripts/evo/social.js`, combats testés dans le vrai moteur"
 
 ## Amis

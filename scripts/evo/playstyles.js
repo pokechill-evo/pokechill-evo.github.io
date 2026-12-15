@@ -26,6 +26,15 @@ const EVO_PS_CAP = { dealt: 1.5, taken: 0.7, speed: 0.8 }
 const EVO_PS_STRATEGE_COOLDOWN = 600 // speed ticks = 10 game seconds (60 per second, also offline)
 const EVO_STATUS_KEYS = ["burn", "poisoned", "paralysis", "sleep", "freeze", "confused"]
 
+// Plain text for players (feedback of 15/12): only the value of THIS card's level, no "a / b / c".
+function evoPsText(k, q) {
+  const l = EVO_PS_LV[q] ?? 0, d = EVO_PS[k]
+  let txt = t(`ps.${k}.plain`, { v: Math.round(d.v[l] * 100), h: d.hits?.[l] })
+  if (d.weather?.[l]) txt += " " + t("ps.endurant.weather", { w: Math.round(d.weather[l] * 100) })
+  if (l === 2 && t(`ps.${k}.elite`) !== `ps.${k}.elite`) txt += " " + t(`ps.${k}.elite`)
+  return txt
+}
+
 // Level index (0-2) of a Playstyle on a card, or -1.
 function evoPsLevel(card, name) { const p = evoCardPs(card).find(([x]) => x === name); return p ? EVO_PS_LV[p[1]] ?? 0 : -1 }
 function evoPsVal(card, name) { const l = evoPsLevel(card, name); return l < 0 ? 0 : EVO_PS[name].v[l] }

@@ -2,19 +2,19 @@
 
 !!! success "Confirmed — `scripts/evo/market.js`"
 
-Sell the Draft cards you do not need for **éclats** <img class="ico" src="/pokechill-evo/img/items/megaShard.png" alt="">, and buy **the card you want**: every card of every Draft, past events included.
+Sell the Draft cards you do not need for **cristaux** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">, and buy **the card you want**: every card of every Draft, past events included.
 
 ![Market screen](img/market.jpg){ .shot }
 
-## Fixed prices
+## Base prices
 
 | Reserve | Buy | Sell |
 |---|---|---|
-| <span class="tag a">A</span> | 3,000 éclats | 600 éclats |
-| <span class="tag b">B</span> | 300 éclats | 60 éclats |
-| <span class="tag c">C</span> | 30 éclats | 6 éclats |
+| <span class="tag a">A</span> | 6,000 cristaux | 240 cristaux |
+| <span class="tag b">B</span> | 600 cristaux | 24 cristaux |
+| <span class="tag c">C</span> | 60 cristaux | 2 cristaux |
 
-Selling everything, a draw is worth about 50 éclats on average: a chosen featured card costs about **sixty draws**, more than the Draft guarantee (40). The Market is for aiming at **one exact card**, not for going faster.
+These prices are multiplied by the card's **value** (×0.6 to ×1.8). A chosen featured card costs about **sixty draws**, the average luck needed to draw *that* featured card. Selling gives back 1/25 of the buying price (about 20 cristaux per draw on average): selling never pays for a draw. Automatic weeks are on sale too: once a Draft has opened, all its Pokémon stay in the Market. The Market is for aiming at **one exact card**, not for going faster.
 
 ## Protections
 
@@ -26,4 +26,4 @@ Selling everything, a draw is worth about 50 éclats on average: a chosen featur
     Prices are starting values and may change after player feedback.
 
 !!! tip "New in 7.8"
-    Tap a Playstyle to see its sheet and tier (estimate). At the Market, prices follow the card's **value**: GEN for its Reserve and Playstyles (⚠ = does not suit the profile). Selling gives a fifth of the buying price.
+    Tap a Playstyle to see what it does, with the value of **this** card. At the Market, prices follow the card's **value**: GEN for its Reserve and Playstyles (⚠ = does not suit the profile).
