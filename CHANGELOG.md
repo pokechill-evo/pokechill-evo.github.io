@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.13.1-evo] — 2026-12-15
+
+### Corrigé
+- Le menu du jeu restait ouvert au début d'un combat de boss (semaine, événement), de faille ou d'ami : il se ferme maintenant comme pour les combats du jeu.
+
 ## [7.13.0-evo] — 2026-12-15 (lot 14 : retours de jeu)
 
 ### Changé

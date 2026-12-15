@@ -127,6 +127,7 @@ function evoSocStart(areaId, run) {
   saved.autoRefight = false
   evoSocLastSwitch = 0
   evoClosePanel()
+  if (document.getElementById("menu-button")?.classList.contains("menu-button-open")) openMenu() // the game menu closes too, as when the game starts a fight (15/12)
   saved.currentAreaBuffer = areaId
   document.getElementById("preview-team-exit").style.display = "flex"
   document.getElementById("team-menu").style.zIndex = "50"
