@@ -49,7 +49,7 @@ Three quests a day, the same for everyone that day (defeat Pokémon, of a given 
 
 ## Event Gallery
 
-One puzzle per Pokemon: each piece costs a ninth of the price in event shards (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.
+A 9-piece puzzle per Pokemon, paid in event shards; each piece costs more than the last (24 → 64 for the best one, 400 in all; 10 → 26 for the smallest). The name stays hidden until the end (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.
 
 | Source | Shards |
 |---|---|

@@ -757,10 +757,13 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   w.eval("evoEvbState(evoCurrentEvent()).day = 0; evoEvbWin({ i: 0, ev: evoCurrentEvent().id })");
   assert.equal(w.eval("evoGalState().n"), 25);
   // the puzzle: 9 pieces, each a ninth of the price; the 9th gives the card, then nothing more
-  const c = cards[cards.length - 1], cost = Math.ceil(c.price / 9);
+  const c = cards[cards.length - 1], total = w.eval(`evoGalLeft(evoGalCards().find(x => x.sp === "${c.sp}"), 0)`);
+  const costs = ev(w, `[...Array(9).keys()].map(k => evoGalPieceCost(evoGalCards().find(x => x.sp === "${c.sp}"), k))`);
+  for (let i = 0; i < 9; i++) { assert.equal(costs[i] % 2, 0, "even cost"); if (i) assert.ok(costs[i] > costs[i - 1], "each piece costs more") }
+  assert.ok(Math.abs(total - c.price) <= 4, "the pieces add up to the price");
   w.eval("evoGalState().n = 0");
   assert.equal(w.eval(`evoGalPiece("${c.sp}")`), null);
-  w.eval(`evoGalState().n = ${cost * 9 + 5}`);
+  w.eval(`evoGalState().n = ${total + 5}`);
   for (let i = 1; i < 9; i++) assert.equal(ev(w, `evoGalPiece("${c.sp}")`).k, i);
   assert.equal(w.eval(`!!evoCards().cards && Object.values(evoCards().cards).some(x => x.src && x.src.endsWith(":gal"))`), false, "no card before the last piece");
   const last = ev(w, `evoGalPiece("${c.sp}")`);
@@ -771,6 +774,7 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   w.eval(`evoState().gal.oldEvent = { n: 52, got: {}, end: Date.now() - 1000 }; evoState().gal.future = { n: 99, got: {}, end: Date.now() + 1e9 }`);
   assert.equal(w.eval("evoGalSettle()"), 10); assert.equal(w.eval("evoGalSettle()"), 0);
   assert.equal(w.eval("item.bottleCap.got"), caps + 10); assert.equal(w.eval("evoState().gal.future.n"), 99); assert.equal(w.eval("evoGalState().n"), 5);
-  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval("evoGalHtml()"); assert.ok(/evo-gal-tile/.test(h) && (h.match(/evo-gal-tile/g) || []).length === 9 && !/undefined|>[^<]*\bgal\.\w/.test(h)) }
+  w.eval(`evoGalView.sel = "${cards[0].sp}"`);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval("evoGalHtml()"); assert.ok(/evo-gal-puzzle "/.test(h) && !h.includes(`title="${w.eval(`format("${cards[0].sp}")`)}"`), "unfinished: no name in the picker"); assert.ok(/evo-gal-tile/.test(h) && (h.match(/evo-gal-tile/g) || []).length === 9 && !/undefined|>[^<]*\bgal\.\w/.test(h)) }
   close();
 });
