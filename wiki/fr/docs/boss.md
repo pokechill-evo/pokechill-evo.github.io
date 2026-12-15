@@ -49,7 +49,7 @@ Trois quêtes par jour, les mêmes pour tout le monde ce jour-là (vaincre des P
 
 ## Galerie de l'événement
 
-Un puzzle par Pokémon : chaque pièce coûte un neuvième du prix en éclats de l'événement (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce et la 9e pièce donne la carte. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.
+Un puzzle de 9 pièces par Pokémon, payées en éclats de l'événement ; chaque pièce coûte plus que la précédente (24 → 64 pour le meilleur, 400 en tout ; 10 → 26 pour le plus petit). Le nom reste caché jusqu'à la fin (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce, et la 9e pièce donne la carte. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.
 
 | Source | Éclats |
 |---|---|

@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.14.1-evo] — 2026-12-15
+
+### Changé
+- **Galerie** : le nom du Pokémon reste caché (« ? ? ? ») et les ombres restent tant que le puzzle n'est pas fini. Chaque pièce coûte plus que la précédente, toujours un nombre pair (24 → 64 Flocons pour le meilleur Pokémon, 400 en tout ; 10 → 26 pour le plus petit).
+
 ## [7.14.0-evo] — 2026-12-15 (lot 15 : Galerie et Marché en Capsules)
 
 ### Ajouté

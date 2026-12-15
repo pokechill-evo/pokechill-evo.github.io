@@ -7396,3 +7396,6 @@ transform: translateY(-1rem);
 .evo-gal-pick.got { background: rgba(255,215,106,.18); }
 .evo-gal-pick img { height: 2.6rem; image-rendering: pixelated; }
 .evo-gal-pick img.shadow { filter: brightness(0) opacity(.6); }
+/* the Pokemon's name stays secret until the puzzle is complete (feedback 15/12) */
+.evo-gal-puzzle:not(.done) .evc .plate .name { visibility: hidden; position: relative; }
+.evo-gal-puzzle:not(.done) .evc .plate .name::after { content: "? ? ?"; visibility: visible; position: absolute; inset: 0; display: grid; place-items: center; color: #dfeaff; -webkit-text-fill-color: #dfeaff; }
