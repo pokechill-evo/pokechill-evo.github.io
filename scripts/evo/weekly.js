@@ -60,6 +60,6 @@ function evoWeeklyHtml() {
     <div class="evo-weekly-desc">${t(`weekly.rule.${rule}.desc`)} ${t("weekly.how", { lvl: EVO_WEEKLY_MIN_LEVEL })}</div>
     <div class="evo-medals">${evoWeeklyTiers.map((tier, i) => `<span class="evo-medal m${i} ${w.claimed.includes(i) ? "got" : ""}" title="${tier.reward.map(([id, n]) => `${format(id)} x${n}`).join(", ")}">${t(`weekly.tier${i}`)} · ${tier.goal}</span>`).join("")}</div>
     ${next ? `<div class="evo-bar"><span style="width:${Math.min(100, (w.count / next.goal) * 100)}%"></span><em>${w.count} / ${next.goal}</em></div>` : `<div>${t("weekly.done")}</div>`}
-    <div class="evo-small">${t("weekly.ends", { time: returnHMS((ends - Date.now()) / 1000) })}</div>
+    <div class="evo-small">${t("weekly.ends", { time: evoEdLeft(ends - Date.now()) })}</div>
   </div>`
 }

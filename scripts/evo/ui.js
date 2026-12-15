@@ -205,7 +205,8 @@ function evoDraftTab() {
   const pct = (x) => `${Math.round(x * 1000) / 10} %`
   const left = (k) => Math.max(1, EVO_ED.pity[k] - d.counters[k])
   const nx = evoEdNextOdds(d.counters) // the odds of THE NEXT draw: 100 % A on the guaranteed draw
-  const cardsOf = (list, small) => list.map((tpl) => `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(tpl), { small, noShiny: true })}</div>`).join("")
+  evoCardPopList = []
+  const cardsOf = (list, small) => list.map((tpl) => { const c = evoEdCardOf(tpl); evoCardPopList.push(c); return `<div class="evo-ed-cell">${evoCardHtml(c, { small, noShiny: true, click: `evoCardPop(${evoCardPopList.length - 1})` })}</div>` }).join("")
   const can = Math.min(10, Math.floor(s.cristaux / EVO_ED.ticket)), canDraw = can > 0 && !d.pending && !v.busy
   const odds = v.odds ? `<div class="evo-ed-box"><h3>${t("ed.oddsTitle")}</h3><table class="evo-odds"><tr><th></th><th>${t("ed.oddsBase")}</th><th>${t("ed.oddsReal")}</th><th>${t("ed.oddsPerCard")}</th></tr>
       ${["A", "B", "C"].map((k) => `<tr><td>${t("ed.reserve", { r: k })}</td><td>${pct(EVO_ED.odds[k])}</td><td>≈ ${EVO_ED.realRates[k]} %</td><td>${pct(EVO_ED.odds[k] / wk.pools[k].length)}</td></tr>`).join("")}</table>

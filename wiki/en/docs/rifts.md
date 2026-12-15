@@ -2,17 +2,17 @@
 
 *New in 7.12.* **Rifts** menu. Every day each rift opens on one Pokémon (the same for everyone), fought alone at a high level. Your **first win** over a Pokémon gives it to you. A rift opens once you have won at least once in the one below. Once the Pokémon is yours, the rift's first win of the day pays cristaux.
 
-**Access** (7.15): the rifts open with the game's Mega Dimension, after **Legend Trainer Brendan** (VS). **Two lives**: a rift Pokémon gets back up once, at full health.
+**Access** (7.15): the rifts open with the game's Mega Dimension, after **Legend Trainer Brendan** (VS). **Difficulty** (7.16): like the game's Mega-Showdowns, level 100 and 2 to 4 health bars.
 
 
 | Rift | Pokémon | Level | Reward | Then, per day |
 |---|---|---|---|---|
-| ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 | the Pokémon | 10 cristaux |
-| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 110 | the Mega Stone and the base Pokémon when the game has the stone, otherwise the Mega | 20 |
-| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 120 | the Gigantamax form + 1 Max Mushroom | 30 |
-| ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 130 | the fused Pokémon | 40 |
-| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 140 | the Pokémon | 50 |
-| Event | one mythical Pokémon a week | 120 | the Pokémon | 30 |
+| ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 10 cristaux |
+| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | the Mega Stone and the base Pokémon when the game has the stone, otherwise the Mega | 20 |
+| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 30 |
+| ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 40 |
+| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 50 |
+| Event | the event's mythical (Manaphy for the Frozen Festival); no rift if the event has none | 100 · 3 bars | the Pokémon | 30 |
 
 **Max Mushrooms**: 3 Max Mushrooms give the Gigantamax form of your choice (among those you do not have).
 

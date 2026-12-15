@@ -2,6 +2,24 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.16.0-evo] — 2026-12-15
+
+### Changé
+- **Boutique** : les 13 formes régionales (Taupiqueur d'Alola, Ponyta de Galar, Clamiral de Hisui, Mordudor…) ne sont plus vendues ; elles apparaissent en rare dans des zones de leur type (Prismillon Élégant : zone Spectre, faute de zone Vol). Celles déjà achetées restent.
+- **Failles** : combattues comme les Méga-Confrontations du jeu, niveau 100 avec 2 à 4 barres de vie (★–★★ : 2, ★★★–★★★★ et événement : 3, ★★★★★ : 4). La « deuxième vie » de la 7.15 est retirée (il fallait battre le Pokémon deux fois).
+- **Gigamax** : une faille ★★★ donne le Pokémon de base + 1 Champi Max (la forme Gigamax s'obtient avec les Champis). Toutes les formes Gigamax sont rang SS au plus (stats réduites).
+- **Faille d'événement** : chaque événement a son fabuleux (Manaphy pour le Festival Givré) ; un événement sans fabuleux n'a pas de faille d'événement.
+- **Marché** : la semaine Fée automatique du 30/11 n'y est plus (aucun Draft n'avait eu lieu).
+- **Flocons** : nouvelle icône, pour ne plus les confondre avec l'objet Glace Éternelle.
+- Temps restant en **jours** pour la zone d'événement, le boss et l'épreuve de la semaine.
+- **Objet tenu** : sur le coin bas-droit de la carte, à moitié dehors.
+- **Gemme** de la carte : un clic dit son palier et l'échelle complète.
+- **Draft** : un clic sur une carte ouvre sa fiche (stats derrière la GEN, Playstyles). Un clic sur le rôle (ATT, SPÉ, TANK, VIT, POLY) de n'importe quelle carte l'explique en une phrase.
+
+### Corrigé
+- Fin de combat : les gains reçus hors combat (code admin, Marché, Draft) ne s'affichent plus dans « Nouveaux objets » du combat suivant (le « +10001 » ; rien n'était donné deux fois).
+- **iPad** : les noms des cartes ne grossissent plus ni ne débordent ; les noms longs sont plus petits.
+
 ## [7.15.0-evo] — 2026-12-15
 
 ### Ajouté

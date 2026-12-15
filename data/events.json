@@ -2,7 +2,7 @@
   "_doc": "Weekly events. Add an entry to schedule an event: no code change needed. Dates are UTC, start inclusive, end exclusive. Weeks without an entry get an automatic type event. Fields: see docs/EVENTS.md",
   "events": [
     {
-      "id": "frozen-festival-2026",
+      "id": "frozen-festival-2026", "riftMythic": "manaphy",
       "start": "2026-12-07",
       "end": "2026-12-21",
       "name": {
@@ -264,7 +264,7 @@
           "en": "Snowflakes",
           "fr": "Flocons"
         },
-        "icon": "img/items/neverMeltIce.png"
+        "icon": "img/evo/flake.svg"
       },
       "zone": {
         "name": {
