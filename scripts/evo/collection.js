@@ -77,3 +77,24 @@ document.addEventListener("contextmenu", (e) => {
   if (!box || e.target === box || e.target.dataset?.item !== undefined || e.target.parentElement === box && e.target.dataset?.pkmnEditor) return
   tooltipData("pkmnEditor", box.dataset.pkmnEditor)
 })
+
+// ---- the game's Pokemon box: sort by card GEN, filter by role (feedback 15/12) ----
+let evoBoxCache = {}
+function evoBoxCard(sp) { return (evoBoxCache[sp] ||= (() => { const c = evoEquippedCard(sp), own = evoCardIvs(c); return { gen: evoGenOf(sp, own).gen, prof: evoProfileOf(sp, own) } })()) }
+function evoBoxGen(sp) { try { return evoBoxCard(sp).gen } catch (e) { return 0 } }
+function evoBoxRoleOk(sp) { const v = document.getElementById("pokedex-filter-evorole")?.value; if (!v || v === "all") return true; try { return evoBoxCard(sp).prof === v } catch (e) { return true } }
+function evoBoxControls() {
+  const sort = document.getElementById("pokedex-sort-filter"), div = document.getElementById("pokedex-filter-division")
+  if (sort && !sort.querySelector('option[value="evoGen"]')) sort.querySelector('option[value="default"]')?.insertAdjacentHTML("afterend", `<option value="evoGen">GEN</option>`)
+  if (div && !document.getElementById("pokedex-filter-evorole")) {
+    div.insertAdjacentHTML("afterend", `<select id="pokedex-filter-evorole"></select>`)
+    document.getElementById("pokedex-filter-evorole").addEventListener("change", () => updatePokedex())
+  }
+  const r = document.getElementById("pokedex-filter-evorole")
+  if (r && !r.options.length) r.innerHTML = `<option value="all">${t("box.role")}</option>` + ["atk", "satk", "tank", "spe", "flex"].map((p) => `<option value="${p}">${t("prof." + p + ".long")}</option>`).join("")
+}
+{
+  const base = updatePokedex
+  updatePokedex = function () { evoBoxCache = {}; try { evoBoxControls() } catch (e) {} return base.apply(this, arguments) }
+  if (typeof resetPokedexFilters === "function") { const reset = resetPokedexFilters; resetPokedexFilters = function () { const r = reset.apply(this, arguments); const el = document.getElementById("pokedex-filter-evorole"); if (el) el.value = "all"; return r } }
+}

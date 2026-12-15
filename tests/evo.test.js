@@ -859,8 +859,20 @@ test("lot 20 (15/12): rifts in the Mega-Dimension, silver caps only, Draft week 
   assert.equal(w.eval("!!document.getElementById('menu-item-rifts')"), false, "no separate Rifts tile");
   w.eval("areas.vsLegendTrainerBrendan.defeated = true; saved.currentArea = undefined; switchMenu('dimension')");
   assert.ok(w.eval("!!document.querySelector('#evo-dim-rifts .evo-rift')"), "rifts inside the Mega-Dimension");
-  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .evo-portal').length"), w.eval("evoRiftMythic() ? 6 : 5"), "one portal per rift, the game's 4 portals gone");
+  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .evo-portal').length"), 5, "one portal per rift, the game's 4 portals gone");
   assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .dimension-pokemon:not(.evo-portal)').length"), 0);
+  // a base card levels up past level 1 through the button's path (bug 15/12)
+  w.eval("pkmn.bulbasaur.level = 100; item.bottleCap.got = 1e6; for (let k = 0; k < 3; k++) evoTrain(evoGetCard('base:bulbasaur'))");
+  assert.equal(w.eval("evoEquippedCard('bulbasaur').train"), 3);
+  // the game's box: GEN sort and role filter (feedback 15/12)
+  // the game's box: GEN sort option and role filter (feedback 15/12)
+  w.eval("evoBoxControls()");
+  assert.ok(w.eval("!!document.querySelector('#pokedex-sort-filter option[value=evoGen]') && document.getElementById('pokedex-filter-evorole').options.length === 6"));
+  assert.ok(w.eval("evoBoxGen('mewtwo') > evoBoxGen('caterpie')"), "GEN read from the card");
+  w.eval("document.getElementById('pokedex-filter-evorole').value = 'atk'");
+  assert.ok(w.eval("evoBoxRoleOk('machamp') === (evoProfileOf('machamp', evoCardIvs(evoEquippedCard('machamp'))) === 'atk')"));
+  w.eval("resetPokedexFilters()");
+  assert.equal(w.eval("document.getElementById('pokedex-filter-evorole').value"), "all");
   assert.ok(w.eval("![...document.querySelectorAll('#dimension-listing [data-area]')].some(el => areas[el.dataset.area]?.spawns?.common?.every?.(p => p === pkmn.magikarp))"), "no Magikarp-only rift");
   // golden caps become 10 silver caps
   w.eval("item.bottleCap.got = 0; item.goldenBottleCap.got = 3; evoGoldToSilver()");

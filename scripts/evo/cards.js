@@ -93,7 +93,7 @@ function evoRollCard(sp, ed, r = Math.random) {
 }
 
 function evoAddCard(card) { evoCards().cards[card.uid] = card; return card }
-function evoGetCard(uid) { if (uid?.startsWith("base:")) return evoBaseCard(uid.slice(5)); return evoCards().cards[uid] }
+function evoGetCard(uid) { if (uid?.startsWith("base:")) return evoEquippedCardIfBase(uid.slice(5)); return evoCards().cards[uid] } // base cards keep their progress (bug 15/12: they fell back to level 0)
 function evoEquippedCard(sp) {
   const s = evoCards()
   const c = s.cards[s.equipped[sp]]

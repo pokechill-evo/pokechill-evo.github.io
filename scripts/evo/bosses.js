@@ -116,7 +116,16 @@ setInterval(() => {
   const r = evoState?.().socRun
   if (r?.kind === "boss" && !r.start && saved.currentArea === "evoBoss") r.start = Date.now()
   evoBossBoost(saved.currentArea === "evoBoss")
+  evoBossClock(r?.kind === "boss" && r.start && saved.currentArea === "evoBoss" ? Date.now() - r.start : null)
 }, 500)
+// The running clock, shown during the fight (feedback 15/12).
+function evoBossClock(ms) {
+  let el = document.getElementById("evo-boss-clock")
+  if (ms == null) { el?.remove(); return }
+  if (!el) { el = document.createElement("div"); el.id = "evo-boss-clock"; document.body.appendChild(el) }
+  const best = evoBossState().best
+  el.innerHTML = `⏱ ${evoBossTime(ms)}${best ? ` <small>${t("boss.best", { time: evoBossTime(best.ms) })}</small>` : ""}`
+}
 
 function evoBossWin(run) {
   const st = evoBossState()

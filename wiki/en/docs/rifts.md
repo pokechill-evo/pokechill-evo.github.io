@@ -12,7 +12,7 @@
 | ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 30 |
 | ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 40 |
 | ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 50 |
-| Event | the event's mythical (Manaphy for the Frozen Festival); no rift if the event has none | 100 · 3 bars | the Pokémon | 30 |
+| Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 30 |
 
 **Max Mushrooms**: 3 Max Mushrooms give the Gigantamax form of your choice (among those you do not have).
 

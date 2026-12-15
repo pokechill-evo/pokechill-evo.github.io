@@ -2,6 +2,21 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.18.0-evo] — 2026-12-15
+
+### Ajouté
+- **Boîte des Pokémon** : tri par **GEN** de la carte équipée (menu « tri ») et filtre par **rôle** (ATT, SPÉ, TANK, VIT, POLY).
+- **Fabuleux de l'événement** (Manaphy) : il passe de la Méga-Dimension à l'onglet **Boss** de l'Événement, ouvert à tous les joueurs (la Méga-Dimension demande d'avoir battu le Dresseur Légendaire Brendan).
+- **Boss de la semaine** : un chrono visible pendant le combat, avec ton record à côté.
+
+### Corrigé
+- **Progression de la carte** : une carte de base ne dépassait plus le niveau 1 (les ressources étaient payées mais le niveau retombait). Le niveau monte maintenant normalement.
+- **Failles** : le bouton « Entrer » ne réagissait pas (le fond animé de la Méga-Dimension captait le clic).
+
+### Changé
+- **Draft semaine 2** : Kyurem passe de « Adaptable » élite (violet) à « Adaptable » or. Les cartes déjà tirées ne changent pas.
+- **Draft** : le tableau des probabilités ne garde que la colonne « De base » ; les colonnes « Avec garanties » et « Par carte » sont retirées.
+
 ## [7.17.2-evo] — 2026-12-15
 
 ### Changé
