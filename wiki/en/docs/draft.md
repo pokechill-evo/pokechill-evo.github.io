@@ -2,7 +2,7 @@
 
 !!! success "Confirmed — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 ticket = 1 random card.** A ticket costs **100 cristaux** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
+**1 draw = 1 random card.** A draw costs **100 cristaux** (tickets became cristaux in 7.9) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
 
 ![Draft screen](img/draft.jpg){ .shot }
 

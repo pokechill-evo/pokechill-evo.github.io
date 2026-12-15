@@ -2,7 +2,7 @@
 
 !!! success "Confirmé — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
 
-Chaque Pokémon possédé a une **carte de base** gratuite. D'autres exemplaires viennent du [Draft](draft.md) et du [Marché](marche.md). Un Pokémon combat toujours avec sa carte **équipée**.
+Chaque Pokémon possédé a une **carte de base** gratuite. Depuis la 7.9, le **Pokédex** et l'**équipe** montrent chaque Pokémon sous forme de carte ; un appui ouvre sa fiche habituelle (attaques, stats, talent), avec en plus sa carte et sa progression. Il n'y a plus de menu Cartes séparé. D'autres exemplaires viennent du [Draft](draft.md) et du [Marché](marche.md). Un Pokémon combat toujours avec sa carte **équipée**.
 
 ![Écran Cartes](img/cards.jpg){ .shot }
 
@@ -10,7 +10,7 @@ Chaque Pokémon possédé a une **carte de base** gratuite. D'autres exemplaires
 
 | Élément | Signification |
 |---|---|
-| **GEN** (en haut à gauche) | note globale, calculée depuis les étoiles de l'espèce et les IV |
+| **GEN** (en haut à gauche) | puissance de la carte : surtout les étoiles de l'espèce, puis les IV (qui comptent moitié). Une GEN plus haute = un Pokémon plus fort |
 | **Profil** (ATT, SPÉ, TANK, VIT, POLY) | le rôle que suggèrent ses stats |
 | **Édition** (Classique, Hivernale…) | d'où vient la carte ; elle ne la rend pas « plus forte » |
 | **Rail de Playstyles** | uniquement sur les cartes de Draft des réserves A et B |
@@ -24,14 +24,14 @@ Une carte monte du **niveau 0 au niveau 30**. Tous les 6 niveaux, elle passe un 
 
 | Palier | Gemme | Coût d'un niveau dans ce palier |
 |---|---|---|
-| 0 | <span class="gem g0"></span>sertissure vide | 100 Pièces Chill + 2 fragments |
-| 1 | <span class="gem g1"></span>Émeraude | 250 pièces + 4 fragments |
-| 2 | <span class="gem g2"></span>Saphir | 700 pièces + 8 fragments |
-| 3 | <span class="gem g3"></span>Rubis | 1 700 pièces + 17 fragments |
-| 4 | <span class="gem g4"></span>Diamant | 4 200 pièces + 34 fragments |
+| 0 | <span class="gem g0"></span>sertissure vide | 1 Capsule d'Argent + 1 fragment |
+| 1 | <span class="gem g1"></span>Émeraude | 3 capsules + 2 fragments |
+| 2 | <span class="gem g2"></span>Saphir | 7 capsules + 4 fragments |
+| 3 | <span class="gem g3"></span>Rubis | 17 capsules + 8 fragments |
+| 4 | <span class="gem g4"></span>Diamant | 42 capsules + 17 fragments |
 | 5 | <span class="gem g5"></span>Prisme | niveau maximum (30) |
 
-Total du niveau 0 au niveau 30 : **41 700 Pièces Chill et 390 fragments**.
+Total du niveau 0 au niveau 30 : **420 Capsules d'Argent et 192 fragments**. Un fragment qui manque peut être payé **5 capsules** : un légendaire attrapé une seule fois peut donc quand même aller au niveau 30, mais c'est long.
 
 - **Chaque niveau** : +0,5 % de dégâts infligés et −0,5 % de dégâts subis.
 - **Chaque palier** : vous choisissez un **groupe**, qui gagne +1 IV (6 au maximum) :
@@ -74,4 +74,4 @@ Les cartes de Draft des réserves A et B portent un ou deux **Playstyles**, de n
 
 ## Gérer les exemplaires
 
-Écran Cartes → *Gérer les exemplaires* : sélection multiple, verrouillage, comparaison, transfert. Les cartes équipées, verrouillées et de base ne sont jamais transférées, et le transfert demande confirmation.
+Pokédex → *Gérer les exemplaires* : sélection multiple, verrouillage, comparaison, transfert. Les cartes équipées, verrouillées et de base ne sont jamais transférées, et le transfert demande confirmation.

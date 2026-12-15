@@ -7,15 +7,19 @@
 //   (damage dealt / taken, attack speed, fatigue): the engine's numbers are never replaced.
 // - Distinct systems: Level (the Pokemon, 1-100, unchanged) · Card progression (levels 0-30, tier 0-5
 //   every 6 levels, Chill Coins + Fragments; each tier = +1 IV in a stat group) · Edition (identity).
-// - Resources: Chill Coins (earned by fighting), Fragments (from catching duplicates and transferring
+// - Resources: Bottle Caps (were Chill Coins until 15/12), Fragments (from catching duplicates and transferring
 //   cards, shared by an evolution family). Rare Candies stay the Pokemon's (lot 4, decision of 11/12).
 
 const EVO_STATS = ["atk", "def", "satk", "sdef", "spe"]
 const EVO_TRAIN_MAX = 30
 const EVO_TIER_LEVELS = 6 // a tier every 6 levels: 0 to 5
 const EVO_TRAIN_STEP = 0.005 // per level, damage dealt and taken
-// Cost of one level, by current tier. Tier 5 = 41 700 coins and 390 family fragments, about one week (doc §4).
-const EVO_LEVEL_COST = [{ coins: 100, frags: 2 }, { coins: 250, frags: 4 }, { coins: 700, frags: 8 }, { coins: 1700, frags: 17 }, { coins: 4200, frags: 34 }]
+// Cost of one level, by current tier, in Bottle Caps (the game's own currency since 15/12) and family fragments.
+// Fragments were halved on 15/12 (maxing a legendary asked for many extra catches); a missing fragment can be
+// paid with EVO_CAPS_PER_FRAG caps instead, so a rare species can still be maxed, slowly.
+const EVO_LEVEL_COST = [{ coins: 1, frags: 1 }, { coins: 3, frags: 2 }, { coins: 7, frags: 4 }, { coins: 17, frags: 8 }, { coins: 42, frags: 17 }]
+const EVO_CAPS_PER_FRAG = 5
+const EVO_COINS_PER_CAP = 100 // old Chill Coins: every 100 earned become 1 Bottle Cap
 const EVO_GROUPS = { pow: ["atk", "satk"], res: ["def", "sdef"], vit: ["hp"], spe: ["spe"] } // Puissance, Résistance, Vitalité, Vitesse
 const EVO_SPEC_GROUP = { atk: "pow", satk: "pow", def: "res", sdef: "res", spe: "spe" } // old rank specialisations
 const evoTier = (card) => Math.min(5, Math.floor((card?.train || 0) / EVO_TIER_LEVELS))
@@ -161,7 +165,37 @@ function evoCardMult(key, mv) {
 }
 
 // ---- economy ----
-function evoCoinsGain(n) { evoCards().coins += n }
+// One soft currency (15/12): the game's Bottle Caps. Rewards still counted in old coins (kills, events,
+// transfers) fill a small bank that pays 1 cap per 100, so no source was lost or inflated.
+function evoCaps() { return item.bottleCap.got || 0 }
+function evoCoinsGain(n) {
+  const s = evoCards()
+  s.coins += n
+  const caps = Math.floor(s.coins / EVO_COINS_PER_CAP)
+  if (caps > 0) { s.coins -= caps * EVO_COINS_PER_CAP; evoGive("bottleCap", caps) }
+}
+// What a level really costs: caps, family fragments, and caps for the fragments that are missing.
+function evoLevelPay(card) {
+  const c = evoLevelCost(card.train), have = evoFamFrags(card.sp), miss = Math.max(0, c.frags - have)
+  return { caps: c.coins + miss * EVO_CAPS_PER_FRAG, frags: c.frags - miss, miss }
+}
+// Once, after the save is loaded: Chill Coins, éclats and tickets become caps and cristaux; golden caps
+// become 10 caps each (the rate Pokechill itself used in 3.0). Nothing is lost.
+function evoMergeCurrencies() {
+  const s = evoCards()
+  if (!s.capsMerged) {
+    s.capsMerged = 1
+    if (s.coins > 0) { evoGive("bottleCap", Math.ceil(s.coins / EVO_COINS_PER_CAP)); s.coins = 0 }
+    if (s.tickets > 0) { s.cristaux = (s.cristaux || 0) + s.tickets * EVO_ED.ticket; s.tickets = 0 }
+    if (s.eclats > 0) { s.cristaux = (s.cristaux || 0) + s.eclats * 2; s.eclats = 0 }
+  }
+  if (item.goldenBottleCap.got > 0) { evoGive("bottleCap", item.goldenBottleCap.got * 10); item.goldenBottleCap.got = 0; item.goldenBottleCap.newItem = 0 }
+}
+// Shop items priced in golden caps cost 10 times as many caps.
+// (The golden-to-silver exchanges become pointless and are removed.)
+for (const k in shop) if (shop[k].currency === item.goldenBottleCap.id) { if (shop[k].icon === item.bottleCap.id) delete shop[k]; else { shop[k].currency = item.bottleCap.id; shop[k].price *= 10 } }
+item.goldenBottleCap.info = () => evoLang() === "fr" ? "Devient 10 Capsules d'Argent (une seule monnaie depuis la 7.9)." : "Turns into 10 Bottle Caps (one currency since 7.9)."
+window.addEventListener("load", () => { evoMergeCurrencies(); setInterval(evoMergeCurrencies, 3000) })
 
 // Catching a species again gives its fragments (old saves: up to 50 retroactive per species).
 function evoCollectFragments() {
@@ -202,18 +236,16 @@ function evoCanTrain(card) {
   if (evoPendingUps(card) > 0) return "pick" // free picks owed by converted cards come first
   if (lvl >= EVO_TRAIN_MAX) return "max"
   if ((pkmn[card.sp].level || 1) < evoTrainNeedsLevel(lvl)) return "level"
-  const cost = evoLevelCost(lvl)
-  if (evoCards().coins < cost.coins) return "coins"
-  if (evoFamFrags(card.sp) < cost.frags) return "frags"
+  if (evoCaps() < evoLevelPay(card).caps) return "coins"
   return true
 }
 function evoTrain(card, group) {
   if (evoCanTrain(card) !== true) return false
   const tier = evoNeedsGroup(card) // read before the level changes: owned cards are mutated in place
   if (tier && !EVO_GROUPS[group]) return false
-  const cost = evoLevelCost(card.train)
-  evoCards().coins -= cost.coins
-  evoSpendFrags(card.sp, cost.frags)
+  const pay = evoLevelPay(card)
+  item.bottleCap.got -= pay.caps
+  evoSpendFrags(card.sp, pay.frags)
   const m = evoMutableCard(card)
   m.train = card.train + 1
   if (tier) m.ups = [...(card.ups || []), group]
@@ -230,7 +262,7 @@ function evoEquip(card) { const s = evoCards(); if (card.base) delete s.equipped
 function evoIsEquipped(card) { const s = evoCards(); return card.base ? !s.cards[s.equipped[card.sp]] : s.equipped[card.sp] === card.uid }
 function evoInTeam(sp) { return Object.values(saved.previewTeams || {}).some((t) => Object.values(t || {}).some((s) => s?.pkmn === sp)) }
 
-// Transfer = turn spare copies into fragments and coins. Base, locked and equipped cards are safe.
+// Transfer = turn spare copies into fragments and Bottle Caps. Base, locked and equipped cards are safe.
 function evoCanTransfer(card) { return !!card && !card.base && !card.lock && !evoIsEquipped(card) }
 function evoTransfer(uids) {
   const s = evoCards()
@@ -241,9 +273,9 @@ function evoTransfer(uids) {
     const n = evoEditions[c.ed].transfer + 5 * evoTier(c)
     s.frags[c.sp] = (s.frags[c.sp] || 0) + n
     frags += n
-    coins += 100
+    coins += 1 // 1 Bottle Cap per card (was 100 Chill Coins)
     delete s.cards[uid]
   }
-  s.coins += coins
+  evoGive("bottleCap", coins)
   return { frags, coins }
 }

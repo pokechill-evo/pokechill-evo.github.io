@@ -2303,11 +2303,11 @@ z-index: 0;
     padding-bottom: 2rem;
 }
 
-#pokedex-list div:active{
+#pokedex-list > div:active{
     scale: 0.9;
 }
 
-#pokedex-list div{
+#pokedex-list > div{
     height: 4rem;
     width: 4rem;
     border-radius: 100%;
@@ -2320,7 +2320,7 @@ z-index: 0;
     cursor: help;
 }
 
-#pokedex-list div span{
+#pokedex-list > div > span{
     padding: 0 0.3rem;
     position: absolute;
     top: -0.8rem;
@@ -2332,13 +2332,13 @@ z-index: 0;
     transition: 0.1s;
 }
 
-#pokedex-list div strong{
+#pokedex-list > div strong{
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-#pokedex-list div svg{
+#pokedex-list > div svg{
     height: 1rem;
     width: 1rem;
 }
@@ -7269,3 +7269,15 @@ transform: translateY(-1rem);
 .evo-ed-mcell.r-A b { color: #ffd76a; } .evo-ed-mcell.r-B b { color: #6fd3ff; }
 .evo-ed-mcell .evo-ed-dup { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .75rem; }
 @media (prefers-reduced-motion: reduce) { .evo-ed-back, .evo-ed-mcell { animation: none } }
+
+/* ---- 15/12: every Pokemon as its card (scripts/evo/collection.js) ---- */
+#pokedex-list > div.evo-dexcell { width: 9.4rem; height: 13.6rem; border-radius: 10px; background: none; align-items: flex-start; }
+#pokedex-list > div.evo-dexcell > span { top: auto; bottom: -0.6rem; z-index: 3; }
+#pokedex-list > div.evo-dexcell > img { opacity: .5; }
+#pokedex-list > div.evo-dexcell .evo-card { pointer-events: none; }
+#team-preview .explore-sprite.evo-has-card > img.sprite-trim, #team-preview .explore-sprite.evo-has-card > .sprite-decor { display: none; }
+#team-preview .explore-sprite.evo-has-card { animation: none !important; width: auto; min-width: 7.4rem; margin: 0 .4rem 0 .5rem !important; flex: none; }
+.evo-teamcard .evo-card.evc-wrap.small .evc { zoom: .4; }
+#evo-editor-card { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-top: .6rem; }
+#evo-editor-card .evo-editor-prog { width: 100%; display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; }
+#evo-dex-manage { margin: .3rem auto; }

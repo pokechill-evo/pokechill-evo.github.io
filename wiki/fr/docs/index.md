@@ -23,17 +23,12 @@ Une continuation communautaire de [Pokechill](https://github.com/play-pokechill/
 - <img class="px" src="/pokechill-evo/img/items/ticket.png" alt=""> **[Draft](draft.md)**
 
     ---
-    Un ticket, une carte au hasard parmi trois réserves. Probabilités affichées, garanties, aucun achat réel.
+    Un tirage (100 cristaux), une carte au hasard parmi trois réserves. Probabilités affichées, garanties, aucun achat réel.
 
 - <img class="px" src="/pokechill-evo/img/items/megaShard.png" alt=""> **[Marché](marche.md)**
 
     ---
-    Vendez vos cartes de Draft contre des éclats, achetez exactement la carte que vous voulez.
-
-- <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt=""> **[Amis et Ligue](amis-ligue.md)**
-
-    ---
-    Un code ami court, des combats amicaux, et une Ligue IA en six divisions avec saisons mensuelles.
+    Vendez vos cartes de Draft contre des cristaux, achetez exactement la carte que vous voulez.
 
 - <img class="px" src="/pokechill-evo/img/pkmn/sprite/snorlax.png" alt=""> **[Mécaniques de combat](mechanics.md)**
 
@@ -50,11 +45,10 @@ Une continuation communautaire de [Pokechill](https://github.com/play-pokechill/
 ## La boucle
 
 <ol class="evo-steps">
-<li><b>Combattre</b> dans les zones, comme dans Pokechill : Pièces Chill, fragments et cristaux tombent en jouant.</li>
-<li><b>Tirer</b> des cartes au Draft avec des tickets (payés en cristaux).</li>
+<li><b>Combattre</b> dans les zones, comme dans Pokechill : Capsules d'Argent, fragments et cristaux tombent en jouant.</li>
+<li><b>Tirer</b> des cartes au Draft avec des cristaux.</li>
 <li><b>Développer</b> ses cartes : niveaux, paliers, groupes de stats.</li>
 <li><b>Échanger</b> au Marché les cartes en trop contre celle qu'on cherche.</li>
-<li><b>Se mesurer</b> à ses amis et monter dans la Ligue.</li>
 </ol>
 
 ## Fiabilité des informations

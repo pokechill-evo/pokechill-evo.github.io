@@ -1,7 +1,7 @@
 // ---- Pokechill Evo: event Draft and cristaux (lot 2, docs/GAME_DESIGN_V8.md section 7) ----
 // ONE ticket -> ONE random draw: first a Reserve (A, B or C, displayed odds, guarantees), then a card of
 // that Reserve, all cards equally likely. The player never chooses between cards.
-// Tickets cost cristaux. Cristaux come from zones (capped per day: offline time counts as combat),
+// A draw costs cristaux. Cristaux come from zones (capped per day: offline time counts as combat),
 // event bosses (they already cost a Pokeflute), the Weekly Trial and event objectives.
 // Values were simulated before being used (tools/economy-sim.js, decision of 11/12: ~0.8 featured
 // card per event for a regular player). tests/evo.test.js checks they match the simulation.
@@ -103,22 +103,12 @@ function evoEdWeek(ev = evoCurrentEvent(), now = Date.now()) {
   return { index: i, week: d.weeks[i], next: d.weeks[i + 1], pools: { A: d.weeks[i].A, B: d.weeks[i].B, C: d.C } }
 }
 
-// ---- tickets and draws ----
-function evoEdBuy(n = 1) {
-  const s = evoState()
-  evoEd()
-  if (n < 1 || s.cristaux < EVO_ED.ticket * n) return false
-  s.cristaux -= EVO_ED.ticket * n
-  s.tickets += n
-  saveGame()
-  return true
-}
-
+// ---- draws (a draw costs EVO_ED.ticket cristaux; tickets were merged into cristaux on 15/12) ----
 // One transaction: check, pay, draw, update guarantees, add the card, log, save. The reveal only shows it.
 function evoEdDraw(rnd = Math.random) {
   const s = evoState(), d = evoEd()
   if (d.pending) return null // the previous card has not been revealed yet
-  if (s.tickets < 1) return null
+  if (s.cristaux < EVO_ED.ticket) return null
   const ev = evoCurrentEvent(), { pools, index } = evoEdWeek(ev)
   const c = d.counters
   c.A++; c.B++
@@ -130,7 +120,7 @@ function evoEdDraw(rnd = Math.random) {
   if (pool === "B") c.B = 0
   const list = pools[pool]
   const tpl = list[Math.floor(rnd() * list.length)]
-  s.tickets--
+  s.cristaux -= EVO_ED.ticket
   const isNew = !(pkmn[tpl.sp].caught > 0)
   if (isNew) givePkmn(pkmn[tpl.sp], 1) // same as a capture: the Draft can hold Pokemon found nowhere else
   const dup = Object.values(evoCards().cards).some((c) => c.sp === tpl.sp && c.ed === tpl.ed)

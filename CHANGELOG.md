@@ -2,6 +2,19 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [7.9.0-evo] — 2026-12-15 (lot 9 : retours de joueurs, une seule collection, une monnaie de moins)
+
+### Changé
+- **Monnaies** : les Pièces Chill disparaissent, tout passe en **Capsules d'Argent**, la monnaie du jeu d'origine (boutique et niveaux des cartes). Les pièces gardées sont converties (100 pièces = 1 capsule). Les **Capsules d'Or** deviennent 10 Capsules d'Argent chacune, comme Pokechill l'avait déjà fait en 3.0, et la boutique les compte au même taux. Les **tickets** et les **éclats** deviennent des **cristaux** (1 ticket = 100 cristaux, 1 éclat = 2 cristaux) : un tirage coûte 100 cristaux, le Marché se paie en cristaux.
+- **Progression des cartes** : fragments demandés divisés par deux (192 au lieu de 390 pour le niveau 30), et un fragment manquant peut se payer 5 capsules. Un légendaire attrapé une fois peut aller au niveau 30, mais lentement.
+- **GEN** : recalculée pour suivre la force de l'espèce. Les étoiles comptent d'abord, les IV moitié moins : un Roucool parfait ne dépasse plus un Dracolosse sans IV. Les valeurs affichées baissent (≈ 20 à 60).
+- **Playstyles** : la fiche dit simplement ce que fait le Playstyle, avec la valeur de cette carte (plus de « 6 / 9 / 12 % »). Le tier S/A/B/C n'est plus affiché.
+- **Collection** : le Pokédex, le choix d'un Pokémon pour l'équipe et l'écran d'équipe montrent les **cartes**. Un appui ouvre la fiche habituelle (attaques, stats, talent) avec la carte et sa progression. Le menu Cartes séparé disparaît ; « Gérer les exemplaires » est dans le Pokédex.
+- **Marché** : les semaines automatiques sont aussi en vente : dès qu'un Draft a ouvert, tous ses Pokémon restent au Marché. Prix de base doublés en cristaux (vedette 6 000), revente 1/25 du prix.
+
+### Retiré (en pause)
+- Onglets **Amis** et **Ligue** : on ne joue pas vraiment avec un ami, on combat seulement son équipe, et la Ligue demande de vrais joueurs. Les données restent dans la sauvegarde.
+
 ## [7.8.0-evo] — 2026-12-12 (lot 8 : retours de jeu)
 
 ### Ajouté

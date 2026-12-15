@@ -11,14 +11,17 @@ const STATS = ["hp", "atk", "def", "satk", "sdef", "spe"]
 const SPE_IV = Math.log(0.95) / Math.log(0.9) // one speed IV is worth ~0.49 speed star
 
 // Effective strength of one stat, in "stars", exactly as combat scales it.
+// IVs count half (15/12): GEN ranks species first, since the stars also stand for their moves and abilities.
+const IV_W = 0.5
 function eff(stat, stars, iv) {
-  if (stat === "spe") return stars + SPE_IV * iv
-  return stars * Math.pow(stat === "hp" ? 1.15 : 1.1, iv)
+  if (stat === "spe") return stars + SPE_IV * iv * IV_W
+  return stars * Math.pow(stat === "hp" ? 1.15 : 1.1, iv * IV_W)
 }
 const MAX = Object.fromEntries(STATS.map((s) => [s, eff(s, 6, 6)]))
-// Stat rating 1-99 shown on the card: 99 x square root of the share of the best possible value
-// (6 stars, 6 IVs). The square root keeps gaps readable: weak stats land in the 40s, not near 0.
-const statRating = (stat, stars, iv) => Math.round(99 * Math.sqrt(eff(stat, stars, iv) / MAX[stat]))
+// Stat rating 1-99 shown on the card: 99 x the share of the best possible value (6 stars, 6 IVs).
+// Linear since 15/12: the species' stars weigh more than IVs, so a higher GEN means a stronger Pokemon
+// (with the old square root a 6-IV Pidgey rated like a 0-IV Dragonite).
+const statRating = (stat, stars, iv) => Math.max(1, Math.round(99 * eff(stat, stars, iv) / MAX[stat]))
 
 // GEN = weighted mean: the attack the Pokemon uses counts double, the other one little
 // (a Pokemon hits with its best split), speed counts 1.5 because it sets the attack rhythm.
@@ -208,19 +211,18 @@ window.evoStatBars = function (card) {
 window.evoTierName = (n) => t("tier.name", { n, gem: t("gem." + GEM_KEYS[n]) })
 window.evoPsBadge = function ([k, q]) { return `<span class="evc-psline" onclick="evoPsInfo('${k}', '${q}')">${badge(k, QLV[q] || "argent", 40)}<b>${psName(k)}</b><small>${t("q." + q)}</small></span>` }
 
-// Playstyle sheet (click a badge): level, estimated tier, effect, which value applies here, which profiles it suits.
+// Playstyle sheet (click a badge): name, level, what it does at this level, which profiles it suits.
+// The tier list stays internal (Market value): players asked for clear effects, not a ranking (15/12).
 window.evoPsInfo = function (k, q) {
   document.getElementById("evo-ps-pop")?.remove()
-  const el = document.createElement("div"), tier = EVO_PS_TIER[k] || "C"
-  const nth = { silver: 1, gold: 2, elite: 3, prism: 3 }[q] || 1
+  const el = document.createElement("div")
   const fits = Object.keys(EVO_ED_PS).filter((p) => EVO_ED_PS[p].includes(k)).map((p) => t("prof." + p + ".long"))
   el.id = "evo-ps-pop"
   el.innerHTML = `<div class="evo-ps-box"><div class="evo-ps-close" title="${t("close")}">✕</div>
-    <div class="evo-ps-top">${badge(k, QLV[q] || "argent", 72)}<div><h3>${psName(k)}</h3><div>${t("q." + q)} · <span class="evo-ps-tier t${tier}">${t("ps.tier", { tier })}</span></div></div></div>
-    <p>${t("ps." + k + ".desc")}</p>
-    <div class="evo-hint">${t("ps.which", { lvl: t("q." + q), n: nth })}</div>
-    <div class="evo-hint">${fits.length ? t("ps.fits", { list: fits.join(", ") }) : t("ps.fitsAll")}</div>
-    <div class="evo-hint">${t("ps.tierInfo." + tier)} ${t("ps.tierEstimate")}</div></div>`
+    <div class="evo-ps-top">${badge(k, QLV[q] || "argent", 72)}<div><h3>${psName(k)}</h3><div>${t("q." + q)}</div></div></div>
+    <p>${evoPsText(k, q)}</p>
+    <div class="evo-hint">${t("ps.thisCard", { lvl: t("q." + q) })} ${t("ps.levels")}</div>
+    <div class="evo-hint">${fits.length ? t("ps.fits", { list: fits.join(", ") }) : t("ps.fitsAll")}</div></div>`
   el.onclick = (e) => { if (e.target === el || e.target.closest(".evo-ps-close")) el.remove() }
   document.body.appendChild(el)
 }

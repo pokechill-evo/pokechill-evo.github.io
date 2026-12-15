@@ -2,7 +2,7 @@
 
 !!! success "Confirmed — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
 
-Every Pokémon you own has a free **base card**. More copies come from the [Draft](draft.md) and the [Market](market.md). A Pokémon always fights with its **equipped** card.
+Every Pokémon you own has a free **base card**. More copies come from the [Draft](draft.md) and the [Market](market.md). A Pokémon always fights with its **equipped** card. Since 7.9 the **Pokédex** and the **team** show every Pokémon as its card; a tap opens its usual sheet (moves, stats, ability) with its card and progression added. There is no separate Cards menu any more.
 
 ![Cards screen](img/cards.jpg){ .shot }
 
@@ -10,7 +10,7 @@ Every Pokémon you own has a free **base card**. More copies come from the [Draf
 
 | Part | Meaning |
 |---|---|
-| **GEN** (top left) | overall rating, from the species' stars and the IVs |
+| **GEN** (top left) | the card's power: mostly the species' stars, then the IVs (which count half). A higher GEN means a stronger Pokémon |
 | **Profile** (PHY, SPC, TANK, SPD, FLEX) | the role its stats suggest |
 | **Edition** (Classic, Winter…) | where the card comes from; it does not make it "stronger" |
 | **Playstyle rail** | only on Draft cards from reserves A and B |
@@ -24,14 +24,14 @@ A card goes from **level 0 to level 30**. Every 6 levels it reaches a new **tier
 
 | Tier | Gem | Cost of one level in this tier |
 |---|---|---|
-| 0 | <span class="gem g0"></span>empty setting | 100 Chill Coins + 2 fragments |
-| 1 | <span class="gem g1"></span>Emerald | 250 coins + 4 fragments |
-| 2 | <span class="gem g2"></span>Sapphire | 700 coins + 8 fragments |
-| 3 | <span class="gem g3"></span>Ruby | 1,700 coins + 17 fragments |
-| 4 | <span class="gem g4"></span>Diamond | 4,200 coins + 34 fragments |
+| 0 | <span class="gem g0"></span>empty setting | 1 Bottle Cap + 1 fragment |
+| 1 | <span class="gem g1"></span>Emerald | 3 caps + 2 fragments |
+| 2 | <span class="gem g2"></span>Sapphire | 7 caps + 4 fragments |
+| 3 | <span class="gem g3"></span>Ruby | 17 caps + 8 fragments |
+| 4 | <span class="gem g4"></span>Diamond | 42 caps + 17 fragments |
 | 5 | <span class="gem g5"></span>Prism | maximum level (30) |
 
-From level 0 to level 30: **41,700 Chill Coins and 390 fragments**.
+From level 0 to level 30: **420 Bottle Caps and 192 fragments**. A missing fragment can be paid **5 caps**: a legendary caught only once can still reach level 30, slowly.
 
 - **Each level**: +0.5% damage dealt and −0.5% damage taken.
 - **Each tier**: you choose a **group**, which gets +1 IV (6 at most):
@@ -74,4 +74,4 @@ Draft cards from reserves A and B carry one or two **Playstyles**, at **Silver /
 
 ## Managing copies
 
-Cards screen → *Manage copies*: multi-select, lock, compare, transfer. Equipped, locked and base cards are never transferred, and a transfer asks for confirmation.
+Pokédex → *Manage copies*: multi-select, lock, compare, transfer. Equipped, locked and base cards are never transferred, and a transfer asks for confirmation.
