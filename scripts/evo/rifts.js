@@ -103,7 +103,7 @@ function evoRiftsTab() {
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
     const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
-    return `<div class="evo-rift ${open ? "" : "locked"}">
+    return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
       <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small>
@@ -148,12 +148,22 @@ for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
 // ---- Rifts inside the game's Mega-Dimension (decision 15/12): one place instead of two ----
 // The Mega-Dimension menu (locked until Brendan, like the rifts) shows the game's portals, then the rifts. The
 // game's "Dimensional Rift" areas that only hold Magikarp (never filled in) are hidden. The Rifts menu tile is gone.
+// The game's own 4 portals (unfinished: two gave a Magikarp) are replaced by the rifts, drawn the same way
+// (decision 15/12): one portal per rift, the chosen one detailed below.
+const EVO_PORTAL_HUE = { 0: 100, 1: 0, 2: 200, 3: 300, 4: 250, ev: 50 }
 function evoDimRifts() {
   const list = document.getElementById("dimension-listing")
   if (!list || document.getElementById("dimension-menu")?.style.display === "none") return
+  const st = evoRiftState(), tiers = [0, 1, 2, 3, 4].concat(evoRiftMythic() ? ["ev"] : [])
+  if (!tiers.includes(evoRiftView.sel)) evoRiftView.sel = 0
+  const sel = evoRiftView.sel, wrap = document.getElementById("dimension-portal-wrapper")
+  if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<div class="dimension-pokemon evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" onclick="evoRiftView.sel=${i === "ev" ? "'ev'" : i}; evoDimRifts()">
+      <div id="dimension-indicator" style="filter:hue-rotate(${EVO_PORTAL_HUE[i]}deg)">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
+      <img class="dimension-bhole" style="animation: rotate 20s infinite linear reverse; scale: 1.3;" src="img/icons/bhole.png"><img class="dimension-bhole" src="img/icons/bhole.png">
+      <img class="dimension-sprite sprite-trim" src="img/pkmn/sprite/${evoRiftToday(i)}.png" alt=""></div>`).join("")
   let box = document.getElementById("evo-dim-rifts")
   if (!box) { box = document.createElement("div"); box.id = "evo-dim-rifts"; list.appendChild(box) }
-  box.innerHTML = `<h3 class="evo-dim-title">${t("tab.rifts")}</h3>${evoRiftsTab()}`
+  box.innerHTML = `<style>#evo-dim-rifts .evo-rift:not([data-i="${sel}"]) { display: none }</style>${evoRiftsTab()}`
 }
 if (typeof updateMegaDimension === "function") {
   const base = updateMegaDimension
