@@ -557,6 +557,7 @@ test("admin code: only the right code, backup first, resources and every access"
 
 test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of cristaux, cards obtained are equipped when better", async () => {
   const { window: w, close } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
   w.eval("evoDailyProgress = () => {}"); // daily quests (a draw quest pays 30) are tested on their own
   assert.deepEqual(ev(w, "evoEdNextOdds({ A: 39, B: 0 })"), { A: 1, B: 0, C: 0 }, "the 40th draw is 100 % Reserve A");
   assert.equal(ev(w, "evoEdNextOdds({ A: 0, B: 4 }).C"), 0, "the 5th draw is B or better");
@@ -577,6 +578,7 @@ test("Draft: next-draw odds follow the guarantees, ×10 draws up to 10 draws of 
 
 test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more, result codes; daily quests pay cristaux", async () => {
   const { window: w, close } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
   assert.deepEqual(ev(w, "EVO_BOSSES.flatMap(b => [...b.team, b.hidden].filter(x => x && !pkmn[x]).map(x => b.id + ':' + x))"), [], "every species exists");
   assert.deepEqual(ev(w, "EVO_BOSSES.filter(b => b.field && !field[b.field]).map(b => b.id)"), []);
   assert.equal(new Set(ev(w, "EVO_BOSSES.map(b => b.id)")).size, w.eval("EVO_BOSSES.length"));
@@ -629,6 +631,7 @@ test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more,
 
 test("event boss (15/12): in the Event tab, three levels in order, each pays once per event; event zone with the event's types", async () => {
   const { window: w, close } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   const team = ev(w, "evoEvbTeam()");
   assert.equal(team.length, 6); assert.ok(ev(w, `${JSON.stringify(team)}.every(sp => pkmn[sp].type.some(tp => evoCurrentEvent().types.includes(tp)))`));
@@ -661,6 +664,7 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
 
 test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first win gives the Pokemon, Max Mushrooms; starters in zones", async () => {
   const { window: w, close } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0"); // exact balances below: event milestones off (own test: lot 24)
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   for (const i of [0, 1, 2, 3, 4]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
   w.eval(`var evoCE0 = evoCurrentEvent; evoCurrentEvent = () => ({ id: "x", riftMythic: "manaphy", types: ["water"], objectives: [] })`);
@@ -679,7 +683,7 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.equal(w.eval(`pkmn["${sp}"].caught`), caught + 1, "the first win gives the Pokemon");
   const cr = w.eval("evoState().cristaux");
   w.eval("evoRiftBattle(0); evoOnTrainerWin(areas.evoRift); evoRiftBattle(0); evoOnTrainerWin(areas.evoRift)");
-  assert.equal(w.eval("evoState().cristaux") - cr, 10, "then cristaux once a day");
+  assert.equal(w.eval("evoState().cristaux") - cr, 5, "then cristaux once a day (halved 15/12)");
   assert.equal(w.eval("evoRiftOpen(1)"), true);
   // Gigantamax tier: a mushroom per new Pokemon, 3 = a Gigantamax of your choice
   w.eval("evoRiftState().tiers[1] = true; evoRiftBattle(2); evoOnTrainerWin(areas.evoRift)");
@@ -877,8 +881,42 @@ test("lot 20 (15/12): rifts in the Mega-Dimension, silver caps only, Draft week 
   // golden caps become 10 silver caps
   w.eval("item.bottleCap.got = 0; item.goldenBottleCap.got = 3; evoGoldToSilver()");
   assert.equal(w.eval("item.bottleCap.got"), 30); assert.equal(w.eval("item.goldenBottleCap.got"), 0);
+  assert.ok(w.eval("Object.values(areas).some((a) => Array.isArray(a.reward) && a.reward.includes(item.goldenBottleCap))"), "a golden cap in a reward list is kept: it pays 10 silver on receipt");
   // Draft weeks: with 2 weeks, week 1 ends 2 days before the event
   const ends = ev(w, "(() => { const e = evoCurrentEvent(), d = evoEdDraftOf(e); return d.weeks.map((x, k) => Number(new Date(e.end)) - evoEdWeekEnd(e, k)) })()");
   assert.equal(ends[ends.length - 1], 0); if (ends.length > 1) assert.equal(ends[ends.length - 2], 2 * 86400000);
   close();
 });
+
+test("lot 24 (15/12): reserve weights by GEN, What's new popup", async () => {
+  const { window: w, close } = await boot();
+  // the strongest card of a reserve is 2x rarer than the weakest
+  const r = w.eval(`(() => { const list = [{ sp: "caterpie", ivs: { hp: 1, atk: 1, def: 1, satk: 1, sdef: 1, spe: 1 }, ps: [] }, { sp: "pidgey", ivs: { hp: 3, atk: 3, def: 3, satk: 3, sdef: 3, spe: 3 }, ps: [] }, { sp: "mewtwo", ivs: { hp: 6, atk: 6, def: 6, satk: 6, sdef: 6, spe: 6 }, ps: [] }]
+    const w = evoEdWeights(list), n = { caterpie: 0, pidgey: 0, mewtwo: 0 }
+    for (let i = 0; i < 3000; i++) n[evoEdPickTpl(list, () => (i + 0.5) / 3000).sp]++
+    return { w, n } })()`);
+  assert.equal(JSON.stringify(r.w), "[1,0.75,0.5]");
+  assert.ok(Math.abs(r.n.caterpie / r.n.mewtwo - 2) < 0.05, JSON.stringify(r.n));
+  // What's new: shown once, closed for good, reopened from the menu line
+  w.eval("delete evoState().newsSeen; document.getElementById('evo-tuto')?.remove()");
+  assert.equal(w.eval("evoNewsShow()"), true);
+  assert.ok(!/undefined|news\./.test(w.eval("document.getElementById('evo-news').innerHTML")));
+  w.eval("evoNewsClose()");
+  assert.equal(w.eval("evoNewsShow()"), false);
+  assert.equal(w.eval("evoNewsShow(true)"), true);
+  w.eval("evoNewsClose()");
+  // event milestones: points from the game's event actions, each milestone pays once
+  const m = w.eval(`(() => { const s = evoState(), ev = evoCurrentEvent(); delete evoEventState(ev).pass; const cr = s.cristaux
+    evoEventProgress("killsType", 400, ["zzz"]) // not an event type: no point
+    const p0 = evoPassState().pts
+    evoEventProgress("draftDraws", 5) // 10 points: milestone 1 (25 cristaux)
+    const p = evoPassState(); return { p0, pts: p.pts, got: p.got, gain: (s.cristaux || 0) - (cr || 0) } })()`);
+  assert.equal(JSON.stringify(m), JSON.stringify({ p0: 0, pts: 10, got: 1, gain: m.gain })); assert.ok(m.gain >= 25, JSON.stringify(m));
+  w.eval("evoEventProgress('killsType', 100000, evoCurrentEvent().types)");
+  assert.equal(w.eval("evoPassState().koPts"), 10, "KO points capped at 10 a day");
+  w.eval("evoPassAdd(1000)");
+  assert.equal(w.eval("evoPassState().got"), w.eval("EVO_PASS.length"), "never past the last milestone");
+  assert.ok(!/undefined|pass\./.test(w.eval("evoPassHtml()")));
+  close();
+});
+

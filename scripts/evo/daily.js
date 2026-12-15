@@ -40,7 +40,7 @@ function evoDailyProgress(kind, n = 1, types) {
     evoCristauxGain(EVO_DAILY.per)
     evoToast(`<span>${t("daily.done", { n: EVO_DAILY.per })}</span>`, "gold")
   })
-  if (!st.bonus && st.done.every(Boolean)) { st.bonus = true; evoCristauxGain(EVO_DAILY.bonus); evoToast(`<span>${t("daily.all", { n: EVO_DAILY.bonus })}</span>`, "gold") }
+  if (!st.bonus && st.done.every(Boolean)) { st.bonus = true; evoCristauxGain(EVO_DAILY.bonus); if (typeof evoPassAdd === "function") evoPassAdd(EVO_PASS_POINTS.daily); evoToast(`<span>${t("daily.all", { n: EVO_DAILY.bonus })}</span>`, "gold") }
 }
 // Feeds: every event objective report also counts for the day (KOs by type, Expeditions, draws).
 {

@@ -7452,3 +7452,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #evo-dim-rifts { position: relative; z-index: 2; } /* above the game's #dimension-bg, which ate the clicks */
 #evo-boss-clock { position: fixed; top: .6rem; left: 50%; transform: translateX(-50%); z-index: 60; background: #1b1430e6; color: #ffe08a; border: 2px solid #ffe08a88; border-radius: 99px; padding: .25rem .9rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; pointer-events: none; }
 #evo-boss-clock small { color: #d9cdee; font-size: .8rem; margin-left: .4rem; }
+/* "What's new" popup (15/12) */
+#evo-news { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); animation: evoFade .2s; padding: 1rem; }
+.evo-news-card { width: min(26rem, 100%); cursor: default; text-align: left; }
+.evo-news-card h3 { text-align: center; color: #ffd76a; }
+.evo-news-item { display: flex; gap: .7rem; align-items: flex-start; margin: .55rem 0; }
+.evo-news-item img { height: 3rem; width: 3rem; margin: -.3rem -.2rem; object-fit: contain; image-rendering: pixelated; flex: none; }
+.evo-news-item b { display: block; }
+.evo-news-item p { margin: .1rem 0 0; font-size: .92em; opacity: .9; line-height: 1.3; }
+.evo-news-card .evo-tuto-foot { margin-top: .6rem; }
+#evo-news-line { text-align: center; font-size: .85rem; opacity: .75; text-decoration: underline; cursor: pointer; margin: .4rem 0; color: #f3ecdc; }
+.evo-news-card a.evo-tuto-skip { color: #d9cdee; font-size: .85em; }
+/* event milestones (15/12) */
+.evo-pass { margin: .8rem 0; padding: .6rem .7rem; border-radius: .8rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.evo-pass h3 { margin: 0 0 .2rem; }
+.evo-pass-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin: .5rem 0; }
+.evo-pass-step { display: flex; flex-direction: column; align-items: center; padding: .25rem .1rem; border-radius: .5rem; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.1); font-size: .85rem; opacity: .7; }
+.evo-pass-step small { opacity: .7; font-size: .72rem; }
+.evo-pass-step.got { opacity: .45; filter: grayscale(.6); }
+.evo-pass-step.got span::after { content: " ✔"; color: #8fe39a; }
+.evo-pass-step.next { opacity: 1; border-color: #ffd76a; box-shadow: 0 0 8px #ffd76a55; }

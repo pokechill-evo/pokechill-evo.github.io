@@ -7,12 +7,12 @@
 
 | Faille | Pokémon | Niveau | Récompense | Ensuite, par jour |
 |---|---|---|---|---|
-| ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 10 cristaux |
-| ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | la Méga-Gemme et le Pokémon de base si le jeu a la gemme, sinon le Pokémon de base seul | 20 |
-| ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une forme Gigamax au choix ; les Gigamax sont rang SS au plus) | 30 |
-| ★★★★ | Fusions : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi | 100 · 3 barres | le Pokémon fusionné | 40 |
-| ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma | 100 · 4 barres | le Pokémon | 50 |
-| Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 30 |
+| ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 5 cristaux |
+| ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | la Méga-Gemme et le Pokémon de base si le jeu a la gemme, sinon le Pokémon de base seul | 10 |
+| ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une forme Gigamax au choix ; les Gigamax sont rang SS au plus) | 15 |
+| ★★★★ | Fusions : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi | 100 · 3 barres | le Pokémon fusionné | 20 |
+| ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma | 100 · 4 barres | le Pokémon | 25 |
+| Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 15 |
 
 **Champis Max** : 3 Champis Max donnent la forme Gigamax de ton choix (parmi celles que tu n'as pas).
 

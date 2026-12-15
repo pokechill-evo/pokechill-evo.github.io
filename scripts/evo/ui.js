@@ -185,6 +185,7 @@ function evoEventTab() {
     ${evoEventSubTabs(ev, st)}
     ${{
       goals: () => `<h3>${t("event.objectives")}</h3>${objs}
+        ${typeof evoPassHtml === "function" ? evoPassHtml(ev) : ""}
         <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
         ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
         ${evoWeeklyHtml()}`,

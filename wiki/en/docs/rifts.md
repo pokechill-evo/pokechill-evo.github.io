@@ -7,12 +7,12 @@
 
 | Rift | Pokémon | Level | Reward | Then, per day |
 |---|---|---|---|---|
-| ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 10 cristaux |
-| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | the Mega Stone and the base Pokémon when the game has the stone, otherwise the base Pokémon alone | 20 |
-| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 30 |
-| ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 40 |
-| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 50 |
-| Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 30 |
+| ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 5 cristaux |
+| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | the Mega Stone and the base Pokémon when the game has the stone, otherwise the base Pokémon alone | 10 |
+| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 15 |
+| ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 20 |
+| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 25 |
+| Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 15 |
 
 **Max Mushrooms**: 3 Max Mushrooms give the Gigantamax form of your choice (among those you do not have).
 
