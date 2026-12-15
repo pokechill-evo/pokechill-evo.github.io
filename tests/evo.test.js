@@ -658,3 +658,38 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
   assert.ok(!ev(w, "Object.values(expeditionDestinations(20000)).map(d => d.area)").includes("evoEventZone"));
   close();
 });
+
+test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first win gives the Pokemon, Max Mushrooms; starters in zones", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  for (const i of [0, 1, 2, 3, 4, "'ev'"]) assert.ok(w.eval(`!!pkmn[evoRiftToday(${i})]`));
+  assert.equal(w.eval("evoRiftBattle(1)"), false, "2★ closed before a 1★ win");
+  assert.equal(w.eval("evoRiftBattle('ev')"), false);
+  w.eval("evoRiftBattle(0)");
+  const sp = w.eval("evoState().socRun.sp");
+  assert.equal(w.eval("areas.evoRift.level"), 80); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
+  const caught = w.eval(`pkmn["${sp}"].caught`);
+  w.eval("evoOnTrainerWin(areas.evoRift)");
+  assert.equal(w.eval(`pkmn["${sp}"].caught`), caught + 1, "the first win gives the Pokemon");
+  const cr = w.eval("evoState().cristaux");
+  w.eval("evoRiftBattle(0); evoOnTrainerWin(areas.evoRift); evoRiftBattle(0); evoOnTrainerWin(areas.evoRift)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 10, "then cristaux once a day");
+  assert.equal(w.eval("evoRiftOpen(1)"), true);
+  // Gigantamax tier: a mushroom per new Pokemon, 3 = a Gigantamax of your choice
+  w.eval("evoRiftState().tiers[1] = true; evoRiftBattle(2); evoOnTrainerWin(areas.evoRift)");
+  assert.equal(w.eval("evoRiftState().mush"), 1);
+  const g = w.eval("evoRiftPool(EVO_RIFTS[2]).find(sp => !(pkmn[sp].caught > 0))");
+  assert.equal(w.eval(`evoMushTrade("${g}")`), false, "needs 3");
+  w.eval("evoRiftState().mush = 3");
+  assert.equal(w.eval(`evoMushTrade("${g}")`), true); assert.ok(w.eval(`pkmn["${g}"].caught > 0`)); assert.equal(w.eval("evoRiftState().mush"), 0);
+  // a Mega with a stone gives the stone
+  assert.equal(w.eval("evoMegaStone('megaDragonite')"), "dragonitite");
+  w.eval(`evoRiftBattle(0); saved.currentArea = "evoRift"; try { leaveCombat() } catch {}`);
+  assert.equal(w.eval("evoState().socRun"), null);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoRiftView.gmax = true; evoRiftState().mush = 3`); assert.ok(!/undefined|>[^<]*\b(rift|evb)\.\w/.test(w.eval("evoRiftsTab()"))) }
+  // starters: each one spawns in a wild zone of its type
+  const st = ev(w, "evoStarterZones()");
+  assert.ok(Object.keys(st).length >= 20);
+  assert.ok(ev(w, `Object.entries(${JSON.stringify(st)}).every(([sp, a]) => areas[a].spawns.rare.includes(pkmn[sp]) && areas[a].spawns.rare.filter(p => p === pkmn[sp]).length === 1)`));
+  close();
+});

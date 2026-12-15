@@ -55,7 +55,7 @@ function evoRenderPanel() {
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
   if (evoPanelTab === "friends" || evoPanelTab === "league") evoPanelTab = "cards"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, journal: () => evoJournalHtml() }[evoPanelTab]()
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), journal: () => evoJournalHtml() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
@@ -272,6 +272,7 @@ function evoAddMenus() {
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
+    <div class="menu-item" id="menu-item-rifts" onClick="evoOpenPanel('rifts')"><img src="img/items/dimensionalStatue.png"><span>${t("tab.rifts")}</span></div>
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()
