@@ -141,7 +141,7 @@ function setExpeditionAreas() {
     <div class="rotation-timer"><strong>${expeditionIcon} ${t("exp.newIn")}</strong><div class="time-counter-expedition">${returnHMS((86400000 - Date.now() % 86400000) / 1000)}</div></div>`
   document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/forest.png)"
   setExpeditionSelector()
-  if (typeof t === "function") document.getElementById("explore-listing").insertAdjacentHTML("beforeend", `<div class="exp-how">${t("exp.how")}</div>`)
+  if (typeof t === "function") document.getElementById("explore-listing").insertAdjacentHTML("beforeend", `<div class="exp-how" title="${t("exp.how")}">${["exp.r.trips", "exp.r.out", "exp.r.offline", "exp.r.mix"].map((k) => `<span>${t(k)}</span>`).join("")}</div>`) // 16/12: rules as chips, the full text on hover
 
   const dests = expeditionDestinations(st.day)
   const unlocked = expeditionsUnlocked()
@@ -151,7 +151,7 @@ function setExpeditionAreas() {
     const area = run ? run.area : dest.area
     const div = document.createElement("div")
     div.className = "explore-ticket"
-    let status = `<strong style="background:#6BBC77">${t("exp.needs", { h: dest.hours, type: format(dest.type) })}${dest.minLevel > 1 ? ` · ${t("exp.lv", { lvl: dest.minLevel })}` : ""}</strong>`
+    let status = `<span class="exp-chips"><b>⏱ ${dest.hours} h</b><b style="background:${returnTypeColor(dest.type)}">${format(dest.type)}</b>${dest.minLevel > 1 ? `<b>${t("exp.lv", { lvl: dest.minLevel })}</b>` : ""}<b>🎁 ${t("exp.items", { n: dest.rolls })}</b></span>`
     if (run && Date.now() < run.end) status = `<strong style="background:#B18451">${t("exp.returns", { time: expeditionTimeLeft(run) })}</strong>`
     else if (run) status = `<strong style="background:#4f9bd1">${t("exp.back")}</strong>`
     else if (st.claimed[slot]) status = `<strong style="background:#7a7a7a">${t("exp.explored")}</strong>`
