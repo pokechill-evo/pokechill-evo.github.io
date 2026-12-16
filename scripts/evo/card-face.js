@@ -175,6 +175,39 @@ function evoProfileOf(sp, own) {
   const o = Object.entries(s).sort((a, b) => b[1] - a[1]); return o[0][1] - o[1][1] < 3 ? "flex" : o[0][0]
 }
 const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
+// Accessory (wardrobe.js). The decor editor shows the sprite trimmed to its pixels (script.js trimTransparent)
+// and the accessory (D x D), both at x2, centred in an 11rem (176px) box, and stores the accessory's spot (x, y)
+// in px. The card shows the whole sprite, --aw wide and bottom-anchored: the same trim box maps one onto the other.
+function decorOf(sp) {
+  const d = pkmn[sp]?.decor
+  if (!d?.decor || !(pkmn[sp].caught > 0)) return ""
+  return `<img class="art-decor" src="img/decor/${d.decor}.png" alt="" data-x="${+d.x || 0}" data-y="${+d.y || 0}" onload="evoDecorFit(this)">`
+}
+const TRIM = {}
+function trimBox(img) {
+  if (TRIM[img.src]) return TRIM[img.src]
+  const c = document.createElement("canvas"), NW = img.naturalWidth, NH = img.naturalHeight
+  c.width = NW; c.height = NH
+  const g = c.getContext("2d"); g.drawImage(img, 0, 0)
+  const px = g.getImageData(0, 0, NW, NH).data
+  let L = NW, T = NH, R = -1, B = -1
+  for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) if (px[(y * NW + x) * 4 + 3]) { if (x < L) L = x; if (x > R) R = x; if (y < T) T = y; B = y }
+  return (TRIM[img.src] = R < 0 ? { L: 0, T: 0, W: NW, H: NH, NW, NH } : { L, T, W: R - L + 1, H: B - T + 1, NW, NH })
+}
+window.evoDecorFit = function (el) {
+  const a = el.parentNode?.querySelector("img.art")
+  if (!a) return
+  if (!a.complete || !a.naturalWidth) return a.addEventListener("load", () => evoDecorFit(el), { once: true })
+  let b
+  try { b = trimBox(a) } catch (e) { b = { L: 0, T: 0, W: a.naturalWidth, H: a.naturalHeight, NW: a.naturalWidth, NH: a.naturalHeight } }
+  const D = el.naturalWidth || 96, x = +el.dataset.x, y = +el.dataset.y
+  const dx = (x - D / 2 - 88 + b.W) / 2, dy = (y - D / 2 - 88 + b.H) / 2 // accessory corner, in sprite px from the trim corner
+  el.style.setProperty("--u", `calc(var(--aw, 230px) / ${b.NW})`)
+  el.style.setProperty("--d", D)
+  el.style.setProperty("--tx", (b.L + dx + D / 2 - b.NW / 2).toFixed(2))
+  el.style.setProperty("--ty", (D - b.NH + b.T + dy).toFixed(2))
+  el.classList.add("fit")
+}
 function face(card, opts) {
   const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card)), pal = evoTier(card)
   const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent", evoQuality(card, q)]).filter(([k]) => GLY[k])
@@ -183,7 +216,7 @@ function face(card, opts) {
   const th = !winter && typeof evoFrames === "object" && evoFrames[card.ed]
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : th ? "ed-std ed-theme m-" + th.motif : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}${th ? `; --e1:${th.c1}; --e2:${th.c2}` : ""}">
     <div class="shape"></div><div class="in">
-      <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
+      <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${opts.noShiny ? "" : decorOf(sp)}${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
       <div class="plate"><div class="name${format(sp).length > 11 ? " long" : format(sp).length > 8 ? " mid" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>

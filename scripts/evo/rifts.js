@@ -153,6 +153,8 @@ evoStarterZones()
 const EVO_SHOP_PKMN = typeof shop === "object" ? Object.keys(shop).filter((k) => shop[k].pkmn && shop[k].category === "pokemon") : []
 evoStarterZones(EVO_SHOP_PKMN.map((k) => shop[k].pkmn))
 for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
+// ... so the shop's Pokemon category is empty: gone (feedback 16/12).
+document.querySelector(`#shop-categories > div[onclick*="'pokemon'"]`)?.remove()
 
 // ---- Rifts inside the game's Mega-Dimension (decision 15/12): one place instead of two ----
 // The Mega-Dimension menu (locked until Brendan, like the rifts) shows the game's portals, then the rifts. The

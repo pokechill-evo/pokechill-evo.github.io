@@ -7535,3 +7535,24 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-pass-step.got span::after { content: none; }
 .evo-pass-step.got::before { content: "✔"; position: absolute; top: .15rem; right: .25rem; color: #8fe39a; font-size: .75rem; }
 .evo-pass-step { position: relative; text-align: center; }
+/* Combat Points under the card (box and team, feedback 16/12) */
+.evo-pc { position: absolute; left: 50%; transform: translateX(-50%); bottom: -1.75rem; z-index: 4; white-space: nowrap; padding: .05rem .5rem; border-radius: 1rem; background: linear-gradient(180deg, #3a2a10, #1c1408); border: 1px solid #e9b949; color: #ffd76a; font-weight: 800; font-size: .8rem; }
+.evo-pc small { font-size: .6rem; opacity: .85; }
+.evo-teamcard { position: relative; }
+.evo-teamcard .evo-pc { bottom: -.2rem; font-size: .7rem; }
+#pokedex-list > div.evo-dexcell > span { left: .3rem; transform: none; }
+#pokedex-list > div.evo-dexcell .evo-pc { left: auto; right: .3rem; transform: none; bottom: -0.6rem; }
+/* Accessories on cards and the Wardrobe (feedback 16/12) */
+.evc .art-decor { position: absolute; left: 50%; bottom: var(--ab, 6%); width: calc(var(--d, 96) * var(--u, 2px)); transform: translate(calc(-50% + var(--tx, 0) * var(--u, 2px)), calc(var(--ty, 0) * var(--u, 2px))); image-rendering: pixelated; z-index: 4; pointer-events: none; visibility: hidden; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.evc .art-decor.fit { visibility: visible; }
+#evo-wd-btn { display: block; margin: 0 auto .6rem; width: fit-content; }
+.evo-wd-bar { height: 8px; border-radius: 4px; background: #0005; overflow: hidden; margin: .4rem 0 .8rem; }
+.evo-wd-bar span { display: block; height: 100%; background: linear-gradient(90deg, #b06bff, #ffd76a); }
+.evo-wd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .45rem; max-height: 55vh; overflow: auto; }
+.evo-wd-cell { display: flex; flex-direction: column; align-items: center; padding: .3rem; border-radius: .6rem; background: #0004; border: 2px solid #ffffff1a; text-align: center; }
+.evo-wd-cell img { width: 64px; height: 64px; image-rendering: pixelated; filter: brightness(0) opacity(.35); }
+.evo-wd-cell.own img { filter: drop-shadow(0 2px 0 #0006); }
+.evo-wd-cell small { font-size: .65rem; line-height: 1.1; opacity: .9; }
+.evo-wd-cell.own.r-rare { border-color: #e9b949; background: radial-gradient(circle at 50% 30%, #e9b94933, #0004 70%); }
+.evo-wd-cell.own.r-special { border-color: #b06bff; background: radial-gradient(circle at 50% 30%, #b06bff40, #0004 70%); }
+.evo-wd-cell.own.r-common { border-color: #8fd3ff55; }

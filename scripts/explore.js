@@ -5295,7 +5295,7 @@ function updatePokedex(){
     const sort = document.getElementById("pokedex-sort-filter").value
 if (sort !== "default") {
     sortedPokemon.sort((b, a) => {
-        if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
+        if (sort === "evoPc" && typeof evoPc === "function") return evoPc(a.id) - evoPc(b.id); if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
         if (sort === "level")
             return a.level - b.level
         if (sort.endsWith("Total")) {
@@ -5335,7 +5335,7 @@ if (document.getElementById("pokedex-search").value!="") {
  // shitty hack, refilter after search
     if (sort !== "default") {
         sortedPokemon.sort((b, a) => {
-            if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
+            if (sort === "evoPc" && typeof evoPc === "function") return evoPc(a.id) - evoPc(b.id); if (sort === "evoGen" && typeof evoBoxGen === "function") return evoBoxGen(a.id) - evoBoxGen(b.id) // Evo: card GEN
             if (sort === "level")
                 return a.level - b.level
             if (sort.endsWith("Total")) {

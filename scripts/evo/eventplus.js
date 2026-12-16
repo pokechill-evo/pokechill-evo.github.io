@@ -59,6 +59,7 @@ function evoEvbWin(run) {
   } else if (st.day !== evoEdDay()) {
     st.day = evoEdDay()
     parts.push(`+${evoCristauxGain(EVO_EVB_DAILY)} ${t("evb.cristaux")}`)
+    evoEventProgress("eventBoss", 1) // 16/12: the daily win counts too, else "beat the event boss 5 times" could never be done (3 levels)
   }
   evoToast(`<span>${t("evb.won", { level: t("evb." + d.k) })}${parts.length ? " " + parts.join(", ") : ""}</span>`, "gold", true)
 }

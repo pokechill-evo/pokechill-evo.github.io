@@ -61,7 +61,8 @@ evoNewsLine()
 setTimeout(() => { try { evoNewsShow() } catch (e) {} }, 4000)
 
 // The corner label shows the real game version from version.json (updated with every release), not the save format "v6".
-function evoVersionLabel(v) { return `v${String(v.version || "").replace(/-evo$/, "")} · Evo ${v.evo || ""}`.trim() }
+// Feedback 16/12: only the Evo version (bumped with every update), not the original game number.
+function evoVersionLabel(v) { return v.evo ? `Evo ${v.evo}` : `v${String(v.version || "").replace(/-evo$/, "")}` }
 async function evoShowVersion() {
   try {
     const v = await (await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" })).json()

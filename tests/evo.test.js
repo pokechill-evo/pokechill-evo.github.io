@@ -1081,7 +1081,7 @@ test("lot 30: quests say where to go and take you there", async () => {
 
 test("lot 32: the corner shows the game version from version.json", async () => {
   const { window: w, close } = await boot();
-  assert.equal(w.eval(`evoVersionLabel({ version: "7.21.3-evo", evo: "1.2" })`), "v7.21.3 · Evo 1.2");
+  assert.equal(w.eval(`evoVersionLabel({ version: "7.21.3-evo", evo: "1.2" })`), "Evo 1.2");
   const v = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "version.json"), "utf8"));
   assert.match(v.version, /^\d+\.\d+\.\d+-evo$/); assert.ok(v.evo);
   close();
