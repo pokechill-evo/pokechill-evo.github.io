@@ -7535,13 +7535,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-pass-step.got span::after { content: none; }
 .evo-pass-step.got::before { content: "✔"; position: absolute; top: .15rem; right: .25rem; color: #8fe39a; font-size: .75rem; }
 .evo-pass-step { position: relative; text-align: center; }
-/* Combat Points under the card (box and team, feedback 16/12) */
-.evo-pc { position: absolute; left: 50%; transform: translateX(-50%); bottom: -1.75rem; z-index: 4; white-space: nowrap; padding: .05rem .5rem; border-radius: 1rem; background: linear-gradient(180deg, #3a2a10, #1c1408); border: 1px solid #e9b949; color: #ffd76a; font-weight: 800; font-size: .8rem; }
-.evo-pc small { font-size: .6rem; opacity: .85; }
-.evo-teamcard { position: relative; }
-.evo-teamcard .evo-pc { bottom: -.2rem; font-size: .7rem; }
-#pokedex-list > div.evo-dexcell > span { left: .3rem; transform: none; }
-#pokedex-list > div.evo-dexcell .evo-pc { left: auto; right: .3rem; transform: none; bottom: -0.6rem; }
+.evc .ovr.max span { color: #ffd76a; }
 /* Accessories on cards and the Wardrobe (feedback 16/12) */
 .evc .art-decor { position: absolute; left: 50%; bottom: var(--ab, 6%); width: calc(var(--d, 96) * var(--u, 2px)); transform: translate(calc(-50% + var(--tx, 0) * var(--u, 2px)), calc(var(--ty, 0) * var(--u, 2px))); image-rendering: pixelated; z-index: 4; pointer-events: none; visibility: hidden; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
 .evc .art-decor.fit { visibility: visible; }
@@ -7596,3 +7590,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-exch { margin-top: 1rem; padding: .7rem; border-radius: .7rem; background: #0003; border: 1px dashed #ffd76a66; }
 .evo-exch.locked { opacity: .75; }
 .evo-exch .evo-btn.off { opacity: .45; cursor: default; }
+.evo-genreco { background: #0006; color: #ffd76a; display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 1rem; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.evo-genreco.ok { background: #2e6b3d; color: #d6ffdf; } .evo-genreco.near { background: #7a5a12; color: #ffe9a8; } .evo-genreco.low { background: #7a1f24; color: #ffd6d8; }
+.evo-genteam { display: inline-block; padding: .1rem .55rem; border-radius: 1rem; background: #0006; border: 1px solid #ffd76a88; color: #ffd76a; font-weight: 800; }

@@ -10,8 +10,8 @@ Chaque Pokémon possédé a une **carte de base** gratuite. Depuis la 7.9, le **
 
 | Élément | Signification |
 |---|---|
-| **GEN** (en haut à gauche) | note de la carte à niveau égal : surtout les étoiles de l'espèce, puis les IV (qui comptent moitié). Elle ne tient pas compte du niveau |
-| **PC** (sous la carte, dans la boîte et l'équipe) | Points de Combat : la force actuelle, niveau compris. PC = GEN × (1 + niveau × 0,1) × 10, le même facteur que les dégâts en combat. Pour comparer vos Pokémon, regardez les PC |
+| **GEN** (en haut à gauche) | force actuelle du Pokémon : les étoiles de l'espèce, ses IV et son **niveau**. Elle vaut la moitié du MAX au niveau 1 et le MAX au niveau 100 : chaque niveau fait monter la carte. Les cartes du Draft, du marché et de la Galerie affichent leur **MAX** |
+| **GEN conseillée** | sur les boss et les failles : la GEN d'équipe à viser. Vert = prêt, orange = presque, rouge = trop faible pour l'instant. La GEN d'équipe (moyenne des 6) s'affiche dans l'écran Équipe |
 | **Profil** (ATT, SPÉ, TANK, VIT, POLY) | le rôle que suggèrent ses stats |
 | **Édition** (Classique, Hivernale…) | d'où vient la carte ; elle ne la rend pas « plus forte » |
 | **Rail de Playstyles** | uniquement sur les cartes de Draft des réserves A et B |
