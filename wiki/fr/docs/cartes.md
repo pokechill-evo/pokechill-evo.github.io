@@ -79,9 +79,9 @@ Pokédex → *Gérer les exemplaires* : sélection multiple, verrouillage, compa
 
 ## Accessoires (garde-robe)
 
-Les accessoires du jeu (chapeaux, lunettes, ballons, foulards…) s'affichent sur la carte du Pokémon qui les porte.
+Les accessoires du jeu (chapeaux, lunettes, ballons, foulards…) se voient en combat, sur le Pokémon qui les porte (pas sur les cartes, pour ne pas les surcharger).
 
 - Un accessoire obtenu va dans la **garde-robe** : tous vos Pokémon peuvent le porter.
-- Pour habiller un Pokémon : ouvrez sa fiche, bouton accessoire, choisissez-le et glissez-le sur le Pokémon. Il apparaît à cette place sur la carte.
+- Pour habiller un Pokémon : ouvrez sa fiche, emplacement **Accessoire** sous la carte, choisissez-en un. Il est porté tout de suite, centré sur le Pokémon ; glissez-le pour le placer ailleurs.
 - Où les trouver : la boutique (6 accessoires qui changent à chaque rotation d'événement, ceux déjà possédés n'y sont plus), les récompenses d'événement et le calendrier des cadeaux.
 - Le panneau **Garde-robe** (boutique, catégorie Déco, ou éditeur d'accessoires) montre la collection : bord doré = rare, violet = spécial.

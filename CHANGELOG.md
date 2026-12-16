@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.5.3 — 7.25.3-evo] — 2026-12-16
+
+### Modifié
+- **Accessoires** : visibles en combat seulement, plus sur les cartes ni en médaillon (trop chargé avec les Playstyles). La fiche du Pokémon a un emplacement « Accessoire » qui le montre et ouvre l'éditeur (il remplace le bouton nœud).
+- **Fiche du Pokémon** : progression, Playstyles et accessoire réunis dans un panneau sombre en trois parties (barre à paliers, palier, fragments, exemplaires).
+
 ## [Evo 1.5.2 — 7.25.2-evo] — 2026-12-16
 
 ### Corrigé

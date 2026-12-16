@@ -178,6 +178,7 @@ const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --
 // Accessory (wardrobe.js). The decor editor shows the sprite trimmed to its pixels (script.js trimTransparent)
 // and the accessory (D x D), both at x2, centred in an 11rem (176px) box, and stores the accessory's spot (x, y)
 // in px. The card shows the whole sprite, --aw wide and bottom-anchored: the same trim box maps one onto the other.
+// 16/12: accessories are shown in battle and on the Pokemon sheet, not on cards (too much on a card with Playstyles).
 function decorOf(sp) {
   const d = pkmn[sp]?.decor
   if (!d?.decor || !(pkmn[sp].caught > 0)) return ""
@@ -233,7 +234,7 @@ function face(card, opts) {
   const th = !winter && typeof evoFrames === "object" && evoFrames[card.ed]
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : th ? "ed-std ed-theme m-" + th.motif : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}${th ? `; --e1:${th.c1}; --e2:${th.c2}` : ""}">
     <div class="shape"></div><div class="in">
-      <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${opts.noShiny ? "" : decorOf(sp)}${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
+      <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
       <div class="plate"><div class="name${format(sp).length > 11 ? " long" : format(sp).length > 8 ? " mid" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>

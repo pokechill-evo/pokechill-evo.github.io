@@ -73,7 +73,6 @@ document.getElementById("decor-list")?.addEventListener("click", function evoWea
   saveGame()
 })
 
-// Team screen: a small round badge on the card shows the accessory being worn.
 // The pixels actually drawn in an accessory file (a 96x96 canvas, mostly empty): { L, T, R, B, W, H, src canvas }.
 function evoDecorPixels(img) {
   const W = img.naturalWidth, H = img.naturalHeight, src = document.createElement("canvas")
@@ -93,15 +92,4 @@ function evoDecorIcon(img) { // the badge shows the accessory cropped to its pix
   c.width = c.height = s
   c.getContext("2d").drawImage(src, L, T, w, h, (s - w) / 2, (s - h) / 2, w, h)
   img.src = c.toDataURL()
-}
-{
-  const base = evoTeamCards
-  evoTeamCards = function () {
-    const r = base.apply(this, arguments)
-    for (const box of document.querySelectorAll("#team-preview .explore-sprite.evo-has-card[data-pkmn-editor]")) {
-      const d = pkmn[box.dataset.pkmnEditor]?.decor?.decor, card = box.querySelector(".evo-teamcard")
-      if (d && card) card.insertAdjacentHTML("beforeend", `<span class="evo-team-decor" title="${format(d)}"><img src="img/decor/${d}.png" alt="" onload="evoDecorIcon(this)"></span>`)
-    }
-    return r
-  }
 }

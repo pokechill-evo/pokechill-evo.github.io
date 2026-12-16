@@ -79,9 +79,9 @@ Pokédex → *Manage copies*: multi-select, lock, compare, transfer. Equipped, l
 
 ## Accessories (wardrobe)
 
-The game's accessories (hats, glasses, balloons, scarves…) show on the card of the Pokémon wearing them.
+The game's accessories (hats, glasses, balloons, scarves…) show in battle, on the Pokémon wearing them (not on cards, to keep them readable).
 
 - An accessory you get goes to the **wardrobe**: all your Pokémon can wear it.
-- To dress a Pokémon: open its sheet, accessory button, pick one and drag it onto the Pokémon. It shows at that spot on the card.
+- To dress a Pokémon: open its sheet, **Accessory** slot under the card, pick one. It is worn at once, centred on the Pokémon; drag it to move it.
 - Where to find them: the shop (6 accessories that change with each event rotation; the ones you own are no longer offered), event rewards and the gift calendar.
 - The **Wardrobe** panel (shop, Decor category, or the accessory editor) shows the collection: gold edge = rare, purple = special.
