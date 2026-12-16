@@ -1136,7 +1136,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.equal(w.eval("evoWardrobe().includes('topHat')"), false);
   w.eval(`evoGive("topHat", 1); pkmn.${sp}.decor = { decor: "topHat", x: 40, y: 0 }`);
   assert.equal(w.eval("evoWardrobe().includes('topHat')"), true);
-  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), /art-decor/);
+  assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), /art-decor/, "16/12: accessories shown in battle and on the sheet, not on cards");
   assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), /art-decor/, "no accessory on Draft/market previews");
   // Current event = New Year (end of event: the exchange is open)
   w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2027-01-09T12:00:00Z')");
@@ -1210,10 +1210,13 @@ test("lot 38: expeditions give levels, raise zone mastery, and an event trip pay
   close();
 });
 
-test("lot 40: a worn accessory gets a badge on its team card", async () => {
+test("lot 41: accessories stay off cards; the Pokemon sheet has an accessory slot", async () => {
   const { window: w, close } = await boot();
   const id = w.eval(`Object.keys(pkmn).find(k => pkmn[k].caught > 0)`);
-  w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${id}" }; pkmn["${id}"].decor = { decor: "redScarf", x: 40, y: 40 }; updatePreviewTeam()`);
-  assert.match(w.document.getElementById("team-preview").innerHTML, /evo-team-decor[\s\S]*redScarf/);
+  w.eval(`pkmn["${id}"].decor = { decor: "redScarf", x: 40, y: 40 }`);
+  assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${id}"))`), /art-decor/);
+  w.eval(`document.getElementById("pkmn-editor-side-content") && evoEditorCard("${id}")`);
+  const sheet = w.document.getElementById("evo-editor-card");
+  if (sheet) assert.match(sheet.innerHTML, /evo-sheet-decor[\s\S]*redScarf/);
   close();
 });

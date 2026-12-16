@@ -52,11 +52,18 @@ function evoEditorCard(id) {
   // the card takes the sprite's place (feedback 15/12: card + sprite looked odd); the sprite stays in the page, hidden
   host.classList.add("evo-editor-has-card")
   host.querySelector(".sprite-box")?.insertAdjacentHTML("beforeend", `<div id="evo-editor-cardface">${evoCardHtml(card, { small: true, click: `evoEditorOpenCard('${id}')` })}</div>`)
-  host.insertAdjacentHTML("beforeend", `<div id="evo-editor-card">
-    <div class="evo-editor-prog"><b>${t("card.level")} ${card.train}/${EVO_TRAIN_MAX}</b><div class="evo-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>
-    <small>${t("res.frags", { n: evoFamFrags(id) })} · ${t("card.copies", { n })}</small></div>
-    <div class="evo-editor-ps"><b>${t("card.psTitle")}</b>${evoCardPs(card).length ? evoCardPs(card).map(evoPsBadge).join("") : `<small>${t("card.psNone")}</small>`}</div>
-    <div class="evo-btn" onclick="evoEditorOpenCard('${id}')">${t("card.open")}</div></div>`)
+  // 16/12: one dark panel in three parts (progression, Playstyles, accessory) instead of loose lines on the bricks.
+  const tier = evoTier(card), ps = evoCardPs(card), d = pkmn[id].decor?.decor
+  const ticks = Array.from({ length: 4 }, (_, k) => `<i style="left:${((k + 1) * 6 / EVO_TRAIN_MAX) * 100}%"></i>`).join("")
+  host.insertAdjacentHTML("beforeend", `<div id="evo-editor-card" class="evo-sheet">
+    <div class="evo-sheet-sec"><div class="evo-sheet-head"><span>${t("card.level")}</span><b class="evo-sheet-pill">${card.train}/${EVO_TRAIN_MAX}</b></div>
+      <div class="evo-sheet-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span>${ticks}</div>
+      <div class="evo-sheet-meta"><span>${evoTierName(tier)}</span><span>${t("res.frags", { n: evoFamFrags(id) })}</span><span>${t("card.copies", { n })}</span></div></div>
+    <div class="evo-sheet-sec"><div class="evo-sheet-head"><span>${t("card.psTitle")}</span>${ps.length ? `<b class="evo-sheet-pill">${ps.length}</b>` : ""}</div>
+      ${ps.length ? `<div class="evo-editor-ps">${ps.map((x) => evoPsBadge(x, card)).join("")}</div>` : `<div class="evo-sheet-empty">${t("card.psNone")}</div>`}</div>
+    <div class="evo-sheet-sec evo-sheet-decor" onclick="openDecor()" title="${t("wd.slotHint")}"><span class="evo-sheet-dot">${d ? `<img src="img/decor/${d}.png" alt="" onload="evoDecorIcon(this)">` : "+"}</span>
+      <div><span class="evo-sheet-label">${t("wd.slot")}</span><b>${d ? format(d) : t("wd.none")}</b></div><em>${t("wd.change")} ›</em></div>
+    <div class="evo-btn big" onclick="evoEditorOpenCard('${id}')">${t("card.open")}</div></div>`)
 }
 function evoEditorOpenCard(id) { closePkmnEditor(); evoOpenPanel("cards"); evoShowDetail(id) }
 const evoOrigTooltipData = tooltipData
