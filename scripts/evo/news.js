@@ -76,12 +76,7 @@ function evoNewsShow(force) {
   return true
 }
 function evoNewsClose() { evoState().newsSeen = EVO_NEWS_V; document.getElementById("evo-news")?.remove(); saveGame() }
-function evoNewsLine() {
-  const menu = document.getElementById("menu-item-guide")?.parentElement
-  if (!menu || document.getElementById("evo-news-line")) return
-  menu.insertAdjacentHTML("afterend", `<div id="evo-news-line" onclick="evoNewsShow(true)">Pokechill Evo ${EVO_NEWS_V} · ${t("news.link")}</div>`)
-}
-evoNewsLine()
+// Feedback 16/12: no permanent "What's new" link by the menu; the window still opens once after each update.
 setTimeout(() => { try { evoNewsShow() } catch (e) {} }, 4000)
 
 // The corner label shows the real game version from version.json (updated with every release), not the save format "v6".

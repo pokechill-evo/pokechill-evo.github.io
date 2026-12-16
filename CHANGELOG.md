@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.5.1 — 7.25.1-evo] — 2026-12-16
+
+### Corrigé
+- **Objectifs d'événement** : le compteur (par exemple 0/200) et sa barre étaient invisibles (hauteur nulle). Ils s'affichent.
+- **Boutique, Bonbons Temps** : les deux lignes étaient un échange (3 Bonbons Temps ↔ 1 XL) présenté comme un achat. Elles s'appellent « Échange », indiquent combien vous en avez, sont grisées sans de quoi payer, et une note dit où gagner des Bonbons Temps. Les noms restés en anglais (« Ancient Orchid x25 »…) sont traduits.
+- **GEN** : au niveau 100, la GEN monte encore avec les IV. Le « max » de la fiche est celui avec des IV parfaits ; les aperçus (Draft, marché) affichent « N.100 » au lieu de « MAX ».
+
+### Retiré
+- Le lien « Pokechill Evo · Nouveautés » sous le menu (la fenêtre s'ouvre toujours une fois après chaque mise à jour).
+
 ## [Evo 1.5 — 7.25.0-evo] — 2026-12-16
 
 ### Ajouté

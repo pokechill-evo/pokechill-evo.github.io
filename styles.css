@@ -7466,7 +7466,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-news-item b { display: block; }
 .evo-news-item p { margin: .1rem 0 0; font-size: .92em; opacity: .9; line-height: 1.3; }
 .evo-news-card .evo-tuto-foot { margin-top: .6rem; }
-#evo-news-line { text-align: center; font-size: .85rem; opacity: .75; text-decoration: underline; cursor: pointer; margin: .4rem 0; color: #f3ecdc; }
 .evo-news-card a.evo-tuto-skip { color: #d9cdee; font-size: .85em; }
 /* event milestones (15/12) */
 .evo-pass { margin: .8rem 0; padding: .6rem .7rem; border-radius: .8rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
@@ -7521,7 +7520,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-quest-ico { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .7rem; background: #0005; font-size: 1.3rem; color: #8fe39a; }
 .evo-quest-ico img { width: 2rem; height: 2rem; image-rendering: pixelated; } .evo-quest-ico .evo-quest-type { width: 1.7rem; height: 1.7rem; padding: .25rem; border-radius: 50%; image-rendering: auto; }
 .evo-quest-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; } .evo-quest-main small { opacity: .75; font-size: .78rem; line-height: 1.25; }
-.evo-quest-main .evo-bar { margin-top: .2rem; }
+.evo-quest-main .evo-bar { margin-top: .2rem; flex: none; min-height: 1rem; } /* 16/12: flex:1 in a column gave it 0 height, the x/goal counter was invisible */
 .evo-quest-side { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; white-space: nowrap; }
 .evo-quest-go { font-size: .75rem; font-weight: 800; background: #ffd76a; color: #222; border-radius: 1rem; padding: .12rem .55rem; }
 .evo-quests-bonus { display: flex; justify-content: space-between; align-items: center; margin: .5rem 0 .2rem; padding: .45rem .65rem; border-radius: .7rem; border: 1px dashed #ffd76a88; font-size: .9rem; }
@@ -7538,7 +7537,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-pass-step.got span::after { content: none; }
 .evo-pass-step.got::before { content: "✔"; position: absolute; top: .15rem; right: .25rem; color: #8fe39a; font-size: .75rem; }
 .evo-pass-step { position: relative; text-align: center; }
-.evc .ovr.max span { color: #ffd76a; }
+.evc .ovr.max span { color: #ffd76a; font-size: .8em; }
 /* Accessories on cards and the Wardrobe (feedback 16/12) */
 .evc .art-decor { position: absolute; left: 50%; bottom: var(--ab, 6%); width: calc(var(--d, 96) * var(--u, 2px)); transform: translate(calc(-50% + var(--tx, 0) * var(--u, 2px)), calc(var(--ty, 0) * var(--u, 2px))); image-rendering: pixelated; z-index: 4; pointer-events: none; visibility: hidden; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
 .evc .art-decor.fit { visibility: visible; }
@@ -7600,3 +7599,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .explore-ticket.exp-event { outline: 2px solid #ffd76a; }
 .exp-plus { margin-top: .5rem; display: flex; flex-direction: column; gap: .25rem; color: #ffe9a8; }
 .exp-decor img { scale: 2.5; margin: 0 .8rem; image-rendering: pixelated; vertical-align: middle; }
+#shop-listing .evo-shop-short { opacity: .55; }
+.evo-shop-have { opacity: .8; font-size: .8em; margin-left: .4rem; }
+#evo-shop-tc { height: auto !important; flex-shrink: 0; white-space: normal; line-height: 1.35; font-size: .85rem; box-sizing: border-box; width: 100%; padding: .4rem .7rem; color: #efe6cf; background: #0006; border-radius: .4rem; }

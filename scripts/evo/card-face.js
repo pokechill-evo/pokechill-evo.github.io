@@ -209,7 +209,7 @@ window.evoDecorFit = function (el) {
   el.classList.add("fit")
 }
 // GEN that counts the level (feedback 16/12: a level 1 Pokemon showed a higher GEN than a level 61 one, while
-// combat multiplies damage by 1 + level x 0.1). evoGenOf stays the card's MAX: species + IVs, reached at level 100.
+// combat multiplies damage by 1 + level x 0.1). evoGenOf = species + current IVs, reached at level 100; IVs can still raise it.
 // An owned Pokemon shows its GEN now: half of the max at level 1, the whole max at level 100, so levelling up
 // raises the card. Previews (Draft, market, Gallery) show the MAX, labelled so.
 function genNow(max, lvl) { return Math.max(1, Math.round(max * (0.5 + 0.5 * Math.min(100, Math.max(1, lvl || 1)) / 100))) }
@@ -237,7 +237,7 @@ function face(card, opts) {
       <div class="plate"><div class="name${format(sp).length > 11 ? " long" : format(sp).length > 8 ? " mid" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
-    <div class="ovr${live ? "" : " max"}"><b>${shown}</b><span>${live ? "GEN" : "MAX"}</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
+    <div class="ovr${live ? "" : " max"}"><b>${shown}</b><span>${live ? "GEN" : t("gen.at100")}</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
     <div class="pss">${ps.map(([k, l, q]) => `<span class="evc-psbtn" title="${psName(k)}" onclick="event.stopPropagation(); evoPsInfo('${k}', '${q}')">${badge(k, l, 40)}</span>`).join("")}</div>
     <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}" onclick="event.stopPropagation(); evoGemInfo(${pal})">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
@@ -255,8 +255,9 @@ window.evoCardHtml = function (card, opts = {}) {
 const oldBars = window.evoStatBars
 window.evoStatBars = function (card) {
   const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card)), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
-  const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null
-  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${now ?? R.gen}</b>${now !== null ? ` <small>/ ${R.gen} max</small>` : ""} · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>${now !== null ? `<div class="evo-hint">${t("gen.now", { now, max: R.gen, lvl: pkmn[sp].level })}</div>` : ""}
+  // 16/12: at level 100 a Pokemon can still grow through its IVs, so "max" is the species with perfect IVs (6 everywhere).
+  const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null, top = evoGenOf(sp, Object.fromEntries(STATS.map((k) => [k, 6]))).gen
+  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${now ?? R.gen}</b> <small>/ ${top} max</small> · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>${now !== null ? `<div class="evo-hint">${t("gen.now", { now, at100: R.gen, max: top, lvl: pkmn[sp].level })}</div>` : ""}
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
