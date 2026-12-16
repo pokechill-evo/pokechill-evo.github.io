@@ -415,6 +415,308 @@
         },
         "sprite": "lorelei"
       }
+    },
+    {
+      "id": "new-year-2027",
+      "after": "frozen-festival-2026",
+      "riftMythic": "victini",
+      "start": "2026-12-28",
+      "end": "2027-01-11",
+      "name": {
+        "en": "Fireworks Night",
+        "fr": "Nuit des Feux"
+      },
+      "desc": {
+        "en": "The festival ends in fireworks: Fire and Fairy Pokémon light up the sky to welcome the new year.",
+        "fr": "Le festival se termine en feux d'artifice : les Pokémon Feu et Fée illuminent le ciel pour fêter la nouvelle année."
+      },
+      "types": [
+        "fire",
+        "fairy"
+      ],
+      "edition": "newyear",
+      "rule": "fortress",
+      "frame": {
+        "c1": "#ffd76a",
+        "c2": "#6b2bd8",
+        "motif": "fireworks",
+        "name": {
+          "en": "New Year",
+          "fr": "Nouvel An"
+        }
+      },
+      "chapters": [
+        {
+          "start": "2026-12-28",
+          "title": {
+            "en": "The last snowflake",
+            "fr": "Le dernier flocon"
+          },
+          "text": {
+            "en": "The snow melts under the first sparks. Lorelei hands the festival over to Blaine: Fire and Fairy Pokémon gather for the countdown.",
+            "fr": "La neige fond sous les premières étincelles. Olga passe le relais à Auguste : les Pokémon Feu et Fée se rassemblent pour le compte à rebours."
+          }
+        },
+        {
+          "start": "2027-01-01",
+          "title": {
+            "en": "Midnight",
+            "fr": "Minuit"
+          },
+          "text": {
+            "en": "Happy new year! The sky bursts into colours, a new Draft week opens and Victini was seen in a rift.",
+            "fr": "Bonne année ! Le ciel explose de couleurs, une nouvelle semaine de Draft s'ouvre et Victini a été vu dans une faille."
+          }
+        }
+      ],
+      "draft": {
+        "weeks": [
+          {
+            "start": "2026-12-28",
+            "A": [
+              {
+                "sp": "chiYu",
+                "iv": [
+                  4,
+                  3,
+                  4,
+                  6,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "technicien",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "togekiss",
+                "iv": [
+                  6,
+                  3,
+                  5,
+                  6,
+                  5,
+                  4
+                ],
+                "ps": [
+                  [
+                    "protecteur",
+                    "silver"
+                  ]
+                ]
+              },
+              {
+                "sp": "cinderace",
+                "iv": [
+                  4,
+                  6,
+                  4,
+                  3,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "eclair",
+                    "silver"
+                  ]
+                ]
+              }
+            ],
+            "B": [
+              "volcarona",
+              "sylveon",
+              "houndoom",
+              "typhlosion",
+              "delphox",
+              "ninetales",
+              "magmortar",
+              "gardevoir",
+              "primarina",
+              "flareon",
+              "whimsicott",
+              "granbull"
+            ]
+          },
+          {
+            "start": "2027-01-01",
+            "A": [
+              {
+                "sp": "ceruledge",
+                "iv": [
+                  5,
+                  6,
+                  4,
+                  3,
+                  4,
+                  5
+                ],
+                "ps": [
+                  [
+                    "predateur",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "armarouge",
+                "iv": [
+                  5,
+                  3,
+                  4,
+                  6,
+                  4,
+                  5
+                ],
+                "ps": [
+                  [
+                    "technicien",
+                    "silver"
+                  ]
+                ]
+              },
+              {
+                "sp": "florges",
+                "iv": [
+                  5,
+                  3,
+                  5,
+                  6,
+                  6,
+                  4
+                ],
+                "ps": [
+                  [
+                    "rempart",
+                    "silver"
+                  ]
+                ]
+              }
+            ],
+            "B": [
+              "skeledirge",
+              "incineroar",
+              "infernape",
+              "rapidash",
+              "hatterene",
+              "grimmsnarl",
+              "mimikyu",
+              "alcremie",
+              "tinkaton",
+              "dachsbun",
+              "centiskorch",
+              "pyroar"
+            ]
+          }
+        ],
+        "C": [
+          "torkoal",
+          "heatmor",
+          "litleo",
+          "clefable",
+          "wigglytuff",
+          "comfey",
+          "klefki",
+          "coalossal",
+          "scovillain",
+          "houndstone",
+          "espathra",
+          "magcargo"
+        ]
+      },
+      "objectives": [
+        {
+          "id": "fire200",
+          "kind": "killsType",
+          "type": "fire",
+          "goal": 200,
+          "reward": {
+            "coins": 1500,
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "fairy200",
+          "kind": "killsType",
+          "type": "fairy",
+          "goal": 200,
+          "reward": {
+            "cristaux": 50,
+            "items": [
+              [
+                "rareCandy",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "id": "draws10ny",
+          "kind": "draftDraws",
+          "goal": 10,
+          "reward": {
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "exp3ny",
+          "kind": "expeditions",
+          "goal": 3,
+          "reward": {
+            "items": [
+              [
+                "goldenBottleCap",
+                1
+              ]
+            ],
+            "cristaux": 50
+          }
+        },
+        {
+          "id": "boss5ny",
+          "kind": "eventBoss",
+          "goal": 5,
+          "chapter": 2,
+          "reward": {
+            "cristaux": 60
+          }
+        },
+        {
+          "id": "fire1000",
+          "kind": "killsType",
+          "type": "fire",
+          "goal": 1000,
+          "chapter": 2,
+          "reward": {
+            "card": "newyear",
+            "cristaux": 100
+          }
+        }
+      ],
+      "shard": {
+        "name": {
+          "en": "Sparks",
+          "fr": "Étincelles"
+        },
+        "icon": "img/items/fireGem.png"
+      },
+      "zone": {
+        "name": {
+          "en": "Lantern Square",
+          "fr": "Place des Lampions"
+        },
+        "background": "forest"
+      },
+      "boss": {
+        "name": {
+          "en": "Blaine, Master of Fireworks",
+          "fr": "Auguste, maître des feux d'artifice"
+        },
+        "sprite": "blaine"
+      }
     }
   ]
 }
