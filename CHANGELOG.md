@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.2 — 7.21.2-evo] — 2026-12-16
+
+### Modifié
+- **Failles ★★ : la pierre se mérite.** Après la 1re victoire (le Pokémon), la Méga revient en version renforcée, avec 3 barres de vie au lieu de 2. La battre donne sa pierre.
+
 ## [Evo 1.2 — 7.21.1-evo] — 2026-12-16
 
 ### Modifié

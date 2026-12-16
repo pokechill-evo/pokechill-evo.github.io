@@ -841,8 +841,13 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.ok(!(w.eval("item.clefablite.got") > 0), "never the stone in the same fight (16/12)");
   assert.match(w.eval("evoRiftsTab()"), /./);
   w.eval("evoRiftWin({ i: 1, sp: 'megaClefable' })");
-  assert.ok(w.eval("item.clefablite.got > 0"), "the stone on the next win");
-  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable' })"); assert.equal(w.eval("item.clefablite.got"), 1, "only one stone");
+  assert.ok(!(w.eval("item.clefablite.got") > 0), "an ordinary win again: still no stone");
+  w.eval("evoRiftToday = () => 'megaClefable'; evoRiftBattle(1)");
+  assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier3difficulty"), "stronger version: 3 bars");
+  assert.match(w.eval("evoRiftsTab()"), /evo-rift-hard/);
+  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable', hard: true })");
+  assert.ok(w.eval("item.clefablite.got > 0"), "the stone against the stronger version");
+  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 1, "only one stone");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
   // tutorial: shown once per page, saved, skippable

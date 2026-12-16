@@ -7530,3 +7530,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-streak .evo-pass-track { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; }
 .evo-streak .evo-pass-step { min-width: 0; font-size: .8rem; }
 .evo-quest-side .evo-reward { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .2rem; }
+.evo-rift-hard { background: #c0392b; color: #fff; border-radius: .4rem; padding: .05rem .4rem; font-size: .72rem; font-weight: 800; }
