@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.2 — 7.21.3-evo] — 2026-12-16
+
+### Modifié
+- Le coin en bas à droite affiche la vraie version du jeu (ex. « v7.21.3 · Evo 1.2 »), lue dans version.json à chaque publication, au lieu de « v6 · Evo ».
+
 ## [Evo 1.2 — 7.21.2-evo] — 2026-12-16
 
 ### Modifié
