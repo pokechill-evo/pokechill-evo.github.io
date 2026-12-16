@@ -663,7 +663,7 @@ test("event boss (15/12): in the Event tab, three levels in order, each pays onc
   assert.equal(w.eval("areas.evoEventZone.level"), w.eval("wildAreaLevel1"), "level 10 before Brock");
   w.eval("areas.vsGymLeaderBrock.defeated = true; evoZoneSync()");
   assert.equal(w.eval("areas.evoEventZone.level"), w.eval("wildAreaLevel2"));
-  assert.ok(!ev(w, "Object.values(expeditionDestinations(20000)).map(d => d.area)").includes("evoEventZone"));
+  assert.ok(!ev(w, "[1, 2, 3].map(s => expeditionDestinations(20000)[s].area)").includes("evoEventZone"));
   close();
 });
 
@@ -1175,5 +1175,37 @@ test("lot 36: sound setting exists and sounds never throw without Web Audio", as
   w.eval("evoSfx('rare'); localStorage.setItem('evo.sound', 'off')");
   assert.equal(w.eval("evoSoundOn()"), false);
   assert.match(w.eval("evoStatBars(evoEquippedCard(Object.keys(pkmn).find(k => pkmn[k].caught > 0)))"), /max/);
+  close();
+});
+
+test("lot 38: expeditions give levels, raise zone mastery, and an event trip pays shards", async () => {
+  const { window: w, close } = await boot();
+  const d = w.eval("expeditionDestinations(expeditionState().day)");
+  const base = d[1].rolls;
+  const squad = w.eval("expeditionSquad(expeditionDestinations(expeditionState().day)[1], 1)");
+  assert.ok(squad, "a squad exists");
+  const lv = w.eval(`pkmn["${squad[0]}"].level`);
+  assert.ok(w.eval(`sendExpedition(1, ${JSON.stringify(squad)})`));
+  w.eval("expeditionState().runs[1].end = Date.now() - 1");
+  assert.ok(w.eval("claimExpedition(1)"));
+  assert.equal(w.eval(`pkmn["${squad[0]}"].level`), Math.min(100, lv + 1), "1 h trip: +1 level");
+  assert.equal(w.eval(`evoExpMastery("${d[1].area}")`), 1);
+  assert.equal(w.eval("expeditionDestinations(expeditionState().day)[1].rolls"), base + 1, "mastery adds an item");
+  // decor once, at mastery 5
+  w.eval(`expeditionState().mastery["${d[1].area}"] = 4; expeditionState().claimed = {}`);
+  assert.ok(w.eval(`sendExpedition(1, ${JSON.stringify(squad)})`));
+  w.eval("expeditionState().runs[1].end = Date.now() - 1; claimExpedition(1)");
+  assert.ok(w.eval("expeditionState().decorGiven"), "accessory given");
+  // event trip (slot 4) pays shards
+  const ev = w.eval("!!expeditionDestinations(expeditionState().day)[4]");
+  if (ev) {
+    const n0 = w.eval("evoGalState().n");
+    const sq = w.eval("expeditionSquad(expeditionDestinations(expeditionState().day)[4], 4)");
+    assert.ok(w.eval(`sendExpedition(4, ${JSON.stringify(sq)})`));
+    w.eval("expeditionState().runs[4].end = Date.now() - 1; claimExpedition(4)");
+    assert.ok(w.eval("evoGalState().n") >= n0 + 15, "event shards");
+  }
+  w.eval("setExpeditionAreas()");
+  assert.match(w.document.getElementById("explore-listing").innerHTML, /exp-mastery/);
   close();
 });

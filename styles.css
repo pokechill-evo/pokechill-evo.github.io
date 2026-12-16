@@ -7596,3 +7596,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-genreco { background: #0006; color: #ffd76a; display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 1rem; font-size: .72rem; font-weight: 800; white-space: nowrap; }
 .evo-genreco.ok { background: #2e6b3d; color: #d6ffdf; } .evo-genreco.near { background: #7a5a12; color: #ffe9a8; } .evo-genreco.low { background: #7a1f24; color: #ffd6d8; }
 .evo-genteam { display: inline-block; padding: .1rem .55rem; border-radius: 1rem; background: #0006; border: 1px solid #ffd76a88; color: #ffd76a; font-weight: 800; }
+.exp-chips .exp-mastery { background: #4b3a1a; color: #ffd76a; letter-spacing: 1px; }
+.explore-ticket.exp-event { outline: 2px solid #ffd76a; }
+.exp-plus { margin-top: .5rem; display: flex; flex-direction: column; gap: .25rem; color: #ffe9a8; }
+.exp-decor img { scale: 2.5; margin: 0 .8rem; image-rendering: pixelated; vertical-align: middle; }

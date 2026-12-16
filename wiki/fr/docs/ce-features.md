@@ -7,7 +7,13 @@ Débloquées à 25 espèces capturées, onglet dans la sélection des zones. Tro
 
 **Choisir son escouade** : le jeu propose une escouade (bouton *Conseillée*), mais vous pouvez remplacer chacun des 3 Pokémon en cliquant dessus : recherche par nom, filtre par type. Il faut 3 Pokémon différents, hors de l'équipe sélectionnée, au niveau requis, dont un du type demandé.
 
-**Récompenses visibles avant le départ** : objets possibles de la zone, part de chacun dans les trouvailles, nombre d'objets attendus (3, 8 ou 15, ×1,25 avec trois types différents).
+**Récompenses visibles avant le départ** : objets possibles de la zone, part de chacun dans les trouvailles, nombre d'objets attendus (2, 5 ou 9, +1 par étoile de maîtrise, ×1,25 avec trois types différents).
+
+**Expérience (Evo 1.5)** : les 3 Pokémon reviennent avec +1 niveau (1 h), +3 (4 h) ou +6 (9 h), jusqu'au niveau 100, avec attaques et évolutions par niveau comme un Super Bonbon.
+
+**Maîtrise des zones** : chaque voyage terminé dans une zone lui ajoute une étoile (5 au plus) ; chaque étoile ajoute 1 objet aux voyages suivants dans cette zone. La première zone à 5 étoiles donne un accessoire de garde-robe que vous n'avez pas encore (une seule fois).
+
+**Voyage d'événement** : pendant un événement, un 4e emplacement (6 h, tout niveau, un Pokémon du type de l'événement) part vers la zone d'événement et rapporte 15 de sa monnaie (×1,25 avec trois types différents), +3 niveaux.
 
 ## Liens d'équipe
 - **Bastion** : défense physique et spéciale cumulées élevées → dégâts subis et fatigue −15 %.

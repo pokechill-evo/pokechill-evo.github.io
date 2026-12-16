@@ -2,6 +2,14 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.5", items: [
+    { ico: "rareCandy", fr: ["Les Expéditions font monter", "Les Pokémon envoyés reviennent avec des niveaux : +1 pour 1 h, +3 pour 4 h, +6 pour 9 h."],
+      en: ["Expeditions level up", "Pokémon sent away come back with levels: +1 for 1 h, +3 for 4 h, +6 for 9 h."] },
+    { ico: "oldMap", fr: ["Maîtrise des zones", "Chaque voyage terminé dans une zone lui ajoute une étoile (5 au plus) et +1 objet aux voyages suivants. La première zone maîtrisée donne un accessoire."],
+      en: ["Zone mastery", "Each finished trip to a zone adds a star (5 at most) and +1 item to later trips there. The first mastered zone gives an accessory."] },
+    { ico: "festivalTicket", fr: ["Voyage d'événement", "Pendant un événement, un 4e voyage de 6 h vers sa zone rapporte sa monnaie."],
+      en: ["Event trip", "During an event, a 4th 6 h trip to its zone brings back its currency."] },
+  ] },
   { v: "1.4", items: [
     { ico: "rareCandy", fr: ["La GEN compte le niveau", "La GEN d'un Pokémon monte avec son niveau : la moitié de son MAX au niveau 1, le MAX au niveau 100. Les cartes du Draft et du marché affichent leur MAX."],
       en: ["GEN counts the level", "A Pokémon's GEN rises with its level: half its MAX at level 1, the MAX at level 100. Draft and market cards show their MAX."] },
