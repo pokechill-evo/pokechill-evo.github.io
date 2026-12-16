@@ -582,7 +582,7 @@ test("weekly boss (15/12): rotation, hidden 7th Pokemon, modest teams earn more,
   assert.deepEqual(ev(w, "EVO_BOSSES.flatMap(b => [...b.team, b.hidden].filter(x => x && !pkmn[x]).map(x => b.id + ':' + x))"), [], "every species exists");
   assert.deepEqual(ev(w, "EVO_BOSSES.filter(b => b.field && !field[b.field]).map(b => b.id)"), []);
   assert.equal(new Set(ev(w, "EVO_BOSSES.map(b => b.id)")).size, w.eval("EVO_BOSSES.length"));
-  assert.equal(w.eval("evoBossMult(45)"), 1); assert.equal(w.eval("evoBossMult(25)"), 2); assert.equal(w.eval("evoBossMult(85)"), 0.5);
+  assert.equal(w.eval("evoBossMult(38)"), 1); assert.equal(w.eval("evoBossMult(18)"), 2); assert.equal(w.eval("evoBossMult(78)"), 0.5);
   assert.ok(w.eval("evoBossMult(30)") > w.eval("evoBossMult(60)"), "a modest team earns more");
   w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')
     evoWeekIndex = () => EVO_BOSS_FIRST_WEEK + EVO_BOSSES.findIndex(b => b.id === "maxie")`);
@@ -1120,8 +1120,17 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   const { window: w, close } = await boot();
   // CP grows with level: same species, level 60 is worth far more than level 1
   const sp = w.eval("Object.keys(pkmn).find(k => pkmn[k].caught > 0)");
-  const cp1 = w.eval(`pkmn.${sp}.level = 1; evoBoxCache = {}; evoPc("${sp}")`), cp60 = w.eval(`pkmn.${sp}.level = 60; evoPc("${sp}")`);
-  assert.ok(cp60 > 5 * cp1, `${cp1} -> ${cp60}`);
+  // 16/12 (lot 36): no CP; the GEN itself counts the level, MAX on previews
+  const max = w.eval(`evoGenOf("${sp}", evoCardIvs(evoEquippedCard("${sp}"))).gen`);
+  assert.equal(w.eval(`pkmn.${sp}.level = 100; evoGenNow("${sp}", evoCardIvs(evoEquippedCard("${sp}")))`), max);
+  const g1 = w.eval(`pkmn.${sp}.level = 1; evoGenNow("${sp}", evoCardIvs(evoEquippedCard("${sp}")))`);
+  assert.ok(g1 <= Math.ceil(max / 2) + 1 && g1 >= Math.floor(max / 2), `${g1} vs ${max}`);
+  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
+  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>MAX`));
+  assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
+  assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
+  w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
+  assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
   assert.equal(w.eval("evoVersionLabel({ version: '7.23.0-evo', evo: '1.3' })"), "Evo 1.3");
   // Wardrobe: an accessory in the bag can be worn by any Pokemon and shows on its card
   assert.equal(w.eval("evoWardrobe().includes('topHat')"), false);
@@ -1157,5 +1166,14 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.equal(w.eval("evoGiftTake(0, 1)"), true); assert.equal(w.eval("evoState().cristaux"), cr + 30);
   assert.equal(w.eval("evoGiftTake(0, 0)"), false, "one gift per day");
   assert.match(w.eval("evoDailyHtml()"), /evo-gift-grid/);
+  close();
+});
+
+test("lot 36: sound setting exists and sounds never throw without Web Audio", async () => {
+  const { window: w, close } = await boot();
+  assert.ok(w.document.getElementById("evo-sound-set"), "setting next to the game's options");
+  w.eval("evoSfx('rare'); localStorage.setItem('evo.sound', 'off')");
+  assert.equal(w.eval("evoSoundOn()"), false);
+  assert.match(w.eval("evoStatBars(evoEquippedCard(Object.keys(pkmn).find(k => pkmn[k].caught > 0)))"), /max/);
   close();
 });

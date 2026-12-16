@@ -64,10 +64,12 @@ function ceRenderBondsPreview() {
   }
   const preview = saved.previewTeams?.[saved.currentPreviewTeam] || {}
   const bonds = ceComputeBonds(Object.values(preview).map((s) => s?.pkmn).filter(Boolean))
-  el.style.display = bonds.length ? "" : "none" // feedback 16/12: no permanent "No Team Bonds" line
-  el.innerHTML = bonds.length
+  const ids = Object.values(preview).map((s) => s?.pkmn).filter(Boolean)
+  const gen = typeof evoBossTeamGen === "function" && ids.length ? `<span class="evo-genteam" title="${t("gen.teamHint")}">${t("gen.team", { n: evoBossTeamGen(ids) })}</span> ` : ""
+  el.style.display = bonds.length || gen ? "" : "none" // feedback 16/12: no permanent "No Team Bonds" line; the team's GEN instead
+  el.innerHTML = gen + (bonds.length
     ? `${t("bond.label")}: ` + bonds.map((b) => `<span title="${teamBond[b].info}">✦ ${teamBond[b].name}</span>`).join(" ")
-    : `<span title="${t("bond.hint")}">${t("bond.none")}</span>`
+    : "")
 }
 
 {

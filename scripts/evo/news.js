@@ -2,9 +2,15 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.4", items: [
+    { ico: "rareCandy", fr: ["La GEN compte le niveau", "La GEN d'un Pokémon monte avec son niveau : la moitié de son MAX au niveau 1, le MAX au niveau 100. Les cartes du Draft et du marché affichent leur MAX."],
+      en: ["GEN counts the level", "A Pokémon's GEN rises with its level: half its MAX at level 1, the MAX at level 100. Draft and market cards show their MAX."] },
+    { ico: "vs", fr: ["GEN conseillée", "Boss et failles indiquent la GEN à viser, comparée à la GEN de ton équipe : vert prêt, orange presque, rouge trop tôt."],
+      en: ["Recommended GEN", "Bosses and rifts show the GEN to aim for, next to your team's GEN: green ready, orange close, red too early."] },
+    { ico: "festivalTicket", fr: ["Des sons", "Petits sons pour les tirages, les nouvelles cartes et les cadeaux. Désactivables dans les Paramètres."],
+      en: ["Sounds", "Short sounds for draws, new cards and gifts. They can be turned off in Settings."] },
+  ] },
   { v: "1.3", items: [
-    { ico: "rareCandy", fr: ["Points de Combat (PC)", "Sous chaque carte : la force actuelle du Pokémon, niveau compris. La GEN reste la note de l'espèce et de ses IV. La boîte se trie par PC."],
-      en: ["Combat Points (CP)", "Under each card: how strong the Pokémon is now, level included. GEN stays the rating of the species and its IVs. The box sorts by CP."] },
     { ico: "mysteryEgg", fr: ["Garde-robe d'accessoires", "Chapeaux, lunettes, ballons... se voient enfin sur les cartes, et tous tes Pokémon peuvent porter tous tes accessoires (fiche du Pokémon)."],
       en: ["Accessory wardrobe", "Hats, glasses, balloons... now show on the cards, and all your Pokémon can wear all your accessories (Pokémon sheet)."] },
     { ico: "festivalTicket", fr: ["Calendrier des cadeaux", "Du 21 décembre au 1er janvier : un cadeau par jour, 1 au choix parmi 3, dans la fenêtre des quêtes du jour."],

@@ -2,6 +2,20 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.4 — 7.24.0-evo] — 2026-12-16
+
+### Modifié
+- **La GEN compte le niveau** : la GEN d'un Pokémon possédé = son MAX (espèce + IV) × (0,5 + 0,5 × niveau / 100). Elle vaut la moitié du MAX au niveau 1 et le MAX au niveau 100. Les aperçus (Draft, marché, Galerie, échange) affichent le MAX, avec l'étiquette « MAX ». La fiche de la carte indique « GEN x / y max ».
+- La GEN d'équipe du boss de la semaine compte le niveau (référence ×1 : GEN 38 au lieu de 45).
+- Fenêtre d'accueil réécrite : plus de menu « Cartes » ni d'ancien Draft.
+
+### Ajouté
+- **GEN conseillée** sur les 3 niveaux du boss d'événement, le boss de la semaine et les failles, comparée à la GEN d'équipe (vert, orange, rouge). La GEN d'équipe s'affiche dans l'écran Équipe.
+- **Sons** (Web Audio, sans fichier) : tirage du Draft (plus brillant pour une carte à la une), nouvelle carte, cadeau. Réglage « Sons Evo » dans les Paramètres.
+
+### Retiré
+- Les Points de Combat (PC) de la 1.3 : la GEN fait maintenant ce travail.
+
 ## [Evo 1.3 — 7.23.0-evo] — 2026-12-16
 
 ### Ajouté

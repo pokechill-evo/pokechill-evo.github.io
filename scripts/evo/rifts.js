@@ -114,7 +114,7 @@ function evoRiftsTab(only) {
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
-      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small>${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
+      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, (r.bars || 1) + (evoRiftHard(sp, st) ? 1 : 0)))}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
         <div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`

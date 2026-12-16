@@ -10,7 +10,7 @@
 const EVO_BOSS_LEVEL = 100
 const EVO_BOSS_FIRST_WEEK = 2971 // week of 2026-12-14: the rotation starts with Santa Claus (winter)
 const EVO_BOSS_REWARD = { cristaux: 200, caps: 20 }
-const EVO_BOSS_GEN_REF = 45 // a team of this average GEN gets ×1; ±20 GEN = ±1, between ×0.5 and ×2
+const EVO_BOSS_GEN_REF = 38 // 16/12: GEN now counts the level (a level 70 team is ~85% of its max); a team of this average GEN gets ×1; ±20 GEN = ±1, between ×0.5 and ×2
 const evoN = (fr, en) => ({ fr, en })
 const EVO_BOSSES = [
   { id: "santa", name: evoN("Père Noël", "Santa Claus"), sprite: "aceTrainerSnowM", team: ["sawsbuckWinter", "avalugg", "ironBundle", "glastrier", "articuno", "regice"], field: "fierceHail", line: null },
@@ -64,7 +64,7 @@ function evoBossState() {
 
 // Reward multiplier: modest teams earn more (feedback of 15/12). GEN of each fighter's equipped card.
 function evoBossTeamIds() { const cur = saved.previewTeams?.[saved.currentPreviewTeam] || {}; return [1, 2, 3, 4, 5, 6].map((i) => cur["slot" + i]?.pkmn).filter((sp) => pkmn[sp]?.bst) }
-function evoBossTeamGen(ids = evoBossTeamIds()) { return ids.length ? Math.round(ids.reduce((a, id) => a + evoGenOf(id, evoCardIvs(evoEquippedCard(id))).gen, 0) / ids.length) : 0 }
+function evoBossTeamGen(ids = evoBossTeamIds()) { return ids.length ? Math.round(ids.reduce((a, id) => a + evoGenNow(id, evoCardIvs(evoEquippedCard(id))), 0) / ids.length) : 0 } // GEN now, level included (16/12)
 function evoBossMult(gen) { return Math.round(Math.min(2, Math.max(0.5, 1 + (EVO_BOSS_GEN_REF - gen) / 20)) * 100) / 100 }
 
 function evoBossBattle() {
@@ -190,7 +190,7 @@ function evoBossHtml() {
   return `<div class="evo-boss">
     <div class="evo-boss-head"><img class="evo-boss-trainer" src="img/trainers/${b.sprite}.png" alt=""><div>
       <h3>${t("boss.title")} — ${evoEsc(evoBossName(b))}</h3>
-      <div class="evo-hint">${t("boss.rule", { lvl: EVO_BOSS_LEVEL })} · ${t("weekly.ends", { time: evoEdLeft(ends - Date.now()) })}</div>${f}</div></div>
+      <div class="evo-hint">${t("boss.rule", { lvl: EVO_BOSS_LEVEL })} · ${t("weekly.ends", { time: evoEdLeft(ends - Date.now()) })}</div>${evoGenChip(evoGenReco(EVO_BOSS_LEVEL))}${f}</div></div>
     <div class="evo-boss-team">${b.team.filter((sp) => pkmn[sp]).map(evoVsTile).join("")}${b.hidden ? `<span class="evo-boss-hidden" title="${t("boss.hidden")}">?</span>` : ""}</div>
     <div class="evo-hint">${st.won ? t("boss.done", { cr: st.reward?.cr || 0, caps: st.reward?.caps || 0 }) : t("boss.reward", { cr: Math.round(EVO_BOSS_REWARD.cristaux * m), caps: Math.round(EVO_BOSS_REWARD.caps * m), gen, m: m.toLocaleString(evoLang()) })}</div>
     <div class="evo-row"><div class="evo-btn big" onclick="evoBossBattle()">${t("boss.fight")}</div>${st.best ? `<span class="evo-boss-best">${t("boss.best", { time: evoBossTime(st.best.ms) })}</span>` : ""}</div>

@@ -80,7 +80,7 @@ function evoEvbHtml() {
     const reward = done ? t("evb.daily", { n: EVO_EVB_DAILY }) : [`${EVO_CRISTAL}${d.cr}`, d.caps ? `${EVO_COIN}${d.caps}` : "", d.card ? t("evb.card", { edition: t("ed." + (ev.edition || "event")) }) : ""].filter(Boolean).join(" ")
     const f = d.k === "extreme" && EVO_EVB_FIELD[ev.types[0]] ? ` · ${t("boss.f." + EVO_EVB_FIELD[ev.types[0]])}` : ""
     return `<div class="evo-evb-row ${done ? "done" : ""} ${open ? "" : "locked"}">
-      <div><b>${done ? "✔ " : ""}${t("evb." + d.k)}</b> <small>${t("evb.lvl", { lvl: d.lvl })}${f}</small><div class="evo-hint">${reward}</div></div>
+      <div><b>${done ? "✔ " : ""}${t("evb." + d.k)}</b> <small>${t("evb.lvl", { lvl: d.lvl })}${f}</small> ${open && !done ? evoGenChip(evoGenReco(d.lvl)) : ""}<div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoEvbBattle(${i})">${t("boss.fight")}</div>` : `<span class="evo-hint">${t("evb.locked")}</span>`}</div>`
   }).join("")
   return `<div class="evo-boss evo-evb">

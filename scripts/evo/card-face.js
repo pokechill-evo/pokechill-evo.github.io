@@ -208,8 +208,25 @@ window.evoDecorFit = function (el) {
   el.style.setProperty("--ty", (D - b.NH + b.T + dy).toFixed(2))
   el.classList.add("fit")
 }
+// GEN that counts the level (feedback 16/12: a level 1 Pokemon showed a higher GEN than a level 61 one, while
+// combat multiplies damage by 1 + level x 0.1). evoGenOf stays the card's MAX: species + IVs, reached at level 100.
+// An owned Pokemon shows its GEN now: half of the max at level 1, the whole max at level 100, so levelling up
+// raises the card. Previews (Draft, market, Gallery) show the MAX, labelled so.
+function genNow(max, lvl) { return Math.max(1, Math.round(max * (0.5 + 0.5 * Math.min(100, Math.max(1, lvl || 1)) / 100))) }
+function evoGenNow(sp, own) { return genNow(evoGenOf(sp, own).gen, pkmn[sp]?.caught > 0 ? pkmn[sp].level : 1) }
+window.evoGenNow = evoGenNow
+window.evoGenAt = genNow
+// What GEN to bring (16/12, so GEN tells you something): a good card (max 42) at the opponent's level, +4 per extra
+// health bar. The chip compares it with your team's GEN: green = ready, orange = close, red = too weak for now.
+window.evoGenReco = (lvl, bars = 1) => genNow(42, lvl) + 4 * Math.max(0, bars - 1)
+window.evoGenChip = function (reco) {
+  const team = typeof evoBossTeamGen === "function" ? evoBossTeamGen() : 0, c = team >= reco ? "ok" : team >= reco - 5 ? "near" : "low"
+  if (!team) return `<span class="evo-genreco" title="${t("gen.teamHint")}">${t("gen.reco", { n: reco })}</span>` // no team picked yet
+  return `<span class="evo-genreco ${c}" title="${t("gen.teamHint")}">${t("gen.reco", { n: reco })} · ${t("gen.team", { n: team })}</span>`
+}
 function face(card, opts) {
   const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card)), pal = evoTier(card)
+  const live = !opts.noShiny && p.caught > 0, shown = live ? genNow(R.gen, p.level) : R.gen
   const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent", evoQuality(card, q)]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
   const flake = winter ? FLAKE() : "", shiny = p.shiny && !opts.noShiny
@@ -220,7 +237,7 @@ function face(card, opts) {
       <div class="plate"><div class="name${format(sp).length > 11 ? " long" : format(sp).length > 8 ? " mid" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
-    <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
+    <div class="ovr${live ? "" : " max"}"><b>${shown}</b><span>${live ? "GEN" : "MAX"}</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>
     <div class="pss">${ps.map(([k, l, q]) => `<span class="evc-psbtn" title="${psName(k)}" onclick="event.stopPropagation(); evoPsInfo('${k}', '${q}')">${badge(k, l, 40)}</span>`).join("")}</div>
     <div class="rkw" title="${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}" onclick="event.stopPropagation(); evoGemInfo(${pal})">${rankMark(pal + 1, 1.15)}</div>
     ${pal === 5 ? '<div class="shine"></div>' : ""}<div class="fxl"></div></div>`
@@ -238,7 +255,8 @@ window.evoCardHtml = function (card, opts = {}) {
 const oldBars = window.evoStatBars
 window.evoStatBars = function (card) {
   const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card)), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
-  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${R.gen}</b> · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>
+  const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null
+  return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${now ?? R.gen}</b>${now !== null ? ` <small>/ ${R.gen} max</small>` : ""} · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>${now !== null ? `<div class="evo-hint">${t("gen.now", { now, max: R.gen, lvl: pkmn[sp].level })}</div>` : ""}
     ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.

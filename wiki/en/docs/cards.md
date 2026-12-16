@@ -10,8 +10,8 @@ Every Pokémon you own has a free **base card**. More copies come from the [Draf
 
 | Part | Meaning |
 |---|---|
-| **GEN** (top left) | the card's rating at equal level: mostly the species' stars, then the IVs (which count half). It ignores the level |
-| **CP** (under the card, in the box and the team) | Combat Points: current strength, level included. CP = GEN × (1 + level × 0.1) × 10, the same factor as combat damage. To compare your Pokémon, look at CP |
+| **GEN** (top left) | the Pokémon's strength now: species stars, its IVs and its **level**. Half of the MAX at level 1, the MAX at level 100: every level raises the card. Draft, market and Gallery cards show their **MAX** |
+| **Recommended GEN** | on bosses and rifts: the team GEN to aim for. Green = ready, orange = close, red = too weak for now. Team GEN (average of the 6) shows on the Team screen |
 | **Profile** (PHY, SPC, TANK, SPD, FLEX) | the role its stats suggest |
 | **Edition** (Classic, Winter…) | where the card comes from; it does not make it "stronger" |
 | **Playstyle rail** | only on Draft cards from reserves A and B |
