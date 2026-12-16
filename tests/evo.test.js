@@ -964,12 +964,16 @@ test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle paci
   // event exchange: 5 spare Reserve B cards -> 1 Reserve A card, capped
   const evid = w.eval("evoCurrentEvent().id");
   w.eval(`const bs = evoEdWeek(evoCurrentEvent()).pools.B; for (let i = 0; i < 11; i++) evoAddCard({ uid: "swp" + i, sp: bs[i % bs.length].sp, ed: "x", train: 0, ups: [], ps: [], tilt: null, ivs: {}, src: "${evid}:0:B", at: 1 })`);
-  w.eval("for (const c of evoSwapCards()) if (evoIsEquipped(c)) c.lock = true");
+  // 16/12 bug: auto-equipped B cards were never counted, so the exchange never opened. Equipped ones count now.
+  w.eval(`for (let i = 0; i < 11; i++) evoEquip(evoGetCard("swp" + i))`);
   const n0 = w.eval("evoSwapCards().length");
-  assert.ok(n0 >= 5, "spare B cards: " + n0);
+  assert.equal(n0, w.eval(`Object.values(evoCards().cards).filter(c => c.src === "${evid}:0:B").length`), "equipped B cards count");
+  assert.ok(n0 >= 5, "B cards: " + n0);
+  w.eval(`evoGetCard("swp0").lock = true`); assert.equal(w.eval("evoSwapCards().length"), n0 - 1, "locked cards are kept"); w.eval(`evoGetCard("swp0").lock = false`);
   const got = ev(w, "evoSwap(() => 0)");
   assert.ok(got && w.eval(`evoEdWeek(evoCurrentEvent()).pools.A.some(t => t.sp === "${got.sp}")`), "a Reserve A card");
   assert.equal(w.eval("evoSwapCards().length"), n0 - 5);
+  assert.ok(w.eval(`Object.values(evoCards().equipped).every(uid => evoCards().cards[uid])`), "no equipped card left pointing at a traded card");
   w.eval(`evoEventState().swaps = EVO_SWAP.cap`); assert.equal(w.eval("evoSwap()"), null, "capped per event");
   assert.ok(w.eval("evoDraftTab()").includes("evo-swap"));
   // chapters: an objective of chapter 2 counts only once chapter 2 has started

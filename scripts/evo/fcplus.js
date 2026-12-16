@@ -31,16 +31,18 @@ setInterval(() => { try { if (saved?.evo) evoStreakCheck() } catch (e) {} }, 600
 // ---- Event exchange: 5 spare Reserve B cards of this event become 1 Reserve A card of the open week.
 // A Reserve A card comes in ~20 draws, 5 Reserve B cards in ~18: a fair trade, capped at 2 per event.
 const EVO_SWAP = { need: 5, cap: 2 }
+// 16/12: equipped cards count too (a B card is auto-equipped when it beats the base card, so the exchange almost
+// never opened); spare cards go first, then the weakest; an equipped card taken leaves the base card in its place.
 function evoSwapCards(ev = evoCurrentEvent()) {
-  return Object.values(evoCards().cards).filter((c) => (c.src || "").startsWith(ev.id + ":") && c.src.endsWith(":B") && evoCanTransfer(c))
-    .sort((a, b) => evoGenOf(a.sp, evoCardIvs(a), a).gen - evoGenOf(b.sp, evoCardIvs(b), b).gen)
+  return Object.values(evoCards().cards).filter((c) => (c.src || "").startsWith(ev.id + ":") && c.src.endsWith(":B") && !c.lock)
+    .sort((a, b) => evoIsEquipped(a) - evoIsEquipped(b) || evoGenOf(a.sp, evoCardIvs(a), a).gen - evoGenOf(b.sp, evoCardIvs(b), b).gen)
 }
 function evoSwapLeft(ev = evoCurrentEvent()) { return EVO_SWAP.cap - (evoEventState(ev).swaps || 0) }
 function evoSwap(rnd = Math.random) {
   const ev = evoCurrentEvent(), list = evoSwapCards(ev)
   if (list.length < EVO_SWAP.need || evoSwapLeft(ev) < 1) return null
   const { pools, index } = evoEdWeek(ev), tpl = evoEdPickTpl(pools.A, rnd), s = evoState(), cards = evoCards().cards
-  for (const c of list.slice(0, EVO_SWAP.need)) delete cards[c.uid] // the weakest ones go
+  for (const c of list.slice(0, EVO_SWAP.need)) { if (evoIsEquipped(c)) delete evoCards().equipped[c.sp]; delete cards[c.uid] } // the weakest ones go
   evoEventState(ev).swaps = (evoEventState(ev).swaps || 0) + 1
   if (!(pkmn[tpl.sp].caught > 0)) givePkmn(pkmn[tpl.sp], 1)
   let card = null
@@ -53,7 +55,8 @@ function evoSwap(rnd = Math.random) {
 function evoSwapAsk() {
   const list = evoSwapCards().slice(0, EVO_SWAP.need)
   if (list.length < EVO_SWAP.need) return
-  evoPop(`<h3>${t("swap.title")}</h3><p>${t("swap.confirm", { n: EVO_SWAP.need })}</p><div class="evo-grid">${list.map((c) => evoCardHtml(c, { small: true })).join("")}</div>
+  evoPop(`<h3>${t("swap.title")}</h3><p>${t("swap.confirm", { n: EVO_SWAP.need })}</p><div class="evo-grid">${list.map((c) => `<div class="evo-mk-cell">${evoCardHtml(c, { small: true })}${evoIsEquipped(c) ? `<small class="evo-mk-tag">${t("mk.tagEquipped")}</small>` : ""}</div>`).join("")}</div>
+    ${list.some(evoIsEquipped) ? `<div class="evo-hint">${t("mk.confirmEquipped")}</div>` : ""}
     <div class="evo-row"><div class="evo-btn" onclick="document.getElementById('evo-ps-pop').remove(); evoSwap(); evoRenderPanel()">${t("swap.do")}</div></div>`, "wide")
 }
 function evoSwapHtml() {
