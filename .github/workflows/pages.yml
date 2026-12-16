@@ -36,5 +36,7 @@ jobs:
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
+      # 16/12: deploy-pages sometimes looked for the artifact before GitHub listed it ("No artifacts named github-pages").
+      - run: sleep 20
       - id: d
         uses: actions/deploy-pages@v4
