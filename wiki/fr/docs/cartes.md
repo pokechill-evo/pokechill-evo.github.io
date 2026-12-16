@@ -10,7 +10,8 @@ Chaque Pokémon possédé a une **carte de base** gratuite. Depuis la 7.9, le **
 
 | Élément | Signification |
 |---|---|
-| **GEN** (en haut à gauche) | puissance de la carte : surtout les étoiles de l'espèce, puis les IV (qui comptent moitié). Une GEN plus haute = un Pokémon plus fort |
+| **GEN** (en haut à gauche) | note de la carte à niveau égal : surtout les étoiles de l'espèce, puis les IV (qui comptent moitié). Elle ne tient pas compte du niveau |
+| **PC** (sous la carte, dans la boîte et l'équipe) | Points de Combat : la force actuelle, niveau compris. PC = GEN × (1 + niveau × 0,1) × 10, le même facteur que les dégâts en combat. Pour comparer vos Pokémon, regardez les PC |
 | **Profil** (ATT, SPÉ, TANK, VIT, POLY) | le rôle que suggèrent ses stats |
 | **Édition** (Classique, Hivernale…) | d'où vient la carte ; elle ne la rend pas « plus forte » |
 | **Rail de Playstyles** | uniquement sur les cartes de Draft des réserves A et B |
@@ -75,3 +76,12 @@ Les cartes de Draft des réserves A et B portent un ou deux **Playstyles**, de n
 ## Gérer les exemplaires
 
 Pokédex → *Gérer les exemplaires* : sélection multiple, verrouillage, comparaison, transfert. Les cartes équipées, verrouillées et de base ne sont jamais transférées, et le transfert demande confirmation.
+
+## Accessoires (garde-robe)
+
+Les accessoires du jeu (chapeaux, lunettes, ballons, foulards…) s'affichent sur la carte du Pokémon qui les porte.
+
+- Un accessoire obtenu va dans la **garde-robe** : tous vos Pokémon peuvent le porter.
+- Pour habiller un Pokémon : ouvrez sa fiche, bouton accessoire, choisissez-le et glissez-le sur le Pokémon. Il apparaît à cette place sur la carte.
+- Où les trouver : la boutique (6 accessoires qui changent à chaque rotation d'événement, ceux déjà possédés n'y sont plus), les récompenses d'événement et le calendrier des cadeaux.
+- Le panneau **Garde-robe** (boutique, catégorie Déco, ou éditeur d'accessoires) montre la collection : bord doré = rare, violet = spécial.

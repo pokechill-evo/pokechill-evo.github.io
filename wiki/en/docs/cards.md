@@ -10,7 +10,8 @@ Every Pokémon you own has a free **base card**. More copies come from the [Draf
 
 | Part | Meaning |
 |---|---|
-| **GEN** (top left) | the card's power: mostly the species' stars, then the IVs (which count half). A higher GEN means a stronger Pokémon |
+| **GEN** (top left) | the card's rating at equal level: mostly the species' stars, then the IVs (which count half). It ignores the level |
+| **CP** (under the card, in the box and the team) | Combat Points: current strength, level included. CP = GEN × (1 + level × 0.1) × 10, the same factor as combat damage. To compare your Pokémon, look at CP |
 | **Profile** (PHY, SPC, TANK, SPD, FLEX) | the role its stats suggest |
 | **Edition** (Classic, Winter…) | where the card comes from; it does not make it "stronger" |
 | **Playstyle rail** | only on Draft cards from reserves A and B |
@@ -75,3 +76,12 @@ Draft cards from reserves A and B carry one or two **Playstyles**, at **Silver /
 ## Managing copies
 
 Pokédex → *Manage copies*: multi-select, lock, compare, transfer. Equipped, locked and base cards are never transferred, and a transfer asks for confirmation.
+
+## Accessories (wardrobe)
+
+The game's accessories (hats, glasses, balloons, scarves…) show on the card of the Pokémon wearing them.
+
+- An accessory you get goes to the **wardrobe**: all your Pokémon can wear it.
+- To dress a Pokémon: open its sheet, accessory button, pick one and drag it onto the Pokémon. It shows at that spot on the card.
+- Where to find them: the shop (6 accessories that change with each event rotation; the ones you own are no longer offered), event rewards and the gift calendar.
+- The **Wardrobe** panel (shop, Decor category, or the accessory editor) shows the collection: gold edge = rare, purple = special.

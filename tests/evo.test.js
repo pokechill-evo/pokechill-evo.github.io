@@ -1114,3 +1114,48 @@ test("lot 34 (draft): New Year event follows the festival, its chapters keep the
   assert.equal((h.match(/<span class=/g) || []).length, 5, "3 festival chapters + 2 New Year chapters");
   close();
 });
+
+test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, last-days exchange", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const { window: w, close } = await boot();
+  // CP grows with level: same species, level 60 is worth far more than level 1
+  const sp = w.eval("Object.keys(pkmn).find(k => pkmn[k].caught > 0)");
+  const cp1 = w.eval(`pkmn.${sp}.level = 1; evoBoxCache = {}; evoPc("${sp}")`), cp60 = w.eval(`pkmn.${sp}.level = 60; evoPc("${sp}")`);
+  assert.ok(cp60 > 5 * cp1, `${cp1} -> ${cp60}`);
+  assert.equal(w.eval("evoVersionLabel({ version: '7.23.0-evo', evo: '1.3' })"), "Evo 1.3");
+  // Wardrobe: an accessory in the bag can be worn by any Pokemon and shows on its card
+  assert.equal(w.eval("evoWardrobe().includes('topHat')"), false);
+  w.eval(`evoGive("topHat", 1); pkmn.${sp}.decor = { decor: "topHat", x: 40, y: 0 }`);
+  assert.equal(w.eval("evoWardrobe().includes('topHat')"), true);
+  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), /art-decor/);
+  assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), /art-decor/, "no accessory on Draft/market previews");
+  // Current event = New Year (end of event: the exchange is open)
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2027-01-09T12:00:00Z')");
+  assert.equal(w.eval("evoCurrentEvent().id"), "new-year-2027");
+  // Event egg: daily boss wins count (fix: an eventBoss goal of 5 was impossible with 3 levels)
+  for (let i = 0; i < 7; i++) w.eval("evoEventProgress('eventBoss', 1)");
+  assert.equal(w.eval("evoEggState().n"), 7); assert.equal(w.eval("evoEggState().hatched"), 0);
+  const before = w.eval("Object.values(evoCards().cards).filter(c => c.sp === 'togekiss').length");
+  w.eval("evoEventProgress('eventBoss', 1)");
+  assert.ok(w.eval("evoEggState().hatched") > 0);
+  assert.equal(w.eval("Object.values(evoCards().cards).filter(c => c.sp === 'togekiss').length"), before + 1);
+  assert.match(w.eval("evoEggHtml()"), /evo-egg done/);
+  // Exchange: costly, once per event
+  w.confirm = () => true;
+  assert.equal(w.eval("evoExchBuy('chiYu')"), null, "not enough shards");
+  w.eval("evoGalState().n = 600; evoState().cristaux = 1000");
+  assert.ok(w.eval("!!evoExchBuy('chiYu')"));
+  assert.equal(w.eval("evoGalState().n"), 350); assert.equal(w.eval("evoState().cristaux"), 700);
+  assert.equal(w.eval("evoExchBuy('ceruledge')"), null, "only one exchange");
+  // Gift calendar: closed after 1/1, open on 24/12 with Delibird; one gift per day, catch-up allowed
+  assert.equal(w.eval("evoGiftsHtml()"), "");
+  w.eval("Date.now = () => Date.parse('2026-12-24T10:00:00Z')");
+  assert.equal(w.eval("evoGiftDay()"), 3);
+  assert.equal(w.eval("evoGiftOffers(3)[0].card[0]"), "delibird");
+  assert.equal(w.eval("evoGiftTake(5, 0)"), false, "no future day");
+  const cr = w.eval("evoState().cristaux");
+  assert.equal(w.eval("evoGiftTake(0, 1)"), true); assert.equal(w.eval("evoState().cristaux"), cr + 30);
+  assert.equal(w.eval("evoGiftTake(0, 0)"), false, "one gift per day");
+  assert.match(w.eval("evoDailyHtml()"), /evo-gift-grid/);
+  close();
+});

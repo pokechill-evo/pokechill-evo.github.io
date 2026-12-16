@@ -114,7 +114,7 @@ function evoExchBuy(sp) {
   const ev = evoCurrentEvent(), x = ev.exchange, s = evoState(), g = evoGalState(ev)
   const tpl = x && evoExchList(ev).find((c) => c.sp === sp)
   if (!tpl || Date.now() < evoExchOpenAt(ev) || evoExchState(ev) || g.n < x.shards || s.cristaux < x.cristaux) return null
-  if (typeof confirm === "function" && !confirm(t("exch.confirm", { name: format(sp), shards: x.shards, cr: x.cristaux }))) return null
+  if (typeof confirm === "function" && !confirm(t("exch.confirm", { name: format(sp), shards: x.shards, cr: x.cristaux, shard: evoGalName(ev) }))) return null
   g.n -= x.shards; s.cristaux -= x.cristaux
   s.exch[ev.id] = { sp, at: Date.now() }
   if (!(pkmn[sp].caught > 0)) givePkmn(pkmn[sp], 1)
@@ -131,11 +131,11 @@ function evoExchHtml(ev = evoCurrentEvent()) {
   const price = `${evoGalIcon(ev)}${x.shards} + ${EVO_CRISTAL}${x.cristaux}`
   const head = `<h3>🔁 ${t("exch.title")}</h3><div class="evo-hint">${t("exch.intro", { days: x.days, price })}</div>`
   if (done) return `<div class="evo-exch">${head}<p>✔ ${t("exch.done", { name: format(done.sp) })}</p></div>`
-  if (!open) return `<div class="evo-exch locked">${head}<p>🔒 ${t("exch.opens", { time: evoEdLeft(evoExchOpenAt(ev) - Date.now()) })}</p></div>`
+  if (!open) return `<div class="evo-exch locked">${head}<p>🔒 ${t("exch.opens", { time: evoEdLeft(evoExchOpenAt(ev) - Date.now()), shard: evoGalName(ev) })}</p></div>`
   const can = g.n >= x.shards && s.cristaux >= x.cristaux
   return `<div class="evo-exch">${head}<div class="evo-grid">${evoExchList(ev).map((tpl) => `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(tpl), { small: true, noShiny: true })}
     <div class="evo-btn ${can ? "" : "off"}" ${can ? `onclick="evoExchBuy('${tpl.sp}')"` : ""}>${t("exch.take")}</div></div>`).join("")}</div>
-    ${can ? "" : `<div class="evo-hint">${t("exch.short")}</div>`}</div>`
+    ${can ? "" : `<div class="evo-hint">${t("exch.short", { shard: evoGalName(ev) })}</div>`}</div>`
 }
 
 // Egg in the boss part of the Event tab, exchange at the end of the Gallery.
