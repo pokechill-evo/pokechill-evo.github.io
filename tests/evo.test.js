@@ -1232,3 +1232,14 @@ test("lot 42: fighting with a Pokemon rarely gives a fragment, at most 5 a day",
   assert.equal(w.eval(`evoFamFrags("${id}")`), f0 + 5);
   close();
 });
+
+test("lot 43: event-zone shards show a daily counter and stop at the cap", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`saved.currentArea = "evoEventZone"; Math.random = () => 0`);
+  const n0 = w.eval(`evoGalState().n`);
+  const got = w.eval(`Array.from({ length: 25 }, () => evoZoneShard()).filter(Boolean).length`);
+  assert.equal(got, 20);
+  assert.equal(w.eval(`evoGalState().n`), n0 + 20);
+  assert.equal(w.eval(`evoZoneShardsToday()`), 20);
+  close();
+});

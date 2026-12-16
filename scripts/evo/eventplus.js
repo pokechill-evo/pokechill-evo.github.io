@@ -126,7 +126,8 @@ function evoZoneSync() {
       <div style="width: 100%;"><span class="explore-ticket-left">
         <span style="font-size:1.2rem">${evoEsc(a.name)}</span>
         <span><strong style="background:#4f9bd1">${t("zone.until", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })}</strong>
-        <strong style="background:#B18451">${t("zone.level", { a: Math.max(1, a.level - 10), b: a.level })}</strong></span></span></div>
+        <strong style="background:#B18451">${t("zone.level", { a: Math.max(1, a.level - 10), b: a.level })}</strong>
+        ${typeof evoGalGain === "function" ? `<strong style="background:#5a6fb0">${t("zone.shards", { name: evoEsc(evoGalName(ev)), n: evoZoneShardsToday(), max: EVO_ZONE_SHARDS.cap })}</strong>` : ""}</span></span></div>
       <div style="width: 8rem;" class="explore-ticket-right">
         <span class="explore-ticket-bg" style="background-image: url(img/bg/${a.background}.png);"></span>
         <img class="explore-ticket-sprite sprite-trim" style="z-index: 10;" src="img/pkmn/sprite/${a.icon.id}.png"></div>`
@@ -148,12 +149,15 @@ window.addEventListener("load", () => { try { evoZoneSync() } catch (e) {} })
 
 // Event zone KOs can drop the event's shards (Snowflakes in winter, feedback 16/12): 1 in 8 KOs, 20 a day at most.
 const EVO_ZONE_SHARDS = { chance: 1 / 8, cap: 20 }
+function evoZoneShardsToday() { const st = evoGalState(); return st.zDay === evoEdDay() ? st.zN : 0 }
 function evoZoneShard() {
   if (saved.currentArea !== "evoEventZone" || typeof evoGalGain !== "function" || !(Math.random() < EVO_ZONE_SHARDS.chance)) return 0
   const st = evoGalState(), day = evoEdDay()
   if (st.zDay !== day) { st.zDay = day; st.zN = 0 }
   if (st.zN >= EVO_ZONE_SHARDS.cap) return 0
   st.zN++
-  return evoGalGain(1, t("zone.name", { event: evoEventName(evoCurrentEvent()) }))
+  const ev = evoCurrentEvent(), got = evoGalGain(1, t("zone.shardWhy", { n: st.zN, max: EVO_ZONE_SHARDS.cap }))
+  if (st.zN === EVO_ZONE_SHARDS.cap) evoToast(`${evoGalIcon(ev)}<span>${t("zone.capped", { max: EVO_ZONE_SHARDS.cap, name: evoEsc(evoGalName(ev)) })}</span>`)
+  return got
 }
 { const base = evoOnWildFaint; evoOnWildFaint = function () { const r = base.apply(this, arguments); try { evoZoneShard() } catch (e) {} return r } }

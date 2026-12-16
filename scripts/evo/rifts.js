@@ -2,7 +2,8 @@
 // Five tiers of rifts, plus an event rift. Each day every tier opens on one Pokemon (the same for everyone);
 // you fight it alone, at a high level. The first win over a Pokemon gives it to you (for a Mega with a stone
 // in the game: the stone and the base Pokemon); a tier opens after a win in the tier below.
-// 1: cover legendaries · 2: Legends Z-A Megas (not Zygarde, Zeraora, Heatran nor the Z Megas)
+// 1: cover legendaries · 2: Legends Z-A Megas (not Zygarde, Zeraora, Heatran, Magearna nor the Z Megas:
+//    mythicals and legendaries stay out of this tier, 16/12)
 // 3: Gigantamax forms (not Urshifu, Melmetal), each first win also gives a Max Mushroom; 3 mushrooms = a
 //    Gigantamax of your choice · 4: fusions (Necrozma, Kyurem, Calyrex: the game has no fusion items, so the
 //    fused Pokemon itself) · 5: Mega Rayquaza, Mega Zygarde, Ultra Necrozma (Eternamax is not in the game)

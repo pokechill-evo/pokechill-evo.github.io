@@ -7628,3 +7628,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-sheet .evo-btn.big { margin-top: .1rem; text-align: center; }
 #pkmn-edit-buttons svg[onclick="openDecor()"] { display: none; } /* the sheet's accessory slot opens the same editor */
 .evo-sheet-decor b { font-size: .8rem; line-height: 1.15; overflow-wrap: anywhere; }
+.evo-zone-ticket .explore-ticket-left > span:last-child { display: flex; flex-wrap: wrap; gap: .25rem; }
+.evo-zone-ticket .explore-ticket-left > span:last-child strong { margin: 0; white-space: nowrap; }
+.evo-zone-ticket { height: auto; min-height: 5rem; }
