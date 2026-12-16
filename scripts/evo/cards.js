@@ -13,7 +13,6 @@
 const EVO_STATS = ["atk", "def", "satk", "sdef", "spe"]
 const EVO_TRAIN_MAX = 30
 const EVO_TIER_LEVELS = 6 // a tier every 6 levels: 0 to 5
-const EVO_TRAIN_STEP = 0.005 // per level, damage dealt and taken
 // Cost of one level, by current tier, in Bottle Caps (the game's own currency since 15/12) and family fragments.
 // Fragments were halved on 15/12 (maxing a legendary asked for many extra catches); a missing fragment can be
 // paid with EVO_CAPS_PER_FRAG caps instead, so a rare species can still be maxed, slowly.
@@ -56,7 +55,7 @@ function evoAutoEquip(card, s = evoCards()) {
   if (cur && cur.uid !== card.uid && (cur.train || 0) > 0) return false
   if (!cur && s.baseUp?.[card.sp]?.train) return false
   const eq = cur || evoBaseCard(card.sp)
-  if (eq.uid === card.uid || evoGenOf(card.sp, evoCardIvs(card)).gen < evoGenOf(card.sp, evoCardIvs(eq)).gen) return false
+  if (eq.uid === card.uid || evoGenOf(card.sp, evoCardIvs(card), card).gen < evoGenOf(card.sp, evoCardIvs(eq), eq).gen) return false
   s.equipped[card.sp] = card.uid
   return true
 }
@@ -113,13 +112,19 @@ function evoEquippedCardIfBase(sp) { const s = evoCards(); return s.baseUp?.[sp]
 // A Playstyle level is fixed on the card: progression never changes it (decision of 11/12).
 function evoQuality(card, q) { return q }
 
-// Stat multiplier of a card (1 = neutral). Shown to players as bars; used by combat.
+// Card bonuses (validated 16/12, replace the old "+1 IV per point" that free IV training made useless):
+// every level +0.5% to all stats, every stat point +3% to its group. Saved cards keep their levels and points,
+// read with these rules, so nothing needs converting.
+const EVO_LEVEL_BONUS = 0.005, EVO_POINT_BONUS = 0.03
+const evoPointsIn = (card, stat) => (card.ups || []).filter((g) => EVO_GROUPS[g]?.includes(stat)).length
+function evoCardBonus(card, stat) { return (1 + EVO_LEVEL_BONUS * (card.train || 0)) * (1 + EVO_POINT_BONUS * evoPointsIn(card, stat)) }
+// Stat multiplier of a card (1 = neutral): edition tilt x bonuses. Shown to players as bars; used by combat and GEN.
 function evoStatMult(card, stat) {
-  let m = 1
+  let m = evoCardBonus(card, stat)
   if (card.tilt) {
     const t = evoEditions[card.ed].tilt
-    if (card.tilt[0] === stat) m += t[0]
-    if (card.tilt[1] === stat) m -= t[1]
+    if (card.tilt[0] === stat) m *= 1 + t[0]
+    if (card.tilt[1] === stat) m *= 1 - t[1]
   }
   return m
 }
@@ -131,15 +136,8 @@ function evoBattleIvs(p) {
   if (!p?.id || saved.currentArea === areas.training?.id || saved.currentArea === areas.frontierBattleFactory?.id) return p.ivs
   return evoCardIvs(evoEquippedCard(p.id)) || p.ivs
 }
-// The card's IVs (Draft cards have their own, others use the Pokemon's) plus +1 per tier group, max 6.
-// null when the card changes nothing, so callers keep the Pokemon's own object.
-function evoCardIvs(card) {
-  if (!card) return null
-  if (!card.ups?.length) return card.ivs || null
-  const iv = { ...(card.ivs || pkmn[card.sp].ivs) }
-  for (const g of card.ups) for (const st of EVO_GROUPS[g] || []) iv[st] = Math.min(6, Math.max(iv[st] || 0, Math.min(6, (iv[st] || 0) + 1)))
-  return iv
-}
+// The card's IVs: Draft cards have their own, others use the Pokemon's (null). Stat points are % bonuses now.
+function evoCardIvs(card) { return card?.ivs || null }
 function evoActiveCard() { const id = team[exploreActiveMember]?.pkmn?.id; return id ? evoEquippedCard(id) : null }
 function evoHpRatio(id) { const p = pkmn[id]; return p?.playerHpMax ? p.playerHp / p.playerHpMax : 1 }
 
@@ -151,12 +149,11 @@ function evoCardMult(key, mv) {
   if (key === "damageDealt") {
     if (mv?.split === "physical") m *= evoStatMult(card, "atk")
     if (mv?.split === "special") m *= evoStatMult(card, "satk")
-    m *= 1 + EVO_TRAIN_STEP * card.train
   }
-  if (key === "damageTaken") {
-    if (mv?.split === "physical") m *= 2 - evoStatMult(card, "def")
-    if (mv?.split === "special") m *= 2 - evoStatMult(card, "sdef")
-    m *= 1 - EVO_TRAIN_STEP * card.train
+  if (key === "damageTaken") { // more defence or HP = proportionally less damage
+    if (mv?.split === "physical") m /= evoStatMult(card, "def")
+    if (mv?.split === "special") m /= evoStatMult(card, "sdef")
+    m /= evoStatMult(card, "hp")
   }
   if (key === "speed") {
     m /= evoStatMult(card, "spe")

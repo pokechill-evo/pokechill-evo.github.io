@@ -34,15 +34,15 @@ Une carte monte du **niveau 0 au niveau 30**. Tous les 6 niveaux, elle passe un 
 
 Total du niveau 0 au niveau 30 : **420 Capsules d'Argent et 192 fragments**. Un fragment qui manque peut être payé **5 capsules** : un légendaire attrapé une seule fois peut donc quand même aller au niveau 30, mais c'est long.
 
-- **Chaque niveau** : +0,5 % de dégâts infligés et −0,5 % de dégâts subis.
-- **Chaque palier** : vous choisissez un **groupe**, qui gagne +1 IV (6 au maximum) :
+- **Chaque niveau** : +0,5 % à **toutes les stats** de la carte (PV, Attaque, Défense, Atq. Spé., Déf. Spé., Vitesse). Niveau 30 = +15 % partout.
+- **Chaque palier** : vous gagnez un **point de stats** à placer dans un **groupe**, qui gagne +3 % (sans plafond ; les IV, eux, s'entraînent dans Entraînement) :
 
 | Groupe | Effet |
 |---|---|
-| Puissance | +1 IV en Attaque et Atq. Spé. |
-| Résistance | +1 IV en Défense et Déf. Spé. |
-| Vitalité | +1 IV en PV |
-| Vitesse | +1 IV en Vitesse |
+| Puissance | +3 % en Attaque et Atq. Spé. |
+| Résistance | +3 % en Défense et Déf. Spé. |
+| Vitalité | +3 % en PV |
+| Vitesse | +3 % en Vitesse |
 
 ## Fragments
 

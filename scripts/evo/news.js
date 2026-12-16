@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.8", items: [
+    { ico: "bottleCap", fr: ["Cartes plus fortes", "Chaque niveau de carte donne +0,5 % à toutes les stats, chaque point de stats +3 % à son groupe. Tes cartes déjà montées en profitent."],
+      en: ["Stronger cards", "Each card level gives +0.5% to every stat, each stat point +3% to its group. Cards you already trained get it too."] },
+  ] },
   { v: "1.7", items: [
     { ico: "bottleCap", fr: ["Transfert d'entraînement", "Sur la fiche d'une carte, reprends l'entraînement d'une autre carte : 80 % des niveaux, puis tu répartis les points de stats."],
       en: ["Training transfer", "On a card's sheet, take over another card's training: 80% of the levels, then assign the stat points again."] },

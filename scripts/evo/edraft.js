@@ -112,7 +112,7 @@ function evoEdWeek(ev = evoCurrentEvent(), now = Date.now(), sel = typeof evoEdV
 }
 
 // Inside a Reserve the strongest card (by GEN) is 2× rarer than the weakest, the others in between (decision 15/12).
-function evoEdGenTpl(tpl) { try { return evoGenOf(tpl.sp, evoCardIvs({ sp: tpl.sp, ivs: tpl.ivs, train: 0, ups: [] })).gen } catch (e) { return 0 } }
+function evoEdGenTpl(tpl) { try { return evoGenOf(tpl.sp, evoCardIvs({ sp: tpl.sp, ivs: tpl.ivs, train: 0, ups: [] }), { sp: tpl.sp, ivs: tpl.ivs, train: 0, ups: [] }).gen } catch (e) { return 0 } }
 function evoEdWeights(list) {
   const g = list.map(evoEdGenTpl), order = [...g.keys()].sort((a, b) => g[a] - g[b] || a - b), w = []
   order.forEach((k, r) => { w[k] = list.length > 1 ? 1 - 0.5 * r / (list.length - 1) : 1 })

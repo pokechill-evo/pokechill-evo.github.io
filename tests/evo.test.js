@@ -36,11 +36,13 @@ test("progression: levels 0-30 cost Bottle Caps and family fragments (missing on
   assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), "max");
   assert.equal(w.eval("item.bottleCap.got"), 100000 - 6 * (1 + 3 + 7 + 17 + 42));
   assert.equal(w.eval("evoCards().frags.charmander"), 1000 - 6 * (1 + 2 + 4 + 8 + 17));
-  const iv = ev(w, `evoCardIvs(evoEquippedCard("${sp}"))`);
-  assert.equal(iv.atk, Math.min(6, ivs0.atk + 2)); assert.equal(iv.spe, Math.min(6, ivs0.spe + 1)); assert.equal(iv.hp, Math.min(6, ivs0.hp + 1));
+  // 16/12: levels +0.5% to every stat, points +3% to their group (pow twice), no IV change any more
+  const m = (st) => w.eval(`evoStatMult(evoEquippedCard("${sp}"), "${st}")`) / w.eval(`(c => { const t = c.tilt && evoEditions[c.ed].tilt; return t ? (c.tilt[0] === "${st}" ? 1 + t[0] : c.tilt[1] === "${st}" ? 1 - t[1] : 1) : 1 })(evoEquippedCard("${sp}"))`);
+  assert.ok(Math.abs(m("atk") - 1.15 * 1.06) < 1e-9, "atk: level 30 and two Power points");
+  assert.ok(Math.abs(m("spe") - 1.15 * 1.03) < 1e-9 && Math.abs(m("hp") - 1.15 * 1.03) < 1e-9);
   assert.deepEqual(ev(w, `pkmn.${sp}.ivs`), ivs0, "the Pokemon keeps its own IVs");
   w.eval(`saved.currentArea = "verdantForest"`);
-  assert.equal(ev(w, `evoBattleIvs(pkmn.${sp})`).atk, iv.atk, "the card's IVs fight");
+  assert.deepEqual(ev(w, `evoBattleIvs(pkmn.${sp})`), ivs0, "stat points no longer change IVs");
   w.eval(`pkmn.${sp}.level = 5`);
   close();
 });
@@ -66,7 +68,7 @@ test("progression: old ranks, specialisations and trainings convert without loss
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("cards"); evoShowDetail("${sp}", "old1")`);
     const html = w.eval(`document.getElementById("evo-panel").innerHTML`);
-    assert.ok(html.includes(l === "fr" ? "Monter d'un niveau" : "Level up") || html.includes(l === "fr" ? "palier" : "tier"), "detail sheet renders the progression");
+    assert.ok(html.includes("evo-prog") && html.includes(l === "fr" ? "Toutes les stats" : "All stats"), "detail sheet renders the progression");
   }
   close();
 });
