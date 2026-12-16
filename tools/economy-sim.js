@@ -9,7 +9,7 @@ const { draw } = require("./draft-sim")
 const P = {
   ticket: 100, // cristaux per draw
   draft: { cost: 1, odds: { A: 0.03, B: 0.22, C: 0.75 }, pity: { A: 40, B: 5 }, noDupA: false, dupFrags: { A: 40, B: 15, C: 5 } },
-  zoneWinsPerCristal: 50, zoneCapPerDay: 20,
+  zoneWinsPerCristal: 20, zoneCapPerDay: 20,
   bossFirstWin: 25, bossRepeat: 5, // per boss, per day (bosses already cost a Pokeflute per attempt)
   weekly: 150, // weekly objectives
   eventObjectives: 300, // over the whole event

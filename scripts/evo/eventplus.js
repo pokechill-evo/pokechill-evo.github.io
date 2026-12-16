@@ -144,3 +144,15 @@ function evoZoneSync() {
   }
 }
 window.addEventListener("load", () => { try { evoZoneSync() } catch (e) {} })
+
+// Event zone KOs can drop the event's shards (Snowflakes in winter, feedback 16/12): 1 in 8 KOs, 20 a day at most.
+const EVO_ZONE_SHARDS = { chance: 1 / 8, cap: 20 }
+function evoZoneShard() {
+  if (saved.currentArea !== "evoEventZone" || typeof evoGalGain !== "function" || !(Math.random() < EVO_ZONE_SHARDS.chance)) return 0
+  const st = evoGalState(), day = evoEdDay()
+  if (st.zDay !== day) { st.zDay = day; st.zN = 0 }
+  if (st.zN >= EVO_ZONE_SHARDS.cap) return 0
+  st.zN++
+  return evoGalGain(1, t("zone.name", { event: evoEventName(evoCurrentEvent()) }))
+}
+{ const base = evoOnWildFaint; evoOnWildFaint = function () { const r = base.apply(this, arguments); try { evoZoneShard() } catch (e) {} return r } }

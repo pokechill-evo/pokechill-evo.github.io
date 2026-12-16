@@ -47,9 +47,9 @@ function evoPassReward(r) { return r.cristaux ? `${EVO_CRISTAL}${r.cristaux}` : 
 function evoPassHtml(ev = evoCurrentEvent()) {
   const p = evoPassState(ev), next = EVO_PASS[p.got], prev = p.got ? EVO_PASS[p.got - 1][0] : 0
   const pct = next ? Math.min(100, ((p.pts - prev) / (next[0] - prev)) * 100) : 100
-  return `<div class="evo-pass"><h3>${t("pass.title")}</h3>
-    <div class="evo-hint">${t("pass.how")}</div>
-    <div class="evo-pass-track">${EVO_PASS.map(([need, r], i) => `<div class="evo-pass-step ${i < p.got ? "got" : i === p.got ? "next" : ""}" title="${need}"><span>${evoPassReward(r)}</span><small>${need}</small></div>`).join("")}</div>
-    <div class="evo-hint">${next ? t("pass.next", { pts: Math.floor(p.pts), need: next[0] }) + ` · ${evoPassReward(next[1])}` : t("pass.done")}</div>
-    <span class="evo-bar small"><span style="width:${pct}%"></span></span></div>`
+  const earn = [["daily", 10], ["eventBoss", 10], ["expeditions", 5], ["alphas", 5], ["draftDraws", 2], ["killsType", 1]]
+  return `<div class="evo-pass"><div class="evo-pass-top"><h3>🏆 ${t("pass.title")}</h3><div class="evo-pass-pts"><b>${Math.floor(p.pts)}</b> ${t("pass.pts")}</div></div>
+    <div class="evo-pass-track">${EVO_PASS.map(([need, r], i) => `<div class="evo-pass-step ${i < p.got ? "got" : i === p.got ? "next" : ""}"><span>${evoPassReward(r)}</span><small>${need}</small></div>`).join("")}</div>
+    <div class="evo-hint">${next ? `${t("pass.next", { pts: Math.floor(p.pts), need: next[0] })} → ${evoPassReward(next[1])}` : t("pass.done")}</div><span class="evo-bar small"><span style="width:${pct}%"></span></span>
+    <details class="evo-pass-earn"><summary>${t("pass.earn")}</summary><div>${earn.map(([k, n]) => `<span><b>+${n}</b> ${t("pass.p." + k)}</span>`).join("")}</div></details></div>`
 }

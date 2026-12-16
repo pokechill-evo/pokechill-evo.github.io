@@ -184,7 +184,7 @@ function face(card, opts) {
   return `<div class="evc sh-arch ${winter ? "ed-hiver" : th ? "ed-std ed-theme m-" + th.motif : "ed-std"} ${top} p${pal}" style="--t1:${returnTypeColor(p.type[0])}${th ? `; --e1:${th.c1}; --e2:${th.c2}` : ""}">
     <div class="shape"></div><div class="in">
       <div class="stage">${winter ? '<div class="aur a1"></div><div class="aur a2"></div><div class="hills"></div><div class="aura"></div>' : ""}<div class="floor"></div><img class="art" src="img/pkmn/${shiny ? "shiny" : "sprite"}/${sp}.png" alt="">${winter ? garland("arch") + '<div class="snowfx"></div>' : ""}</div>
-      <div class="plate"><div class="name${format(sp).length > 13 ? " long" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
+      <div class="plate"><div class="name${format(sp).length > 11 ? " long" : format(sp).length > 8 ? " mid" : ""}">${flake}${format(sp)}${flake}</div><div class="types">${p.type.map(tchip).join("")}</div></div>
     </div>
     <div class="rib">${t("ed." + card.ed)}</div>
     <div class="ovr"><b>${R.gen}</b><span>GEN</span><em class="prof" onclick="event.stopPropagation(); evoProfInfo('${evoProfileOf(sp, evoCardIvs(card))}')">${t("prof." + evoProfileOf(sp, evoCardIvs(card)))}</em></div>

@@ -187,7 +187,7 @@ function evoEventTab() {
       goals: () => `${typeof evoChapterHtml === "function" ? evoChapterHtml(ev) : ""}<h3>${t("event.objectives")}</h3>${objs}
         ${typeof evoPassHtml === "function" ? evoPassHtml(ev) : ""}
         <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
-        ${typeof evoDailyHtml === "function" ? evoDailyHtml() : ""}
+        ${typeof evoDailyButton === "function" ? evoDailyButton() : ""}
         ${evoWeeklyHtml()}`,
       boss: () => `${typeof evoRiftsTab === "function" && evoRiftMythic() ? `<div class="evo-rift-ev">${evoRiftsTab("ev")}</div>` : ""}${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
       gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
@@ -222,7 +222,7 @@ function evoDraftTab() {
   return `${tabs}<div class="evo-ed-head ed-${ev.edition || "event"}"><div><h2>${t("ed.title", { name: evoEsc(evoEventName(ev)) })}${evoEdDraftOf(ev).weeks.length > 1 ? ` · ${t("ed.week", { n: wk.index + 1 })}` : ""}
       <span class="evo-ed-i" onclick="evoEdView.odds=!evoEdView.odds; evoRenderPanel()" title="${t("ed.odds")}">i</span></h2>
       <div class="evo-hint">⏱ ${t("ed.endsIn", { time: evoEdLeft(ends - Date.now()) })}</div></div>
-      <div class="evo-ed-wallet"><span title="${t("ed.tickets")}">${EVO_TICKET} ${tk}</span><span title="${t("ed.cristaux")}">${EVO_CRISTAL} ${s.cristaux.toLocaleString()}</span></div></div>
+      <div class="evo-ed-wallet"><span title="${t("ed.tickets")}">${EVO_TICKET} ${tk}</span><span class="evo-cr-help" onclick="evoCristauxHelp()" title="${t("cr.title")}">${EVO_CRISTAL} ${s.cristaux.toLocaleString()} <b>?</b></span></div></div>
     ${odds}
     <div class="evo-ed-pool">${t("ed.reserve", { r: "A" })}</div><div class="evo-ed-a">${cardsOf(wk.pools.A, false)}</div>
     <div class="evo-ed-pills"><span class="evo-ed-pill b">${t("ed.guarB", { n: left("B") })}</span><span class="evo-ed-pill a">${t("ed.guarA", { n: left("A") })}</span></div>

@@ -41,7 +41,7 @@ After that, the first win of the day pays 25 cristaux.
 
 ## Event zone
 
-During an event, a temporary wild zone is listed first in Wild Areas, with the event's types (Frost Hollow in winter: mostly ice, some water). It is open to everyone: level 10 until Gym Leader Brock is beaten, then level 30. Its fights count like any other (objectives, cristaux, quests).
+During an event, a temporary wild zone is listed first in Wild Areas, with the event's types (Frost Hollow in winter: mostly ice, some water). It is open to everyone: level 10 until Gym Leader Brock is beaten, then level 30. Its fights count like any other (objectives, cristaux, quests), and 1 KO in 8 drops a Snowflake (20 a day at most).
 
 ## Daily quests
 

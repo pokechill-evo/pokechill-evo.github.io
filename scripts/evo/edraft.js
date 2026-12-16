@@ -11,7 +11,7 @@ const EVO_ED = {
   odds: { A: 0.03, B: 0.22, C: 0.75 },
   pity: { A: 40, B: 5 },
   realRates: { A: 4.9, B: 28.2, C: 66.9 }, // measured by tools/draft-sim.js with these odds and guarantees
-  zoneWinsPerCristal: 50, zoneCapPerDay: 20,
+  zoneWinsPerCristal: 20, zoneCapPerDay: 20,
   bossFirstWin: 25, bossRepeat: 5,
   weekly: [50, 50, 50], // Weekly Trial tiers: 150 per week
   dupFrags: { A: 40, B: 15, C: 5 }, // section 7.5: same species and edition already owned

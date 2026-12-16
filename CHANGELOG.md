@@ -2,6 +2,20 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.2 — 7.21.0-evo] — 2026-12-16
+
+### Ajouté
+- **Flocons dans la zone d'événement** : 1 KO sur 8 y donne un Flocon (20 par jour au maximum).
+- **Quêtes du jour en fenêtre** : elles s'ouvrent une fois par jour, et depuis un bouton de l'onglet Événement.
+- **« Comment gagner des cristaux »** : le solde de cristaux du Draft s'ouvre sur la liste de toutes les sources.
+
+### Modifié
+- Zones sauvages : 1 cristal toutes les 20 victoires (au lieu de 50), toujours 20 par jour au maximum.
+- Paliers : nombre de points bien visible, récompense suivante, et le détail des points gagnés par action.
+- Cartes : les noms longs ne sont plus coupés (iPad), chiffre GEN plus petit.
+- Boss de la semaine : le chrono est dans l'en-tête du combat, il ne cache plus rien.
+- Expédition sauvage grisée dans le menu jusqu'à la victoire sur le Professeur Chen (mode mis de côté).
+
 ## [Evo 1.1 — 7.20.3-evo] — 2026-12-15
 
 ### Modifié

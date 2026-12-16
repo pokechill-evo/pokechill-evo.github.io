@@ -2,6 +2,16 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.2", items: [
+    { ico: "iceGem", fr: ["Plus de cristaux, mieux expliqués", "Touche ton solde de cristaux (bouton ?) pour voir tout ce qui en donne. Les zones sauvages en donnent 2,5 fois plus vite."],
+      en: ["More cristaux, clearly explained", "Tap your cristaux balance (? button) to see everything that gives some. Wild zones give them 2.5 times faster."] },
+    { ico: "mysteryEgg", fr: ["Flocons dans la zone d'événement", "La zone d'événement est ouverte à tous et ses combats peuvent donner des Flocons pour la Galerie."],
+      en: ["Snowflakes in the event zone", "The event zone is open to everyone and its fights can drop Snowflakes for the Gallery."] },
+    { ico: "ticket", fr: ["Quêtes du jour en fenêtre", "Elles s'ouvrent une fois par jour, et à tout moment depuis l'onglet Événement. Les paliers montrent comment gagner des points."],
+      en: ["Daily quests in a window", "They open once a day, and anytime from the Event tab. Milestones now show how to earn points."] },
+    { ico: "oldMap", fr: ["Expédition sauvage en pause", "Le mode reste grisé jusqu'à la victoire sur le Professeur Chen : il sera revu plus tard."],
+      en: ["Wild Expedition on hold", "The mode stays greyed out until you beat Professor Oak: it will be reworked later."] },
+  ] },
   { v: "1.1", items: [
     { ico: "oldMap", fr: ["Expédition sauvage", "Nouveau mode (menu) : pars avec 1 Pokémon, enchaîne jusqu'à 30 vagues et choisis un bonus après chaque victoire. Vague 10 : le Pokémon est à toi."],
       en: ["Wild Expedition", "New mode (menu): start with 1 Pokémon, clear up to 30 waves and pick a bonus after each win. Wave 10: the Pokémon is yours."] },
