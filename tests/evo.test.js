@@ -1220,3 +1220,15 @@ test("lot 41: accessories stay off cards; the Pokemon sheet has an accessory slo
   if (sheet) assert.match(sheet.innerHTML, /evo-sheet-decor[\s\S]*redScarf/);
   close();
 });
+
+test("lot 42: fighting with a Pokemon rarely gives a fragment, at most 5 a day", async () => {
+  const { window: w, close } = await boot();
+  const id = w.eval(`Object.keys(pkmn).find(k => pkmn[k].caught > 0)`);
+  w.eval(`team.slot1.pkmn = pkmn["${id}"]; exploreActiveMember = "slot1"`);
+  const f0 = w.eval(`evoFamFrags("${id}")`);
+  assert.equal(w.eval(`evoBattleFrag(0.5)`), false, "a normal roll gives nothing");
+  const got = w.eval(`Array.from({ length: 8 }, () => evoBattleFrag(0)).filter(Boolean).length`);
+  assert.equal(got, 5, "capped at 5 a day");
+  assert.equal(w.eval(`evoFamFrags("${id}")`), f0 + 5);
+  close();
+});

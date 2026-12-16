@@ -64,6 +64,7 @@ function evoOnWildFaint() {
   evoCristauxZoneWin()
   evoWeeklyKill()
   evoEventKill(id)
+  evoBattleFrag()
   if (evoWild.id !== id) return
   if (evoWild.alpha) {
     s.stats.alphas++

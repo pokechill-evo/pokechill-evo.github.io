@@ -48,6 +48,8 @@ From level 0 to level 30: **420 Bottle Caps and 192 fragments**. A missing fragm
 
 Every catch of a Pokémon you already own gives a **fragment**. Fragments are **shared across the evolution family**: catching Charmander again levels up a Charizard card.
 
+**In battle**: a Pokémon fighting for you sometimes (about 1 win in 40) earns a fragment of its family, **5 a day at most** in total.
+
 <img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
 ## Playstyles
