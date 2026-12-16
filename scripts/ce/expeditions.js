@@ -147,7 +147,8 @@ function setExpeditionAreas() {
   const unlocked = expeditionsUnlocked()
   for (const slot in expeditionSlots) {
     const run = st.runs[slot]
-    const dest = dests[slot]
+    const dest = dests[slot] || (run ? { ...expeditionSlots[slot], type: "normal" } : null) // Evo slot 4 exists only during an event
+    if (!dest) continue
     const area = run ? run.area : dest.area
     const div = document.createElement("div")
     div.className = "explore-ticket"

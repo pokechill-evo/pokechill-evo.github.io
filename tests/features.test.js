@@ -12,7 +12,7 @@ async function boot() { const g = await bootGame({ save: midgame }); assert.deep
 test("expeditions: three daily destinations, identical for a given day", async () => {
   const { window: w, close } = await boot();
   const a = ev(w, "expeditionDestinations(20000)"), b = ev(w, "expeditionDestinations(20000)"), c = ev(w, "expeditionDestinations(20001)");
-  assert.equal(Object.keys(a).length, 3);
+  assert.equal(Object.keys(a).filter((s) => !a[s].event).length, 3); // Evo 1.5: a 4th trip during events
   assert.deepEqual(a, b);
   assert.notDeepEqual(a, c);
   for (const s of ["1", "2", "3"]) assert.ok(ev(w, `areas[${JSON.stringify(a[s].area)}].drops.rare.length`) > 0);

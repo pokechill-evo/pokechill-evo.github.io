@@ -7,7 +7,13 @@ Unlocked at 25 species caught, tab in the area selection. Three slots (1 h, 4 h,
 
 **Choose your squad**: the game suggests one (*Suggested* button), but you can replace each of the 3 Pokémon by clicking it: search by name, filter by type. You need 3 different Pokémon, outside the selected team, at the required level, one of them of the requested type.
 
-**Rewards shown before leaving**: the area's possible items, each one's share of the finds, and the number of items expected (3, 8 or 15, ×1.25 with three different types).
+**Rewards shown before leaving**: the area's possible items, each one's share of the finds, and the number of items expected (2, 5 or 9, +1 per mastery star, ×1.25 with three different types).
+
+**Experience (Evo 1.5)**: the 3 Pokémon come back with +1 level (1 h), +3 (4 h) or +6 (9 h), up to level 100, with moves and level evolutions like a Rare Candy.
+
+**Zone mastery**: each finished trip to a zone adds a star (5 at most); each star adds 1 item to later trips there. The first zone at 5 stars gives a wardrobe accessory you do not own yet (once).
+
+**Event trip**: during an event, a 4th slot (6 h, any level, one Pokémon of the event's type) goes to the event zone and brings back 15 of its currency (×1.25 with three different types), +3 levels.
 
 ## Team bonds
 - **Bulwark**: high combined physical and special defence → damage taken and fatigue −15 %.

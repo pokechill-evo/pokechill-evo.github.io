@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.5 — 7.25.0-evo] — 2026-12-16
+
+### Ajouté
+- **Expéditions : expérience.** Les 3 Pokémon envoyés gagnent +1 niveau (1 h), +3 (4 h, et voyage d'événement) ou +6 (9 h), avec nouvelles attaques et évolutions par niveau comme un Super Bonbon.
+- **Maîtrise des zones** (1 à 5 étoiles) : +1 étoile par voyage terminé, +1 objet par étoile aux voyages suivants dans la zone. La première zone à 5 étoiles donne un accessoire de garde-robe pas encore possédé (une fois).
+- **Voyage d'événement** : pendant un événement, un 4e voyage de 6 h vers la zone d'événement rapporte 15 de sa monnaie (×1,25 avec 3 types différents).
+
+### Modifié
+- Écran des Expéditions : règles et destinations en badges (durée, type, niveau, objets, maîtrise).
+
 ## [Evo 1.4 — 7.24.0-evo] — 2026-12-16
 
 ### Modifié
