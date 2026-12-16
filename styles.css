@@ -7047,7 +7047,7 @@ transform: translateY(-1rem);
 .evc .art { position: absolute; left: 50%; bottom: var(--ab, 6%); width: var(--aw, 230px); transform: translateX(-50%); image-rendering: pixelated; z-index: 3; filter: drop-shadow(0 6px 0 rgba(0,0,0,.22)); }
 .evc .floor { position: absolute; left: 50%; bottom: calc(var(--ab, 6%) + 8px); width: 160px; height: 24px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.5), transparent); z-index: 2; }
 .evc .ovr { position: absolute; left: var(--nx, 20px); top: var(--ny, 16px); z-index: 6; text-align: center; line-height: .88; }
-.evc .ovr b { display: block; font-size: var(--nf, 56px); color: #fff; letter-spacing: -.02em; text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 0 18px rgba(0,0,0,.45); }
+.evc .ovr b { display: block; font-size: var(--nf, 44px); color: #fff; letter-spacing: -.02em; text-shadow: 0 3px 0 rgba(0,0,0,.4), 0 0 18px rgba(0,0,0,.45); }
 .evc .ovr span { font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.8); } .evc .ovr .prof { display: table; margin: 5px auto 0 !important; font-style: normal; padding: 2px 7px 3px; border-radius: 5px; background: linear-gradient(180deg, #2a3038, #0e1115); box-shadow: 0 0 0 1px #8d96a1, 0 0 0 2px #0b0d10, inset 0 1px 0 rgba(255,255,255,.18); letter-spacing: .14em !important; margin-top: 5px; font-size: 13px; letter-spacing: .08em; font-weight: bold; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
 .evc .pss { position: absolute; right: var(--px, 12px); top: var(--py, 14px); z-index: 6; display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 6px 4px; border-radius: 12px;
   background: linear-gradient(180deg, rgba(14,17,22,.82), rgba(14,17,22,.62)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1.5px #59616c, 0 0 0 2.5px #15191f, 0 4px 10px rgba(0,0,0,.5); }
@@ -7075,7 +7075,7 @@ transform: translateY(-1rem);
 
 /* Arche corrigée : note et Playstyles posés dans les « épaules » de l'arche, illustration réduite et descendue pour ne plus être recouverte */
 .evc.sh-arch { --r: 0px; --clip: polygon(0 18%, 3% 11%, 9% 5.5%, 17% 2%, 27% .4%, 38% 0, 62% 0, 73% .4%, 83% 2%, 91% 5.5%, 97% 11%, 100% 18%, 100% 100%, 60% 100%, 50% 96%, 40% 100%, 0 100%);
-  --sy: 0px; --sx: 0px; --sh: 75%; --aw: 206px; --ab: 4%; --nx: 20px; --ny: 54px; --nf: 50px; --px: 10px; --py: 50px; --rt: 26px; --rr: 8px; --pt: 75%; }
+  --sy: 0px; --sx: 0px; --sh: 75%; --aw: 206px; --ab: 4%; --nx: 20px; --ny: 54px; --nf: 40px; --px: 10px; --py: 50px; --rt: 26px; --rr: 8px; --pt: 75%; }
 .evc.sh-arch .stage { border-radius: 0; }
 
 /* Stats et repère de rang */
@@ -7427,7 +7427,9 @@ transform: translateY(-1rem);
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evc .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; min-width: 0; }
 .evc .plate { min-width: 0; overflow: hidden; }
-.evc .name.long { font-size: 18px; letter-spacing: .02em; }
+.evc .name.mid { font-size: 19px; letter-spacing: .02em; }
+.evc .name.long { font-size: 15px; letter-spacing: 0; }
+.evc .name { justify-content: safe center; }
 /* Draft card sheet and role sheet (feedback 15/12) */
 .evo-ps-box.wide { width: min(26rem, 96vw); max-height: 90vh; overflow: auto; }
 .evo-cardpop { display: flex; justify-content: center; margin: .2rem 0 .6rem; }
@@ -7450,7 +7452,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #dimension-portal-wrapper .evo-portal #dimension-indicator { white-space: nowrap; font-size: 1.1rem; }
 #evo-dim-rifts { margin-top: .5rem; }
 #evo-dim-rifts { position: relative; z-index: 2; } /* above the game's #dimension-bg, which ate the clicks */
-#evo-boss-clock { position: fixed; top: .6rem; left: 50%; transform: translateX(-50%); z-index: 60; background: #1b1430e6; color: #ffe08a; border: 2px solid #ffe08a88; border-radius: 99px; padding: .25rem .9rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+#evo-boss-clock { display: inline-block; margin: .3rem auto 0; background: #1b1430e6; color: #ffe08a; border: 2px solid #ffe08a88; border-radius: 99px; padding: .25rem .9rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; pointer-events: none; }
 #evo-boss-clock small { color: #d9cdee; font-size: .8rem; margin-left: .4rem; }
 /* "What's new" popup (15/12) */
 #evo-news { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); animation: evoFade .2s; padding: 1rem; }
@@ -7494,3 +7496,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-rg-risk { color: #ffcf8a; }
 .evo-rg-setback { margin: .5rem 0; padding: .5rem .7rem; border-radius: .5rem; background: rgba(255,90,90,.12); border-left: 3px solid #ff6b6b; }
 .evo-rg-pick.off { opacity: .4; pointer-events: none; }
+#menu-item-rogue.evo-off { opacity: .4; filter: grayscale(1); }
+#evo-pop { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); animation: evoFade .2s; padding: 1rem; }
+#evo-pop .evo-news-card { max-height: 85vh; overflow-y: auto; }
+.evo-pop-btn { display: flex; align-items: center; gap: .5rem; margin: .7rem 0; padding: .6rem .8rem; border-radius: .7rem; cursor: pointer; background: linear-gradient(90deg, #2b5876aa, #4e4376aa); border: 1px solid #ffffff33; font-weight: 700; }
+.evo-pop-btn b { margin-left: auto; background: #0006; border-radius: 1rem; padding: .1rem .5rem; } .evo-pop-btn span { font-size: 1.3rem; opacity: .7; }
+.evo-cr-help { cursor: pointer; } .evo-cr-help b { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #ffd76a; color: #222; font-size: .75rem; margin-left: .2rem; }
+.evo-pass { background: linear-gradient(160deg, #3a2a0f99, #1b1430cc); border: 2px solid #ffd76a66; }
+.evo-pass-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.evo-pass-pts { color: #ffd76a; } .evo-pass-pts b { font-size: 1.5rem; }
+.evo-pass .evo-bar em { font-size: .75rem; }
+.evo-pass-earn { margin-top: .5rem; font-size: .85rem; } .evo-pass-earn summary { cursor: pointer; opacity: .85; }
+.evo-pass-earn div { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; } .evo-pass-earn span { background: #0005; border-radius: .5rem; padding: .15rem .45rem; } .evo-pass-earn b { color: #ffd76a; }

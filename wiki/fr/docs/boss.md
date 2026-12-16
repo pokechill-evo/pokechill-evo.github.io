@@ -41,7 +41,7 @@ Ensuite, la première victoire du jour rapporte 25 cristaux.
 
 ## Zone d'événement
 
-Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones sauvages, avec les types de l'événement (Combe Givrée pour l'hiver : surtout glace, un peu d'eau). Elle est ouverte à tous : niveau 10 tant que le Champion Pierre n'est pas battu, puis niveau 30. Ses combats comptent comme ailleurs (objectifs, cristaux, quêtes).
+Pendant un événement, une zone sauvage temporaire apparaît en tête des Zones sauvages, avec les types de l'événement (Combe Givrée pour l'hiver : surtout glace, un peu d'eau). Elle est ouverte à tous : niveau 10 tant que le Champion Pierre n'est pas battu, puis niveau 30. Ses combats comptent comme ailleurs (objectifs, cristaux, quêtes), et 1 KO sur 8 donne un Flocon (20 par jour au maximum).
 
 ## Quêtes du jour
 

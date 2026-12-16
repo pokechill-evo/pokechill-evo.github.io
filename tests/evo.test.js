@@ -1039,3 +1039,21 @@ test("lot 26: Wild Expedition, a run that never changes the real save", async ()
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); w.eval("evoOpenPanel('rogue')"); assert.ok(!/undefined|rg\.\w|tab\.rogue/.test(w.eval("document.getElementById('evo-panel').innerHTML")), l); }
   close();
 });
+
+test("lot 29: snowflakes in the event zone, daily quests popup, cristaux help, milestones, rogue greyed", async () => {
+  const { window: w, close } = await boot();
+  const E0 = w.eval("evoCurrentEvent()"); w.eval("evoCurrentEvent = () => evoCurrentEventPinned"); w.evoCurrentEventPinned = E0;
+  w.eval("evoZoneSync(); saved.currentArea = 'evoEventZone'; Math.random = () => 0");
+  const n0 = w.eval("evoGalState().n");
+  for (let i = 0; i < 25; i++) w.eval("evoZoneShard()");
+  assert.equal(w.eval("evoGalState().n") - n0, 20, "1 shard per lucky KO, 20 a day at most");
+  w.eval("saved.currentArea = 'none'"); assert.equal(w.eval("evoZoneShard()"), 0, "only in the event zone");
+  w.eval("delete evoState().dailyPop");
+  assert.equal(w.eval("evoDailyPopup()"), true); assert.ok(w.document.querySelector("#evo-pop .evo-daily"));
+  assert.equal(w.eval("evoDailyPopup()"), false, "once a day");
+  w.eval("evoCristauxHelp()"); assert.match(w.document.getElementById("evo-pop").textContent, /20/);
+  assert.match(w.eval("evoPassHtml()"), /evo-pass-earn/);
+  w.eval("areas.vsPokemonProfessorOak.defeated = false; delete evoState().admin");
+  assert.equal(w.eval("evoRgUnlocked()"), false);
+  close();
+});

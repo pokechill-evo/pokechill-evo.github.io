@@ -27,7 +27,7 @@ Chaque carte de Draft a **ses propres IV** (meilleurs en réserve B qu'en C), ut
 
 | Source | Cristaux |
 |---|---|
-| Zones sauvages | 1 toutes les 50 victoires, 20 par jour au plus (le temps hors ligne compte) |
+| Zones sauvages | 1 toutes les 20 victoires, 20 par jour au plus (le temps hors ligne compte) |
 | Boss d'événement | 25 à la première victoire du jour, 5 ensuite |
 | Défi hebdomadaire | 50 par niveau (Bronze, Argent, Or) : 150 par semaine |
 | Objectifs d'événement | selon l'événement |

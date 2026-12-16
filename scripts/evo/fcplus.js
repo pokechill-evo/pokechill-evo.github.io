@@ -72,3 +72,34 @@ function evoChapterHtml(ev = evoCurrentEvent()) {
   return `<div class="evo-chapter"><b>${t("chap.n", { n: i + 1, of: ev.chapters.length })} · ${evoEsc(c.title[lang] || c.title.en)}</b><p>${evoEsc(c.text[lang] || c.text.en)}</p>
     ${next ? `<div class="evo-hint">${t("chap.next", { time: evoEdLeft(Date.parse(next.start) - Date.now()) })}</div>` : ""}</div>`
 }
+
+// ---- Popups (feedback 16/12): daily quests in a popup once a day, and "how to earn cristaux" in plain words ----
+function evoPopup(html) {
+  document.getElementById("evo-pop")?.remove()
+  const el = document.createElement("div")
+  el.id = "evo-pop"; el.className = "evo-news-wrap"
+  el.innerHTML = `<div class="evo-tuto-card evo-news-card" onclick="event.stopPropagation()">${html}
+    <div class="evo-tuto-foot"><span></span><b class="evo-btn" onclick="evoPopClose()">${t("news.ok")}</b></div></div>`
+  el.onclick = evoPopClose
+  document.body.appendChild(el)
+}
+function evoPopClose() { document.getElementById("evo-pop")?.remove() }
+function evoDailyDone() { const st = evoDailyState(); return st.done.filter(Boolean).length }
+function evoDailyPopup(force) {
+  const s = evoState(), day = evoEdDay()
+  if (!force && (s.dailyPop === day || document.getElementById("evo-news") || document.getElementById("evo-tuto"))) return false
+  s.dailyPop = day
+  evoPopup(evoDailyHtml())
+  return true
+}
+function evoDailyButton() { return `<div class="evo-pop-btn" onclick="evoDailyPopup(true)">📅 ${t("daily.title")} <b>${evoDailyDone()}/3</b> <span>›</span></div>` }
+function evoCristauxHelp() {
+  const d = evoEd(), row = (ico, title, txt) => `<div class="evo-news-item"><img src="img/items/${ico}.png" alt=""><div><b>${title}</b><p>${txt}</p></div></div>`
+  evoPopup(`<h3>${EVO_CRISTAL} ${t("cr.title")}</h3><div class="evo-hint">${t("cr.intro", { n: EVO_ED.ticket })}</div>
+    ${row("iceGem", t("cr.daily"), t("cr.dailyTxt", { per: EVO_DAILY.per, bonus: EVO_DAILY.bonus, all: 3 * EVO_DAILY.per + EVO_DAILY.bonus }))}
+    ${row("ticket", t("cr.boss"), t("cr.bossTxt", { first: EVO_ED.bossFirstWin, again: EVO_ED.bossRepeat }))}
+    ${row("oldMap", t("cr.zones"), t("cr.zonesTxt", { wins: EVO_ED.zoneWinsPerCristal, cap: EVO_ED.zoneCapPerDay, got: d.zoneGot }))}
+    ${row("mysteryEgg", t("cr.event"), t("cr.eventTxt"))}
+    ${row("bottleCap", t("cr.week"), t("cr.weekTxt", { n: EVO_ED.weekly.reduce((a, b) => a + b, 0) }))}`)
+}
+setTimeout(() => { try { evoDailyPopup() } catch (e) {} }, 9000)

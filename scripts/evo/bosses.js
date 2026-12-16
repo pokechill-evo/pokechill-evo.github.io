@@ -122,7 +122,7 @@ setInterval(() => {
 function evoBossClock(ms) {
   let el = document.getElementById("evo-boss-clock")
   if (ms == null) { el?.remove(); return }
-  if (!el) { el = document.createElement("div"); el.id = "evo-boss-clock"; document.body.appendChild(el) }
+  if (!el) { el = document.createElement("div"); el.id = "evo-boss-clock"; (document.getElementById("explore-header") || document.body).appendChild(el) } // in the fight header, never over the game's own elements
   const best = evoBossState().best
   el.innerHTML = `⏱ ${evoBossTime(ms)}${best ? ` <small>${t("boss.best", { time: evoBossTime(best.ms) })}</small>` : ""}`
 }
