@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8.3 — 7.28.3-evo] — 2026-12-16
+
+### Corrigé
+- **Échange 5 cartes B → 1 carte A** : il ne s'ouvrait presque jamais. Une carte de Réserve B est équipée automatiquement quand elle est meilleure que la carte de base, et l'échange ne comptait pas les cartes équipées. Elles comptent maintenant ; les cartes non équipées partent en premier, puis les plus faibles, et une carte équipée prise laisse la carte de base à sa place. Les cartes verrouillées restent protégées.
+
 ## [Evo 1.8.2 — 7.28.2-evo] — 2026-12-16
 
 ### Corrigé
