@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.2 — 7.21.1-evo] — 2026-12-16
+
+### Modifié
+- **Failles ★★ : le Pokémon puis la pierre.** La 1re victoire sur une Méga donne le Pokémon de base, la victoire suivante sur cette Méga donne sa pierre. Jamais les deux dans le même combat, jamais deux pierres (les sauvegardes qui l'ont déjà la gardent).
+- **Quêtes plus claires** : chaque quête (du jour et d'événement) a une icône, une ligne qui explique où la faire, et un bouton « Y aller » qui ouvre le bon menu (zones sauvages, Expéditions, Draft, boss).
+- Quêtes du jour, série de connexion et bonus des 3 quêtes redessinés en cartes.
+
 ## [Evo 1.2 — 7.21.0-evo] — 2026-12-16
 
 ### Ajouté

@@ -7508,3 +7508,25 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-pass .evo-bar em { font-size: .75rem; }
 .evo-pass-earn { margin-top: .5rem; font-size: .85rem; } .evo-pass-earn summary { cursor: pointer; opacity: .85; }
 .evo-pass-earn div { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; } .evo-pass-earn span { background: #0005; border-radius: .5rem; padding: .15rem .45rem; } .evo-pass-earn b { color: #ffd76a; }
+/* Quests (16/12): cards with an icon, a line of help, a progress bar and a "Go" button */
+.evo-quests-head { display: flex; align-items: center; justify-content: space-between; } .evo-quests-head h3 { margin: .2rem 0; }
+.evo-quests-count { background: #ffd76a; color: #222; font-weight: 800; border-radius: 1rem; padding: .1rem .6rem; }
+.evo-quest { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .6rem; align-items: center; margin: .45rem 0; padding: .55rem .65rem; border-radius: .8rem;
+  background: linear-gradient(100deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); transition: transform .12s, border-color .12s; }
+.evo-quest.go { cursor: pointer; } .evo-quest.go:hover { transform: translateY(-1px); border-color: #ffd76a99; }
+.evo-quest.done { background: linear-gradient(100deg, #2e6b3d88, #2e6b3d33); border-color: #6bbc7788; }
+.evo-quest.locked { opacity: .5; filter: grayscale(.7); }
+.evo-quest-ico { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .7rem; background: #0005; font-size: 1.3rem; color: #8fe39a; }
+.evo-quest-ico img { width: 2rem; height: 2rem; image-rendering: pixelated; } .evo-quest-ico .evo-quest-type { width: 1.7rem; height: 1.7rem; padding: .25rem; border-radius: 50%; image-rendering: auto; }
+.evo-quest-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; } .evo-quest-main small { opacity: .75; font-size: .78rem; line-height: 1.25; }
+.evo-quest-main .evo-bar { margin-top: .2rem; }
+.evo-quest-side { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; white-space: nowrap; }
+.evo-quest-go { font-size: .75rem; font-weight: 800; background: #ffd76a; color: #222; border-radius: 1rem; padding: .12rem .55rem; }
+.evo-quests-bonus { display: flex; justify-content: space-between; align-items: center; margin: .5rem 0 .2rem; padding: .45rem .65rem; border-radius: .7rem; border: 1px dashed #ffd76a88; font-size: .9rem; }
+.evo-quests-bonus.done { border-style: solid; border-color: #6bbc77; opacity: .7; }
+.evo-daily, .evo-streak { padding: .6rem .7rem; border-radius: .9rem; background: linear-gradient(160deg, #1f3b5a99, #1b1430cc); border: 1px solid #ffffff22; }
+.evo-quest-side .evo-ico, .evo-quests-bonus .evo-ico { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+.evo-quest-side > :first-child { display: inline-flex; align-items: center; gap: .15rem; font-weight: 800; }
+.evo-streak .evo-pass-track { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; }
+.evo-streak .evo-pass-step { min-width: 0; font-size: .8rem; }
+.evo-quest-side .evo-reward { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .2rem; }
