@@ -25,7 +25,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 - **Zone d'événement ouverte à tous** : plus besoin de battre le Champion Pierre. Niveau 10 avant Pierre, niveau 30 après.
-- Les textes du projet ne citent plus de noms de joueurs (le boss « Storm Trainer » devient « Dresseur de l'orage »).
+- Les textes du projet ne citent plus de noms de joueurs (un boss renommé devient « Dresseur de l'orage »).
 
 ## [Evo 1.1 — 7.20.1-evo] — 2026-12-15
 
