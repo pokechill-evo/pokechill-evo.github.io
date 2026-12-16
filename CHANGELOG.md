@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.5.2 — 7.25.2-evo] — 2026-12-16
+
+### Corrigé
+- **Accessoires invisibles en combat** : le jeu n'enregistrait un accessoire que s'il était déplacé dans l'éditeur. Un accessoire choisi puis laissé où il apparaissait n'était jamais porté (ni en combat, ni sur la carte). Le choisir suffit maintenant ; il se place centré sur le Pokémon (sur le dessin de l'accessoire, pas sur son image vide), et on peut toujours le déplacer.
+
+### Ajouté
+- **Écran Équipe** : un petit médaillon doré en haut à droite de la carte montre l'accessoire porté.
+
 ## [Evo 1.5.1 — 7.25.1-evo] — 2026-12-16
 
 ### Corrigé

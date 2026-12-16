@@ -1209,3 +1209,11 @@ test("lot 38: expeditions give levels, raise zone mastery, and an event trip pay
   assert.match(w.document.getElementById("explore-listing").innerHTML, /exp-mastery/);
   close();
 });
+
+test("lot 40: a worn accessory gets a badge on its team card", async () => {
+  const { window: w, close } = await boot();
+  const id = w.eval(`Object.keys(pkmn).find(k => pkmn[k].caught > 0)`);
+  w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${id}" }; pkmn["${id}"].decor = { decor: "redScarf", x: 40, y: 40 }; updatePreviewTeam()`);
+  assert.match(w.document.getElementById("team-preview").innerHTML, /evo-team-decor[\s\S]*redScarf/);
+  close();
+});

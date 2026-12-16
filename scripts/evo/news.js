@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.5.2", items: [
+    { ico: "festivalTicket", fr: ["Accessoires en combat", "Choisir un accessoire suffit pour qu'il soit porté, en combat comme sur la carte. Un médaillon doré le montre dans l'écran Équipe."],
+      en: ["Accessories in battle", "Picking an accessory is enough to wear it, in battle and on the card. A gold medallion shows it on the Team screen."] },
+  ] },
   { v: "1.5", items: [
     { ico: "rareCandy", fr: ["Les Expéditions font monter", "Les Pokémon envoyés reviennent avec des niveaux : +1 pour 1 h, +3 pour 4 h, +6 pour 9 h."],
       en: ["Expeditions level up", "Pokémon sent away come back with levels: +1 for 1 h, +3 for 4 h, +6 for 9 h."] },
