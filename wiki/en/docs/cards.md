@@ -52,6 +52,16 @@ Every catch of a Pokémon you already own gives a **fragment**. Fragments are **
 
 <img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
+## Training transfer
+
+On a card's sheet (Cards → card), **Transfer training to this card** lists the cards already trained, of any Pokémon.
+
+- The source card **goes back to level 0**.
+- The receiving card gets the value of **80% of the levels** moved, paid at its own prices. A level 0 card gets 80% of the levels (30 → 24); a card already trained gets fewer, since its levels cost more. A transfer never beats training the card directly.
+- Cost: **3 Bottle Caps per level gained**.
+- **Stat choices are reset**: the card shows its points to assign, to put in the stat groups you want.
+- The card can't go past what its Pokémon's level allows (3 Pokémon levels per card level).
+
 ## Playstyles
 
 Draft cards from reserves A and B carry one or two **Playstyles**, at **Silver / Gold / Elite** level. Values below are in that order.

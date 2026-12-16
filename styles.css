@@ -7631,3 +7631,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* event zone ticket: today's shards as a small icon chip (16/12: the full sentence overloaded the ticket) */
 .evo-zone-ticket .evo-zone-shards { display: inline-flex; align-items: center; gap: .15rem; background: #5a6fb0; }
 .evo-zone-ticket .evo-zone-shards .evo-ico { height: 1em; width: auto; }
+/* training transfer (16/12) */
+.evo-xfer { margin-top: .6rem; border: 1px solid #ffffff22; border-radius: .6rem; padding: .4rem .6rem; }
+.evo-xfer summary { cursor: pointer; font-weight: bold; }
+.evo-xfer-row { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; border-top: 1px solid #ffffff14; }
+.evo-xfer-row img { height: 2rem; image-rendering: pixelated; }
+.evo-xfer-row > span { flex: 1; min-width: 0; line-height: 1.2; }

@@ -293,6 +293,35 @@ function evoPickUp(card, group) {
   return true
 }
 
+// Training transfer (design validated 16/12): a card's training moves to another card, any Pokemon. The source
+// goes back to level 0, the receiver loses its stat choices and picks them again. What moves is the VALUE of 80% of
+// the source's levels (caps, fragments counted at EVO_CAPS_PER_FRAG), bought at the receiver's own prices: a fresh
+// card gets 80% of the levels, a trained one fewer (its levels cost more), so it never beats training directly.
+const EVO_TRANSFER = { keep: 0.8, capsPerLevel: 3 }
+const evoLevelValue = (lvl) => { const c = evoLevelCost(lvl); return c.coins + c.frags * EVO_CAPS_PER_FRAG }
+function evoCardValue(train) { let v = 0; for (let l = 0; l < train; l++) v += evoLevelValue(l); return v }
+function evoTransferPlan(from, to) {
+  if (!from || !to || from.uid === to.uid || !(from.train > 0)) return null
+  const cap = Math.min(EVO_TRAIN_MAX, Math.floor((pkmn[to.sp]?.level || 1) / 3)) // the Pokemon must keep up (evoTrainNeedsLevel)
+  let budget = evoCardValue(Math.floor(from.train * EVO_TRANSFER.keep)), lvl = to.train
+  while (lvl < cap && budget >= evoLevelValue(lvl)) { budget -= evoLevelValue(lvl); lvl++ }
+  const gain = lvl - to.train
+  return { lvl, gain, caps: gain * EVO_TRANSFER.capsPerLevel, capped: lvl === cap && lvl < EVO_TRAIN_MAX && budget >= evoLevelValue(lvl) }
+}
+function evoTransferTrain(from, to) {
+  const p = evoTransferPlan(from, to)
+  if (!p || p.gain <= 0 || evoCaps() < p.caps) return null
+  item.bottleCap.got -= p.caps
+  Object.assign(evoMutableCard(from), { train: 0, ups: [] })
+  Object.assign(evoMutableCard(to), { train: p.lvl, ups: [] })
+  return p
+}
+// Cards with training to give, best first (base cards included).
+function evoTrainedCards() {
+  const s = evoCards(), base = Object.keys(s.baseUp || {}).filter((sp) => s.baseUp[sp].train > 0).map(evoEquippedCardIfBase)
+  return [...base, ...Object.values(s.cards).filter((c) => c.train > 0)].sort((a, b) => b.train - a.train)
+}
+
 function evoEquip(card) { const s = evoCards(); if (card.base) delete s.equipped[card.sp]; else s.equipped[card.sp] = card.uid }
 function evoIsEquipped(card) { const s = evoCards(); return card.base ? !s.cards[s.equipped[card.sp]] : s.equipped[card.sp] === card.uid }
 function evoInTeam(sp) { return Object.values(saved.previewTeams || {}).some((t) => Object.values(t || {}).some((s) => s?.pkmn === sp)) }

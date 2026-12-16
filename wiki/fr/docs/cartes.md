@@ -52,6 +52,16 @@ Chaque capture d'un Pokémon déjà possédé donne un **fragment**. Les fragmen
 
 <img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
+## Transfert d'entraînement
+
+Sur la fiche d'une carte (Cartes → carte), **Transférer un entraînement sur cette carte** liste les cartes déjà entraînées, de n'importe quel Pokémon.
+
+- La carte d'origine **retombe au niveau 0**.
+- La carte qui reçoit obtient la valeur de **80 % des niveaux** transférés, payée à ses propres prix. Une carte au niveau 0 reçoit donc 80 % des niveaux (30 → 24) ; une carte déjà entraînée en reçoit moins, car ses niveaux coûtent plus cher. Un transfert ne rapporte jamais plus que d'entraîner la carte directement.
+- Coût : **3 Capsules d'Argent par niveau gagné**.
+- Les **choix de stats sont réinitialisés** : la carte affiche ses points à répartir, à placer dans les groupes de stats de ton choix.
+- La carte ne peut pas dépasser ce que le niveau de son Pokémon permet (niveau 3 par niveau de carte).
+
 ## Playstyles
 
 Les cartes de Draft des réserves A et B portent un ou deux **Playstyles**, de niveau **Argent / Or / Élite**. Les valeurs ci-dessous sont dans cet ordre.
