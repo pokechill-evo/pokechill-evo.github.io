@@ -175,10 +175,8 @@ function evoEventTab() {
   const st = evoEventState(ev)
   const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
   const objs = ev.objectives.map((o) => {
-    const cur = Math.min(o.goal, st.progress[o.id] || 0)
     const done = !!st.claimed[o.id], shut = typeof evoObjOpen === "function" && !evoObjOpen(ev, o)
-    return `<div class="evo-mission ${done ? "done" : ""} ${shut ? "locked" : ""}"><span class="evo-check">${done ? "✔" : shut ? "🔒" : ""}</span><span class="evo-mission-text">${shut ? t("chap.lock", { n: o.chapter }) + " · " : ""}${t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" })}</span>
-      <span class="evo-bar small"><span style="width:${(done ? 1 : cur / o.goal) * 100}%"></span><em>${done ? o.goal : cur}/${o.goal}</em></span>${reward(o.reward)}</div>`
+    return evoQuestRow({ k: o.kind, type: o.type, text: t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" }), cur: st.progress[o.id] || 0, goal: o.goal, done, locked: shut ? t("chap.lock", { n: o.chapter }) : "", reward: reward(o.reward) })
   }).join("")
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
       <div class="evo-hint">${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>

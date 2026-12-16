@@ -40,6 +40,8 @@ function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev") return !!evoRiftM
 function evoMegaBase(mega) { if (!/^mega/.test(mega)) return null; const b = mega.replace(/^mega/, "").replace(/[XY]$/, ""), id = b[0].toLowerCase() + b.slice(1); return pkmn[id] ? id : null }
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
 
+// The stone still to win for a Mega already beaten (16/12). Saves from before already hold it: never a second one.
+function evoRiftStoneDue(sp, st = evoRiftState()) { const stone = /^mega/.test(sp) && evoMegaStone(sp); return !!stone && !st.stone?.[sp] && !(item[stone]?.got > 0) }
 function evoRiftBattle(i) {
   if (!evoRiftOpen(i)) return false
   const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i)
@@ -57,11 +59,10 @@ function evoRiftWin(run) {
   const got = []
   if (!st.won[sp]) {
     st.won[sp] = Date.now()
-    const stone = /^mega/.test(sp) && evoMegaStone(sp)
-    if (stone) {
-      const base = sp.replace(/^mega/, "").replace(/[XY]$/, ""), baseId = base[0].toLowerCase() + base.slice(1)
-      evoGive(stone, 1); got.push(format(stone))
-      if (pkmn[baseId] && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); got.push(format(baseId)) }
+    const stone = /^mega/.test(sp) && evoMegaStone(sp), baseId = stone && evoMegaBase(sp)
+    if (stone) { // 16/12: never both in one fight. The Pokemon first; its stone on the next win over this Mega.
+      if (baseId && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); pkmn[baseId].newPokemon = true; got.push(format(baseId)); got.push(t("rift.stoneNext")) }
+      else { evoGive(stone, 1); (st.stone ||= {})[sp] = true; got.push(format(stone)) }
     } else if (run.i === 1 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
       const b = evoMegaBase(sp)
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
@@ -72,6 +73,8 @@ function evoRiftWin(run) {
       got.push(format(b))
     } else { givePkmn(pkmn[sp], 1); pkmn[sp].newPokemon = true; got.push(format(sp)) }
     if (r.mush) { st.mush++; got.push(t("rift.mush1")) }
+  } else if (evoRiftStoneDue(sp, st)) {
+    const stone = evoMegaStone(sp); evoGive(stone, 1); (st.stone ||= {})[sp] = true; got.push(format(stone))
   } else if (!st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
   evoToast(`${evoSprite(sp)}<span>${t("rift.won")}${got.length ? " +" + got.join(", +") : ""}</span>`, "gold", true)
 }
@@ -102,7 +105,9 @@ function evoRiftsTab(only) {
   const row = (i) => {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
-    const reward = !mine ? t(/^mega/.test(sp) && evoMegaStone(sp) ? "rift.rewardStone" : "rift.rewardPkmn", { name: format(/^mega/.test(sp) && evoMegaStone(sp) ? evoMegaStone(sp) : /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
+    const stone = /^mega/.test(sp) && evoMegaStone(sp), base = stone && evoMegaBase(sp)
+    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardPkmn", { name: format(stone) }))
+      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>

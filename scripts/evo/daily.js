@@ -54,9 +54,30 @@ function evoDailyProgress(kind, n = 1, types) {
 }
 function evoDailyHtml() {
   const st = evoDailyState(), qs = evoDailyQuests()
-  const left = (evoDailyDay() + 1) * 86400000 - Date.now()
-  return `<div class="evo-daily"><h3>${t("daily.title")}</h3>
-    ${qs.map((q, i) => { const cur = Math.min(q.goal, st.prog[i]); return `<div class="evo-mission ${st.done[i] ? "done" : ""}"><span class="evo-check">${st.done[i] ? "✔" : ""}</span><span class="evo-mission-text">${t("daily." + q.k, { goal: q.goal, type: q.type ? format(q.type) : "" })}</span>
-      <span class="evo-bar small"><span style="width:${(cur / q.goal) * 100}%"></span><em>${cur}/${q.goal}</em></span><span class="evo-reward">${EVO_CRISTAL}${EVO_DAILY.per}</span></div>` }).join("")}
-    <div class="evo-hint">${t("daily.bonus", { n: EVO_DAILY.bonus })} · ${t("daily.reset", { time: returnHMS(left / 1000) })}</div></div>`
+  const left = (evoDailyDay() + 1) * 86400000 - Date.now(), n = st.done.filter(Boolean).length
+  return `<div class="evo-daily"><div class="evo-quests-head"><h3>📅 ${t("daily.title")}</h3><span class="evo-quests-count">${n}/3</span></div>
+    ${qs.map((q, i) => evoQuestRow({ k: q.k, type: q.type, text: t("daily." + q.k, { goal: q.goal, type: q.type ? format(q.type) : "" }), cur: st.prog[i], goal: q.goal, done: st.done[i], reward: `${EVO_CRISTAL}${EVO_DAILY.per}` })).join("")}
+    <div class="evo-quests-bonus ${st.bonus ? "done" : ""}">🎁 ${t("daily.bonus", { n: EVO_DAILY.bonus })} <span>${EVO_CRISTAL}${EVO_DAILY.bonus}</span></div>
+    <div class="evo-hint">${t("daily.reset", { time: returnHMS(left / 1000) })}</div></div>`
+}
+
+// ---- Quests that say where to go (feedback 16/12): an icon, one line of help, and a tap takes you there ----
+const EVO_QUEST_GO = { kills: "wild", killsType: "wild", alphas: "wild", expeditions: "exp", draftDraws: "draft", draftWins: "draft", bossTries: "boss", eventBoss: "boss" }
+const EVO_QUEST_ICO = { kills: "img/items/pokeball.png", alphas: "img/items/luckyEgg.png", expeditions: "img/items/oldMap.png", draftDraws: "img/items/ticket.png", draftWins: "img/items/ticket.png", bossTries: "img/items/vs.png", eventBoss: "img/items/vs.png" }
+function evoQuestRow(q) {
+  const cur = Math.min(q.goal, q.cur || 0), go = !q.done && !q.locked && EVO_QUEST_GO[q.k]
+  const ico = q.k === "killsType" && q.type ? `<img class="evo-quest-type" src="img/icons/${q.type}.svg" style="background:${returnTypeColor(q.type)}" alt="">` : `<img src="${EVO_QUEST_ICO[q.k] || "img/items/pokeball.png"}" alt="">`
+  return `<div class="evo-quest ${q.done ? "done" : ""} ${q.locked ? "locked" : ""} ${go ? "go" : ""}" ${go ? `onclick="evoGo('${go}')"` : ""}>
+    <div class="evo-quest-ico">${q.done ? "✔" : q.locked ? "🔒" : ico}</div>
+    <div class="evo-quest-main"><b>${q.text}</b><small>${q.locked || t("qh." + q.k, { type: q.type ? format(q.type) : "" })}</small>
+      <span class="evo-bar small"><span style="width:${(q.done ? 1 : cur / q.goal) * 100}%"></span><em>${q.done ? q.goal : cur}/${q.goal}</em></span></div>
+    <div class="evo-quest-side">${q.reward}${go ? `<span class="evo-quest-go">${t("qh.go")} ›</span>` : ""}</div></div>`
+}
+function evoGo(where) {
+  try { evoPopClose() } catch (e) {}
+  if (where === "draft") return evoOpenPanel("draft")
+  if (where === "boss") { evoEventView.sec = "boss"; return evoOpenPanel("event") }
+  evoClosePanel()
+  try { switchMenu("travel") } catch (e) {}
+  try { if (where === "exp" && typeof setExpeditionAreas === "function") setExpeditionAreas(); else setWildAreas() } catch (e) {}
 }

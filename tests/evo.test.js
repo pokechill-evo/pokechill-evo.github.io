@@ -838,7 +838,11 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
   w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 1, sp: 'megaClefable' })");
   assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
-  assert.ok(w.eval("item.clefablite.got > 0"), "and its Z-A stone (lot 25)");
+  assert.ok(!(w.eval("item.clefablite.got") > 0), "never the stone in the same fight (16/12)");
+  assert.match(w.eval("evoRiftsTab()"), /./);
+  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable' })");
+  assert.ok(w.eval("item.clefablite.got > 0"), "the stone on the next win");
+  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable' })"); assert.equal(w.eval("item.clefablite.got"), 1, "only one stone");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
   // tutorial: shown once per page, saved, skippable
@@ -1055,5 +1059,17 @@ test("lot 29: snowflakes in the event zone, daily quests popup, cristaux help, m
   assert.match(w.eval("evoPassHtml()"), /evo-pass-earn/);
   w.eval("areas.vsPokemonProfessorOak.defeated = false; delete evoState().admin");
   assert.equal(w.eval("evoRgUnlocked()"), false);
+  close();
+});
+
+test("lot 30: quests say where to go and take you there", async () => {
+  const { window: w, close } = await boot();
+  const h = w.eval("evoDailyHtml()");
+  assert.equal((h.match(/class="evo-quest /g) || []).length, 3);
+  assert.ok(!/qh\./.test(h), "every quest has its help line");
+  w.eval("evoGo('draft')"); assert.equal(w.eval("evoPanelTab"), "draft");
+  w.eval("evoGo('boss')"); assert.equal(w.eval("evoPanelTab"), "event"); assert.equal(w.eval("evoEventView.sec"), "boss");
+  w.eval("evoGo('wild')"); assert.equal(w.document.getElementById("evo-panel").style.display, "none");
+  assert.match(w.eval("evoEventView.sec = 'goals'; evoRenderPanel(); document.getElementById('evo-panel').innerHTML"), /./);
   close();
 });
