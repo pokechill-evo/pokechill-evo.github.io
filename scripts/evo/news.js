@@ -2,6 +2,16 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.3", items: [
+    { ico: "rareCandy", fr: ["Points de Combat (PC)", "Sous chaque carte : la force actuelle du Pokémon, niveau compris. La GEN reste la note de l'espèce et de ses IV. La boîte se trie par PC."],
+      en: ["Combat Points (CP)", "Under each card: how strong the Pokémon is now, level included. GEN stays the rating of the species and its IVs. The box sorts by CP."] },
+    { ico: "mysteryEgg", fr: ["Garde-robe d'accessoires", "Chapeaux, lunettes, ballons... se voient enfin sur les cartes, et tous tes Pokémon peuvent porter tous tes accessoires (fiche du Pokémon)."],
+      en: ["Accessory wardrobe", "Hats, glasses, balloons... now show on the cards, and all your Pokémon can wear all your accessories (Pokémon sheet)."] },
+    { ico: "festivalTicket", fr: ["Calendrier des cadeaux", "Du 21 décembre au 1er janvier : un cadeau par jour, 1 au choix parmi 3, dans la fenêtre des quêtes du jour."],
+      en: ["Gift calendar", "From 21 December to 1 January: one present a day, pick 1 of 3, in the daily quests window."] },
+    { ico: "fireGem", fr: ["Nuit des Feux le 28 décembre", "La suite du Festival : Feu et Fée, un œuf qui éclot en battant le boss, et un échange de fin d'événement."],
+      en: ["Fireworks Night on 28 December", "The Festival goes on: Fire and Fairy, an egg that hatches as you beat the boss, and a last-days exchange."] },
+  ] },
   { v: "1.2", items: [
     { ico: "iceGem", fr: ["Plus de cristaux, mieux expliqués", "Touche ton solde de cristaux (bouton ?) pour voir tout ce qui en donne. Les zones sauvages en donnent 2,5 fois plus vite."],
       en: ["More cristaux, clearly explained", "Tap your cristaux balance (? button) to see everything that gives some. Wild zones give them 2.5 times faster."] },
@@ -61,7 +71,8 @@ evoNewsLine()
 setTimeout(() => { try { evoNewsShow() } catch (e) {} }, 4000)
 
 // The corner label shows the real game version from version.json (updated with every release), not the save format "v6".
-function evoVersionLabel(v) { return `v${String(v.version || "").replace(/-evo$/, "")} · Evo ${v.evo || ""}`.trim() }
+// Feedback 16/12: only the Evo version (bumped with every update), not the original game number.
+function evoVersionLabel(v) { return v.evo ? `Evo ${v.evo}` : `v${String(v.version || "").replace(/-evo$/, "")}` }
 async function evoShowVersion() {
   try {
     const v = await (await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" })).json()

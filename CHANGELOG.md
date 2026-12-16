@@ -2,6 +2,24 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.3 — 7.23.0-evo] — 2026-12-16
+
+### Ajouté
+- **Points de Combat (PC)** sous les cartes de la boîte et de l'équipe : GEN × (1 + niveau × 0,1) × 10, le même facteur que les dégâts en combat. La boîte se trie par PC. La GEN reste la note de l'espèce et de ses IV à niveau égal.
+- **Garde-robe d'accessoires** : les accessoires du jeu (chapeaux, lunettes, ballons…) s'affichent sur les cartes, à la place choisie dans l'éditeur. Un accessoire obtenu peut être porté par tous les Pokémon. Panneau Garde-robe (collection, rareté, où les trouver) dans la boutique et l'éditeur. La boutique ne propose plus les accessoires déjà possédés.
+- **Calendrier des cadeaux** (21/12 → 1/1) : un cadeau par jour, 1 au choix parmi 3, jours manqués rattrapables jusqu'au 1er janvier. 24/12 : carte Hivernale de Cadoizo au choix ; 25/12, 31/12 et 1/1 : accessoires spéciaux.
+- **Nuit des Feux** (28/12 → 11/1), suite du Festival givré : types Feu et Fée, cadre de carte « Nouvel An » (proposition A), Étincelles, Place des Lampions, Auguste en boss, Victini en faille, Draft sur 2 semaines, frise des chapitres qui garde ceux du Festival.
+- **Œuf d'événement** : chaque victoire comptée contre le boss de l'événement le réchauffe ; à 8 il éclot (carte Nouvel An de Togekiss).
+- **Échange de fin d'événement** : les 3 derniers jours, une carte à la une au choix contre 250 Étincelles et 300 cristaux, une fois par événement.
+
+### Modifié
+- Le coin en bas à droite n'affiche plus que la version Evo (« Evo 1.3 »).
+- La catégorie Pokémon (vide) a disparu de la boutique.
+- La ligne « Aucun lien d'équipe » n'apparaît plus : les liens d'équipe s'affichent seulement quand ils sont actifs.
+
+### Corrigé
+- Les objectifs « Battre le boss de l'événement 5/10 fois » ne pouvaient pas être finis (3 niveaux seulement) : la première victoire de chaque jour compte aussi. L'objectif de Noël passe de 10 à 5 victoires (le chapitre dure 7 jours).
+
 ## [Evo 1.2 — 7.22.0-evo] — 2026-12-16
 
 ### Ajouté

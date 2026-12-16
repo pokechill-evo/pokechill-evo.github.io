@@ -14,7 +14,7 @@ function evoDexDraw(div) {
   if (!pkmn[id] || div.dataset.evoCard) return
   div.dataset.evoCard = "1"
   const lvl = div.querySelector("span")?.outerHTML || ""
-  div.innerHTML = `${lvl}${evoCardHtml(evoEquippedCard(id), { small: true })}`
+  div.innerHTML = `${lvl}${evoCardHtml(evoEquippedCard(id), { small: true })}${evoPcChip(id)}`
 }
 
 function evoDexCards() {
@@ -36,7 +36,7 @@ function evoTeamCards() {
     if (!pkmn[id]) continue
     box.querySelector(".evo-teamcard")?.remove()
     box.classList.add("evo-has-card")
-    box.insertAdjacentHTML("beforeend", `<div class="evo-teamcard">${evoCardHtml(evoEquippedCard(id), { small: true })}</div>`)
+    box.insertAdjacentHTML("beforeend", `<div class="evo-teamcard">${evoCardHtml(evoEquippedCard(id), { small: true })}${evoPcChip(id)}</div>`)
   }
 }
 const evoOrigUpdatePreviewTeam = updatePreviewTeam
@@ -81,11 +81,16 @@ document.addEventListener("contextmenu", (e) => {
 // ---- the game's Pokemon box: sort by card GEN, filter by role (feedback 15/12) ----
 let evoBoxCache = {}
 function evoBoxCard(sp) { return (evoBoxCache[sp] ||= (() => { const c = evoEquippedCard(sp), own = evoCardIvs(c); return { gen: evoGenOf(sp, own).gen, prof: evoProfileOf(sp, own) } })()) }
+// PC = Combat Points (feedback 16/12): GEN rates the species and IVs at equal level, but combat multiplies
+// damage by (1 + level x 0.1) (explore.js:2532), so a level 61 Pokemon hits ~6x harder than a level 1 one.
+// PC = GEN x that factor x 10: the number to compare the Pokemon you own.
+function evoPc(sp) { try { return Math.round(evoBoxCard(sp).gen * (1 + 0.1 * (pkmn[sp].level || 1)) * 10) } catch (e) { return 0 } }
+function evoPcChip(sp) { return `<div class="evo-pc" title="${t("pc.info")}">${evoPc(sp).toLocaleString(evoLang() === "fr" ? "fr-FR" : "en-US")} <small>${t("pc.short")}</small></div>` }
 function evoBoxGen(sp) { try { return evoBoxCard(sp).gen } catch (e) { return 0 } }
 function evoBoxRoleOk(sp) { const v = document.getElementById("pokedex-filter-evorole")?.value; if (!v || v === "all") return true; try { return evoBoxCard(sp).prof === v } catch (e) { return true } }
 function evoBoxControls() {
   const sort = document.getElementById("pokedex-sort-filter"), div = document.getElementById("pokedex-filter-division")
-  if (sort && !sort.querySelector('option[value="evoGen"]')) sort.querySelector('option[value="default"]')?.insertAdjacentHTML("afterend", `<option value="evoGen">GEN</option>`)
+  if (sort && !sort.querySelector('option[value="evoGen"]')) sort.querySelector('option[value="default"]')?.insertAdjacentHTML("afterend", `<option value="evoPc">${t("pc.short")}</option><option value="evoGen">GEN</option>`)
   if (div && !document.getElementById("pokedex-filter-evorole")) {
     div.insertAdjacentHTML("afterend", `<select id="pokedex-filter-evorole"></select>`)
     document.getElementById("pokedex-filter-evorole").addEventListener("change", () => updatePokedex())
