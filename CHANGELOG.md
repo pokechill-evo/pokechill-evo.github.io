@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8.4 — 7.28.4-evo] — 2026-12-16
+
+### Corrigé
+- **Monter une carte sans fragment** : c'était déjà possible (chaque fragment manquant se paie 5 capsules), mais quand les capsules ne suffisaient pas, l'écran disait seulement « Pas assez de Capsules d'Argent », ce qui laissait croire que les fragments bloquaient. Il dit maintenant combien de capsules il manque et rappelle que les fragments ne sont pas obligatoires.
+
 ## [Evo 1.8.3 — 7.28.3-evo] — 2026-12-16
 
 ### Corrigé

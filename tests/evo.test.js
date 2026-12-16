@@ -1281,5 +1281,10 @@ test("lot 48: the level button shows exactly what a level takes, missing fragmen
   assert.equal(w.eval(`evoTrain(${card})`), true);
   assert.equal(w.eval(`item.bottleCap.got`), 300 - 22);
   assert.equal(w.eval(`evoFamFrags("${sp}")`), 0);
+  // 0 fragments never blocks: 7 + 4 x 5 = 27 caps; short of caps, the screen says how many are missing
+  w.eval(`item.bottleCap.got = 27`); assert.equal(w.eval(`evoCanTrain(${card})`), true, "0 fragments: payable in caps");
+  w.eval(`item.bottleCap.got = 20`); assert.equal(w.eval(`evoCanTrain(${card})`), "coins");
+  w.eval(`evoOpenPanel("cards"); evoShowDetail("${sp}", "base:${sp}")`);
+  assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).match(/7 Bottle Caps missing|Il te manque 7 capsules/));
   close();
 });

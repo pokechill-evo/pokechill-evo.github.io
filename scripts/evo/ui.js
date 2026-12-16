@@ -131,7 +131,7 @@ function evoCardDetail({ sp, uid }) {
   const costTxt = pay ? t("card.cost", { coins: pay.caps.toLocaleString(), frags: pay.frags }) + (pay.miss ? " " + t("card.fragsAsCaps", { n: pay.miss, caps: pay.miss * EVO_CAPS_PER_FRAG }) : "") : ""
   const groups = (fn) => `<div class="evo-row">${Object.keys(EVO_GROUPS).map((g) => `<div class="evo-btn ${fn === "evoPickUp" || train === true ? "" : "off"}" title="${t("group." + g + ".desc")}" onclick="if(${fn}(evoGetCard('${card.uid}'),'${g}')) {evoPulse(); evoRenderPanel()}">+ ${t("group." + g)}</div>`).join("")}</div>`
   const cmp = evoCardsView.compare ? copies.find((c) => c.uid === evoCardsView.compare) : null
-  const why = { level: t("card.needLevel", { lvl: evoTrainNeedsLevel(card.train) }), max: t("card.maxed"), coins: t("card.needCoins"), frags: t("card.needFrags"), pick: "" }
+  const why = { level: t("card.needLevel", { lvl: evoTrainNeedsLevel(card.train) }), max: t("card.maxed"), coins: t("card.needCoins", { n: pay ? Math.max(0, pay.caps - evoCaps()) : 0 }), frags: t("card.needFrags"), pick: "" }
   return `<div class="evo-toolbar"><div class="evo-btn" onclick="evoCardsView.detail=null; evoRenderPanel()">← ${t("cards.back")}</div><span class="evo-frags"><img src="img/pkmn/sprite/${sp}.png"> ${t("res.frags", { n: evoFamFrags(sp) })}</span></div>
   <div class="evo-detail">
     <div class="evo-detail-card">${evoCardHtml(card)}
