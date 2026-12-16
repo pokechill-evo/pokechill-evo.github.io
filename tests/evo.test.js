@@ -1086,3 +1086,16 @@ test("lot 32: the corner shows the game version from version.json", async () => 
   assert.match(v.version, /^\d+\.\d+\.\d+-evo$/); assert.ok(v.evo);
   close();
 });
+
+test("lot 33: Frozen Festival lasts until 28/12 with a Christmas chapter and a 3rd Draft week", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const e = data.events.find((x) => x.id === "frozen-festival-2026");
+  assert.equal(e.end, "2026-12-28"); assert.equal(e.chapters.length, 3); assert.equal(e.draft.weeks.length, 3);
+  const { window: w, close } = await boot();
+  for (const sp of [...e.draft.weeks[2].A.map((x) => x.sp), ...e.draft.weeks[2].B]) assert.ok(w.eval(`!!pkmn["${sp}"]?.bst`), sp);
+  w.evoE = e;
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-20'))"), false);
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-21T01:00:00Z'))"), true);
+  assert.equal(w.eval("new Date(evoEdWeekEnd(evoE, 1)).toISOString().slice(0, 10)"), "2026-12-26", "week 2 stays open longer");
+  close();
+});

@@ -2,9 +2,10 @@
   "_doc": "Weekly events. Add an entry to schedule an event: no code change needed. Dates are UTC, start inclusive, end exclusive. Weeks without an entry get an automatic type event. Fields: see docs/EVENTS.md",
   "events": [
     {
-      "id": "frozen-festival-2026", "riftMythic": "manaphy",
+      "id": "frozen-festival-2026",
+      "riftMythic": "manaphy",
       "start": "2026-12-07",
-      "end": "2026-12-21",
+      "end": "2026-12-28",
       "name": {
         "en": "Frozen Festival",
         "fr": "Festival Givré"
@@ -20,10 +21,39 @@
       "edition": "winter",
       "rule": "fortress",
       "chapters": [
-        { "start": "2026-12-07", "title": { "en": "The first snow", "fr": "La première neige" },
-          "text": { "en": "Snow has covered the routes overnight. Ice Pokemon come down from the mountains and winter cards glitter in the snow.", "fr": "La neige a recouvert les routes en une nuit. Les Pokémon Glace descendent des montagnes, et des cartes hivernales brillent dans la neige." } },
-        { "start": "2026-12-14", "title": { "en": "The deep frost", "fr": "Le grand gel" },
-          "text": { "en": "The cold gets stronger: a new Draft week opens and the event boss stirs. Manaphy was seen in a rift.", "fr": "Le froid se renforce : une nouvelle semaine de Draft s'ouvre et le boss de l'événement se réveille. Manaphy a été vu dans une faille." } }
+        {
+          "start": "2026-12-07",
+          "title": {
+            "en": "The first snow",
+            "fr": "La première neige"
+          },
+          "text": {
+            "en": "Snow has covered the routes overnight. Ice Pokemon come down from the mountains and winter cards glitter in the snow.",
+            "fr": "La neige a recouvert les routes en une nuit. Les Pokémon Glace descendent des montagnes, et des cartes hivernales brillent dans la neige."
+          }
+        },
+        {
+          "start": "2026-12-14",
+          "title": {
+            "en": "The deep frost",
+            "fr": "Le grand gel"
+          },
+          "text": {
+            "en": "The cold gets stronger: a new Draft week opens and the event boss stirs. Manaphy was seen in a rift.",
+            "fr": "Le froid se renforce : une nouvelle semaine de Draft s'ouvre et le boss de l'événement se réveille. Manaphy a été vu dans une faille."
+          }
+        },
+        {
+          "start": "2026-12-21",
+          "title": {
+            "en": "Frosty Christmas",
+            "fr": "Noël givré"
+          },
+          "text": {
+            "en": "The festival lasts one more week for Christmas. Snow-laden trees light up the routes, a last Draft week opens and Lorelei waits for one final challenge.",
+            "fr": "Le festival dure une semaine de plus pour Noël. Les sapins enneigés illuminent les routes, une dernière semaine de Draft s'ouvre et Olga attend un ultime défi."
+          }
+        }
       ],
       "draft": {
         "_doc": "Event Draft (docs/GAME_DESIGN_V8.md section 7). Reserve A and B change each week, Reserve C is shared. iv order: hp, atk, def, satk, sdef, spe. Featured GENs follow each other by 1 point.",
@@ -171,6 +201,76 @@
               "vaporeon",
               "froslass"
             ]
+          },
+          {
+            "start": "2026-12-21",
+            "A": [
+              {
+                "sp": "chienPao",
+                "iv": [
+                  5,
+                  6,
+                  4,
+                  4,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "predateur",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "baxcalibur",
+                "iv": [
+                  6,
+                  6,
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "ps": [
+                  [
+                    "percuteur",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "ironBundle",
+                "iv": [
+                  4,
+                  3,
+                  4,
+                  6,
+                  4,
+                  6
+                ],
+                "ps": [
+                  [
+                    "eclair",
+                    "silver"
+                  ]
+                ]
+              }
+            ],
+            "B": [
+              "abomasnow",
+              "cetitan",
+              "glalie",
+              "delibird",
+              "stantler",
+              "sealeo",
+              "piloswine",
+              "eiscue",
+              "crabominable",
+              "arctozolt",
+              "arctovish",
+              "dondozo"
+            ]
           }
         ],
         "C": [
@@ -254,7 +354,15 @@
             "cristaux": 50
           }
         },
-        { "id": "boss5", "kind": "eventBoss", "goal": 5, "chapter": 2, "reward": { "cristaux": 50 } },
+        {
+          "id": "boss5",
+          "kind": "eventBoss",
+          "goal": 5,
+          "chapter": 2,
+          "reward": {
+            "cristaux": 50
+          }
+        },
         {
           "id": "ice1000",
           "kind": "killsType",
@@ -263,6 +371,26 @@
           "reward": {
             "card": "winter",
             "cristaux": 100
+          }
+        },
+        {
+          "id": "xmasBoss10",
+          "kind": "eventBoss",
+          "goal": 10,
+          "chapter": 3,
+          "reward": {
+            "cristaux": 80
+          }
+        },
+        {
+          "id": "xmasIce2500",
+          "kind": "killsType",
+          "type": "ice",
+          "goal": 2500,
+          "chapter": 3,
+          "reward": {
+            "card": "winter",
+            "cristaux": 120
           }
         }
       ],

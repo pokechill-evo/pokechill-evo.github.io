@@ -181,4 +181,4 @@ function evoRogueHtml() {
 // A run left in the middle of a battle (game closed): the real data comes back when the save loads.
 window.addEventListener("load", () => setTimeout(() => { try { const run = evoRg().run; if (run && Object.keys(run.snap || {}).length && saved.currentArea !== "evoRogue") { evoRgRestore(run); if (saved.previewTeams?.evoRogue) { saved.currentPreviewTeam = run.prevTeam || "preview1"; delete saved.previewTeams.evoRogue } } } catch (e) {} }, 1500))
 // Greyed out in the menu like a locked zone until Professor Oak is beaten (feedback 16/12: endgame, not a priority).
-setInterval(() => { try { document.getElementById("menu-item-rogue")?.classList.toggle("evo-off", !evoRgUnlocked()) } catch (e) {} }, 3000)
+setInterval(() => { try { document.getElementById("menu-item-rogue")?.classList.toggle("menu-item-locked", !evoRgUnlocked()) /* the game's own locked look */ } catch (e) {} }, 3000)
