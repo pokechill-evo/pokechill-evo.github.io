@@ -18,7 +18,7 @@ Ces prix sont multipliés par la **cote** de la carte (×0,6 à ×1,8). Les cris
 
 ## Protections
 
-- Les cartes **équipées** et **verrouillées** ne peuvent pas être vendues ; les cartes de base non plus.
+- Une carte **équipée** peut être vendue : la carte de base du Pokémon reprend sa place. Les cartes **verrouillées** ne peuvent pas être vendues, les cartes de base non plus (le Pokémon reste toujours à vous).
 - Chaque achat et chaque vente demande **confirmation**.
 - Les 100 dernières opérations sont gardées dans un **journal**.
 

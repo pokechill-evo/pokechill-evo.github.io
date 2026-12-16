@@ -424,15 +424,15 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   assert.equal(w.eval("item.bottleCap.got"), 100);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
   assert.equal(w.eval(`evoMkBuy("${a.id}")`), null);
-  // selling: protected when equipped or locked, otherwise fixed price and the card leaves (the Pokemon stays)
-  w.eval(`evoEquip(evoGetCard("${card.uid}"))`);
-  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "equipped");
-  w.eval(`evoEquip(evoBaseCard("${a.sp}")); evoGetCard("${card.uid}").lock = true`);
+  // selling: protected when locked; an equipped card sells too (16/12) and the base card fights again
+  w.eval(`evoEquip(evoGetCard("${card.uid}")); evoGetCard("${card.uid}").lock = true`);
   assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
   w.eval(`evoGetCard("${card.uid}").lock = false`);
+  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), true, "equipped cards can be sold");
   assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 25), "1/25 of the buying price");
   assert.equal(w.eval("item.bottleCap.got"), 100 + Math.floor(a.price / 25));
   assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
+  assert.equal(w.eval(`evoEquippedCard("${a.sp}").base`), true, "the base card takes over");
   assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
   assert.equal(ev(w, "evoState().mkLog.map(e => e.op)").join(), "sell,buy");
@@ -440,7 +440,7 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("market")`);
     assert.ok(w.eval(`document.querySelectorAll("#evo-panel .evo-ed-cell").length`) >= cat.length);
     w.eval(`evoMkView.mine = true; evoRenderPanel()`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "1/25 de son prix" : "1/25 of its buying price"));
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "1/25 du prix" : "1/25 of the buying price"));
     w.eval(`evoMkView.mine = false`);
   }
   close();
@@ -1262,5 +1262,20 @@ test("lot 45: training transfer keeps 80% for a fresh card, less for a trained o
   assert.equal(to().train, p.lvl);
   assert.equal(w.eval(`evoPendingUps(evoGetCard("base:${b}"))`), Math.floor(p.lvl / 6), "stat points to assign again");
   assert.equal(w.eval(`item.bottleCap.got`), 1000 - p.caps);
+  close();
+});
+
+test("lot 48: the level button shows exactly what a level takes, missing fragments included", async () => {
+  const { window: w, close } = await boot();
+  const sp = w.eval(`Object.keys(pkmn).find(k => pkmn[k].caught > 0)`);
+  w.eval(`pkmn["${sp}"].level = 100; item.bottleCap.got = 300; evoFamily("${sp}").forEach(id => evoCards().frags[id] = 0); evoCards().frags["${sp}"] = 1;
+    Object.assign(evoMutableCard(evoBaseCard("${sp}")), { train: 12, ups: ["pow", "res"] })`);
+  // tier 2: 7 caps + 4 fragments; 1 owned, 3 missing at 5 caps = 22 caps + 1 fragment
+  const card = `evoGetCard("base:${sp}")`;
+  const html = w.eval(`evoCostHtml(${card}, evoLevelPay(${card}))`).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(html, /7 \+ 4/); assert.match(html, /\+ 15/); assert.match(html, /22 \+ 1/);
+  assert.equal(w.eval(`evoTrain(${card})`), true);
+  assert.equal(w.eval(`item.bottleCap.got`), 300 - 22);
+  assert.equal(w.eval(`evoFamFrags("${sp}")`), 0);
   close();
 });

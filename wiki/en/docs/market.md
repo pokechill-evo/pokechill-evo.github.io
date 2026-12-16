@@ -18,7 +18,7 @@ These prices are multiplied by the card's **value** (×0.6 to ×1.8). Cristaux a
 
 ## Protections
 
-- **Equipped** and **locked** cards cannot be sold; base cards neither.
+- An **equipped** card can be sold: the Pokémon's base card takes its place. **Locked** cards cannot be sold, nor base cards (the Pokémon always stays yours).
 - Every purchase and sale asks for **confirmation**.
 - The last 100 operations are kept in a **log**.
 

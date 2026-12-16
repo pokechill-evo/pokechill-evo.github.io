@@ -7683,3 +7683,31 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evc-sbar .evc-bonus.down { color: #d9644f; }
 .evc-gen .evc-sbar { grid-template-columns: 4.2rem 1.8rem 1fr 5.4rem 3rem; }
 .evc-sbar .evc-bonus { margin-left: 0; text-align: right; }
+/* card sheet harmony (16/12): every block of the right column is the same dark panel; accents = gold + green */
+.evo-detail-info > .evo-prog:first-child { margin-top: 0; }
+.evo-profile .evc-gen { margin: 0; }
+.evo-profile .evc-gen-head { font-size: .85rem; color: #eee8d8; }
+.evo-profile .evc-gen-head b { color: #ffd76a; }
+.evo-profile .evo-hint { font-size: .72rem; color: #a9a291; line-height: 1.35; margin: .1rem 0 .4rem; }
+.evo-profile .evc-sbar { font-size: .82rem; margin: .22rem 0; }
+.evo-profile .evc-sbar .bar { background: #0008; }
+.evo-sheet-bar > span { background: linear-gradient(90deg, #3f9e6c, #8ef0c8); box-shadow: 0 0 6px #8ef0c855; }
+.evo-sheet-meta span:first-child { background: #8ef0c81f; color: #8ef0c8; }
+.evo-prog .evo-ps-line { font-size: .8rem; color: #ddd5c2; }
+.evo-prog-chip.all, .evo-sheet-meta span:first-child { background: #8ef0c81f; }
+/* level cost, line by line (16/12) */
+.evo-cost { display: flex; flex-direction: column; gap: .15rem; padding: .4rem .55rem; border-radius: .6rem; background: #0006; font-size: .78rem; }
+.evo-cost > div { display: flex; justify-content: space-between; gap: .5rem; }
+.evo-cost span { color: #a9a291; }
+.evo-cost b { white-space: nowrap; display: inline-flex; align-items: center; gap: .2rem; }
+.evo-cost-miss b { color: #ffb36a; }
+.evo-cost-total { border-top: 1px solid #ffffff1f; padding-top: .2rem; margin-top: .1rem; }
+.evo-cost-total span, .evo-cost-total b { color: #ffd76a; font-size: .85rem; }
+.evo-cost-have.short b { color: #ff8a7a; }
+.evo-prog-up small { font-size: .75rem; opacity: .8; }
+/* Market (16/12): card + one button, nothing else */
+.evo-mk-grid { gap: .7rem; }
+.evo-mk-cell { display: flex; flex-direction: column; align-items: center; gap: .35rem; position: relative; }
+.evo-mk-btn { width: 100%; box-sizing: border-box; display: flex !important; justify-content: space-between; align-items: center; gap: .3rem; }
+.evo-mk-btn b { display: inline-flex; align-items: center; gap: .2rem; }
+.evo-mk-tag { position: absolute; top: .3rem; left: 50%; transform: translateX(-50%); z-index: 8; font-size: .62rem; padding: .05rem .45rem; border-radius: 1rem; background: #ffd76a; color: #2a2210; font-weight: bold; }
