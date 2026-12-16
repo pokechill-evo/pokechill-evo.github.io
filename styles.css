@@ -7695,3 +7695,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-sheet-meta span:first-child { background: #8ef0c81f; color: #8ef0c8; }
 .evo-prog .evo-ps-line { font-size: .8rem; color: #ddd5c2; }
 .evo-prog-chip.all, .evo-sheet-meta span:first-child { background: #8ef0c81f; }
+/* level cost, line by line (16/12) */
+.evo-cost { display: flex; flex-direction: column; gap: .15rem; padding: .4rem .55rem; border-radius: .6rem; background: #0006; font-size: .78rem; }
+.evo-cost > div { display: flex; justify-content: space-between; gap: .5rem; }
+.evo-cost span { color: #a9a291; }
+.evo-cost b { white-space: nowrap; display: inline-flex; align-items: center; gap: .2rem; }
+.evo-cost-miss b { color: #ffb36a; }
+.evo-cost-total { border-top: 1px solid #ffffff1f; padding-top: .2rem; margin-top: .1rem; }
+.evo-cost-total span, .evo-cost-total b { color: #ffd76a; font-size: .85rem; }
+.evo-cost-have.short b { color: #ff8a7a; }
+.evo-prog-up small { font-size: .75rem; opacity: .8; }

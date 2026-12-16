@@ -1264,3 +1264,18 @@ test("lot 45: training transfer keeps 80% for a fresh card, less for a trained o
   assert.equal(w.eval(`item.bottleCap.got`), 1000 - p.caps);
   close();
 });
+
+test("lot 48: the level button shows exactly what a level takes, missing fragments included", async () => {
+  const { window: w, close } = await boot();
+  const sp = w.eval(`Object.keys(pkmn).find(k => pkmn[k].caught > 0)`);
+  w.eval(`pkmn["${sp}"].level = 100; item.bottleCap.got = 300; evoFamily("${sp}").forEach(id => evoCards().frags[id] = 0); evoCards().frags["${sp}"] = 1;
+    Object.assign(evoMutableCard(evoBaseCard("${sp}")), { train: 12, ups: ["pow", "res"] })`);
+  // tier 2: 7 caps + 4 fragments; 1 owned, 3 missing at 5 caps = 22 caps + 1 fragment
+  const card = `evoGetCard("base:${sp}")`;
+  const html = w.eval(`evoCostHtml(${card}, evoLevelPay(${card}))`).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(html, /7 \+ 4/); assert.match(html, /\+ 15/); assert.match(html, /22 \+ 1/);
+  assert.equal(w.eval(`evoTrain(${card})`), true);
+  assert.equal(w.eval(`item.bottleCap.got`), 300 - 22);
+  assert.equal(w.eval(`evoFamFrags("${sp}")`), 0);
+  close();
+});

@@ -182,20 +182,30 @@ function evoGroupBtn(card, g, fn, on) {
   return `<div class="evo-prog-group ${on ? "" : "off"}" onclick="if(${fn}(evoGetCard('${card.uid}'),'${g}')) {evoPulse(); evoRenderPanel()}">
     <b>${t("group." + g)}</b><small>${stats}</small><em>+${EVO_POINT_BONUS * 100} %</em></div>`
 }
+// What a level costs, line by line (16/12: one merged number hid the fragments paid in caps). The same numbers
+// evoTrain takes: evoLevelPay(card).
+function evoCostHtml(card, pay) {
+  const c = evoLevelCost(card.train), caps = evoCaps(), frags = evoFamFrags(card.sp), short = caps < pay.caps
+  return `<div class="evo-cost">
+    <div><span>${t("cost.price")}</span><b>${EVO_COIN} ${c.coins} + ${c.frags} ${t("prog.frags")}</b></div>
+    ${pay.miss ? `<div class="evo-cost-miss"><span>${t("cost.miss", { n: pay.miss })}</span><b>+ ${EVO_COIN} ${pay.miss * EVO_CAPS_PER_FRAG}</b></div>` : ""}
+    <div class="evo-cost-total"><span>${t("cost.pay")}</span><b>${EVO_COIN} ${pay.caps}${pay.frags ? ` + ${pay.frags} ${t("prog.frags")}` : ""}</b></div>
+    <div class="evo-cost-have ${short ? "short" : ""}"><span>${t("cost.have")}</span><b>${EVO_COIN} ${caps} · ${frags} ${t("prog.frags")}</b></div></div>`
+}
 function evoProgHtml(card, train, pay, why) {
   const lvl = card.train, pts = EVO_STATS.concat("hp"), ups = card.ups || []
   const ticks = Array.from({ length: 4 }, (_, k) => `<i style="left:${((k + 1) * EVO_TIER_LEVELS / EVO_TRAIN_MAX) * 100}%"></i>`).join("")
   const byGroup = Object.keys(EVO_GROUPS).map((g) => [g, ups.filter((u) => u === g).length]).filter(([, n]) => n)
   const chips = [`<span class="evo-prog-chip all">${t("prog.all", { pct: evoPct(1 + EVO_LEVEL_BONUS * lvl) })}</span>`,
     ...byGroup.map(([g, n]) => `<span class="evo-prog-chip">${t("group." + g)} ${evoPct(1 + EVO_POINT_BONUS * n)}</span>`)].join("")
-  const cost = pay ? `${EVO_COIN} ${pay.caps}${pay.frags ? ` · ${pay.frags} ${t("prog.frags")}` : ""}` : ""
+  const cost = pay ? evoCostHtml(card, pay) : ""
   let act
   if (evoPendingUps(card) > 0) act = `<div class="evo-prog-ask">${t("prog.points", { n: evoPendingUps(card) })}</div><div class="evo-prog-groups">${Object.keys(EVO_GROUPS).map((g) => evoGroupBtn(card, g, "evoPickUp", true)).join("")}</div>`
   else if (train === "max") act = `<div class="evo-prog-done">${t("card.maxed")}</div>`
-  else if (evoNeedsGroup(card)) act = `<div class="evo-prog-ask">${t("prog.tier", { n: evoTier(card) + 1 })} <span class="evo-prog-cost">${cost}</span></div>
+  else if (evoNeedsGroup(card)) act = `<div class="evo-prog-ask">${t("prog.tier", { n: evoTier(card) + 1 })}</div>${cost}
       <div class="evo-prog-groups">${Object.keys(EVO_GROUPS).map((g) => evoGroupBtn(card, g, "evoTrain", train === true)).join("")}</div>${train === true ? "" : `<div class="evo-prog-why">${why[train]}</div>`}`
-  else act = `<div class="evo-btn big evo-prog-up ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">
-      <span>${t("prog.up", { n: lvl + 1 })}</span><b>${cost}</b></div>${train === true ? `<div class="evo-prog-why">${t("prog.next", { n: EVO_TIER_LEVELS - (lvl % EVO_TIER_LEVELS) })}</div>` : `<div class="evo-prog-why">${why[train]}</div>`}`
+  else act = `${cost}<div class="evo-btn big evo-prog-up ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">
+      <span>${t("prog.up", { n: lvl + 1 })}</span><small>${t("prog.gain")}</small></div>${train === true ? `<div class="evo-prog-why">${t("prog.next", { n: EVO_TIER_LEVELS - (lvl % EVO_TIER_LEVELS) })}</div>` : `<div class="evo-prog-why">${why[train]}</div>`}`
   return `<div class="evo-prog">
     <div class="evo-prog-head"><span>${t("card.level")} ${evoGems(card)}</span><b class="evo-sheet-pill">${lvl}/${EVO_TRAIN_MAX}</b></div>
     <div class="evo-sheet-bar"><span style="width:${(lvl / EVO_TRAIN_MAX) * 100}%"></span>${ticks}</div>
