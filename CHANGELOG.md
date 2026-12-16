@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.7.1 — 7.27.1-evo] — 2026-12-16
+
+### Modifié
+- **Transfert d'entraînement** : bloc refait, plus court et plus lisible. Chaque ligne se lit de gauche à droite (l'autre carte « Niv. 18 → 0 », flèche, cette carte « Niv. 0 → 14 »), avec le prix sur le bouton ; les règles détaillées passent derrière le « ? ».
+
 ## [Evo 1.7 — 7.27.0-evo] — 2026-12-16
 
 ### Ajouté

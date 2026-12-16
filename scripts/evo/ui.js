@@ -165,10 +165,15 @@ function evoCardDetail({ sp, uid }) {
 function evoTransferHtml(card) {
   const rows = evoTrainedCards().filter((c) => c.uid !== card.uid).map((c) => [c, evoTransferPlan(c, card)]).filter(([, p]) => p && p.gain > 0).slice(0, 8)
   if (!rows.length) return ""
-  return `<details class="evo-xfer"><summary>${t("xfer.title")}</summary><div class="evo-hint">${t("xfer.how", { keep: EVO_TRANSFER.keep * 100, caps: EVO_TRANSFER.capsPerLevel })}</div>
-    ${rows.map(([c, p]) => `<div class="evo-xfer-row"><img class="sprite-trim" src="img/pkmn/sprite/${c.sp}.png" alt=""><span><b>${format(c.sp)}</b> <small>${t("ed." + c.ed)} · ${t("xfer.lvl", { n: c.train })}</small><br>
-      <small>${t("xfer.result", { from: card.train, to: p.lvl })}${p.capped ? " · " + t("xfer.capped") : ""}</small></span>
-      <div class="evo-btn small ${evoCaps() >= p.caps ? "" : "off"}" onclick="evoTransferClick('${c.uid}','${card.uid}')">${EVO_COIN}${p.caps}</div></div>`).join("")}</details>`
+  // 16/12: one row = "their card loses its levels, this one gains", read left to right; the rules sit behind (?)
+  return `<details class="evo-xfer"><summary><span class="evo-xfer-ico">⇄</span><b>${t("xfer.title")}</b><em>${rows.length}</em></summary>
+    <p class="evo-xfer-lead">${t("xfer.lead")}&nbsp;<span class="evo-xfer-help" title="${evoEsc(t("xfer.how", { keep: EVO_TRANSFER.keep * 100, caps: EVO_TRANSFER.capsPerLevel }))}">?</span></p>
+    ${rows.map(([c, p]) => `<div class="evo-xfer-row">
+      <div class="evo-xfer-from"><img class="sprite-trim" src="img/pkmn/sprite/${c.sp}.png" alt=""><span><b>${format(c.sp)}</b><small>${t("xfer.lv")} ${c.train} → 0</small></span></div>
+      <div class="evo-xfer-arrow">➜</div>
+      <div class="evo-xfer-to"><small>${t("xfer.here")}</small><b>${t("xfer.lv")} ${card.train} → ${p.lvl}</b>${p.capped ? `<small class="evo-xfer-cap">${t("xfer.capped")}</small>` : ""}</div>
+      <div class="evo-btn small ${evoCaps() >= p.caps ? "" : "off"}" onclick="evoTransferClick('${c.uid}','${card.uid}')">${EVO_COIN} ${p.caps}</div></div>`).join("")}
+    <p class="evo-xfer-foot">${t("xfer.foot")}</p></details>`
 }
 function evoTransferClick(fromUid, toUid) {
   const from = evoGetCard(fromUid), to = evoGetCard(toUid), p = evoTransferPlan(from, to)
