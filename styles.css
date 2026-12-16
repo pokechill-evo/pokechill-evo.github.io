@@ -7683,3 +7683,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evc-sbar .evc-bonus.down { color: #d9644f; }
 .evc-gen .evc-sbar { grid-template-columns: 4.2rem 1.8rem 1fr 5.4rem 3rem; }
 .evc-sbar .evc-bonus { margin-left: 0; text-align: right; }
+/* card sheet harmony (16/12): every block of the right column is the same dark panel; accents = gold + green */
+.evo-detail-info > .evo-prog:first-child { margin-top: 0; }
+.evo-profile .evc-gen { margin: 0; }
+.evo-profile .evc-gen-head { font-size: .85rem; color: #eee8d8; }
+.evo-profile .evc-gen-head b { color: #ffd76a; }
+.evo-profile .evo-hint { font-size: .72rem; color: #a9a291; line-height: 1.35; margin: .1rem 0 .4rem; }
+.evo-profile .evc-sbar { font-size: .82rem; margin: .22rem 0; }
+.evo-profile .evc-sbar .bar { background: #0008; }
+.evo-sheet-bar > span { background: linear-gradient(90deg, #3f9e6c, #8ef0c8); box-shadow: 0 0 6px #8ef0c855; }
+.evo-sheet-meta span:first-child { background: #8ef0c81f; color: #8ef0c8; }
+.evo-prog .evo-ps-line { font-size: .8rem; color: #ddd5c2; }
+.evo-prog-chip.all, .evo-sheet-meta span:first-child { background: #8ef0c81f; }

@@ -265,7 +265,7 @@ window.evoStatBars = function (card) {
   // 16/12: at level 100 a Pokemon can still grow through its IVs, so "max" is the species with perfect IVs (6 everywhere).
   const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null, top = evoGenOf(sp, Object.fromEntries(STATS.map((k) => [k, 6])), card).gen
   return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${now ?? R.gen}</b> <small>/ ${top} max</small> · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>${now !== null ? `<div class="evo-hint">${t("gen.now", { now, at100: R.gen, max: top, lvl: pkmn[sp].level })}</div>` : ""}
-    ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small>${evoBonusTag(card, s)}</div>`).join("")}</div>` // 16/12: one list, the card bonus on each line
+    ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#c9c1ad" : "#7d7769"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small>${evoBonusTag(card, s)}</div>`).join("")}</div>` // 16/12: one list, the card bonus on each line
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
 // Tap the gem (feedback 15/12: the colour alone said nothing): its tier and the whole ladder.

@@ -141,9 +141,9 @@ function evoCardDetail({ sp, uid }) {
       </div>
     </div>
     <div class="evo-detail-info">
-      <h3>${t("card.stats")}</h3>${evoStatBars(card)}
-      ${card.tilt ? `<div class="evo-hint">${t("card.tilt", { up: t("stat." + card.tilt[0]), down: t("stat." + card.tilt[1]) })}</div>` : ""}
-      ${evoCardPs(card).length ? `<h3>${t("card.playstyles")}</h3>` : ""}${evoCardPs(card).map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${evoPsText(p[0], p[1])}</span></div>`).join("")}
+      <div class="evo-prog evo-profile"><div class="evo-prog-head"><span>${t("card.stats")}</span></div>${evoStatBars(card)}
+      ${card.tilt ? `<div class="evo-prog-why">${t("card.tilt", { up: t("stat." + card.tilt[0]), down: t("stat." + card.tilt[1]) })}</div>` : ""}</div>
+      ${evoCardPs(card).length ? `<div class="evo-prog"><div class="evo-prog-head"><span>${t("card.playstyles")}</span><b class="evo-sheet-pill">${evoCardPs(card).length}</b></div>${evoCardPs(card).map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${evoPsText(p[0], p[1])}</span></div>`).join("")}</div>` : ""}
       ${evoProgHtml(card, train, pay, why)}
       ${typeof evoTransferHtml === "function" ? evoTransferHtml(card) : ""}
     </div>

@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8.1 — 7.28.1-evo] — 2026-12-16
+
+### Modifié
+- **Fiche d'une carte** : la colonne de droite est une pile de panneaux sombres identiques (Profil, Playstyles, Progression, Transfert). Couleurs d'accent limitées au doré et au vert des bonus (barre de progression comprise).
+
 ## [Evo 1.8 — 7.28.0-evo] — 2026-12-16
 
 ### Modifié
