@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.7", items: [
+    { ico: "bottleCap", fr: ["Transfert d'entraînement", "Sur la fiche d'une carte, reprends l'entraînement d'une autre carte : 80 % des niveaux, puis tu répartis les points de stats."],
+      en: ["Training transfer", "On a card's sheet, take over another card's training: 80% of the levels, then assign the stat points again."] },
+  ] },
   { v: "1.6", items: [
     { ico: "bottleCap", fr: ["Fragments en combat", "Le Pokémon qui combat gagne parfois un fragment de sa famille, 5 au maximum par jour."],
       en: ["Fragments in battle", "The Pokémon fighting sometimes earns a fragment of its family, 5 a day at most."] },

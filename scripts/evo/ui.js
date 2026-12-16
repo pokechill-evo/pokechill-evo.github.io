@@ -152,12 +152,28 @@ function evoCardDetail({ sp, uid }) {
         : evoNeedsGroup(card) ? `<div class="evo-hint">${t("card.tierInfo", { n: evoTier(card) + 1, cost: costTxt })}${train === true ? "" : " " + why[train]}</div>${groups("evoTrain")}`
         : `<div class="evo-row"><div class="evo-btn ${train === true ? "" : "off"}" onclick="if(evoTrain(evoGetCard('${card.uid}'))) {evoPulse(); evoRenderPanel()}">${t("card.levelUp")} · ${costTxt}</div><span class="evo-hint">${train === true ? t("card.trainInfo", { n: EVO_TIER_LEVELS - (card.train % EVO_TIER_LEVELS) }) : why[train]}</span></div>`}
       ${card.ups?.length ? `<div class="evo-hint">${t("card.ups")} ${card.ups.map((g) => t("group." + g)).join(", ")}</div>` : ""}
+      ${typeof evoTransferHtml === "function" ? evoTransferHtml(card) : ""}
     </div>
   </div>
   <h3>${t("card.copies", { n: copies.length })}</h3>
   <div class="evo-grid">${copies.map((c) => `<div class="evo-copy">${evoCardHtml(c, { small: true, selected: c.uid === card.uid, click: `evoShowDetail('${sp}','${c.uid}')` })}
     ${c.uid !== card.uid ? `<div class="evo-btn small" onclick="evoCardsView.compare='${c.uid}'; evoRenderPanel()">${t("card.compare")}</div>` : ""}</div>`).join("")}</div>
   ${cmp ? `<h3>${t("card.compareTitle")}</h3><div class="evo-compare"><div>${evoCardHtml(card, { small: true })}${evoStatBars(card)}</div><div>${evoCardHtml(cmp, { small: true })}${evoStatBars(cmp)}</div></div>` : ""}`
+}
+
+// Training transfer, shown on the receiving card: the cards that have training to give, with what it would do.
+function evoTransferHtml(card) {
+  const rows = evoTrainedCards().filter((c) => c.uid !== card.uid).map((c) => [c, evoTransferPlan(c, card)]).filter(([, p]) => p && p.gain > 0).slice(0, 8)
+  if (!rows.length) return ""
+  return `<details class="evo-xfer"><summary>${t("xfer.title")}</summary><div class="evo-hint">${t("xfer.how", { keep: EVO_TRANSFER.keep * 100, caps: EVO_TRANSFER.capsPerLevel })}</div>
+    ${rows.map(([c, p]) => `<div class="evo-xfer-row"><img class="sprite-trim" src="img/pkmn/sprite/${c.sp}.png" alt=""><span><b>${format(c.sp)}</b> <small>${t("ed." + c.ed)} · ${t("xfer.lvl", { n: c.train })}</small><br>
+      <small>${t("xfer.result", { from: card.train, to: p.lvl })}${p.capped ? " · " + t("xfer.capped") : ""}</small></span>
+      <div class="evo-btn small ${evoCaps() >= p.caps ? "" : "off"}" onclick="evoTransferClick('${c.uid}','${card.uid}')">${EVO_COIN}${p.caps}</div></div>`).join("")}</details>`
+}
+function evoTransferClick(fromUid, toUid) {
+  const from = evoGetCard(fromUid), to = evoGetCard(toUid), p = evoTransferPlan(from, to)
+  if (!p || !confirm(t("xfer.confirm", { from: format(from.sp), lvl: from.train, to: format(to.sp), res: p.lvl, caps: p.caps }))) return
+  if (evoTransferTrain(from, to)) { evoPulse(); if (typeof saveGame === "function") saveGame(); evoRenderPanel() }
 }
 
 function evoPulse() { const c = document.querySelector("#evo-panel .evo-detail-card .evo-card"); if (c) { c.classList.remove("pulse"); void c.offsetWidth; c.classList.add("pulse") } }

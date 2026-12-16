@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.7 — 7.27.0-evo] — 2026-12-16
+
+### Ajouté
+- **Transfert d'entraînement** : sur la fiche d'une carte, on peut reprendre l'entraînement d'une autre carte, de n'importe quel Pokémon. La carte d'origine retombe au niveau 0 ; la carte qui reçoit obtient la valeur de 80 % des niveaux, à ses propres prix (30 → 24 sur une carte neuve, moins sur une carte déjà entraînée, jamais plus rentable que de l'entraîner). Coût : 3 capsules par niveau gagné. Les choix de stats sont réinitialisés et les points sont à répartir à nouveau.
+
+### Modifié
+- Le message des points de stats à répartir est maintenant général (« Points de stats à répartir : 2 »).
+
 ## [Evo 1.6.1 — 7.26.1-evo] — 2026-12-16
 
 ### Ajouté

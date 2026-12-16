@@ -1243,3 +1243,22 @@ test("lot 43: event-zone shards show a daily counter and stop at the cap", async
   assert.equal(w.eval(`evoZoneShardsToday()`), 20);
   close();
 });
+
+test("lot 45: training transfer keeps 80% for a fresh card, less for a trained one, resets stat choices", async () => {
+  const { window: w, close } = await boot();
+  const [a, b] = w.eval(`Object.keys(pkmn).filter(k => pkmn[k].caught > 0).slice(0, 2)`);
+  w.eval(`pkmn["${a}"].level = 100; pkmn["${b}"].level = 100; item.bottleCap.got = 1000;
+    Object.assign(evoMutableCard(evoBaseCard("${a}")), { train: 30, ups: ["pow","pow","res","vit","spe"] })`);
+  const from = () => w.eval(`evoGetCard("base:${a}")`), to = () => w.eval(`evoGetCard("base:${b}")`);
+  assert.equal(w.eval(`evoTransferPlan(evoGetCard("base:${a}"), evoGetCard("base:${b}")).lvl`), 24, "fresh card: 80% of 30");
+  w.eval(`Object.assign(evoMutableCard(evoBaseCard("${b}")), { train: 20, ups: ["pow","pow","res"] })`);
+  const p = w.eval(`evoTransferPlan(evoGetCard("base:${a}"), evoGetCard("base:${b}"))`);
+  assert.ok(p.lvl > 20 && p.lvl < 30, "a trained card gains fewer levels: " + p.lvl);
+  assert.ok(w.eval(`evoCardValue(${p.lvl}) - evoCardValue(20) <= evoCardValue(24)`), "never more value than 80% of the source");
+  w.eval(`evoTransferTrain(evoGetCard("base:${a}"), evoGetCard("base:${b}"))`);
+  assert.equal(from().train, 0);
+  assert.equal(to().train, p.lvl);
+  assert.equal(w.eval(`evoPendingUps(evoGetCard("base:${b}"))`), Math.floor(p.lvl / 6), "stat points to assign again");
+  assert.equal(w.eval(`item.bottleCap.got`), 1000 - p.caps);
+  close();
+});
