@@ -82,13 +82,13 @@ fetch("data/events.json?t=" + Math.floor(Date.now() / 3600000))
   .catch(() => {})
 
 // Themed card frame (proposal 2, 15/12): an event with a new "edition" can describe its frame in data/events.json:
-// "frame": { "c1": "#hex", "c2": "#hex", "motif": "flakes" | "stars" | "none", "name": { "en": "...", "fr": "..." } }
+// "frame": { "c1": "#hex", "c2": "#hex", "motif": "flakes" | "stars" | "fireworks" | "none", "name": { "en": "...", "fr": "..." } }
 // The edition then exists like the built-in ones (same rules as "event"), with its own colours and name.
 const evoFrames = {}
 function evoRegisterFrame(ev) {
   const f = ev.frame, ed = ev.edition
   if (!f || !ed || ed === "winter" || !/^#[0-9a-f]{6}$/i.test(f.c1 || "") || !/^#[0-9a-f]{6}$/i.test(f.c2 || "")) return
-  evoFrames[ed] = { c1: f.c1, c2: f.c2, motif: ["flakes", "stars"].includes(f.motif) ? f.motif : "none" }
+  evoFrames[ed] = { c1: f.c1, c2: f.c2, motif: ["flakes", "stars", "fireworks"].includes(f.motif) ? f.motif : "none" }
   evoEditions[ed] ||= { ...evoEditions.event }
   for (const l in EVO_STRINGS) if (f.name?.[l] || f.name?.en) EVO_STRINGS[l]["ed." + ed] ??= f.name[l] || f.name.en
 }

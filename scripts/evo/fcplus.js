@@ -69,7 +69,11 @@ function evoChapterHtml(ev = evoCurrentEvent()) {
   const i = evoChapterNow(ev), c = ev.chapters?.[i], lang = evoLang() === "fr" ? "fr" : "en"
   if (!c) return ""
   const next = ev.chapters[i + 1]
-  return `<div class="evo-chapter"><b>${t("chap.n", { n: i + 1, of: ev.chapters.length })} · ${evoEsc(c.title[lang] || c.title.en)}</b><p>${evoEsc(c.text[lang] || c.text.en)}</p>
+  // The story goes on from one event to the next (16/12): "after" names the previous event, whose chapters stay on the timeline.
+  const prev = (ev.after && typeof evoEventData !== "undefined" && evoEventData.find((e) => e.id === ev.after)?.chapters) || []
+  const all = [...prev.map((p) => ({ ...p, past: true })), ...ev.chapters], cur = prev.length + i
+  const line = all.length > 1 ? `<div class="evo-chap-line">${all.map((p, k) => `<span class="${k < cur ? "done" : k === cur ? "on" : ""} ${p.past ? "prev" : ""}" title="${evoEsc(p.title[lang] || p.title.en)}">${k < cur ? "✔" : k + 1}</span>`).join("<i></i>")}</div>` : ""
+  return `<div class="evo-chapter">${line}<b>${t("chap.n", { n: i + 1, of: ev.chapters.length })} · ${evoEsc(c.title[lang] || c.title.en)}</b><p>${evoEsc(c.text[lang] || c.text.en)}</p>
     ${next ? `<div class="evo-hint">${t("chap.next", { time: evoEdLeft(Date.parse(next.start) - Date.now()) })}</div>` : ""}</div>`
 }
 

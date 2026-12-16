@@ -1099,3 +1099,18 @@ test("lot 33: Frozen Festival lasts until 28/12 with a Christmas chapter and a 3
   assert.equal(w.eval("new Date(evoEdWeekEnd(evoE, 1)).toISOString().slice(0, 10)"), "2026-12-26", "week 2 stays open longer");
   close();
 });
+
+test("lot 34 (draft): New Year event follows the festival, its chapters keep the festival's on the timeline", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const ny = data.events.find((x) => x.id === "new-year-2027"), fest = data.events.find((x) => x.id === "frozen-festival-2026");
+  assert.equal(ny.start, fest.end, "no gap between the two events");
+  const { window: w, close } = await boot();
+  const sps = [...ny.draft.weeks.flatMap((k) => [...k.A.map((x) => x.sp), ...k.B]), ...ny.draft.C];
+  for (const sp of sps) assert.ok(w.eval(`!!pkmn["${sp}"]?.bst`), sp);
+  assert.equal(new Set(sps).size, sps.length, "each species once");
+  w.evoNy = ny; w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame)");
+  assert.equal(w.eval("evoFrames.newyear.motif"), "fireworks");
+  const h = w.eval("(() => { const n = Date.now; Date.now = () => Date.parse('2027-01-02T12:00:00Z'); try { return evoChapterHtml(evoNy) } finally { Date.now = n } })()");
+  assert.equal((h.match(/<span class=/g) || []).length, 5, "3 festival chapters + 2 New Year chapters");
+  close();
+});
