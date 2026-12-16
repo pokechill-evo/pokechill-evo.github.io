@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8.2 — 7.28.2-evo] — 2026-12-16
+
+### Corrigé
+- **Marché : impossible de vendre** une carte de Draft. Une carte obtenue est équipée automatiquement si elle est meilleure, et le marché refusait les cartes équipées ; la raison n'apparaissait qu'au survol, invisible sur tablette. Une carte équipée se vend maintenant : la carte de base reprend sa place. Seules les cartes verrouillées restent protégées, et c'est écrit sur le bouton.
+
+### Modifié
+- **Marché épuré** : plus de cote ni de ligne d'origine sous les cartes, juste la carte et un bouton avec le prix. Textes raccourcis.
+- **Monter une carte de niveau** : le prix est détaillé ligne par ligne (prix du niveau, fragments manquants payés en capsules, total, ce que tu as) ; le bouton dit « Monter au niveau 14 » et ce qu'il apporte. Montants vérifiés par un test : ce qui est affiché est exactement ce qui est retiré.
+
 ## [Evo 1.8.1 — 7.28.1-evo] — 2026-12-16
 
 ### Modifié

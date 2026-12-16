@@ -81,10 +81,10 @@ function evoMkBuy(id) {
   return card
 }
 
-// Sellable: a Draft card that is not equipped and not locked. Its progress is lost with it (the UI says so).
+// Sellable: a Draft card that is not locked. Its progress is lost with it (the UI says so). 16/12: an equipped
+// card can be sold too (Draft cards are auto-equipped, so nothing could be sold): the base card takes over.
 function evoMkCanSell(card) {
   if (!card || card.base || !EVO_MK.sell[evoMkPool(card)] || !/^[^:]+:\d+:[ABC]$/.test(card.src)) return "notDraft"
-  if (evoIsEquipped(card)) return "equipped"
   if (card.lock) return "locked"
   return true
 }
@@ -92,6 +92,7 @@ function evoMkSell(uid) {
   const card = evoCards().cards[uid]
   if (evoMkCanSell(card) !== true) return 0
   const n = evoMkSellPrice(card)
+  if (evoIsEquipped(card)) delete evoCards().equipped[card.sp] // the free base card fights again
   delete evoCards().cards[uid]
   evoGive("bottleCap", n)
   evoMkLog({ at: Date.now(), op: "sell", sp: card.sp, pool: evoMkPool(card), n, train: card.train || 0 })
@@ -112,10 +113,10 @@ function evoMarketTab() {
     ${v.mine ? "" : ["", "A", "B", "C"].map((p) => `<div class="evo-btn small ${v.pool === p ? "on" : ""}" onclick="evoMkView.pool='${p}'; evoRenderPanel()">${p ? t("ed.reserve", { r: p }) : t("mk.all")}</div>`).join("")}</div>`
   if (v.mine) {
     const mine = Object.values(evoCards().cards).filter((c) => evoMkCanSell(c) !== "notDraft").sort((a, b) => (evoMkPool(a) > evoMkPool(b) ? 1 : -1))
-    const why = { equipped: t("mk.whyEquipped"), locked: t("mk.whyLocked") }
     return head + `<div class="evo-hint">${t("mk.sellInfo")}</div>
-      ${mine.length ? `<div class="evo-grid">${mine.map((c) => { const ok = evoMkCanSell(c); return `<div class="evo-ed-cell">${evoCardHtml(c, { small: true })}${evoMkValueHtml(c, evoMkPool(c))}
-        <div class="evo-btn ${ok === true ? "" : "off"}" title="${ok === true ? "" : why[ok] || ""}" onclick="evoMkDoSell('${c.uid}')">${t("mk.sell")} · ${evoMkSellPrice(c)} ${EVO_ECLAT}</div></div>` }).join("")}</div>` : `<div class="evo-hint">${t("mk.noneToSell")}</div>`}`
+      ${mine.length ? `<div class="evo-grid evo-mk-grid">${mine.map((c) => { const ok = evoMkCanSell(c); return `<div class="evo-ed-cell evo-mk-cell">${evoCardHtml(c, { small: true })}
+        ${evoIsEquipped(c) ? `<small class="evo-mk-tag">${t("mk.tagEquipped")}</small>` : ""}
+        ${ok === true ? `<div class="evo-btn evo-mk-btn" onclick="evoMkDoSell('${c.uid}')">${t("mk.sell")} <b>${EVO_ECLAT} ${evoMkSellPrice(c)}</b></div>` : `<div class="evo-btn evo-mk-btn off">${t("mk.whyLocked")}</div>`}</div>` }).join("")}</div>` : `<div class="evo-hint">${t("mk.noneToSell")}</div>`}`
   }
   // sorting and filters (feedback 15/12): price or GEN, high to low by default; type and profile
   const gen = (x) => evoGenOf(x.tpl.sp, x.tpl.ivs).gen
@@ -128,9 +129,8 @@ function evoMarketTab() {
     ${sel("type", [["", t("mk.anyType")], ...types.map((tp) => [tp, format(tp)])])}${sel("prof", [["", t("mk.anyProf")], ...["atk", "satk", "tank", "spe", "flex"].map((p) => [p, t("prof." + p)])])}
     <span class="evo-hint">${t("mk.count", { n: list.length })}</span></div>`
   const why = { owned: t("mk.whyOwned"), eclats: t("mk.whyEclats") }
-  return head + tools + `<div class="evo-grid">${list.map((x) => { const ok = evoMkCanBuy(x); return `<div class="evo-ed-cell">${evoCardHtml(evoEdCardOf(x.tpl), { small: true, noShiny: true })}
-      <small class="evo-mk-from">${t("ed.reserve", { r: x.tpl.pool })} · ${evoEsc(evoEventName(x.ev))}</small>${evoMkValueHtml(x.tpl, x.tpl.pool)}
-      <div class="evo-btn ${ok === true ? "" : "off"}" title="${ok === true ? "" : why[ok] || ""}" onclick="evoMkDoBuy('${x.id}')">${ok === "owned" ? t("mk.owned") : `${t("mk.buy")} · ${x.price.toLocaleString()} ${EVO_ECLAT}`}</div></div>` }).join("")}</div>`
+  return head + tools + `<div class="evo-grid evo-mk-grid">${list.map((x) => { const ok = evoMkCanBuy(x); return `<div class="evo-ed-cell evo-mk-cell">${evoCardHtml(evoEdCardOf(x.tpl), { small: true, noShiny: true })}
+      <div class="evo-btn evo-mk-btn ${ok === true ? "" : "off"}" onclick="evoMkDoBuy('${x.id}')">${ok === "owned" ? t("mk.owned") : `${t("mk.buy")} <b>${EVO_ECLAT} ${x.price.toLocaleString()}</b>`}</div></div>` }).join("")}</div>`
 }
 function evoMkDoBuy(id) {
   const item = evoMkCatalog().find((x) => x.id === id)
@@ -140,6 +140,7 @@ function evoMkDoBuy(id) {
 function evoMkDoSell(uid) {
   const c = evoCards().cards[uid]
   if (evoMkCanSell(c) !== true) return
-  if (!confirm(t(c.train ? "mk.confirmSellProgress" : "mk.confirmSell", { name: format(c.sp), n: evoMkSellPrice(c), lvl: c.train }))) return
+  const eq = evoIsEquipped(c) ? "\n" + t("mk.confirmEquipped") : ""
+  if (!confirm(t(c.train ? "mk.confirmSellProgress" : "mk.confirmSell", { name: format(c.sp), n: evoMkSellPrice(c), lvl: c.train }) + eq)) return
   if (evoMkSell(uid)) evoRenderPanel()
 }

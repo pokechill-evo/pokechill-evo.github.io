@@ -259,7 +259,7 @@ window.evoCardHtml = function (card, opts = {}) {
   </div>`
 }
 // Detail view: the six stat ratings behind the GEN (card bonuses included), with each stat's card bonus.
-const evoBonusTag = (card, s) => { const m = typeof evoStatMult === "function" ? evoStatMult(card, s) : 1; return Math.abs(m - 1) < 0.0005 ? "" : `<em class="evc-bonus ${m > 1 ? "up" : "down"}">${m > 1 ? "+" : "−"}${Math.round(Math.abs(m - 1) * 1000) / 10} %</em>` }
+const evoBonusTag = (card, s) => { const m = typeof evoStatMult === "function" ? evoStatMult(card, s) : 1; return Math.abs(m - 1) < 0.0005 ? "" : `<em class="evc-bonus ${m > 1 ? "up" : "down"}">${m > 1 ? "+" : "−"}${(Math.round(Math.abs(m - 1) * 1000) / 10).toLocaleString(evoLang() === "fr" ? "fr-FR" : "en-US")} %</em>` }
 window.evoStatBars = function (card) {
   const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card), card), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
   // 16/12: at level 100 a Pokemon can still grow through its IVs, so "max" is the species with perfect IVs (6 everywhere).

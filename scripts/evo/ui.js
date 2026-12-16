@@ -176,7 +176,8 @@ function evoTransferClick(fromUid, toUid) {
 
 // Progression block (16/12, card bonuses): level and bar, what the card gives now, then ONE action:
 // assign a point, level up (choosing a group at a tier), or nothing left to do.
-const evoPct = (m) => `${m >= 1 ? "+" : "−"}${Math.round(Math.abs(m - 1) * 1000) / 10} %`
+const evoNum = (n) => n.toLocaleString(evoLang() === "fr" ? "fr-FR" : "en-US")
+const evoPct = (m) => `${m >= 1 ? "+" : "−"}${evoNum(Math.round(Math.abs(m - 1) * 1000) / 10)} %`
 function evoGroupBtn(card, g, fn, on) {
   const stats = EVO_GROUPS[g].map((st) => t("stat." + st)).join(" · ")
   return `<div class="evo-prog-group ${on ? "" : "off"}" onclick="if(${fn}(evoGetCard('${card.uid}'),'${g}')) {evoPulse(); evoRenderPanel()}">

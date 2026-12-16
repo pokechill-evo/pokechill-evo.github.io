@@ -7705,3 +7705,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-cost-total span, .evo-cost-total b { color: #ffd76a; font-size: .85rem; }
 .evo-cost-have.short b { color: #ff8a7a; }
 .evo-prog-up small { font-size: .75rem; opacity: .8; }
+/* Market (16/12): card + one button, nothing else */
+.evo-mk-grid { gap: .7rem; }
+.evo-mk-cell { display: flex; flex-direction: column; align-items: center; gap: .35rem; position: relative; }
+.evo-mk-btn { width: 100%; box-sizing: border-box; display: flex !important; justify-content: space-between; align-items: center; gap: .3rem; }
+.evo-mk-btn b { display: inline-flex; align-items: center; gap: .2rem; }
+.evo-mk-tag { position: absolute; top: .3rem; left: 50%; transform: translateX(-50%); z-index: 8; font-size: .62rem; padding: .05rem .45rem; border-radius: 1rem; background: #ffd76a; color: #2a2210; font-weight: bold; }

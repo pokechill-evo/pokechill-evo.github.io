@@ -424,15 +424,15 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
   assert.equal(w.eval("item.bottleCap.got"), 100);
   assert.equal(w.eval(`evoMkCanBuy(evoMkCatalog().find(x => x.id === "${a.id}"))`), "owned");
   assert.equal(w.eval(`evoMkBuy("${a.id}")`), null);
-  // selling: protected when equipped or locked, otherwise fixed price and the card leaves (the Pokemon stays)
-  w.eval(`evoEquip(evoGetCard("${card.uid}"))`);
-  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "equipped");
-  w.eval(`evoEquip(evoBaseCard("${a.sp}")); evoGetCard("${card.uid}").lock = true`);
+  // selling: protected when locked; an equipped card sells too (16/12) and the base card fights again
+  w.eval(`evoEquip(evoGetCard("${card.uid}")); evoGetCard("${card.uid}").lock = true`);
   assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), "locked");
   w.eval(`evoGetCard("${card.uid}").lock = false`);
+  assert.equal(w.eval(`evoMkCanSell(evoGetCard("${card.uid}"))`), true, "equipped cards can be sold");
   assert.equal(w.eval(`evoMkSell("${card.uid}")`), Math.floor(a.price / 25), "1/25 of the buying price");
   assert.equal(w.eval("item.bottleCap.got"), 100 + Math.floor(a.price / 25));
   assert.equal(w.eval(`!!evoCards().cards["${card.uid}"]`), false);
+  assert.equal(w.eval(`evoEquippedCard("${a.sp}").base`), true, "the base card takes over");
   assert.ok(w.eval(`pkmn["${a.sp}"].caught > 0`));
   assert.equal(w.eval(`evoMkCanSell(evoBaseCard("${a.sp}"))`), "notDraft", "captured Pokemon are never sold");
   assert.equal(ev(w, "evoState().mkLog.map(e => e.op)").join(), "sell,buy");
@@ -440,7 +440,7 @@ test("market: prices follow the card value, buy any Draft card once, sell unequi
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("market")`);
     assert.ok(w.eval(`document.querySelectorAll("#evo-panel .evo-ed-cell").length`) >= cat.length);
     w.eval(`evoMkView.mine = true; evoRenderPanel()`);
-    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "1/25 de son prix" : "1/25 of its buying price"));
+    assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).includes(l === "fr" ? "1/25 du prix" : "1/25 of the buying price"));
     w.eval(`evoMkView.mine = false`);
   }
   close();
