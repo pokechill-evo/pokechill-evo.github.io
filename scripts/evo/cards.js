@@ -249,6 +249,20 @@ function evoSpendFrags(sp, n) {
   for (const id of [sp, ...evoFamily(sp).filter((x) => x !== sp)]) { const k = Math.min(n, f[id] || 0); f[id] = (f[id] || 0) - k; n -= k; if (!n) break }
 }
 
+// 16/12: fighting with a Pokemon sometimes gives a fragment of its family: rare, and capped per day.
+const EVO_BATTLE_FRAG = { chance: 1 / 40, perDay: 5 }
+function evoBattleFrag(roll = Math.random()) {
+  const sp = typeof team !== "undefined" && team[exploreActiveMember]?.pkmn?.id
+  if (!sp || !pkmn[sp] || roll >= EVO_BATTLE_FRAG.chance) return false
+  const s = evoCards(), day = new Date().toDateString()
+  if (s.battleFrags?.day !== day) s.battleFrags = { day, n: 0 }
+  if (s.battleFrags.n >= EVO_BATTLE_FRAG.perDay) return false
+  s.battleFrags.n++
+  s.frags[sp] = (s.frags[sp] || 0) + 1
+  evoToast(`${evoSprite(sp)} <span>${t("frag.battle", { name: format(sp), n: s.battleFrags.n, max: EVO_BATTLE_FRAG.perDay })}</span>`, "gold")
+  return true
+}
+
 // Reaching a tier (levels 6, 12... 30) asks for a stat group; a converted card may also owe picks.
 const evoPendingUps = (card) => evoTier(card) - (card.ups?.length || 0)
 const evoNeedsGroup = (card) => (card.train + 1) % EVO_TIER_LEVELS === 0

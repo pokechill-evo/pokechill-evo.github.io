@@ -48,6 +48,8 @@ Total du niveau 0 au niveau 30 : **420 Capsules d'Argent et 192 fragments**. Un 
 
 Chaque capture d'un Pokémon déjà possédé donne un **fragment**. Les fragments sont **partagés par famille d'évolution** : recapturer des Salamèche fait monter une carte Dracaufeu.
 
+**En combat** : quand un Pokémon combat avec vous, il gagne parfois (environ 1 victoire sur 40) un fragment de sa famille, **5 maximum par jour** au total.
+
 <img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
 ## Playstyles

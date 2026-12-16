@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.6 — 7.26.0-evo] — 2026-12-16
+
+### Ajouté
+- **Fragments gagnés en combat** : le Pokémon qui combat gagne parfois un fragment de sa famille (environ 1 victoire sur 40), 5 au maximum par jour. Jouer avec ses Pokémon fait avancer leurs cartes, et aide pour les rares qu'on attrape rarement en double.
+
 ## [Evo 1.5.3 — 7.25.3-evo] — 2026-12-16
 
 ### Modifié

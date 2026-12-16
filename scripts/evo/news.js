@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.6", items: [
+    { ico: "bottleCap", fr: ["Fragments en combat", "Le Pokémon qui combat gagne parfois un fragment de sa famille, 5 au maximum par jour."],
+      en: ["Fragments in battle", "The Pokémon fighting sometimes earns a fragment of its family, 5 a day at most."] },
+  ] },
   { v: "1.5.2", items: [
     { ico: "festivalTicket", fr: ["Accessoires en combat", "Choisir un accessoire suffit pour qu'il soit porté en combat. La fiche du Pokémon le montre, dans un panneau Progression, Playstyles et Accessoire refait."],
       en: ["Accessories in battle", "Picking an accessory is enough to wear it in battle. The Pokémon sheet shows it, in a redesigned Progression, Playstyles and Accessory panel."] },
