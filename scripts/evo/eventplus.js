@@ -127,7 +127,7 @@ function evoZoneSync() {
         <span style="font-size:1.2rem">${evoEsc(a.name)}</span>
         <span><strong style="background:#4f9bd1">${t("zone.until", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })}</strong>
         <strong style="background:#B18451">${t("zone.level", { a: Math.max(1, a.level - 10), b: a.level })}</strong>
-        ${typeof evoGalGain === "function" ? `<strong style="background:#5a6fb0">${t("zone.shards", { name: evoEsc(evoGalName(ev)), n: evoZoneShardsToday(), max: EVO_ZONE_SHARDS.cap })}</strong>` : ""}</span></span></div>
+        ${typeof evoGalGain === "function" ? `<strong class="evo-zone-shards" title="${t("zone.shards", { name: evoEsc(evoGalName(ev)), n: evoZoneShardsToday(), max: EVO_ZONE_SHARDS.cap })}">${evoGalIcon(ev)}${evoZoneShardsToday()}/${EVO_ZONE_SHARDS.cap}</strong>` : ""}</span></span></div>
       <div style="width: 8rem;" class="explore-ticket-right">
         <span class="explore-ticket-bg" style="background-image: url(img/bg/${a.background}.png);"></span>
         <img class="explore-ticket-sprite sprite-trim" style="z-index: 10;" src="img/pkmn/sprite/${a.icon.id}.png"></div>`

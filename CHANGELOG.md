@@ -5,7 +5,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Evo 1.6.1 — 7.26.1-evo] — 2026-12-16
 
 ### Ajouté
-- **Zone d'événement** : le ticket indique la monnaie à gagner et le compteur du jour (« Flocons à gagner : 7/20 aujourd'hui »). Chaque gain affiche aussi le compteur, et un message prévient quand la limite de 20 par jour est atteinte.
+- **Zone d'événement** : le ticket montre une petite pastille avec l'icône de la monnaie et le compteur du jour (❄ 7/20), le détail au survol. Chaque gain affiche aussi le compteur, et un message prévient quand la limite de 20 par jour est atteinte.
 
 ## [Evo 1.6 — 7.26.0-evo] — 2026-12-16
 
