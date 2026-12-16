@@ -8,7 +8,7 @@ const EVO_GAL = { obj: 30, evb: [20, 40, 60], evbDaily: 5, dup: { A: 30, B: 8, C
 
 function evoGalName(ev = evoCurrentEvent()) { return ev.shard?.name?.[evoLang()] || ev.shard?.name?.en || t("gal.shards") }
 function evoGalIcon(ev = evoCurrentEvent()) { return `<img class="evo-ico" src="${ev.shard?.icon || `img/items/${ev.types[0]}Gem.png`}" alt="">` }
-function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {}; const st = (s.gal[ev.id] ||= { n: 0, got: {} }); st.end ||= Date.parse(ev.end) || 0; return st }
+function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {}; const st = (s.gal[ev.id] ||= { n: 0, got: {} }); st.end = Math.max(st.end || 0, Date.parse(ev.end) || 0); /* an event made longer keeps its shards */ return st }
 
 // No legendary, mythical, Ultra Beast, Paradox or special form in the Gallery (feedback 15/12: never a top card).
 // The game keeps no legendary flag (base stats are tiers 1-6 at runtime), hence the list, plus the rift lists.

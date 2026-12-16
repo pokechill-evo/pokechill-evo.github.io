@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.2 — 7.22.0-evo] — 2026-12-16
+
+### Ajouté
+- **Festival givré prolongé jusqu'au 28 décembre** : chapitre 3 « Noël givré » le 21, 3e semaine de Draft (Baojian, Glaivodo, Hotte-de-Fer à la une), 2 nouveaux objectifs de chapitre. Les Flocons et la Galerie durent aussi une semaine de plus.
+
+### Corrigé
+- Série de connexion : chiffres centrés sous les icônes, coche des jours reçus en haut à droite.
+- Expédition sauvage verrouillée : même aspect que les autres menus verrouillés du jeu.
+
 ## [Evo 1.2 — 7.21.3-evo] — 2026-12-16
 
 ### Modifié
