@@ -10,7 +10,7 @@ Every Pokémon you own has a free **base card**. More copies come from the [Draf
 
 | Part | Meaning |
 |---|---|
-| **GEN** (top left) | the Pokémon's strength now: species stars, its IVs and its **level**. Half of the MAX at level 1, the MAX at level 100: every level raises the card. Draft, market and Gallery cards show their **MAX** |
+| **GEN** (top left) | the Pokémon's strength now: species stars, its IVs and its **level**. Half of its level-100 value at level 1, all of it at level 100: every level raises the card. Draft, market and Gallery cards show their GEN at level 100 (**LV.100**). At level 100, GEN still rises with IVs (Genetics): the card sheet shows the max with perfect IVs |
 | **Recommended GEN** | on bosses and rifts: the team GEN to aim for. Green = ready, orange = close, red = too weak for now. Team GEN (average of the 6) shows on the Team screen |
 | **Profile** (PHY, SPC, TANK, SPD, FLEX) | the role its stats suggest |
 | **Edition** (Classic, Winter…) | where the card comes from; it does not make it "stronger" |

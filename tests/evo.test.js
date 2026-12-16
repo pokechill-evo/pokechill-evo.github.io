@@ -1126,7 +1126,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   const g1 = w.eval(`pkmn.${sp}.level = 1; evoGenNow("${sp}", evoCardIvs(evoEquippedCard("${sp}")))`);
   assert.ok(g1 <= Math.ceil(max / 2) + 1 && g1 >= Math.floor(max / 2), `${g1} vs ${max}`);
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
-  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>MAX`));
+  assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);

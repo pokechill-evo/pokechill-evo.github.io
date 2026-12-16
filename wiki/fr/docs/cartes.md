@@ -10,7 +10,7 @@ Chaque Pokémon possédé a une **carte de base** gratuite. Depuis la 7.9, le **
 
 | Élément | Signification |
 |---|---|
-| **GEN** (en haut à gauche) | force actuelle du Pokémon : les étoiles de l'espèce, ses IV et son **niveau**. Elle vaut la moitié du MAX au niveau 1 et le MAX au niveau 100 : chaque niveau fait monter la carte. Les cartes du Draft, du marché et de la Galerie affichent leur **MAX** |
+| **GEN** (en haut à gauche) | force actuelle du Pokémon : les étoiles de l'espèce, ses IV et son **niveau**. Elle vaut la moitié de sa valeur du niveau 100 au niveau 1, toute au niveau 100 : chaque niveau fait monter la carte. Les cartes du Draft, du marché et de la Galerie affichent leur GEN au niveau 100 (**N.100**). Au niveau 100, la GEN monte encore avec les IV (Génétique) : la fiche indique le max avec des IV parfaits |
 | **GEN conseillée** | sur les boss et les failles : la GEN d'équipe à viser. Vert = prêt, orange = presque, rouge = trop faible pour l'instant. La GEN d'équipe (moyenne des 6) s'affiche dans l'écran Équipe |
 | **Profil** (ATT, SPÉ, TANK, VIT, POLY) | le rôle que suggèrent ses stats |
 | **Édition** (Classique, Hivernale…) | d'où vient la carte ; elle ne la rend pas « plus forte » |
