@@ -58,7 +58,7 @@ function evoEditorCard(id) {
   host.insertAdjacentHTML("beforeend", `<div id="evo-editor-card" class="evo-sheet">
     <div class="evo-sheet-sec"><div class="evo-sheet-head"><span>${t("card.level")}</span><b class="evo-sheet-pill">${card.train}/${EVO_TRAIN_MAX}</b></div>
       <div class="evo-sheet-bar"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span>${ticks}</div>
-      <div class="evo-sheet-meta"><span>${evoTierName(tier)}</span><span>${t("res.frags", { n: evoFamFrags(id) })}</span><span>${t("card.copies", { n })}</span></div></div>
+      <div class="evo-sheet-meta"><span>${t("prog.all", { pct: "+" + Math.round(EVO_LEVEL_BONUS * card.train * 1000) / 10 + " %" })}</span><span>${evoTierName(tier)}</span><span>${t("res.frags", { n: evoFamFrags(id) })}</span><span>${t("card.copies", { n })}</span></div></div>
     <div class="evo-sheet-sec"><div class="evo-sheet-head"><span>${t("card.psTitle")}</span>${ps.length ? `<b class="evo-sheet-pill">${ps.length}</b>` : ""}</div>
       ${ps.length ? `<div class="evo-editor-ps">${ps.map((x) => evoPsBadge(x, card)).join("")}</div>` : `<div class="evo-sheet-empty">${t("card.psNone")}</div>`}</div>
     <div class="evo-sheet-sec evo-sheet-decor" onclick="openDecor()" title="${t("wd.slotHint")}"><span class="evo-sheet-dot">${d ? `<img src="img/decor/${d}.png" alt="" onload="evoDecorIcon(this)">` : "+"}</span>
@@ -87,7 +87,7 @@ document.addEventListener("contextmenu", (e) => {
 
 // ---- the game's Pokemon box: sort by card GEN, filter by role (feedback 15/12) ----
 let evoBoxCache = {}
-function evoBoxCard(sp) { return (evoBoxCache[sp] ||= (() => { const c = evoEquippedCard(sp), own = evoCardIvs(c); return { gen: evoGenNow(sp, own), prof: evoProfileOf(sp, own) } })()) }
+function evoBoxCard(sp) { return (evoBoxCache[sp] ||= (() => { const c = evoEquippedCard(sp), own = evoCardIvs(c); return { gen: evoGenNow(sp, own, c), prof: evoProfileOf(sp, own) } })()) }
 function evoBoxGen(sp) { try { return evoBoxCard(sp).gen } catch (e) { return 0 } }
 function evoBoxRoleOk(sp) { const v = document.getElementById("pokedex-filter-evorole")?.value; if (!v || v === "all") return true; try { return evoBoxCard(sp).prof === v } catch (e) { return true } }
 function evoBoxControls() {

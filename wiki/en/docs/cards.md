@@ -34,15 +34,15 @@ A card goes from **level 0 to level 30**. Every 6 levels it reaches a new **tier
 
 From level 0 to level 30: **420 Bottle Caps and 192 fragments**. A missing fragment can be paid **5 caps**: a legendary caught only once can still reach level 30, slowly.
 
-- **Each level**: +0.5% damage dealt and −0.5% damage taken.
-- **Each tier**: you choose a **group**, which gets +1 IV (6 at most):
+- **Each level**: +0.5% to **every stat** of the card (HP, Attack, Defense, Sp. Atk, Sp. Def, Speed). Level 30 = +15% everywhere.
+- **Each tier**: you get a **stat point** to put in a **group**, which gets +3% (no cap; IVs are trained in Training):
 
 | Group | Effect |
 |---|---|
-| Power | +1 IV in Attack and Sp. Atk |
-| Resistance | +1 IV in Defense and Sp. Def |
-| Vitality | +1 IV in HP |
-| Speed | +1 IV in Speed |
+| Power | +3% in Attack and Sp. Atk |
+| Resistance | +3% in Defense and Sp. Def |
+| Vitality | +3% in HP |
+| Speed | +3% in Speed |
 
 ## Fragments
 

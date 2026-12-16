@@ -40,7 +40,7 @@ function evoMyTeam() {
     const sp = cur["slot" + i]?.pkmn, p = pkmn[sp]
     if (!p?.bst) continue
     const card = evoEquippedCard(sp)
-    out.push({ sp, lvl: p.level || 1, mv: Object.values(p.moves || {}).filter((m) => m && move[m]).slice(0, 4), gen: evoGenOf(sp, evoCardIvs(card)).gen, ps: evoCardPs(card).map((x) => [...x]), tier: evoTier(card) })
+    out.push({ sp, lvl: p.level || 1, mv: Object.values(p.moves || {}).filter((m) => m && move[m]).slice(0, 4), gen: evoGenOf(sp, evoCardIvs(card), card).gen, ps: evoCardPs(card).map((x) => [...x]), tier: evoTier(card) })
   }
   return out
 }

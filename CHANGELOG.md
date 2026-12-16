@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8 — 7.28.0-evo] — 2026-12-16
+
+### Modifié
+- **Progression des cartes** : chaque niveau donne **+0,5 % à toutes les stats** (avant : seulement dégâts infligés et subis), chaque point de stats **+3 % à son groupe** (avant : +1 IV, inutile une fois les IV entraînés et perdu au-delà de 6). Les cartes déjà montées gardent leurs niveaux et leurs points, qui donnent automatiquement les nouveaux bonus. Les bonus comptent dans la GEN.
+- **Fiche d'une carte** : une seule liste de stats avec le bonus de la carte au bout de chaque ligne ; bloc Progression refait (barre à paliers, bonus actuels, une seule action : répartir un point, monter d'un niveau avec son prix, ou choisir un groupe au palier).
+- **Fiche du Pokémon** : la progression affiche le bonus « Toutes les stats +x % ».
+
 ## [Evo 1.7.1 — 7.27.1-evo] — 2026-12-16
 
 ### Modifié

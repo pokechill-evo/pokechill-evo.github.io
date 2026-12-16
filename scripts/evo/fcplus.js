@@ -33,7 +33,7 @@ setInterval(() => { try { if (saved?.evo) evoStreakCheck() } catch (e) {} }, 600
 const EVO_SWAP = { need: 5, cap: 2 }
 function evoSwapCards(ev = evoCurrentEvent()) {
   return Object.values(evoCards().cards).filter((c) => (c.src || "").startsWith(ev.id + ":") && c.src.endsWith(":B") && evoCanTransfer(c))
-    .sort((a, b) => evoGenOf(a.sp, evoCardIvs(a)).gen - evoGenOf(b.sp, evoCardIvs(b)).gen)
+    .sort((a, b) => evoGenOf(a.sp, evoCardIvs(a), a).gen - evoGenOf(b.sp, evoCardIvs(b), b).gen)
 }
 function evoSwapLeft(ev = evoCurrentEvent()) { return EVO_SWAP.cap - (evoEventState(ev).swaps || 0) }
 function evoSwap(rnd = Math.random) {

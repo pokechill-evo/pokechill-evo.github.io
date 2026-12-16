@@ -64,7 +64,7 @@ function evoBossState() {
 
 // Reward multiplier: modest teams earn more (feedback of 15/12). GEN of each fighter's equipped card.
 function evoBossTeamIds() { const cur = saved.previewTeams?.[saved.currentPreviewTeam] || {}; return [1, 2, 3, 4, 5, 6].map((i) => cur["slot" + i]?.pkmn).filter((sp) => pkmn[sp]?.bst) }
-function evoBossTeamGen(ids = evoBossTeamIds()) { return ids.length ? Math.round(ids.reduce((a, id) => a + evoGenNow(id, evoCardIvs(evoEquippedCard(id))), 0) / ids.length) : 0 } // GEN now, level included (16/12)
+function evoBossTeamGen(ids = evoBossTeamIds()) { return ids.length ? Math.round(ids.reduce((a, id) => a + evoGenNow(id, evoCardIvs(evoEquippedCard(id)), evoEquippedCard(id)), 0) / ids.length) : 0 } // GEN now, level included (16/12)
 function evoBossMult(gen) { return Math.round(Math.min(2, Math.max(0.5, 1 + (EVO_BOSS_GEN_REF - gen) / 20)) * 100) / 100 }
 
 function evoBossBattle() {

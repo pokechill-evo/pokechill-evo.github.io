@@ -169,7 +169,13 @@ const QLV = { silver: "argent", gold: "or", elite: "elite", prism: "elite" }
 const GEM_KEYS = ["empty", "emerald", "sapphire", "ruby", "diamond", "prism"]
 const ivsOf = (sp, own) => Object.fromEntries(STATS.map((s) => [s, Math.min(6, (own || pkmn[sp].ivs)?.[s] || 0)]))
 // GEN of a card: species stars + its IVs (a Draft card has its own, otherwise the Pokemon's).
-function evoGenOf(sp, own) { return gen(pkmn[sp].bst, ivsOf(sp, own)) }
+function evoGenOf(sp, own, card) {
+  const g = gen(pkmn[sp].bst, ivsOf(sp, own))
+  if (!card || typeof evoStatMult !== "function") return g
+  const r = Object.fromEntries(STATS.map((s) => [s, Math.round(g.r[s] * evoStatMult(card, s))])) // 16/12: card bonuses count in GEN
+  const best = r.atk >= r.satk ? "atk" : "satk", w = { hp: 1, def: 1, sdef: 1, spe: 1.5, [best]: 2, [best === "atk" ? "satk" : "atk"]: 0.5 }
+  return { gen: Math.round(STATS.reduce((a, s) => a + r[s] * w[s], 0) / 7), r }
+}
 function evoProfileOf(sp, own) {
   const r = evoGenOf(sp, own).r, s = { atk: r.atk, satk: r.satk, tank: (r.def + r.sdef + r.hp) / 3 + 4, spe: r.spe }
   const o = Object.entries(s).sort((a, b) => b[1] - a[1]); return o[0][1] - o[1][1] < 3 ? "flex" : o[0][0]
@@ -214,7 +220,7 @@ window.evoDecorFit = function (el) {
 // An owned Pokemon shows its GEN now: half of the max at level 1, the whole max at level 100, so levelling up
 // raises the card. Previews (Draft, market, Gallery) show the MAX, labelled so.
 function genNow(max, lvl) { return Math.max(1, Math.round(max * (0.5 + 0.5 * Math.min(100, Math.max(1, lvl || 1)) / 100))) }
-function evoGenNow(sp, own) { return genNow(evoGenOf(sp, own).gen, pkmn[sp]?.caught > 0 ? pkmn[sp].level : 1) }
+function evoGenNow(sp, own, card) { return genNow(evoGenOf(sp, own, card).gen, pkmn[sp]?.caught > 0 ? pkmn[sp].level : 1) }
 window.evoGenNow = evoGenNow
 window.evoGenAt = genNow
 // What GEN to bring (16/12, so GEN tells you something): a good card (max 42) at the opponent's level, +4 per extra
@@ -226,7 +232,7 @@ window.evoGenChip = function (reco) {
   return `<span class="evo-genreco ${c}" title="${t("gen.teamHint")}">${t("gen.reco", { n: reco })} · ${t("gen.team", { n: team })}</span>`
 }
 function face(card, opts) {
-  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card)), pal = evoTier(card)
+  const sp = card.sp, p = pkmn[sp], R = evoGenOf(sp, evoCardIvs(card), card), pal = evoTier(card)
   const live = !opts.noShiny && p.caught > 0, shown = live ? genNow(R.gen, p.level) : R.gen
   const winter = card.ed === "winter", ps = evoCardPs(card).map(([k, q]) => [k, QLV[evoQuality(card, q)] || "argent", evoQuality(card, q)]).filter(([k]) => GLY[k])
   const top = ps.some(([, l]) => l === "elite") ? "fx-elite" : ps.some(([, l]) => l === "or") ? "fx-or" : ""
@@ -252,14 +258,14 @@ window.evoCardHtml = function (card, opts = {}) {
     ${card.train ? `<div class="evc-train" title="${t("card.training")} ${card.train}/${EVO_TRAIN_MAX}"><span style="width:${(card.train / EVO_TRAIN_MAX) * 100}%"></span></div>` : ""}
   </div>`
 }
-// Detail view: the six stat ratings behind the GEN, before the existing card bonus bars.
-const oldBars = window.evoStatBars
+// Detail view: the six stat ratings behind the GEN (card bonuses included), with each stat's card bonus.
+const evoBonusTag = (card, s) => { const m = typeof evoStatMult === "function" ? evoStatMult(card, s) : 1; return Math.abs(m - 1) < 0.0005 ? "" : `<em class="evc-bonus ${m > 1 ? "up" : "down"}">${m > 1 ? "+" : "−"}${Math.round(Math.abs(m - 1) * 1000) / 10} %</em>` }
 window.evoStatBars = function (card) {
-  const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card)), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
+  const sp = card.sp, R = evoGenOf(sp, evoCardIvs(card), card), iv = ivsOf(sp, evoCardIvs(card)), pal = evoTier(card)
   // 16/12: at level 100 a Pokemon can still grow through its IVs, so "max" is the species with perfect IVs (6 everywhere).
-  const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null, top = evoGenOf(sp, Object.fromEntries(STATS.map((k) => [k, 6]))).gen
+  const now = pkmn[sp]?.caught > 0 ? genNow(R.gen, pkmn[sp].level) : null, top = evoGenOf(sp, Object.fromEntries(STATS.map((k) => [k, 6])), card).gen
   return `<div class="evc-gen"><div class="evc-gen-head">GEN <b>${now ?? R.gen}</b> <small>/ ${top} max</small> · ${t("prof." + evoProfileOf(sp, evoCardIvs(card)) + ".long")} · ${t("tier.name", { n: pal, gem: t("gem." + GEM_KEYS[pal]) })}</div>${now !== null ? `<div class="evo-hint">${t("gen.now", { now, at100: R.gen, max: top, lvl: pkmn[sp].level })}</div>` : ""}
-    ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small></div>`).join("")}</div>` + oldBars(card)
+    ${STATS.map((s) => `<div class="evc-sbar"><span>${t("stat." + s)}</span><b>${R.r[s]}</b><div class="bar"><span style="width:${R.r[s]}%; --pc:${R.r[s] >= 80 ? "#6be0a3" : R.r[s] >= 65 ? "#6fd3ff" : "#8a93a3"}"></span></div><small>${"★".repeat(pkmn[sp].bst[s])} · IV ${iv[s]}</small>${evoBonusTag(card, s)}</div>`).join("")}</div>` // 16/12: one list, the card bonus on each line
 }
 // Detail sheet: the same metal badge as on the card, with its name and level.
 // Tap the gem (feedback 15/12: the colour alone said nothing): its tier and the whole ladder.
