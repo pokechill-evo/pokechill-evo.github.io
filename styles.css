@@ -7602,3 +7602,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #shop-listing .evo-shop-short { opacity: .55; }
 .evo-shop-have { opacity: .8; font-size: .8em; margin-left: .4rem; }
 #evo-shop-tc { height: auto !important; flex-shrink: 0; white-space: normal; line-height: 1.35; font-size: .85rem; box-sizing: border-box; width: 100%; padding: .4rem .7rem; color: #efe6cf; background: #0006; border-radius: .4rem; }
+/* Accessory worn: a small jewel-like badge on the team card's bottom-right corner */
+.evo-teamcard { position: relative; }
+.evo-team-decor { position: absolute; right: .25rem; top: .45rem; z-index: 5; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #3b3550, #15121f 70%); border: 2px solid #ffd76a; box-shadow: 0 0 0 1px #0008, 0 2px 6px #000a, 0 0 8px #ffd76a55; pointer-events: auto; }
+.evo-team-decor img { width: 1.25rem; height: 1.25rem; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 1px 1px #000); }
