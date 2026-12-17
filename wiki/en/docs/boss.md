@@ -78,7 +78,9 @@ The rule is **required**: if your team breaks it, the fight is cancelled as soon
 
 ## Event Gallery
 
-The puzzle Pokemon are the **strongest of the event's types** that are not featured cards (Reserve A): they can be in Reserve B, but the puzzle card is much better (GEN close to the 2nd featured card, gold Playstyle for the first two). No legendary.
+The puzzle Pokemon are the **strongest of the event's types** that are not featured cards (Reserve A): they can be in Reserve B, but the puzzle card is much better (GEN close to the 2nd featured card, gold Playstyle for the first two). No legendary among these four.
+
+A **5th Pokemon**, the biggest, comes last: a **minor legendary or Paradox legendary** of the event's types (never a featured card), for 500 shards. It is meant for players who play the whole event.
 
 A 9-piece puzzle per Pokemon, paid in event shards; each piece costs more than the last (24 → 64 for the best one, 400 in all; 10 → 26 for the smallest). The name stays hidden until the end (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. Since 7.17 the Pokemon unlock in order, the best one last. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.
 

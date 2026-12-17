@@ -78,7 +78,9 @@ La règle est **obligatoire** : si ton équipe ne la respecte pas, le combat est
 
 ## Galerie de l'événement
 
-Les Pokémon du puzzle sont les **plus forts des types de l'événement** qui ne sont pas des cartes vedettes (Réserve A) : ils peuvent être en Réserve B, mais la carte du puzzle est bien meilleure (GEN proche de la 2e carte vedette, Playstyle or pour les deux premiers). Pas de légendaire.
+Les Pokémon du puzzle sont les **plus forts des types de l'événement** qui ne sont pas des cartes vedettes (Réserve A) : ils peuvent être en Réserve B, mais la carte du puzzle est bien meilleure (GEN proche de la 2e carte vedette, Playstyle or pour les deux premiers). Pas de légendaire parmi ces quatre.
+
+Un **5e Pokémon**, le plus gros, arrive en dernier : un **petit légendaire ou un Paradoxe légendaire** des types de l'événement (jamais une carte vedette), pour 500 éclats. Il est fait pour ceux qui jouent tout l'événement.
 
 Un puzzle de 9 pièces par Pokémon, payées en éclats de l'événement ; chaque pièce coûte plus que la précédente (24 → 64 pour le meilleur, 400 en tout ; 10 → 26 pour le plus petit). Le nom reste caché jusqu'à la fin (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce, et la 9e pièce donne la carte. Depuis la 7.17, les Pokémon se débloquent dans l'ordre, le meilleur en dernier. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.
 

@@ -765,8 +765,10 @@ test("feedback 15/12 (lot 14): Draft tickets, Drafts side by side, Market sort a
 test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a card outside the Draft, never above the 3rd featured card", async () => {
   const { window: w, close } = await boot();
   w.eval("evoDailyProgress = () => {}");
-  const cards = ev(w, "evoGalCards().map(c => ({ sp: c.sp, gen: evoGenOf(c.sp, c.ivs).gen, price: c.price }))");
-  assert.equal(cards.length, 4);
+  const all = ev(w, "evoGalCards().map(c => ({ sp: c.sp, gen: evoGenOf(c.sp, c.ivs).gen, price: c.price }))");
+  // 17/12: a 5th card first (last in the queue), a minor or Paradox legendary of the event's types
+  assert.equal(all.length, 5); assert.equal(w.eval(`EVO_GAL_LEGENDS.includes("${all[0].sp}")`), true); assert.equal(all[0].price, 500);
+  const cards = all.slice(1);
   // 17/12: strong species (Draft B allowed, never a featured A card), at most the GEN of the 2nd featured card
   const d = ev(w, "(() => { const d = evoEdDraftOf(evoCurrentEvent()); return { sps: d.weeks.flatMap(w => w.A).map(x => x.sp), gens: d.weeks.map(w => w.A.map(x => evoGenOf(x.sp, x.ivs).gen).sort((a, b) => b - a)) } })()");
   const second = d.gens[d.gens.length - 1][1];
@@ -1374,4 +1376,22 @@ test("news icons all exist (a missing one showed a broken image, 17/12)", () => 
   const s = fs.readFileSync(path.join(root, "scripts/evo/news.js"), "utf8");
   const missing = [...new Set([...s.matchAll(/ico: "(\w+)"/g)].map((m) => m[1]))].filter((i) => !fs.existsSync(path.join(root, "img/items", i + ".png")));
   assert.deepEqual(missing, []);
+});
+
+test("lot 58 (17/12): new rift forms, 5-star battle conditions, Mega-Showdowns for Megas that had no source", async () => {
+  const { window: w, close } = await boot();
+  for (const i of [3, 4]) assert.equal(w.eval(`EVO_RIFTS[${i}].pool.length`), w.eval(`evoRiftPool(EVO_RIFTS[${i}]).length`), "every rift Pokemon exists, tier " + (i + 1));
+  for (const sp of ["groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"]) assert.ok(w.eval(`EVO_RIFTS[4].pool.includes("${sp}") && !!evoRiftField("${sp}")`), sp);
+  for (const sp of w.eval("EVO_RIFTS[4].pool")) assert.ok(w.eval(`!!evoRiftField("${sp}")`), "a condition for every 5-star raid: " + sp);
+  w.eval(`evoState().admin = true; evoRiftState().tiers = { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1 }; evoRiftToday = (i) => i === 4 ? "kyogrePrimal" : "kyuremBlack"`);
+  w.eval("evoRiftBattle(4)"); assert.deepEqual(ev(w, "areas.evoRift.fieldEffect"), [w.eval("field.heavyRain.id")]);
+  w.eval("evoState().socRun = null; evoRiftBattle(3)"); assert.equal(w.eval("areas.evoRift.fieldEffect"), undefined, "reset on the next fight");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); for (const f of Object.values(w.eval("EVO_RIFT_FIELD"))) assert.ok(!/boss\.f\./.test(w.eval(`t("boss.f.${f}")`)), f) }
+  // Mega-Showdowns: no Mega both in a rift and in a rotation; each new one gives its stone and the family's first form
+  const dup = ev(w, `Object.values(areas).filter(a => a.type === "event" && a.rotation && a.team?.slot1 && EVO_RIFTS.some(r => r.pool.includes(a.team.slot1.id))).map(a => a.team.slot1.id)`);
+  assert.deepEqual(dup, []);
+  assert.equal(w.eval("areas.eventMegaDragonite.team.slot1.id"), "megaSalamence");
+  const a = ev(w, `(() => { const a = areas.evoShowdownMegaKangaskhan; return { rot: a.rotation, r: a.reward.map(x => x.id), mv: a.team.slot1Moves.length, ok: a.unlockRequirement.toString().length > 0 } })()`);
+  assert.deepEqual(a.r, ["kangaskhanite", "kangaskhan"]); assert.equal(a.mv, 4); assert.ok(a.rot >= 1 && a.rot <= 6);
+  close();
 });

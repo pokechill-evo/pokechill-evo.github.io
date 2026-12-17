@@ -13,11 +13,15 @@ const EVO_RIFTS = [
   { lvl: 100, bars: 2, cr: 5, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
   { lvl: 100, bars: 2, cr: 10, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
   { lvl: 100, bars: 3, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
-  { lvl: 100, bars: 3, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow"] },
-  { lvl: 100, bars: 4, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma"] },
+  // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
+  { lvl: 100, bars: 3, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran"] },
+  { lvl: 100, bars: 4, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"] },
 ]
 // Daily cristaux halved on 15/12 (tools/economy-sim-1215.js: the rifts were the biggest source, 180 a day).
 const EVO_RIFT_EVENT = { lvl: 100, bars: 3, cr: 15, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
+// 17/12: each 5-star raid has its own permanent battle condition (the game's field effects), shown before the fight.
+const EVO_RIFT_FIELD = { megaRayquaza: "deltaStream", megaZygarde: "coarseSandstorm", ultraNecrozma: "ironBody", groudonPrimal: "harshSun", kyogrePrimal: "heavyRain", megaMewtwoX: "reverseField", megaMewtwoY: "wonderWard", terapagosStellar: "neutralisingGas" }
+function evoRiftField(sp) { const f = EVO_RIFT_FIELD[sp]; return f && field[f] ? f : null }
 const EVO_MUSH_FOR_GMAX = 3
 const EVO_MUSH_ICO = `<img class="evo-ico" src="img/items/mixedMushrooms.png" alt="">`
 
@@ -51,6 +55,8 @@ function evoRiftBattle(i) {
   const area = evoSocArea("evoRift", t("rift.name", { name: format(sp) }), "shadow")
   evoSocFill(area, [{ sp, lvl: r.lvl, mv: [] }])
   area.background = "dimension1"
+  const f = evoRiftField(sp)
+  area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
   area.difficulty = EVO_RIFT_DIFF[hard ? Math.min(4, Math.max(3, r.bars + 1)) : r.bars]
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
@@ -117,6 +123,7 @@ function evoRiftsTab(only) {
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
       <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, (r.bars || 1) + (evoRiftHard(sp, st) ? 1 : 0)))}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
+        ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}
         <div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`
   }
@@ -221,4 +228,37 @@ for (const sp of EVO_RIFTS[2].pool) {
   if (!b) continue
   let sum = Object.values(b).reduce((a, x) => a + x, 0)
   while (sum > 23) { const k = Object.keys(b).reduce((m, x) => (b[x] > b[m] ? x : m)); b[k]--; sum-- }
+}
+
+// ---- Mega-Showdowns of the event rotations (17/12, tester's list) ----
+// 4 of the game's Mega-Showdowns fought a Mega that the rifts now give (Mega Raichu X/Y, Mega Dragonite, Mega
+// Baxcalibur): they now fight a Mega that could be obtained nowhere (its stone was in no reward). The other Megas
+// in the same case get a Mega-Showdown of their own, spread over the 6 rotations, built like the game's own
+// (same entry cost and difficulty as the rotation's other Mega-Showdowns; reward: the stone and the family's first form).
+const EVO_SHOWDOWN_SWAP = { eventMegaRaichuX: "megaSableye", eventMegaRaichuY: "megaAbsol", eventMegaDragonite: "megaSalamence", eventMegaBaxcalibur: "megaGardevoir" }
+const EVO_SHOWDOWN_NEW = ["megaSlowbro", "megaKangaskhan", "megaAmpharos", "megaHoundoom", "megaMedicham", "megaSharpedo", "megaAltaria", "megaBanette", "megaLopunny", "megaAudino", "megaDiancie"]
+function evoShowdownSet(a, mega) {
+  const base = evoMegaBase(mega), stone = evoMegaStone(mega)
+  if (!a || !pkmn[mega]?.bst || !pkmn[base] || !item[stone]) return false
+  evoFamily(base)
+  const root = /^missingno/i.test(evoFamilyRoot[base] || "") || !pkmn[evoFamilyRoot[base]] ? base : evoFamilyRoot[base] // missingno "evolves" into anything
+  // the 4 strongest moves it can learn, its own types first (the game's Mega-Showdowns use hand-picked strong moves)
+  const pool = new Set()
+  for (let k = 0; k < 40; k++) { const x = learnPkmnMove(mega, 110, "wild"); if (move[x]) pool.add(x) }
+  const score = (x) => (move[x].power || 0) * (pkmn[mega].type.includes(move[x].type) ? 1.5 : 1)
+  const mv = [...pool].sort((x, y) => score(y) - score(x) || x.localeCompare(y)).slice(0, 4)
+  Object.assign(a, { name: `${format(base).replace(/^./, (c) => c.toUpperCase())} Mega-Showdown`, icon: pkmn[mega], team: { slot1: pkmn[mega], slot1Moves: mv.length ? mv : [move.tackle.id] }, reward: [item[stone], pkmn[root]] })
+  return true
+}
+{
+  for (const id in EVO_SHOWDOWN_SWAP) evoShowdownSet(areas[id], EVO_SHOWDOWN_SWAP[id])
+  const tpl = {}
+  for (const k in areas) { const a = areas[k]; if (a.type === "event" && typeof a.rotation === "number" && / Mega-Showdown/.test(a.name || "") && a.unlockRequirement && !tpl[a.rotation]) tpl[a.rotation] = a }
+  const rots = Object.keys(tpl).map(Number).sort((x, y) => x - y)
+  EVO_SHOWDOWN_NEW.forEach((mega, i) => {
+    const rot = rots[i % rots.length], t0 = tpl[rot], id = "evoShowdown" + mega[0].toUpperCase() + mega.slice(1)
+    if (!t0 || areas[id]) return
+    areas[id] = { id, rotation: rot, type: "event", background: t0.background, trainer: true, encounter: true, difficulty: t0.difficulty, encounterEffect: t0.encounterEffect, unlockDescription: t0.unlockDescription, unlockRequirement: t0.unlockRequirement, level: t0.level, category: t0.category }
+    if (!evoShowdownSet(areas[id], mega)) delete areas[id]
+  })
 }

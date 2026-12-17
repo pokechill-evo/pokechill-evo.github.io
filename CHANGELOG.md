@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.5 — 7.29.5-evo] — 2026-12-17
+
+### Ajouté
+- **Méga-Dimension** : faille 4★ + Dialga / Palkia / Giratina Originel, Méga-Latios, Méga-Latias, Méga-Heatran ; faille 5★ + Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire. Ces formes étaient dans les données du jeu mais obtenables nulle part.
+- **Conditions des raids 5★** : chaque raid a sa condition permanente (pluie pour Primo-Kyogre, soleil pour Primo-Groudon, météo bloquée pour Méga-Rayquaza…), affichée avant d'entrer.
+- **5e Pokémon du puzzle** : un petit légendaire ou un Paradoxe légendaire des types de l'événement, 500 éclats, en dernier.
+- **11 Méga-Showdowns** pour les Mégas dont la Méga-Gemme n'était obtenable nulle part, répartis dans les 6 rotations d'événement.
+
+### Modifié
+- Les Méga-Showdowns de Méga-Raichu X / Y, Méga-Dracolosse et Méga-Glaivodo (déjà dans les failles) proposent Méga-Ténéfix, Méga-Absol, Méga-Drattak et Méga-Gardevoir.
+
 ## [Evo 1.9.4 — 7.29.4-evo] — 2026-12-17
 
 ### Ajouté
