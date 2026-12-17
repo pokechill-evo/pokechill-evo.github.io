@@ -62,6 +62,12 @@ On a card's sheet (Cards → card), **Transfer training to this card** lists the
 - **Stat choices are reset**: the card shows its points to assign, to put in the stat groups you want.
 - The card can't go past what its Pokémon's level allows (3 Pokémon levels per card level).
 
+## Evolving a card
+
+A card can follow its Pokemon to an **evolution or Mega you already own**: for example a Draft Scizor card becomes a Mega Scizor card. **Evolve this card** button on the card's sheet, **100 Bottle Caps**.
+
+It is **the same card** in a new form: it keeps its IVs, level, points and Playstyles, and it is equipped on the new form. It is moved, never copied, and cannot go back. The old form keeps its base card. GEN is computed again with the new form's stats.
+
 ## Playstyles
 
 Draft cards from reserves A and B carry one or two **Playstyles**, at **Silver / Gold / Elite** level. Values below are in that order.

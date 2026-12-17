@@ -1331,3 +1331,47 @@ test("lot 56 (17/12): Weekly Trial = 3 fights against a trainer, rule required, 
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/undefined|weekly\.\w/.test(w.eval("evoWeeklyHtml()"))) }
   close();
 });
+
+test("lot 57 (17/12): a card evolves to an owned evolution or Mega, moved not copied", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`pkmn.scizor.caught = 1; pkmn.megaScizor.caught = 0; item.bottleCap.got = 500;
+    evoAddCard({ uid: "evo1", sp: "scizor", ed: "event", train: 7, ups: ["pow"], ps: [["technicien", "gold"]], ivs: { hp: 5, atk: 6, def: 4, satk: 3, sdef: 4, spe: 5 }, src: "x:1:A", at: 1 }); evoCards().equipped.scizor = "evo1"`);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo1"))`), [], "only to a form you own");
+  assert.equal(w.eval(`evoCardEvolve("evo1", "megaScizor")`), null);
+  w.eval("pkmn.megaScizor.caught = 1");
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo1"))`), ["megaScizor"]);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoBaseCard("scizor"))`), [], "never a base card");
+  const n = w.eval("Object.keys(evoCards().cards).length");
+  assert.ok(w.eval(`!!evoCardEvolve("evo1", "megaScizor")`));
+  const c = ev(w, `evoGetCard("evo1")`);
+  assert.equal(c.sp, "megaScizor"); assert.equal(c.train, 7); assert.deepEqual(c.ps, [["technicien", "gold"]]); assert.equal(c.ivs.atk, 6);
+  assert.equal(w.eval("Object.keys(evoCards().cards).length"), n, "moved, not copied");
+  assert.equal(w.eval("item.bottleCap.got"), 400);
+  assert.equal(w.eval("evoCards().equipped.megaScizor"), "evo1"); assert.equal(w.eval("evoCards().equipped.scizor"), undefined);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo1"))`), [], "no way back");
+  // scyther card: both scizor and its Mega, two steps
+  w.eval(`evoAddCard({ uid: "evo2", sp: "scyther", ed: "event", train: 0, ups: [], ps: [], src: "x:1:B", at: 2 }); item.bottleCap.got = 50`);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo2"))`), ["scizor", "megaScizor"]);
+  assert.equal(w.eval(`evoCardEvolve("evo2", "scizor")`), null, "not enough caps");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval(`evoCardEvoHtml(evoGetCard("evo2"))`); assert.ok(h.includes("evoCardEvoClick") && !/undefined|cevo\./.test(h)) }
+  close();
+});
+
+test("lot 57: Pokedex and Dictionary searches know the French names, accents optional", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`document.getElementById("pokedex-menu").style.display = "flex"; updatePokedex(); updateDictionary()`);
+  const hit = (fuse, q) => ev(w, `${fuse}.search(${JSON.stringify(q)}).map(r => r.item.id).slice(0, 5)`);
+  const sp = w.eval("fusePkmn._docs.map(p => p.id).find(id => EVO_FR_NAMES.pkmn[id] && EVO_FR_NAMES.pkmn[id].toLowerCase() !== id.toLowerCase())");
+  assert.ok(sp, "a caught Pokemon with a French name");
+  assert.ok(hit("fusePkmn", w.eval(`EVO_FR_NAMES.pkmn["${sp}"]`)).includes(sp), "French name");
+  assert.ok(hit("fusePkmn", sp).includes(sp), "English still works");
+  assert.ok(hit("fuseDictionary", "Salameche").includes("charmander"), "without accent");
+  close();
+});
+
+test("news icons all exist (a missing one showed a broken image, 17/12)", () => {
+  const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
+  const s = fs.readFileSync(path.join(root, "scripts/evo/news.js"), "utf8");
+  const missing = [...new Set([...s.matchAll(/ico: "(\w+)"/g)].map((m) => m[1]))].filter((i) => !fs.existsSync(path.join(root, "img/items", i + ".png")));
+  assert.deepEqual(missing, []);
+});

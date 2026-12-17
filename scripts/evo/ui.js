@@ -77,9 +77,9 @@ function evoCardsTab() {
   const v = evoCardsView
   if (v.detail) return evoCardDetail(v.detail)
   const s = evoCards()
-  const q = v.search.toLowerCase()
+  const q = evoPlain(v.search.trim())
   const list = evoOwnedSpecies().filter((sp) => {
-    if (q && !format(sp).toLowerCase().includes(q) && !sp.toLowerCase().includes(q)) return false
+    if (q && ![].concat(evoSearchNames(sp), format(sp)).some((n) => evoPlain(n).includes(q))) return false // FR or EN name, accents optional (17/12)
     if (v.team && !evoInTeam(sp)) return false
     if (v.edition && !evoCardsOf(sp).some((c) => c.ed === v.edition)) return false
     return true
@@ -146,6 +146,7 @@ function evoCardDetail({ sp, uid }) {
       ${evoCardPs(card).length ? `<div class="evo-prog"><div class="evo-prog-head"><span>${t("card.playstyles")}</span><b class="evo-sheet-pill">${evoCardPs(card).length}</b></div>${evoCardPs(card).map((p) => `<div class="evo-ps-line">${evoPsBadge(p, card)} <span>${evoPsText(p[0], p[1])}</span></div>`).join("")}</div>` : ""}
       ${evoProgHtml(card, train, pay, why)}
       ${typeof evoTransferHtml === "function" ? evoTransferHtml(card) : ""}
+      ${evoCardEvoHtml(card)}
     </div>
   </div>
   <h3>${t("card.copies", { n: copies.length })}</h3>
@@ -167,6 +168,18 @@ function evoTransferHtml(card) {
       <div class="evo-xfer-to"><small>${t("xfer.here")}</small><b>${t("xfer.lv")} ${card.train} → ${p.lvl}</b>${p.capped ? `<small class="evo-xfer-cap">${t("xfer.capped")}</small>` : ""}</div>
       <div class="evo-btn small ${evoCaps() >= p.caps ? "" : "off"}" onclick="evoTransferClick('${c.uid}','${card.uid}')">${EVO_COIN} ${p.caps}</div></div>`).join("")}
     <p class="evo-xfer-foot">${t("xfer.foot")}</p></details>`
+}
+// Card evolution (cards.js evoCardEvolve): one button per form you own.
+function evoCardEvoHtml(card) {
+  const to = evoCardEvoTargets(card), c = EVO_CARD_EVOLVE.caps
+  if (!to.length) return ""
+  return `<div class="evo-prog"><div class="evo-prog-head"><span>${t("cevo.title")}</span></div><div class="evo-prog-why">${t("cevo.lead")}</div>
+    <div class="evo-row">${to.map((sp) => `<div class="evo-btn ${evoCaps() >= c ? "" : "off"}" onclick="evoCardEvoClick('${card.uid}','${sp}')"><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt="" style="height:1.8em;vertical-align:middle"> ${format(sp)} · ${EVO_COIN} ${c}</div>`).join("")}</div></div>`
+}
+function evoCardEvoClick(uid, sp) {
+  const card = evoGetCard(uid)
+  if (!card || !confirm(t("cevo.confirm", { from: format(card.sp), to: format(sp), caps: EVO_CARD_EVOLVE.caps }))) return
+  if (evoCardEvolve(uid, sp)) { evoPulse(); if (typeof saveGame === "function") saveGame(); evoShowDetail(sp, uid) }
 }
 function evoTransferClick(fromUid, toUid) {
   const from = evoGetCard(fromUid), to = evoGetCard(toUid), p = evoTransferPlan(from, to)

@@ -62,6 +62,12 @@ Sur la fiche d'une carte (Cartes → carte), **Transférer un entraînement sur 
 - Les **choix de stats sont réinitialisés** : la carte affiche ses points à répartir, à placer dans les groupes de stats de ton choix.
 - La carte ne peut pas dépasser ce que le niveau de son Pokémon permet (niveau 3 par niveau de carte).
 
+## Faire évoluer une carte
+
+Une carte peut suivre son Pokémon vers une **évolution ou une Méga que tu possèdes déjà** : par exemple une carte Cizayox du Draft devient une carte Méga-Cizayox. Bouton **Faire évoluer la carte** sur la fiche de la carte, **100 capsules**.
+
+C'est **la même carte** qui change de forme : elle garde ses IV, son niveau, ses points et ses Playstyles, et elle est équipée sur la nouvelle forme. Elle est déplacée, jamais copiée, et elle ne peut pas revenir en arrière. L'ancienne forme garde sa carte de base. La GEN est recalculée avec les stats de la nouvelle forme.
+
 ## Playstyles
 
 Les cartes de Draft des réserves A et B portent un ou deux **Playstyles**, de niveau **Argent / Or / Élite**. Les valeurs ci-dessous sont dans cet ordre.

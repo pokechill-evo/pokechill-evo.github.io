@@ -3,7 +3,9 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
-    { ico: "trophy", fr: ["Épreuve de la semaine", "3 combats contre le dresseur de l'Épreuve (niv. 60, 80, 100), avec la règle de la semaine obligatoire. La 3e victoire : ticket de Draft, 2 tickets Auto-Refight et une médaille."],
+    { ico: "megaShard", fr: ["Faire évoluer une carte", "Une carte suit son Pokémon vers une évolution ou une Méga que tu possèdes (Cizayox → Méga-Cizayox) : même carte, 100 capsules. Et la recherche trouve les noms français."],
+      en: ["Evolve a card", "A card follows its Pokemon to an evolution or Mega you own (Scizor → Mega Scizor): same card, 100 Bottle Caps. Searches now find French names too."] },
+    { ico: "autoRefightTicket", fr: ["Épreuve de la semaine", "3 combats contre le dresseur de l'Épreuve (niv. 60, 80, 100), avec la règle de la semaine obligatoire. La 3e victoire : ticket de Draft, 2 tickets Auto-Refight et une médaille."],
       en: ["Weekly Trial", "3 fights against the Trial trainer (lv. 60, 80, 100), with the week's rule required. The 3rd win: a Draft ticket, 2 Auto-Refight tickets and a medal."] },
     { ico: "festivalTicket", fr: ["Noël dès le 20/12", "Noël givré et le calendrier des cadeaux commencent un jour plus tôt. Le puzzle de la Galerie offre maintenant des Pokémon bien plus forts."],
       en: ["Christmas from 20/12", "Frosty Christmas and the gift calendar start one day earlier. The Gallery puzzle now gives much stronger Pokemon."] },

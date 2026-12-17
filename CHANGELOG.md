@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.4 — 7.29.4-evo] — 2026-12-17
+
+### Ajouté
+- **Faire évoluer une carte** : une carte suit son Pokémon vers une évolution ou une Méga que tu possèdes (ex. Cizayox → Méga-Cizayox), pour 100 capsules. Même carte (IV, niveau, points, Playstyles), déplacée et jamais copiée, sans retour en arrière.
+
+### Corrigé
+- **Recherche par nom français** : la recherche du Pokédex et du Dictionnaire ne trouvait que les noms anglais. Les noms français marchent maintenant, avec ou sans accents (« Salameche » trouve Salamèche), dans les deux langues. La recherche des Cartes ignore aussi les accents.
+
 ## [Evo 1.9.3 — 7.29.3-evo] — 2026-12-17
 
 ### Modifié
