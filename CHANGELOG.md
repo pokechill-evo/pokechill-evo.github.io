@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.8.5 — 7.28.5-evo] — 2026-12-17
+
+### Corrigé
+- **Faille palier 1 : Ho-Oh n'apparaissait jamais**, son nom était mal écrit dans la liste. Il fait maintenant partie du tirage (25 légendaires). Le Pokémon du jour du palier 1 peut donc changer ce jour-là.
+
 ## [Evo 1.8.4 — 7.28.4-evo] — 2026-12-16
 
 ### Corrigé
