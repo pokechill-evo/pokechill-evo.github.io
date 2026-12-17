@@ -38,7 +38,7 @@ Une carte de même espèce et même édition déjà possédée devient des **fra
 
 ## Échange d'événement
 
-5 cartes de Réserve B de l'événement (pas verrouillées) s'échangent contre 1 carte de Réserve A de la semaine ouverte, tirée comme au Draft. Les cartes non équipées partent en premier, puis les plus faibles, après confirmation ; une carte équipée prise laisse la carte de base à sa place. 2 échanges par événement. Une carte A s'obtient en ~20 tirages, 5 cartes B en ~18 : l'échange est équitable, sans dépasser le Draft.
+5 cartes de Réserve B de l'événement tirées au Draft (pas verrouillées, pas achetées au Marché) s'échangent contre 1 carte de Réserve A de la semaine ouverte, tirée comme au Draft. Les cartes non équipées partent en premier, puis les plus faibles, après confirmation ; une carte équipée prise laisse la carte de base à sa place. 2 échanges par événement. Une carte A s'obtient en ~20 tirages, 5 cartes B en ~18 : l'échange est équitable, sans dépasser le Draft.
 
 ## Ce qui est garanti techniquement
 

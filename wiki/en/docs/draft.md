@@ -38,7 +38,7 @@ A card of the same species and edition you already own turns into **fragments**:
 
 ## Event exchange
 
-5 Reserve B cards of the event (not locked) can be exchanged for 1 Reserve A card of the open week, drawn as in the Draft. Unequipped cards go first, then the weakest, after you confirm; an equipped card taken leaves the base card in its place. 2 exchanges per event. A Reserve A card takes ~20 draws, 5 Reserve B cards ~18: a fair trade that never beats the Draft.
+5 Reserve B cards of the event drawn in the Draft (not locked, not bought at the Market) can be exchanged for 1 Reserve A card of the open week, drawn as in the Draft. Unequipped cards go first, then the weakest, after you confirm; an equipped card taken leaves the base card in its place. 2 exchanges per event. A Reserve A card takes ~20 draws, 5 Reserve B cards ~18: a fair trade that never beats the Draft.
 
 ## Technical guarantees
 
