@@ -1,4 +1,4 @@
-# <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt="" style="height:1.4em;vertical-align:middle"> Friends and League
+# <img class="px" src="/img/items/heartScale.png" alt="" style="height:1.4em;vertical-align:middle"> Friends and League
 
 !!! warning "Paused since 7.9"
     The Friends and League tabs are out of the game for now: fighting a friend's team is not really playing together, and the League needs real players. Codes and results already recorded stay in the save.
@@ -28,7 +28,7 @@
 !!! info "No server"
     Pokechill Evo is a web page with no server: **friend requests**, **online status** and a **ranking between players** are not possible yet.
 
-## <img class="px" src="/pokechill-evo/img/items/dimensionalCrown.png" alt="" style="height:1.3em;vertical-align:middle"> AI League
+## <img class="px" src="/img/items/dimensionalCrown.png" alt="" style="height:1.3em;vertical-align:middle"> AI League
 
 ![League screen](img/league.jpg){ .shot }
 

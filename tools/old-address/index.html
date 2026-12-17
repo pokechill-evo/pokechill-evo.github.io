@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Served at the OLD address (repo janep888/pokechill-evo, as index.html and 404.html) since 17/12. It sends the save
+     kept by this browser to the new address in the URL fragment (never sent to a server), once; then only redirects. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pokechill Evo</title>
+<style>body{background:#1d1b22;color:#eee;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;text-align:center}a{color:#ffd76a}</style></head>
+<body><p>Pokechill Evo a déménagé / has moved : <a href="https://pokechill-evo.github.io/">pokechill-evo.github.io</a></p>
+<script>
+(async () => {
+  const NEW = "https://pokechill-evo.github.io/"
+  const rest = location.pathname.replace(/^\/pokechill-evo\/?/, "") // wiki/fr/... keeps its page
+  const save = localStorage.getItem("gameData")
+  if (!save || localStorage.getItem("evo.moved") || rest) return location.replace(NEW + rest + location.search)
+  const data = {}
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(gameData|evo\.)/.test(k)) data[k] = localStorage.getItem(k) }
+  let bytes = new TextEncoder().encode(JSON.stringify(data))
+  if (typeof CompressionStream === "function") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer())
+  let bin = ""; for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768))
+  localStorage.setItem("evo.moved", String(Date.now()))
+  location.replace(NEW + "move.html#evo-move=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""))
+})()
+</script></body></html>

@@ -1,4 +1,4 @@
-# <img class="px" src="/pokechill-evo/img/items/heartScale.png" alt="" style="height:1.4em;vertical-align:middle"> Amis et Ligue
+# <img class="px" src="/img/items/heartScale.png" alt="" style="height:1.4em;vertical-align:middle"> Amis et Ligue
 
 !!! warning "En pause depuis la 7.9"
     Les onglets Amis et Ligue sont retirés du jeu pour l'instant : un combat contre l'équipe d'un ami n'est pas un vrai jeu ensemble, et la Ligue demande de vrais joueurs. Les codes et les résultats déjà enregistrés sont gardés dans la sauvegarde.
@@ -28,7 +28,7 @@
 !!! info "Sans serveur"
     Pokechill Evo est une page web sans serveur : les **demandes d'ami**, le **statut en ligne** et un **classement entre joueurs** ne sont pas encore possibles.
 
-## <img class="px" src="/pokechill-evo/img/items/dimensionalCrown.png" alt="" style="height:1.3em;vertical-align:middle"> Ligue IA
+## <img class="px" src="/img/items/dimensionalCrown.png" alt="" style="height:1.3em;vertical-align:middle"> Ligue IA
 
 ![Écran Ligue](img/league.jpg){ .shot }
 

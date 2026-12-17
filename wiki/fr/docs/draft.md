@@ -1,8 +1,8 @@
-# <img class="px" src="/pokechill-evo/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
+# <img class="px" src="/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
 
 !!! success "Confirmé — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 tirage = 1 carte au hasard.** Un tirage coûte **1 ticket de Draft** (100 cristaux) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
+**1 tirage = 1 carte au hasard.** Un tirage coûte **1 ticket de Draft** (100 cristaux) <img class="ico" src="/img/items/iceGem.png" alt="">. Les cristaux se gagnent en jouant, jamais avec de l'argent réel.
 
 ![Écran Draft](img/draft.jpg){ .shot }
 

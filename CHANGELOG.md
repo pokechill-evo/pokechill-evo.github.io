@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.1 — 7.29.1-evo] — 2026-12-17
+
+### Modifié
+- **Nouvelle adresse : https://pokechill-evo.github.io/** (wiki : /wiki/fr/ et /wiki/en/). Le dépôt est maintenant pokechill-evo/pokechill-evo.github.io. L'ancienne adresse renvoie vers la nouvelle et, la première fois, emporte la sauvegarde du navigateur (dans l'adresse, après le #, donc jamais envoyée à un serveur) ; une sauvegarde déjà présente à la nouvelle adresse n'est remplacée qu'après confirmation.
+
 ## [Evo 1.9 — 7.29.0-evo] — 2026-12-17
 
 ### Modifié

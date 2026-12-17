@@ -1,4 +1,4 @@
-# <img class="px" src="/pokechill-evo/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cards and progression
+# <img class="px" src="/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cards and progression
 
 !!! success "Confirmed — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
 
@@ -50,7 +50,7 @@ Every catch of a Pokémon you already own gives a **fragment**. Fragments are **
 
 **In battle**: a Pokémon fighting for you sometimes (about 1 win in 40) earns a fragment of its family, **5 a day at most** in total.
 
-<img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
+<img class="px" src="/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
 ## Training transfer
 

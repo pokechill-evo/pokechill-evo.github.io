@@ -1,4 +1,4 @@
-# <img class="px" src="/pokechill-evo/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cartes et progression
+# <img class="px" src="/img/pkmn/sprite/incineroar.png" alt="" style="height:1.6em;vertical-align:middle"> Cartes et progression
 
 !!! success "Confirmé — `scripts/evo/cards.js`, `scripts/evo/card-face.js`, tests `tests/evo.test.js`"
 
@@ -50,7 +50,7 @@ Chaque capture d'un Pokémon déjà possédé donne un **fragment**. Les fragmen
 
 **En combat** : quand un Pokémon combat avec vous, il gagne parfois (environ 1 victoire sur 40) un fragment de sa famille, **5 maximum par jour** au total.
 
-<img class="px" src="/pokechill-evo/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/pokechill-evo/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
+<img class="px" src="/img/pkmn/sprite/charmander.png" alt="" style="height:3rem"> → <img class="px" src="/img/pkmn/sprite/charizard.png" alt="" style="height:3.4rem">
 
 ## Transfert d'entraînement
 
