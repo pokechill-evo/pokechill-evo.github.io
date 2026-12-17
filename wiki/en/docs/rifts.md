@@ -9,12 +9,21 @@
 |---|---|---|---|---|
 | ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 5 cristaux |
 | ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | 1st win: the base Pokémon · its Mega Stone: beat its stronger version (3 bars) | 10 |
-| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 15 |
+| ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Max Soup; Gigantamax forms are rank SS at most) | 15 |
 | ★★★★ | Fusions and rare forms: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider , Origin Dialga / Palkia / Giratina, Mega Latios, Mega Latias, Mega Heatran | 100 · 3 bars | the fused Pokémon | 20 |
 | ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma, Primal Groudon, Primal Kyogre, Mega Mewtwo X and Y, Stellar Terapagos | 100 · 4 bars | the Pokémon | 25 |
 | Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 15 |
 
-**Max Mushrooms**: 3 Max Mushrooms give the Gigantamax form of your choice (among those you do not have).
+**Max Mushrooms and Max Soup**: with 3 Max Mushrooms you cook a **Max Soup** (button under the rifts). It is an evolution item, like a Mega Stone: from your bag, use it on a Pokémon that has a Gigantamax form (Charizard, Pikachu, Gengar…) to unlock that form. The Pokémon's sheet lists it with its evolutions.
+
+**Held items in ★★★★**: each Pokémon of the ★★★★ rift holds one of the game's items, shown before the fight. Its effect is on for the whole fight, and beating it gives you one of that item (once per Pokémon, even if you had beaten it before).
+
+| Item | Effect on the rift Pokémon | Pokémon |
+|---|---|---|
+| Choice Band | Attack ×1.5 | Dusk Mane Necrozma, Black Kyurem |
+| Choice Specs | Sp. Atk ×1.5 | Dawn Wings Necrozma, White Kyurem, Origin Palkia, Mega Heatran |
+| Assault Vest | Sp. Def ×1.5 | Ice Rider Calyrex, Origin Dialga, Mega Latias |
+| Life Orb | Attack and Sp. Atk ×1.5 | Shadow Rider Calyrex, Origin Giratina, Mega Latios |
 
 !!! note "Differences from the proposal"
     The game has no fusion items and no Eternamax Eternatus: the ★★★★ rift gives the fused Pokémon itself, and the ★★★★★ rift has no Eternamax.
@@ -40,7 +49,7 @@ The Mega-Showdowns of Mega Raichu X / Y, Mega Dragonite and Mega Baxcalibur were
 
 ## Where to find special forms
 
-On a Pokémon's sheet, under its evolutions, a line tells where to win its Evo forms: Mega (rift or Mega-Showdown and its rotation), Gigantamax (3★ rift or Max Mushrooms), Primal, Origin, fusions… with ✔️ when you have it.
+On a Pokémon's sheet, under its evolutions, a line tells where to win its Evo forms: Mega (rift or Mega-Showdown and its rotation), Gigantamax (3★ rift for the normal form, then a Max Soup), Primal, Origin, fusions… with ✔️ when you have it.
 
 ## Pokémon that were missing
 

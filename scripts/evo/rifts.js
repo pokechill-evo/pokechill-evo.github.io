@@ -85,6 +85,8 @@ function evoRiftWin(run) {
   } else if (run.hard && evoRiftStoneDue(sp, st)) {
     const stone = evoMegaStone(sp); evoGive(stone, 1); (st.stone ||= {})[sp] = true; got.push(format(stone))
   } else if (!st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
+  const held = evoRiftHeld(sp) // its held item, once (also for a Pokemon beaten before 18/12)
+  if (held && !st.held?.[sp]) { (st.held ||= {})[sp] = true; evoGive(held, 1); got.push(format(held)) }
   evoToast(`${evoSprite(sp)}<span>${t("rift.won")}${got.length ? " +" + got.join(", +") : ""}</span>`, "gold", true)
 }
 // 3 Max Mushrooms: a Gigantamax form the player does not have yet.
@@ -96,6 +98,35 @@ function evoMushTrade(sp) {
   st.won[sp] ||= Date.now()
   saveGame()
   evoToast(`${evoSprite(sp)}<span>${t("rift.gmaxGot", { name: format(sp) })}</span>`, "gold", true)
+  return true
+}
+// 18/12 (tester's idea, validated): the Max Soup. 3 Max Mushrooms cook one; it is an evolution item like a Mega
+// stone: used from the bag on a Pokemon you have, it unlocks that Pokemon's Gigantamax form (the game's own flow).
+// It replaces "3 mushrooms = a Gigantamax of your choice" (evoMushTrade, kept for old calls).
+item.maxSoup = { id: "maxSoup", evo: true, got: 0, newItem: 0, info: () => t("soup.info", { lvl: wildAreaLevel2 }) }
+if (typeof EVO_FR_NAMES === "object") EVO_FR_NAMES.item.maxSoup ||= "Maxi Soupe"
+// 18/12 (tester's idea, validated): each 4-star rift Pokemon holds one of the game's held items, shown before the
+// fight. The engine has no enemy held items, so the item's effect is the game's own enemy stat boost (x1.5), kept on
+// for the whole fight. The first win against it (or the next one, for a Pokemon already beaten) gives that item.
+const EVO_RIFT_HELD = { necrozmaDuskMane: "choiceBand", necrozmaDawnWings: "choiceSpecs", kyuremBlack: "choiceBand", kyuremWhite: "choiceSpecs", calyrexIce: "assaultVest", calyrexShadow: "lifeOrb", dialgaOrigin: "assaultVest", palkiaOrigin: "choiceSpecs", giratinaOrigin: "lifeOrb", megaLatios: "lifeOrb", megaLatias: "assaultVest", megaHeatran: "choiceSpecs" }
+const EVO_HELD_BUFFS = { choiceBand: ["atkup1"], choiceSpecs: ["satkup1"], assaultVest: ["sdefup1"], lifeOrb: ["atkup1", "satkup1"] }
+function evoRiftHeld(sp) { const h = EVO_RIFT_HELD[sp]; return h && item[h] ? h : null }
+setInterval(() => {
+  try {
+    const run = evoState().socRun, h = run?.kind === "rift" && saved.currentArea === "evoRift" && evoRiftHeld(run.sp)
+    if (!h) return
+    let changed = false
+    for (const b of EVO_HELD_BUFFS[h]) if (!(wildBuffs[b] > 1)) { wildBuffs[b] = 99; changed = true }
+    if (changed) updateWildBuffs()
+  } catch (e) {}
+}, 400)
+function evoSoupCook() {
+  const st = evoRiftState()
+  if (st.mush < EVO_MUSH_FOR_GMAX) return false
+  st.mush -= EVO_MUSH_FOR_GMAX
+  evoGive("maxSoup", 1)
+  saveGame()
+  evoToast(`<img src="img/items/maxSoup.png" style="height:1.8rem"><span>${t("soup.got")}</span>`, "gold", true)
   return true
 }
 {
@@ -123,18 +154,17 @@ function evoRiftsTab(only) {
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
       <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, (r.bars || 1) + (evoRiftHard(sp, st) ? 1 : 0)))}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
+        ${evoRiftHeld(sp) ? `<div class="evo-hint evo-rift-field">${t("rift.held")} <img class="evo-ico" src="img/items/${evoRiftHeld(sp)}.png" alt=""> <b>${format(evoRiftHeld(sp))}</b> (${t("rift.held." + evoRiftHeld(sp))})${st.held?.[sp] ? "" : " · " + t("rift.heldWin")}</div>` : ""}
         ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}
         <div class="evo-hint">${reward}</div></div>
       ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`
   }
   if (only === "ev") return evoRiftMythic() ? row("ev") : ""
-  const gmaxList = evoRiftPool(EVO_RIFTS[2]).filter((sp) => !(pkmn[sp].caught > 0))
-  const gmax = evoRiftView.gmax && st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-rift-gmax">${gmaxList.map((sp) => `<div class="evo-rift-pick" onclick="evoMushTrade('${sp}'); evoRiftView.gmax = false; evoRenderPanel()">${evoSprite(sp, 3)}<small>${format(sp)}</small></div>`).join("")}</div>` : ""
   if (!evoRiftsUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/dimensionalStatue.png" alt=""><h3>${t("tab.rifts")}</h3><p>${t("rift.needDim")}</p></div>`
   return `<div class="evo-hint">${t("rift.intro")}</div>
     ${[0, 1, 2, 3, 4].map(row).join("")}
     <div class="evo-rift-mush">${EVO_MUSH_ICO} ${t("rift.mush", { n: st.mush, need: EVO_MUSH_FOR_GMAX })}
-      ${st.mush >= EVO_MUSH_FOR_GMAX && gmaxList.length ? `<div class="evo-btn" onclick="evoRiftView.gmax = !evoRiftView.gmax; evoRenderPanel()">${t("rift.choose")}</div>` : ""}</div>${gmax}`
+      ${st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-btn" onclick="evoSoupCook(); evoRenderPanel()">${t("soup.cook")}</div>` : ""}</div>`
 }
 
 // ---- Guests in the zones (17/12): the zones keep the game's own spawns. The 27 starters and the 13 regional forms
@@ -310,4 +340,13 @@ const EVO_WILD_MISSING = ["galarianMeowth", "alolanGeodude", "galarianSlowpoke",
     let ev; try { ev = pkmn[sp].evolve?.() } catch { ev = null }
     ;(ev && Object.keys(ev).length ? wildlifePoolCommon : wildlifePoolUncommon).push(sp)
   }
+}
+
+// The Max Soup evolutions (see item.maxSoup), added last so they come after every other evolution
+// (Duraludon: Archaludon first, then its Gigantamax form).
+for (const g of evoRiftPool(EVO_RIFTS[2])) {
+  const b = pkmn[g.replace(/Gmax$/, "")]
+  if (!b || b === pkmn[g]) continue
+  const orig = b.evolve
+  b.evolve = function () { const e = { ...(orig?.() || {}) }; e[Object.keys(e).length + 1] = { pkmn: pkmn[g], item: item.maxSoup }; return e }
 }

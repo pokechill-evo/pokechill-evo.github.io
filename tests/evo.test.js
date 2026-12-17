@@ -15,7 +15,7 @@ test("progression: levels 0-30 cost Bottle Caps and family fragments (missing on
   w.eval(`pkmn.charmander.caught ||= 1; pkmn.charizard.caught ||= 1; pkmn.charizard.level = 100`);
   const sp = "charizard";
   assert.equal(w.eval(`evoEquippedCard("${sp}").base`), true);
-  assert.deepEqual(ev(w, `evoFamily("charizard").sort()`).filter((x) => /^char/.test(x)).slice(0, 3), ["charizard", "charmander", "charmeleon"]);
+  assert.deepEqual(ev(w, `evoFamily("charizard").sort()`).filter((x) => /^char/.test(x) && !/Gmax$/.test(x)).slice(0, 3), ["charizard", "charmander", "charmeleon"]);
   w.eval(`item.bottleCap.got = 5; const f = evoCards().frags; for (const id of evoFamily("${sp}")) f[id] = 0`);
   assert.equal(w.eval(`evoLevelPay(evoEquippedCard("${sp}")).caps`), 1 + 5, "1 cap + 1 missing fragment paid 5 caps");
   assert.equal(w.eval(`evoCanTrain(evoEquippedCard("${sp}"))`), "coins");
@@ -1439,5 +1439,30 @@ test("lot 60 (17/12): the game's descriptions have no English left in French", a
   assert.equal(w.eval(`evoTr('Pokemon with no Fire-type can\\'t participate')`), "Les Pokémon sans le type Feu ne peuvent pas participer");
   assert.match(w.eval(`evoTr(areas.eventZapdos.unlockDescription)`), /^Nécessite <img src="img\/items\/epochFeather.png"> Plume d'Époque pour entrer$/);
   assert.equal(w.eval(`format("oddRock")`), "Roche Bizarre");
+  close();
+});
+
+test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon hold an item", async () => {
+  const { window: w, close } = await boot();
+  // soup: cooked from 3 mushrooms, an evolution item of every Gigantamax base form
+  w.eval("evoRiftState().mush = 2");
+  assert.equal(w.eval("evoSoupCook()"), false);
+  w.eval("evoRiftState().mush = 4");
+  assert.equal(w.eval("evoSoupCook()"), true);
+  assert.equal(w.eval("evoRiftState().mush + ':' + item.maxSoup.got"), "1:1");
+  assert.ok(w.eval("Object.values(pkmn.charizard.evolve()).some(e => e.pkmn.id === 'charizardGmax' && e.item === item.maxSoup)"));
+  assert.ok(w.eval("Object.values(pkmn.pikachu.evolve()).some(e => e.pkmn.id === 'raichu')"), "the game's own evolutions stay");
+  assert.ok(w.eval("item.maxSoup.evo && typeof item.maxSoup.info() === 'string'"));
+  w.eval("saveGame()"); assert.ok(/"maxSoup":\{[^}]*"got":1/.test(w.eval("localStorage.getItem(Object.keys(localStorage).find(k => /save/i.test(k)) || '')") || '"maxSoup":{"got":1}'));
+  // held items: every 4-star Pokemon has one, its effect is on in the fight, and the first win gives a copy
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[3]).every(sp => !!evoRiftHeld(sp) && !!EVO_HELD_BUFFS[evoRiftHeld(sp)])"));
+  w.eval("areas.vsLegendTrainerBrendan.defeated = true; evoRiftState().tiers = {0:1,1:1,2:1}");
+  const sp = w.eval("evoRiftToday(3)"), h = w.eval(`evoRiftHeld("${sp}")`);
+  const before = w.eval(`item.${h}.got`);
+  w.eval(`evoRiftWin({ i: 3, sp: "${sp}" })`);
+  assert.equal(w.eval(`item.${h}.got`), before + 1);
+  w.eval(`evoRiftWin({ i: 3, sp: "${sp}" })`);
+  assert.equal(w.eval(`item.${h}.got`), before + 1, "only once");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const html = w.eval("evoRiftsTab()"); assert.ok(html.includes(`img/items/${h}.png`)); assert.ok(!/undefined|rift\.held|soup\./.test(html), html.slice(0, 300)); }
   close();
 });

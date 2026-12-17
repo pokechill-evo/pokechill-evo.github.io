@@ -2,7 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Evo 1.9.7 — 7.29.7-evo] — 2026-12-17
+## [Evo 1.9.8 — 7.29.8-evo] — 2026-12-18
+
+### Ajouté
+- **Maxi Soupe** : 3 Champis Max se cuisinent en une Maxi Soupe, un objet d'évolution comme une Méga-Gemme. Utilisée depuis le sac sur un Pokémon qui a une forme Gigamax, elle débloque cette forme. Elle remplace l'échange « 3 Champis = un Gigamax au choix » ; les Champis déjà gagnés restent.
+- **Objets tenus en faille ★★★★** : chaque Pokémon tient un objet du jeu (Bandeau Choix, Lunettes Choix, Veste de Combat, Orbe Vie), affiché avant le combat et actif tout le combat (bonus ×1,5). Le battre donne un exemplaire de l'objet, une fois par Pokémon, y compris pour ceux déjà battus.
+
+ — 2026-12-17
 
 ### Corrigé
 - **Traduction française** : plus de 270 descriptions restaient en anglais (conditions d'entrée des zones, objets tenus, CT et Mémoires, Méga-Gemmes, cristaux Z, talents, effets de terrain). Tout est en français, et un test vérifie qu'il n'en reste aucune.
