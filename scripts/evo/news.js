@@ -3,6 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
+    { ico: "maxSoup", fr: ["Maxi Soupe et objets ★★★★", "3 Champis Max = une Maxi Soupe : utilise-la depuis ton sac pour rendre un Pokémon Gigamax. Les Pokémon de la faille ★★★★ tiennent maintenant un objet, et le battre te le donne."],
+      en: ["Max Soup and ★★★★ items", "3 Max Mushrooms = a Max Soup: use it from your bag to make a Pokémon Gigantamax. The ★★★★ rift Pokémon now hold an item, and beating them gives it to you."] },
     { ico: "magazineSubscription", fr: ["Tout en français", "Plus de 270 descriptions restaient en anglais : objets, talents, effets de terrain, conditions d'entrée. Le Journal et l'Expédition sauvage ont de nouvelles icônes."],
       en: ["Clearer menu", "The Journal and the Wild Expedition get their own icons, so they no longer look like the Dictionary or Travel."] },
     { ico: "oddRock", fr: ["Pokémon qui manquaient", "Une soixantaine de Pokémon introuvables rejoignent le Parc Animalier. Ursaking et Pondralugon évoluent avec une Roche Bizarre. La fiche d'un Pokémon dit où gagner ses formes Méga, Gigamax ou Primo."],

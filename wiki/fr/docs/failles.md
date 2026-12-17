@@ -9,12 +9,21 @@
 |---|---|---|---|---|
 | ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 5 cristaux |
 | ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | 1re victoire : le Pokémon de base · sa pierre Méga : battre sa version renforcée (3 barres) | 10 |
-| ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une forme Gigamax au choix ; les Gigamax sont rang SS au plus) | 15 |
+| ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une Maxi Soupe ; les Gigamax sont rang SS au plus) | 15 |
 | ★★★★ | Fusions et formes rares : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi , Dialga / Palkia / Giratina Originel, Méga-Latios, Méga-Latias, Méga-Heatran | 100 · 3 barres | le Pokémon fusionné | 20 |
 | ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma, Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire | 100 · 4 barres | le Pokémon | 25 |
 | Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 15 |
 
-**Champis Max** : 3 Champis Max donnent la forme Gigamax de ton choix (parmi celles que tu n'as pas).
+**Champis Max et Maxi Soupe** : avec 3 Champis Max, tu cuisines une **Maxi Soupe** (bouton sous les failles). C'est un objet d'évolution, comme une Méga-Gemme : depuis ton sac, utilise-la sur un Pokémon qui a une forme Gigamax (Dracaufeu, Pikachu, Ectoplasma…) pour débloquer cette forme. La fiche du Pokémon l'indique dans ses évolutions.
+
+**Objets tenus en ★★★★** : chaque Pokémon de la faille ★★★★ tient un objet du jeu, affiché avant le combat. Son effet est actif tout le combat, et le battre te donne un exemplaire de l'objet (une seule fois par Pokémon, même si tu l'avais déjà battu avant).
+
+| Objet | Effet sur le Pokémon de la faille | Pokémon |
+|---|---|---|
+| Bandeau Choix | Attaque ×1,5 | Necrozma Crinière du Couchant, Kyurem Noir |
+| Lunettes Choix | Atq. Spé. ×1,5 | Necrozma Ailes de l'Aurore, Kyurem Blanc, Palkia Originel, Méga-Heatran |
+| Veste de Combat | Déf. Spé. ×1,5 | Sylveroy Cavalier du Froid, Dialga Originel, Méga-Latias |
+| Orbe Vie | Attaque et Atq. Spé. ×1,5 | Sylveroy Cavalier d'Effroi, Giratina Originel, Méga-Latios |
 
 !!! note "Écarts avec la proposition"
     Le jeu n'a pas d'objets de fusion ni Éthernatos Infinimax : la faille ★★★★ donne directement le Pokémon fusionné, et la ★★★★★ n'a pas Infinimax.
@@ -40,7 +49,7 @@ Les Méga-Showdowns de Méga-Raichu X / Y, Méga-Dracolosse et Méga-Glaivodo fa
 
 ## Où trouver les formes spéciales
 
-Sur la fiche d'un Pokémon, sous ses évolutions, une ligne indique où gagner ses formes Évo : Méga (faille ou Méga-Showdown et sa rotation), Gigamax (faille 3★ ou Champis Max), Primo, Originelle, fusions… avec ✔️ si tu l'as déjà.
+Sur la fiche d'un Pokémon, sous ses évolutions, une ligne indique où gagner ses formes Évo : Méga (faille ou Méga-Showdown et sa rotation), Gigamax (faille 3★ pour la forme normale, puis Maxi Soupe), Primo, Originelle, fusions… avec ✔️ si tu l'as déjà.
 
 ## Pokémon qui manquaient
 
