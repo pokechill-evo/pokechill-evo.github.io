@@ -61,6 +61,13 @@ function expeditionAwayMembers(exceptSlot) {
   return away
 }
 
+// Pokemon still travelling (trip not ended yet) -> the time they come back. Evo 18/12.
+function expeditionStillAway(now = Date.now()) {
+  const away = {}, st = expeditionState()
+  for (const s in st.runs) { const r = st.runs[s]; if (r && !(r.end <= now)) r.members.forEach((m) => { away[m] = r.end }) }
+  return away
+}
+
 function expeditionSelectedTeamIds() {
   const t = saved.previewTeams?.[saved.currentPreviewTeam] || {}
   return Object.values(t).map((s) => s?.pkmn).filter(Boolean)

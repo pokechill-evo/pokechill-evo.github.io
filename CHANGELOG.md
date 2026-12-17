@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.9 — 7.29.9-evo] — 2026-12-18
+
+### Corrigé
+- **« En expédition » bloquait toutes les zones** : un Pokémon revenu d'Expédition restait compté absent tant que son butin n'était pas récupéré, et l'équipe ne pouvait plus partir. Il peut maintenant combattre dès son retour. Si un Pokémon est vraiment encore en route, le message dit lequel et dans combien de minutes il revient.
+
 ## [Evo 1.9.8 — 7.29.8-evo] — 2026-12-18
 
 ### Ajouté
