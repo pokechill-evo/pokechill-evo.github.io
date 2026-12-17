@@ -323,12 +323,15 @@ function injectPreviewTeam(){
     }
 
     // CE Expeditions: Pokemon away exploring cannot fight until they come back
-    const awayOnExpedition = expeditionAwayMembers()
-    if (Object.values(currentTeam).some(s => s?.pkmn && awayOnExpedition.has(s.pkmn))) {
+    // Evo 18/12: only while the trip is running. A squad whose trip has ended is back, even before its loot is
+    // claimed (before, unclaimed trips kept their Pokemon "away" for good and every zone refused the team).
+    const stillAway = expeditionStillAway()
+    const awayNow = Object.values(currentTeam).filter(s => s?.pkmn && stillAway[s.pkmn])
+    if (awayNow.length) {
         document.getElementById("tooltipTop").style.display = "none"
         document.getElementById("tooltipBottom").style.display = "none"
         document.getElementById("tooltipTitle").innerHTML = t("exp.awayTitle")
-        document.getElementById("tooltipMid").innerHTML = t("exp.awayTeam")
+        document.getElementById("tooltipMid").innerHTML = t("exp.awayTeamList", { list: awayNow.map(s => t("exp.awayOne", { name: format(s.pkmn), min: Math.max(1, Math.ceil((stillAway[s.pkmn] - Date.now()) / 60000)) })).join(", ") })
         openTooltip()
         return
     }

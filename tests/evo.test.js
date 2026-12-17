@@ -1466,3 +1466,14 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const html = w.eval("evoRiftsTab()"); assert.ok(html.includes(`img/items/${h}.png`)); assert.ok(!/undefined|rift\.held|soup\./.test(html), html.slice(0, 300)); }
   close();
 });
+
+test("lot 62 (18/12): a squad back from its expedition can fight before its loot is claimed", async () => {
+  const { window: w, close } = await boot();
+  const now = Date.now();
+  w.eval(`expeditionState().runs = { 1: { area: "x", members: ["pikachu"], start: ${now - 7200000}, end: ${now - 60000}, rolls: 1 }, 2: { area: "x", members: ["eevee"], start: ${now}, end: ${now + 1800000}, rolls: 1 } }`);
+  const away = w.eval("JSON.stringify(Object.keys(expeditionStillAway()))");
+  assert.equal(away, '["eevee"]', "the finished trip no longer holds Pikachu");
+  assert.ok(w.eval("expeditionAwayMembers().has('pikachu')"), "it still cannot be sent twice before its loot is claimed");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.match(w.eval(`t("exp.awayTeamList", { list: t("exp.awayOne", { name: "Évoli", min: 30 }) })`), /Évoli.*30/); }
+  close();
+});
