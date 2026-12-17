@@ -262,3 +262,53 @@ function evoShowdownSet(a, mega) {
     if (!evoShowdownSet(areas[id], mega)) delete areas[id]
   })
 }
+
+// ---- Where to get a Pokemon's Mega / Gigantamax / special forms, on its sheet (17/12, tester's list) ----
+// The game's sheet tells how to evolve with an item, never where the Evo forms come from: rifts and Mega-Showdowns.
+function evoFormBase(form) {
+  if (/^mega/.test(form)) return evoMegaBase(form)
+  let best = null
+  for (let n = form.length - 1; n >= 3; n--) { const id = form.slice(0, n); if (pkmn[id]?.bst) { best = id; break } }
+  return best
+}
+let evoFormWhereMap = null
+function evoFormWhere(id) {
+  if (!evoFormWhereMap) {
+    evoFormWhereMap = {}
+    const add = (form, where) => { const b = evoFormBase(form); if (b && b !== form) (evoFormWhereMap[b] ||= []).push({ form, where }) }
+    EVO_RIFTS.forEach((r, i) => evoRiftPool(r).forEach((sp) => add(sp, { k: "rift", n: i + 1, mush: !!r.mush })))
+    for (const k in areas) { const a = areas[k], m = a.team?.slot1?.id; if (a.type === "event" && a.rotation && /^mega/.test(m || "") && / Mega-Showdown/.test(a.name || "")) add(m, { k: "show", n: a.rotation }) }
+  }
+  return evoFormWhereMap[id] || []
+}
+function evoFormWhereHtml(id) {
+  const list = evoFormWhere(id)
+  if (!list.length) return ""
+  return list.map(({ form, where }) => `<span>${t("form.where", { form: format(form), where: where.k === "rift" ? t(where.mush ? "form.riftMush" : "form.rift", { n: where.n, need: EVO_MUSH_FOR_GMAX }) : t("form.show", { n: where.n }) })} ${pkmn[form]?.caught > 0 ? "✔️" : "❌"}</span>`).join("")
+}
+{
+  const base = tooltipData
+  tooltipData = function (category, data) {
+    const r = base.apply(this, arguments)
+    try { if (category === "pkmnEditor") { const el = document.getElementById("pkmn-editor-extra-info"), h = evoFormWhereHtml(data); if (el && h && !el.querySelector(".evo-form-where")) el.insertAdjacentHTML("beforeend", `<div class="evo-form-where">${h}</div>`) } } catch (e) {}
+    return r
+  }
+}
+
+// ---- Lot 59 (17/12, tester's list) ----
+// Ursaring -> Ursaluna and Duraludon -> Archaludon with the game's Odd Rock ("roche bizarre"), like Dusclops or
+// Primeape: both were in the data with no way to evolve. Never overrides an evolution the game defines.
+for (const [from, to] of [["ursaring", "ursaluna"], ["duraludon", "archaludon"]]) if (pkmn[from] && pkmn[to] && !pkmn[from].evolve) pkmn[from].evolve = function () { return { 1: { pkmn: pkmn[to], item: item.oddRock } } }
+// Pokemon in the game's data that could be caught nowhere (no zone, reward, shop, rift or evolution: measured
+// 17/12 with the harness) join the Wild Expedition's pools: first forms in the common pool, single forms in the
+// uncommon one. Their evolutions follow through the game's own evolutions. Special forms stay out.
+const EVO_WILD_MISSING = ["galarianMeowth", "alolanGeodude", "galarianSlowpoke", "farfetchd", "galarianFarfetchd", "lickitung", "porygon", "natu", "pineco", "shuckle", "teddiursa", "galarianCorsola", "stantler", "smeargle", "nosepass", "gulpin", "spoink", "zangoose", "anorith", "clamperl", "relicanth", "stunky", "skorupi", "carnivine", "finneon", "munna", "basculinWhite", "galarianDarumaka", "galarianYamask", "hisuianZorua", "minccino", "galarianStunfisk", "heatmor", "durant", "klefki", "grubbin", "comfey", "nickit", "falinks", "pincurchin", "stonjourner", "morpeko", "squawkabilly", "wattrel", "toedscool", "rellor", "flamigo", "poltchageist", "kleavor", "wyrdeer", "dudunsparce", "hisuianTyphlosion", "hisuianDecidueye", "hisuianAvalugg", "hisuianSliggoo", "alolanMarowak", "alolanExeggutor", "galarianWeezing", "galarianMrmime", "dipplin"]
+{
+  const pools = [wildlifePoolCommon, wildlifePoolUncommon, wildlifePoolRare], inPool = new Set(pools.flat())
+  for (const sp of EVO_WILD_MISSING) {
+    if (!pkmn[sp]?.bst || inPool.has(sp)) continue
+    let ev; try { ev = pkmn[sp].evolve?.() } catch { ev = null }
+    ;(ev && Object.keys(ev).length ? wildlifePoolCommon : wildlifePoolUncommon).push(sp)
+  }
+}
+if (typeof EVO_FR_NAMES === "object" && !EVO_FR_NAMES.item.oddRock) EVO_FR_NAMES.item.oddRock = "Roche Étrange" // had no French name

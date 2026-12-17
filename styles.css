@@ -7714,3 +7714,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Weekly Trial (17/12): the current team breaks the rule */
 .evo-warn { color: #ff9b8a; }
+
+/* News (17/12): several missed updates in one window */
+.evo-news-card { max-height: 85vh; overflow-y: auto; }
+.evo-news-v { margin: .7rem 0 .2rem; font-size: .8em; font-weight: 700; color: #ffd76a; opacity: .85; border-bottom: 1px solid rgba(255,215,106,.25); }

@@ -38,6 +38,16 @@ Chaque raid 5★ a sa condition de combat permanente, affichée avant d'entrer :
 
 Les Méga-Showdowns de Méga-Raichu X / Y, Méga-Dracolosse et Méga-Glaivodo faisaient doublon avec les failles : ils proposent maintenant Méga-Ténéfix, Méga-Absol, Méga-Drattak et Méga-Gardevoir. 11 autres Mégas dont la Méga-Gemme n'était obtenable nulle part ont leur Méga-Showdown, réparti dans les 6 rotations d'événement : Flagadoss, Kangourex, Pharamp, Démolosse, Charmina, Sharpedo, Altaria, Branette, Lockpin, Nanméouïe et Diancie. Même coût d'entrée que les autres Méga-Showdowns de la rotation ; récompense : la Méga-Gemme et la première forme du Pokémon.
 
+## Où trouver les formes spéciales
+
+Sur la fiche d'un Pokémon, sous ses évolutions, une ligne indique où gagner ses formes Évo : Méga (faille ou Méga-Showdown et sa rotation), Gigamax (faille 3★ ou Champis Max), Primo, Originelle, fusions… avec ✔️ si tu l'as déjà.
+
+## Pokémon qui manquaient
+
+Une soixantaine de Pokémon du jeu ne s'attrapaient nulle part (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Théffroyable via Poltchageist…). Ils rejoignent l'**Expédition sauvage** : les premières formes dans le groupe commun, les Pokémon sans évolution dans le groupe peu commun. Les formes spéciales (Pikachu à casquette, Deoxys, Prismillon…) restent à part.
+
+**Ursaring → Ursaking** et **Duralugon → Pondralugon** évoluent avec une **Roche Étrange**, comme Téraclope ou Colossinge.
+
 ## Pokémon invités dans les zones
 
 Les zones gardent les Pokémon du jeu d'origine. Les starters que le jeu place déjà dans ses zones y restent. Les autres starters et les 13 formes régionales que vendait la boutique y passent à tour de rôle : à chaque rotation des zones (toutes les 12 h), 4 d'entre eux, les mêmes pour tout le monde, rejoignent les Pokémon rares de la zone ouverte la plus facile de leur type.

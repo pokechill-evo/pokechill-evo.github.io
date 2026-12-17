@@ -3,6 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
+    { ico: "oddRock", fr: ["Pokémon qui manquaient", "Une soixantaine de Pokémon introuvables rejoignent l'Expédition sauvage. Ursaking et Pondralugon évoluent avec une Roche Étrange. La fiche d'un Pokémon dit où gagner ses formes Méga, Gigamax ou Primo."],
+      en: ["Missing Pokémon", "About sixty Pokémon that could not be caught join the Wild Expedition. Ursaluna and Archaludon evolve with an Odd Rock. A Pokémon's sheet tells where to win its Mega, Gigantamax or Primal forms."] },
     { ico: "dimensionalStatue", fr: ["Méga-Dimension", "Nouveaux raids : Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire, formes Originelles, Méga-Latios/Latias/Heatran. Chaque raid 5★ a sa condition. 15 Mégas introuvables ont maintenant leur Méga-Showdown."],
       en: ["Mega-Dimension", "New raids: Primal Groudon and Kyogre, Mega Mewtwo X and Y, Stellar Terapagos, Origin forms, Mega Latios/Latias/Heatran. Each 5-star raid has its condition. 15 Megas that could not be found now have a Mega-Showdown."] },
     { ico: "megaShard", fr: ["Faire évoluer une carte", "Une carte suit son Pokémon vers une évolution ou une Méga que tu possèdes (Cizayox → Méga-Cizayox) : même carte, 100 capsules. Et la recherche trouve les noms français."],
@@ -88,24 +90,35 @@ const EVO_NEWS = [
   ] },
 ]
 const EVO_NEWS_V = EVO_NEWS[0].v
+// 17/12: a player who skipped updates gets ONE window with every news item not seen yet (newest first). Seen
+// items are remembered one by one (an entry can get new items with a later x.y.z update). Saves from before keep
+// "newsSeen" (a version): everything from that version on counts as not seen, once. A new player only gets the latest.
+const evoNewsKey = (it) => it.en[0]
+const evoVerCmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0 }
+function evoNewsUnseen(s = evoState()) {
+  if (s.newsSeenItems) { const seen = new Set(s.newsSeenItems); return EVO_NEWS.filter((n) => n.items.some((it) => !seen.has(evoNewsKey(it)))).map((n) => ({ v: n.v, items: n.items.filter((it) => !seen.has(evoNewsKey(it))) })) }
+  if (!s.newsSeen) return [EVO_NEWS[0]]
+  return EVO_NEWS.filter((n) => evoVerCmp(n.v, s.newsSeen) >= 0) // the seen version too: items may have been added to it since
+}
 function evoNewsShow(force) {
-  const s = evoState()
-  if (!force && s.newsSeen === EVO_NEWS_V) return false
   if (!force && document.getElementById("evo-tuto")) return false // never on top of a tutorial
-  const lang = evoLang() === "fr" ? "fr" : "en", n = EVO_NEWS[0]
+  const list = force ? [EVO_NEWS[0]] : evoNewsUnseen()
+  if (!list.length) return false
+  const lang = evoLang() === "fr" ? "fr" : "en"
   document.getElementById("evo-news")?.remove()
   const el = document.createElement("div")
   el.id = "evo-news"
+  const title = list.length > 1 ? t("news.since", { v: list[0].v, from: list[list.length - 1].v }) : t("news.title", { v: list[0].v })
   el.innerHTML = `<div class="evo-tuto-card evo-news-card" onclick="event.stopPropagation()">
-    <h3>${t("news.title", { v: n.v })}</h3>
-    ${n.items.map((it) => `<div class="evo-news-item"><img src="img/items/${it.ico}.png" alt=""><div><b>${it[lang][0]}</b><p>${it[lang][1]}</p></div></div>`).join("")}
+    <h3>${title}</h3>
+    ${list.map((n) => `${list.length > 1 ? `<div class="evo-news-v">Evo ${n.v}</div>` : ""}${n.items.map((it) => `<div class="evo-news-item"><img src="img/items/${it.ico}.png" alt=""><div><b>${it[lang][0]}</b><p>${it[lang][1]}</p></div></div>`).join("")}`).join("")}
     <div class="evo-tuto-foot"><a class="evo-tuto-skip" href="https://github.com/pokechill-evo/pokechill-evo.github.io/blob/main/CHANGELOG.md" target="_blank" rel="noopener">${t("news.more")}</a><b class="evo-btn" onclick="evoNewsClose()">${t("news.ok")}</b></div>
   </div>`
   el.onclick = evoNewsClose
   document.body.appendChild(el)
   return true
 }
-function evoNewsClose() { evoState().newsSeen = EVO_NEWS_V; document.getElementById("evo-news")?.remove(); saveGame() }
+function evoNewsClose() { const s = evoState(); s.newsSeen = EVO_NEWS_V; s.newsSeenItems = EVO_NEWS.flatMap((n) => n.items.map(evoNewsKey)); document.getElementById("evo-news")?.remove(); saveGame() }
 // Feedback 16/12: no permanent "What's new" link by the menu; the window still opens once after each update.
 setTimeout(() => { try { evoNewsShow() } catch (e) {} }, 4000)
 

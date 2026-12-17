@@ -934,6 +934,16 @@ test("lot 24 (15/12): reserve weights by GEN, What's new popup", async () => {
   assert.equal(w.eval("evoNewsShow()"), false);
   assert.equal(w.eval("evoNewsShow(true)"), true);
   w.eval("evoNewsClose()");
+  // 17/12: updates missed in between come together in one window, newest first; then nothing until a new item
+  w.eval("delete evoState().newsSeenItems; evoState().newsSeen = '1.7'");
+  assert.deepEqual(ev(w, "evoNewsUnseen().map(n => n.v)"), ev(w, "EVO_NEWS.filter(n => evoVerCmp(n.v, '1.7') >= 0).map(n => n.v)"));
+  assert.ok(w.eval("evoNewsUnseen().length") >= 3);
+  assert.equal(w.eval("evoNewsShow()"), true); assert.ok(w.eval("document.querySelectorAll('#evo-news .evo-news-v').length") >= 3);
+  assert.ok(!/undefined|news\./.test(w.eval("document.getElementById('evo-news').innerHTML")));
+  w.eval("evoNewsClose()"); assert.equal(w.eval("evoNewsShow()"), false);
+  w.eval("EVO_NEWS[0].items.unshift({ ico: 'ticket', fr: ['Nouveau', 'x'], en: ['New one', 'x'] })");
+  assert.deepEqual(ev(w, "evoNewsUnseen().flatMap(n => n.items.map(i => i.en[0]))"), ["New one"], "only the item added since");
+  w.eval("EVO_NEWS[0].items.shift()");
   // event milestones: points from the game's event actions, each milestone pays once
   const m = w.eval(`(() => { const s = evoState(), ev = evoCurrentEvent(); delete evoEventState(ev).pass; const cr = s.cristaux
     evoEventProgress("killsType", 400, ["zzz"]) // not an event type: no point
@@ -1393,5 +1403,25 @@ test("lot 58 (17/12): new rift forms, 5-star battle conditions, Mega-Showdowns f
   assert.equal(w.eval("areas.eventMegaDragonite.team.slot1.id"), "megaSalamence");
   const a = ev(w, `(() => { const a = areas.evoShowdownMegaKangaskhan; return { rot: a.rotation, r: a.reward.map(x => x.id), mv: a.team.slot1Moves.length, ok: a.unlockRequirement.toString().length > 0 } })()`);
   assert.deepEqual(a.r, ["kangaskhanite", "kangaskhan"]); assert.equal(a.mv, 4); assert.ok(a.rot >= 1 && a.rot <= 6);
+  close();
+});
+
+test("lot 59 (17/12): Odd Rock evolutions, missing Pokemon in the Wild Expedition, where forms come from on the sheet", async () => {
+  const { window: w, close } = await boot();
+  assert.equal(w.eval("pkmn.ursaring.evolve()[1].pkmn.id + ':' + pkmn.ursaring.evolve()[1].item.id"), "ursaluna:oddRock");
+  assert.equal(w.eval("pkmn.duraludon.evolve()[1].pkmn.id"), "archaludon");
+  assert.ok(w.eval("wildlifePoolCommon.includes('teddiursa') && wildlifePoolUncommon.includes('shuckle')"));
+  // none of the added species twice (the game's own lists already have Flabebe twice)
+  assert.ok(w.eval("EVO_WILD_MISSING.every(sp => [...wildlifePoolCommon, ...wildlifePoolUncommon, ...wildlifePoolRare].filter(x => x === sp).length === 1)"), "no added species twice");
+  assert.ok(w.eval("EVO_WILD_MISSING.every(sp => !!pkmn[sp]?.bst)"), "every listed Pokemon exists");
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
+    const g = w.eval("evoFormWhereHtml('groudon')"), c = w.eval("evoFormWhereHtml('charizard')"), k = w.eval("evoFormWhereHtml('kangaskhan')");
+    assert.ok(g.includes(w.eval("format('groudonPrimal')")) && /5★/.test(g), g);
+    assert.ok(c.includes(w.eval("format('charizardGmax')")) && /3★/.test(c), c);
+    assert.ok(/Mega-Showdown|Méga-Showdown/.test(k), k);
+    assert.ok(!/undefined|form\./.test(g + c + k));
+  }
+  assert.equal(w.eval("evoFormWhereHtml('caterpie')"), "");
   close();
 });

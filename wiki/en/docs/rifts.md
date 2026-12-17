@@ -38,6 +38,16 @@ Each 5★ raid has its own permanent battle condition, shown before you enter:
 
 The Mega-Showdowns of Mega Raichu X / Y, Mega Dragonite and Mega Baxcalibur were the same Megas as the rifts: they now offer Mega Sableye, Mega Absol, Mega Salamence and Mega Gardevoir. 11 other Megas whose Mega Stone could be obtained nowhere get a Mega-Showdown, spread over the 6 event rotations: Slowbro, Kangaskhan, Ampharos, Houndoom, Medicham, Sharpedo, Altaria, Banette, Lopunny, Audino and Diancie. Same entry cost as the rotation's other Mega-Showdowns; reward: the Mega Stone and the Pokémon's first form.
 
+## Where to find special forms
+
+On a Pokémon's sheet, under its evolutions, a line tells where to win its Evo forms: Mega (rift or Mega-Showdown and its rotation), Gigantamax (3★ rift or Max Mushrooms), Primal, Origin, fusions… with ✔️ when you have it.
+
+## Pokémon that were missing
+
+About sixty of the game's Pokémon could be caught nowhere (Teddiursa, Natu, Skorupi, Munna, Grubbin, Galarian Meowth, Sinistcha through Poltchageist…). They join the **Wild Expedition**: first forms in the common pool, Pokémon without evolutions in the uncommon one. Special forms (Pikachu in a cap, Deoxys, Vivillon…) stay out.
+
+**Ursaring → Ursaluna** and **Duraludon → Archaludon** evolve with an **Odd Rock**, like Dusclops or Primeape.
+
 ## Guest Pokémon in the zones
 
 The zones keep the original game's Pokémon. The starters the game already places in its zones stay there. The other starters and the 13 regional forms the shop used to sell visit in turns: at each zone rotation (every 12 h), 4 of them, the same for everyone, join the rare Pokémon of the easiest open zone of their type.
