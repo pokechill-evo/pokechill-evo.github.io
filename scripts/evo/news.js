@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.9", items: [
+    { ico: "oldMap", fr: ["Nouvelle adresse", "Le jeu est maintenant sur pokechill-evo.github.io. L'ancienne adresse y mène et emporte ta sauvegarde la première fois. En cas de souci : Exporter sur l'ancienne, Importer sur la nouvelle."],
+      en: ["New address", "The game now lives at pokechill-evo.github.io. The old address leads there and brings your save along the first time. If anything goes wrong: Export on the old one, Import on the new one."] },
+    { ico: "bottleCap", fr: ["Zones d'origine, invités qui tournent", "Les zones gardent les Pokémon du jeu d'origine. Les starters et formes régionales ajoutés passent à tour de rôle : 4 toutes les 12 h."],
+      en: ["Original zones, rotating guests", "The zones keep the original game's Pokémon. The added starters and regional forms take turns: 4 every 12 h."] },
+  ] },
   { v: "1.8", items: [
     { ico: "bottleCap", fr: ["Cartes plus fortes", "Chaque niveau de carte donne +0,5 % à toutes les stats, chaque point de stats +3 % à son groupe. Tes cartes déjà montées en profitent."],
       en: ["Stronger cards", "Each card level gives +0.5% to every stat, each stat point +3% to its group. Cards you already trained get it too."] },
@@ -85,7 +91,7 @@ function evoNewsShow(force) {
   el.innerHTML = `<div class="evo-tuto-card evo-news-card" onclick="event.stopPropagation()">
     <h3>${t("news.title", { v: n.v })}</h3>
     ${n.items.map((it) => `<div class="evo-news-item"><img src="img/items/${it.ico}.png" alt=""><div><b>${it[lang][0]}</b><p>${it[lang][1]}</p></div></div>`).join("")}
-    <div class="evo-tuto-foot"><a class="evo-tuto-skip" href="https://github.com/janep888/pokechill-evo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">${t("news.more")}</a><b class="evo-btn" onclick="evoNewsClose()">${t("news.ok")}</b></div>
+    <div class="evo-tuto-foot"><a class="evo-tuto-skip" href="https://github.com/pokechill-evo/pokechill-evo.github.io/blob/main/CHANGELOG.md" target="_blank" rel="noopener">${t("news.more")}</a><b class="evo-btn" onclick="evoNewsClose()">${t("news.ok")}</b></div>
   </div>`
   el.onclick = evoNewsClose
   document.body.appendChild(el)

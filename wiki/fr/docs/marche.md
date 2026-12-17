@@ -1,8 +1,8 @@
-# <img class="px" src="/pokechill-evo/img/items/megaShard.png" alt="" style="height:1.4em;vertical-align:middle"> Marché
+# <img class="px" src="/img/items/megaShard.png" alt="" style="height:1.4em;vertical-align:middle"> Marché
 
 !!! success "Confirmé — `scripts/evo/market.js`"
 
-Vendez les cartes de Draft dont vous n'avez pas besoin contre des **Capsules d'Argent** <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt="">, et achetez **la carte de votre choix** : toutes les cartes de tous les Drafts, événements passés et semaines automatiques compris. Dès qu'un Draft a ouvert, tous ses Pokémon restent en vente.
+Vendez les cartes de Draft dont vous n'avez pas besoin contre des **Capsules d'Argent** <img class="ico" src="/img/items/bottleCap.png" alt="">, et achetez **la carte de votre choix** : toutes les cartes de tous les Drafts, événements passés et semaines automatiques compris. Dès qu'un Draft a ouvert, tous ses Pokémon restent en vente.
 
 ![Écran Marché](img/market.jpg){ .shot }
 

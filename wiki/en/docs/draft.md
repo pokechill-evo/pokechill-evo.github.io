@@ -1,8 +1,8 @@
-# <img class="px" src="/pokechill-evo/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
+# <img class="px" src="/img/items/ticket.png" alt="" style="height:1.4em;vertical-align:middle"> Draft
 
 !!! success "Confirmed — `scripts/evo/edraft.js`, simulation `tools/draft-sim.js`"
 
-**1 draw = 1 random card.** A draw costs **1 Draft ticket** (100 cristaux) <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
+**1 draw = 1 random card.** A draw costs **1 Draft ticket** (100 cristaux) <img class="ico" src="/img/items/iceGem.png" alt="">. Cristaux are earned by playing, never with real money.
 
 ![Draft screen](img/draft.jpg){ .shot }
 

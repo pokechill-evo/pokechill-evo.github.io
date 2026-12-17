@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Pokechill Evo moved (17/12) from janep888.github.io/pokechill-evo to pokechill-evo.github.io. A browser keeps saves
+     per address, so the old address hands its save over in the URL fragment (#evo-move=..., never sent to any server)
+     and this page writes it here, then opens the game. An existing save here is only replaced after a confirmation. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pokechill Evo</title>
+<style>body{background:#1d1b22;color:#eee;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;text-align:center}a{color:#ffd76a}</style></head>
+<body><p id="m">…</p>
+<script>
+(async () => {
+  const fr = (navigator.language || "").startsWith("fr") || localStorage.getItem("evo.lang") === "fr"
+  const say = (f, e) => { document.getElementById("m").innerHTML = fr ? f : e }
+  const go = () => location.replace("./")
+  const raw = (location.hash.match(/evo-move=([^&]+)/) || [])[1]
+  history.replaceState(null, "", location.pathname)
+  if (!raw) return go()
+  try {
+    const bytes = Uint8Array.from(atob(raw.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))
+    const text = (bytes[0] === 0x1f && bytes[1] === 0x8b)
+      ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      : new TextDecoder().decode(bytes)
+    const data = JSON.parse(text)
+    if (!data || typeof data.gameData !== "string") return go()
+    const here = localStorage.getItem("gameData")
+    if (here && here !== data.gameData && !confirm(fr
+      ? "Une sauvegarde existe déjà à cette nouvelle adresse.\n\nOK : la remplacer par celle de l'ancienne adresse.\nAnnuler : garder celle d'ici."
+      : "A save already exists at this new address.\n\nOK: replace it with the one from the old address.\nCancel: keep this one.")) return go()
+    for (const [k, v] of Object.entries(data)) if (/^(gameData|evo\.)/.test(k) && typeof v === "string") localStorage.setItem(k, v)
+    say("Sauvegarde récupérée ✔ Ouverture du jeu…", "Save moved ✔ Opening the game…")
+    setTimeout(go, 900)
+  } catch (e) {
+    say('La sauvegarde n\'a pas pu être transférée. Sur l\'ancienne adresse, utilise <b>Exporter</b> dans les paramètres, puis <b>Importer</b> ici.<br><br><a href="./">Ouvrir le jeu</a>',
+      'The save could not be moved. On the old address, use <b>Export</b> in the settings, then <b>Import</b> here.<br><br><a href="./">Open the game</a>')
+  }
+})()
+</script></body></html>

@@ -8,29 +8,29 @@ hide: [toc]
 
 A roguelike mode tied to the game: you start with **one single Pokémon**, clear wave after wave of trainers, and pick a bonus after each win. How far will you dare to go?
 
-<div class="evo-sprites"><img class="px" src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/riolu.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/gible.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/ralts.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/dratini.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/beldum.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/larvitar.png" alt=""><img class="px" src="/pokechill-evo/img/pkmn/sprite/togepi.png" alt=""></div>
+<div class="evo-sprites"><img class="px" src="/img/pkmn/sprite/eevee.png" alt=""><img class="px" src="/img/pkmn/sprite/riolu.png" alt=""><img class="px" src="/img/pkmn/sprite/gible.png" alt=""><img class="px" src="/img/pkmn/sprite/ralts.png" alt=""><img class="px" src="/img/pkmn/sprite/dratini.png" alt=""><img class="px" src="/img/pkmn/sprite/beldum.png" alt=""><img class="px" src="/img/pkmn/sprite/larvitar.png" alt=""><img class="px" src="/img/pkmn/sprite/togepi.png" alt=""></div>
 </div>
 
 ## In 30 seconds
 
 <div class="grid cards" markdown>
 
-- <img class="px" src="/pokechill-evo/img/pkmn/sprite/eevee.png" alt=""> **1 · Choose**
+- <img class="px" src="/img/pkmn/sprite/eevee.png" alt=""> **1 · Choose**
 
     ---
-    One Pokémon out of 3, **level 20**. The 3 change every day.<br>Entry: **15** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt="">
+    One Pokémon out of 3, **level 20**. The 3 change every day.<br>Entry: **15** <img class="ico" src="/img/items/iceGem.png" alt="">
 
-- <img class="px" src="/pokechill-evo/img/pkmn/sprite/machop.png" alt=""> **2 · Fight**
+- <img class="px" src="/img/pkmn/sprite/machop.png" alt=""> **2 · Fight**
 
     ---
     One wave = one battle against trainers. Each wave is **harder** than the last.
 
-- <img class="px" src="/pokechill-evo/img/items/rareCandy.png" alt=""> **3 · Grow stronger**
+- <img class="px" src="/img/items/rareCandy.png" alt=""> **3 · Grow stronger**
 
     ---
     After each win, **1 bonus out of 3**: a new Pokémon, levels, IVs…
 
-- <img class="px" src="/pokechill-evo/img/items/oldMap.png" alt=""> **4 · Stop in time**
+- <img class="px" src="/img/items/oldMap.png" alt=""> **4 · Stop in time**
 
     ---
     Stop by yourself: **you keep everything**. Lose: **you keep only half**.
@@ -51,27 +51,27 @@ After each win the game offers 3 at random. You take **only one**.
 
 <div class="grid cards" markdown>
 
-- <img class="px" src="/pokechill-evo/img/pkmn/sprite/pidgey.png" alt=""> **Catch**
+- <img class="px" src="/img/pkmn/sprite/pidgey.png" alt=""> **Catch**
 
     ---
     One of the Pokémon you just beat joins the team (6 at most).
 
-- <img class="px" src="/pokechill-evo/img/items/rareCandy.png" alt=""> **+4 levels**
+- <img class="px" src="/img/items/rareCandy.png" alt=""> **+4 levels**
 
     ---
     For the whole team.
 
-- <img class="px" src="/pokechill-evo/img/items/hpUp.png" alt=""> **+1 IV**
+- <img class="px" src="/img/items/hpUp.png" alt=""> **+1 IV**
 
     ---
     In every stat, for the whole team (6 at most).
 
-- <img class="px" src="/pokechill-evo/img/items/luckyEgg.png" alt=""> **+8 levels**
+- <img class="px" src="/img/items/luckyEgg.png" alt=""> **+8 levels**
 
     ---
     For your weakest Pokémon: handy to catch up a new capture.
 
-- <img class="px" src="/pokechill-evo/img/items/redChain.png" alt=""> **Pact** <span class="tag bad">risky</span>
+- <img class="px" src="/img/items/redChain.png" alt=""> **Pact** <span class="tag bad">risky</span>
 
     ---
     **+6 levels** for your whole team… but **+4 levels** for every later opponent.
@@ -94,8 +94,8 @@ After each win the game offers 3 at random. You take **only one**.
 <div class="card evo-good" markdown>
 **You win**
 
-- **3** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> per wave cleared
-- **5** <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> every 5 waves
+- **3** <img class="ico" src="/img/items/iceGem.png" alt=""> per wave cleared
+- **5** <img class="ico" src="/img/items/bottleCap.png" alt=""> every 5 waves
 - **Wave 10**: the starter, for good (once per Pokémon)
 - Your personal best
 </div>
@@ -103,7 +103,7 @@ After each win the game offers 3 at random. You take **only one**.
 <div class="card evo-bad" markdown>
 **You risk**
 
-- **15** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> entry, every run
+- **15** <img class="ico" src="/img/items/iceGem.png" alt=""> entry, every run
 - **Half the rewards** if you lose
 - The setbacks of waves 5, 15 and 25
 - Rewards count for **one run a day** (the first one finished)
@@ -115,11 +115,11 @@ After each win the game offers 3 at random. You take **only one**.
 
 | Your run | Cristaux (entry deducted) | Caps |
 |---|---|---|
-| You stop after 12 waves | **+21** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> | 10 <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> |
-| You **lose** at wave 12 | **+1** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> | 5 <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> |
-| You stop after 20 waves | **+45** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> | 20 <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> |
-| You **lose** at wave 20 | **+13** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> | 7 <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> |
-| You clear all 30 waves | **+75** <img class="ico" src="/pokechill-evo/img/items/iceGem.png" alt=""> | 30 <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt=""> |
+| You stop after 12 waves | **+21** <img class="ico" src="/img/items/iceGem.png" alt=""> | 10 <img class="ico" src="/img/items/bottleCap.png" alt=""> |
+| You **lose** at wave 12 | **+1** <img class="ico" src="/img/items/iceGem.png" alt=""> | 5 <img class="ico" src="/img/items/bottleCap.png" alt=""> |
+| You stop after 20 waves | **+45** <img class="ico" src="/img/items/iceGem.png" alt=""> | 20 <img class="ico" src="/img/items/bottleCap.png" alt=""> |
+| You **lose** at wave 20 | **+13** <img class="ico" src="/img/items/iceGem.png" alt=""> | 7 <img class="ico" src="/img/items/bottleCap.png" alt=""> |
+| You clear all 30 waves | **+75** <img class="ico" src="/img/items/iceGem.png" alt=""> | 30 <img class="ico" src="/img/items/bottleCap.png" alt=""> |
 
 !!! tip "Tips"
     - Look at the next wave's opponents before you press **Fight**: if they look too strong, stop and keep everything.

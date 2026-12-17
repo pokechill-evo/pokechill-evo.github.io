@@ -1,8 +1,8 @@
-# <img class="px" src="/pokechill-evo/img/items/megaShard.png" alt="" style="height:1.4em;vertical-align:middle"> Market
+# <img class="px" src="/img/items/megaShard.png" alt="" style="height:1.4em;vertical-align:middle"> Market
 
 !!! success "Confirmed — `scripts/evo/market.js`"
 
-Sell the Draft cards you do not need for **Bottle Caps** <img class="ico" src="/pokechill-evo/img/items/bottleCap.png" alt="">, and buy **the card you want**: every card of every Draft, past events included.
+Sell the Draft cards you do not need for **Bottle Caps** <img class="ico" src="/img/items/bottleCap.png" alt="">, and buy **the card you want**: every card of every Draft, past events included.
 
 ![Market screen](img/market.jpg){ .shot }
 
