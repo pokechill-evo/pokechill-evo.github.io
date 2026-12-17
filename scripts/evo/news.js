@@ -3,6 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
+    { ico: "dimensionalStatue", fr: ["Méga-Dimension", "Nouveaux raids : Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire, formes Originelles, Méga-Latios/Latias/Heatran. Chaque raid 5★ a sa condition. 15 Mégas introuvables ont maintenant leur Méga-Showdown."],
+      en: ["Mega-Dimension", "New raids: Primal Groudon and Kyogre, Mega Mewtwo X and Y, Stellar Terapagos, Origin forms, Mega Latios/Latias/Heatran. Each 5-star raid has its condition. 15 Megas that could not be found now have a Mega-Showdown."] },
     { ico: "megaShard", fr: ["Faire évoluer une carte", "Une carte suit son Pokémon vers une évolution ou une Méga que tu possèdes (Cizayox → Méga-Cizayox) : même carte, 100 capsules. Et la recherche trouve les noms français."],
       en: ["Evolve a card", "A card follows its Pokemon to an evolution or Mega you own (Scizor → Mega Scizor): same card, 100 Bottle Caps. Searches now find French names too."] },
     { ico: "autoRefightTicket", fr: ["Épreuve de la semaine", "3 combats contre le dresseur de l'Épreuve (niv. 60, 80, 100), avec la règle de la semaine obligatoire. La 3e victoire : ticket de Draft, 2 tickets Auto-Refight et une médaille."],

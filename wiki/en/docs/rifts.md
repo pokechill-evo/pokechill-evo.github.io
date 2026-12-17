@@ -10,14 +10,33 @@
 | ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 5 cristaux |
 | ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | 1st win: the base Pokémon · its Mega Stone: beat its stronger version (3 bars) | 10 |
 | ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Gigantamax form of your choice; Gigantamax forms are rank SS at most) | 15 |
-| ★★★★ | Fusions: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider | 100 · 3 bars | the fused Pokémon | 20 |
-| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma | 100 · 4 bars | the Pokémon | 25 |
+| ★★★★ | Fusions and rare forms: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider , Origin Dialga / Palkia / Giratina, Mega Latios, Mega Latias, Mega Heatran | 100 · 3 bars | the fused Pokémon | 20 |
+| ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma, Primal Groudon, Primal Kyogre, Mega Mewtwo X and Y, Stellar Terapagos | 100 · 4 bars | the Pokémon | 25 |
 | Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 15 |
 
 **Max Mushrooms**: 3 Max Mushrooms give the Gigantamax form of your choice (among those you do not have).
 
 !!! note "Differences from the proposal"
     The game has no fusion items and no Eternamax Eternatus: the ★★★★ rift gives the fused Pokémon itself, and the ★★★★★ rift has no Eternamax.
+
+## 5-star raid conditions
+
+Each 5★ raid has its own permanent battle condition, shown before you enter:
+
+| Pokémon | Condition |
+|---|---|
+| Mega Rayquaza | weather changes blocked |
+| Mega Zygarde | permanent sandstorm |
+| Ultra Necrozma | super-effective hits only do neutral damage |
+| Primal Groudon | permanent sun |
+| Primal Kyogre | permanent rain |
+| Mega Mewtwo X | inverse battle (type matchups reversed) |
+| Mega Mewtwo Y | hits that are not super effective lose 80% |
+| Stellar Terapagos | abilities disabled |
+
+## Mega-Showdowns of the rotations
+
+The Mega-Showdowns of Mega Raichu X / Y, Mega Dragonite and Mega Baxcalibur were the same Megas as the rifts: they now offer Mega Sableye, Mega Absol, Mega Salamence and Mega Gardevoir. 11 other Megas whose Mega Stone could be obtained nowhere get a Mega-Showdown, spread over the 6 event rotations: Slowbro, Kangaskhan, Ampharos, Houndoom, Medicham, Sharpedo, Altaria, Banette, Lopunny, Audino and Diancie. Same entry cost as the rotation's other Mega-Showdowns; reward: the Mega Stone and the Pokémon's first form.
 
 ## Guest Pokémon in the zones
 

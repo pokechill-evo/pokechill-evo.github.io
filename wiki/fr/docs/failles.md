@@ -10,14 +10,33 @@
 | ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 5 cristaux |
 | ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | 1re victoire : le Pokémon de base · sa pierre Méga : battre sa version renforcée (3 barres) | 10 |
 | ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une forme Gigamax au choix ; les Gigamax sont rang SS au plus) | 15 |
-| ★★★★ | Fusions : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi | 100 · 3 barres | le Pokémon fusionné | 20 |
-| ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma | 100 · 4 barres | le Pokémon | 25 |
+| ★★★★ | Fusions et formes rares : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi , Dialga / Palkia / Giratina Originel, Méga-Latios, Méga-Latias, Méga-Heatran | 100 · 3 barres | le Pokémon fusionné | 20 |
+| ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma, Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire | 100 · 4 barres | le Pokémon | 25 |
 | Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 15 |
 
 **Champis Max** : 3 Champis Max donnent la forme Gigamax de ton choix (parmi celles que tu n'as pas).
 
 !!! note "Écarts avec la proposition"
     Le jeu n'a pas d'objets de fusion ni Éthernatos Infinimax : la faille ★★★★ donne directement le Pokémon fusionné, et la ★★★★★ n'a pas Infinimax.
+
+## Conditions des raids 5 étoiles
+
+Chaque raid 5★ a sa condition de combat permanente, affichée avant d'entrer :
+
+| Pokémon | Condition |
+|---|---|
+| Méga-Rayquaza | changements de météo bloqués |
+| Méga-Zygarde | tempête de sable permanente |
+| Ultra-Necrozma | les coups super efficaces ne font que des dégâts neutres |
+| Primo-Groudon | soleil permanent |
+| Primo-Kyogre | pluie permanente |
+| Méga-Mewtwo X | combat inversé (efficacités des types inversées) |
+| Méga-Mewtwo Y | les coups qui ne sont pas super efficaces perdent 80 % |
+| Terapagos Stellaire | talents désactivés |
+
+## Méga-Showdowns des rotations
+
+Les Méga-Showdowns de Méga-Raichu X / Y, Méga-Dracolosse et Méga-Glaivodo faisaient doublon avec les failles : ils proposent maintenant Méga-Ténéfix, Méga-Absol, Méga-Drattak et Méga-Gardevoir. 11 autres Mégas dont la Méga-Gemme n'était obtenable nulle part ont leur Méga-Showdown, réparti dans les 6 rotations d'événement : Flagadoss, Kangourex, Pharamp, Démolosse, Charmina, Sharpedo, Altaria, Branette, Lockpin, Nanméouïe et Diancie. Même coût d'entrée que les autres Méga-Showdowns de la rotation ; récompense : la Méga-Gemme et la première forme du Pokémon.
 
 ## Pokémon invités dans les zones
 

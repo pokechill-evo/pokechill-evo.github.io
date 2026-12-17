@@ -4,8 +4,9 @@
 // (never the top featured card). Shards belong to one event: what is left at its end becomes Bottle Caps.
 // ESTIMATE 15/12: a whole event played (objectives, 3 boss levels, the daily boss, a few duplicates) gives about
 // 400 shards, so the best card takes most of the event, the smallest one about a week.
-const EVO_GAL = { obj: 30, evb: [20, 40, 60], evbDaily: 5, dup: { A: 30, B: 8, C: 2 }, prices: [400, 300, 220, 160], capsPer: 5 }
+const EVO_GAL = { obj: 30, evb: [20, 40, 60], evbDaily: 5, dup: { A: 30, B: 8, C: 2 }, prices: [400, 300, 220, 160], legend: 500, capsPer: 5 }
 
+const EVO_GAL_LEGENDS = ["articuno", "zapdos", "moltres", "galarianArticuno", "galarianZapdos", "galarianMoltres", "raikou", "entei", "suicune", "regirock", "regice", "registeel", "regieleki", "regidrago", "latias", "latios", "uxie", "mesprit", "azelf", "heatran", "cresselia", "cobalion", "terrakion", "virizion", "tornadus", "thundurus", "landorus", "enamorus", "tapuKoko", "tapuLele", "tapuBulu", "tapuFini", "silvally", "glastrier", "spectrier", "okidogi", "munkidori", "fezandipiti", "woChien", "chienPao", "tingLu", "chiYu", "walkingWake", "ironLeaves", "gougingFire", "ragingBolt", "ironBoulder", "ironCrown"]
 function evoGalName(ev = evoCurrentEvent()) { return ev.shard?.name?.[evoLang()] || ev.shard?.name?.en || t("gal.shards") }
 function evoGalIcon(ev = evoCurrentEvent()) { return `<img class="evo-ico" src="${ev.shard?.icon || `img/items/${ev.types[0]}Gem.png`}" alt="">` }
 function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {}; const st = (s.gal[ev.id] ||= { n: 0, got: {} }); st.end = Math.max(st.end || 0, Date.parse(ev.end) || 0); /* an event made longer keeps its shards */ return st }
@@ -26,6 +27,10 @@ function evoGalCards(ev = evoCurrentEvent()) {
   const top = gens[1] ?? gens[gens.length - 1] ?? 60 // the 2nd featured card, never the 1st
   const picks = evoEdSpeciesOfTypes(ev.types, ["A", "S", "B"]).filter((sp) => !inDraft.has(sp) && !evoGalSpecial(sp)).sort((a, b) => g(b) - g(a)).slice(0, 4)
   const out = picks.map((sp, i) => ({ ...evoEdTemplate(sp, ed, "G", evoEdTuneIvs(sp, top - i), evoEdAutoPs(sp, i > 1 ? "silver" : "gold")), price: EVO_GAL.prices[i] }))
+  // 17/12 (tester's idea): a 5th, bigger Pokemon, last in the queue: a minor legendary or a Paradox legendary of the
+  // event's types, never a featured card. It is meant for players who play the whole event (and more).
+  const legend = EVO_GAL_LEGENDS.filter((sp) => pkmn[sp]?.bst && pkmn[sp].type?.some((tp) => ev.types.includes(tp)) && !inDraft.has(sp)).sort((a, b) => g(b) - g(a) || a.localeCompare(b))[0]
+  if (legend) out.unshift({ ...evoEdTemplate(legend, ed, "G", evoEdTuneIvs(legend, top), evoEdAutoPs(legend, "gold")), price: EVO_GAL.legend })
   Object.defineProperty(ev, "__gal", { value: out, enumerable: false })
   return out
 }
