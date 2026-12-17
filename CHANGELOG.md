@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9 — 7.29.0-evo] — 2026-12-17
+
+### Modifié
+- **Zones : retour aux Pokémon du jeu d'origine, avec des invités qui tournent.** Les 27 starters et les 13 formes régionales de l'ancienne boutique étaient tous dans les zones en même temps, ce qui faisait trop de Pokémon à attraper. Ils passent maintenant à tour de rôle : 4 à chaque rotation des zones (toutes les 12 h), les mêmes pour tout le monde, chacun dans la zone ouverte la plus facile de son type.
+
 ## [Evo 1.8.5 — 7.28.5-evo] — 2026-12-17
 
 ### Corrigé

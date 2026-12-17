@@ -19,9 +19,9 @@
 !!! note "Differences from the proposal"
     The game has no fusion items and no Eternamax Eternatus: the ★★★★ rift gives the fused Pokémon itself, and the ★★★★★ rift has no Eternamax.
 
-## Starters in the zones
+## Guest Pokémon in the zones
 
-The 27 starters (Bulbasaur to Quaxly) now appear as rare Pokémon in the wild zones of their type (spread over the 3 easiest zones of each type).
+The zones keep the original game's Pokémon. The starters the game already places in its zones stay there. The other starters and the 13 regional forms the shop used to sell visit in turns: at each zone rotation (every 12 h), 4 of them, the same for everyone, join the rare Pokémon of the easiest open zone of their type.
 
 !!! note "Since 7.14.2"
     The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★★ rifts.

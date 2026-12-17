@@ -704,12 +704,19 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   w.eval(`evoRiftBattle(0); saved.currentArea = "evoRift"; try { leaveCombat() } catch {}`);
   assert.equal(w.eval("evoState().socRun"), null);
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoRiftView.gmax = true; evoRiftState().mush = 3`); assert.ok(!/undefined|>[^<]*\b(rift|evb)\.\w/.test(w.eval("evoRiftsTab()"))) }
-  // starters: each one spawns in a wild zone of its type
+  // guests (17/12): zones keep the game's spawns; 4 of the 40 starters / regional forms visit per 12 h rotation
   assert.equal(w.eval("EVO_SHOP_PKMN.length"), 13);
-  assert.ok(w.eval("EVO_SHOP_PKMN.every(k => shop[k].condition() === false && Object.values(areas).some(a => a.spawns?.rare?.some?.(p => p.id === shop[k].pkmn)))"), "shop Pokemon now spawn in zones");
-  const st = ev(w, "evoStarterZones()");
-  assert.ok(Object.keys(st).length >= 20);
-  assert.ok(ev(w, `Object.entries(${JSON.stringify(st)}).every(([sp, a]) => areas[a].spawns.rare.includes(pkmn[sp]) && areas[a].spawns.rare.filter(p => p === pkmn[sp]).length === 1)`));
+  assert.ok(w.eval("EVO_SHOP_PKMN.every(k => shop[k].condition() === false)"));
+  assert.equal(w.eval("evoGuestList().length"), 40);
+  const guestsIn = (now) => ev(w, `(() => { const p = evoGuestsApply(${now}); return { p, all: evoGuestList().filter(sp => Object.values(areas).some(a => !a.evoZone && a.spawns?.rare?.includes?.(pkmn[sp]))) } })()`);
+  const t0 = 1800000000000, g1 = guestsIn(t0);
+  assert.ok(Object.keys(g1.p).length >= 2 && Object.keys(g1.p).length <= 4, "a few guests: " + JSON.stringify(g1.p));
+  assert.ok(g1.all.length <= 4 + 11, "not all 40 at once: " + g1.all.length); // 11 starters are native rare spawns of the game (one zone each)
+  assert.ok(ev(w, `Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => !isAreaRotationOver(a) || true) && Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => areas[a].rotation == evoWildRotationNow())`), "guests are in open zones");
+  assert.deepEqual(guestsIn(t0).p, g1.p, "same half-day: same guests");
+  const g2 = guestsIn(t0 + 43200000 * 3);
+  assert.notDeepEqual(Object.keys(g2.p).sort(), Object.keys(g1.p).sort(), "they rotate");
+  assert.ok(Object.keys(g1.p).filter(sp => !g2.p[sp]).every(sp => !ev(w, `areas["${g1.p[sp]}"].spawns.rare.includes(pkmn["${sp}"])`)), "previous guests leave");
   close();
 });
 
