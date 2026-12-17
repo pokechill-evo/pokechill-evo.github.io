@@ -70,7 +70,15 @@ Tout ce que tu fais pendant un événement rapporte des **points** ; chaque pali
 
 12 paliers (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points) : **200 cristaux, 25 Capsules d'Argent, 3 tickets de Draft et 8 tickets Auto-Refight** (3 au palier 175, 5 au palier 325) en tout. Gratuit, sans piste payante. **45 points par jour au maximum**, toutes sources confondues : les 12 paliers demandent au moins 10 jours.
 
+## Épreuve de la semaine
+
+Chaque lundi, une **règle d'équipe** change (Monotype, Trio, Lent mais sûr, Forteresse, Outsiders, Arc-en-ciel) et un **dresseur de l'Épreuve** t'attend pour **3 combats** : niveau 60 (Bronze), 80 (Argent) puis 100 (Or). Son équipe respecte la même règle et elle est la même pour tout le monde.
+
+La règle est **obligatoire** : si ton équipe ne la respecte pas, le combat est annulé dès qu'il commence. Chaque victoire rapporte 50 cristaux ; la 3e ajoute **1 ticket de Draft, 2 tickets Auto-Refight et une médaille**. Une défaite ne coûte rien, tu peux réessayer.
+
 ## Galerie de l'événement
+
+Les Pokémon du puzzle sont les **plus forts des types de l'événement** qui ne sont pas des cartes vedettes (Réserve A) : ils peuvent être en Réserve B, mais la carte du puzzle est bien meilleure (GEN proche de la 2e carte vedette, Playstyle or pour les deux premiers). Pas de légendaire.
 
 Un puzzle de 9 pièces par Pokémon, payées en éclats de l'événement ; chaque pièce coûte plus que la précédente (24 → 64 pour le meilleur, 400 en tout ; 10 → 26 pour le plus petit). Le nom reste caché jusqu'à la fin (les **Flocons** pour le Festival Givré), le Pokémon apparaît pièce par pièce, et la 9e pièce donne la carte. Depuis la 7.17, les Pokémon se débloquent dans l'ordre, le meilleur en dernier. Les 4 Pokémon ne sont pas dans le Draft et le meilleur ne dépasse jamais la 3e vedette.
 

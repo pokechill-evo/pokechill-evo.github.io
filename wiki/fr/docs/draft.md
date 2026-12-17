@@ -29,7 +29,7 @@ Chaque carte de Draft a **ses propres IV** (meilleurs en réserve B qu'en C), ut
 |---|---|
 | Zones sauvages | 1 toutes les 20 victoires, 20 par jour au plus (le temps hors ligne compte) |
 | Boss d'événement | 25 à la première victoire du jour, 5 ensuite |
-| Défi hebdomadaire | 50 par niveau (Bronze, Argent, Or) : 150 par semaine |
+| Épreuve de la semaine | 50 par combat gagné (Bronze, Argent, Or) : 150 par semaine |
 | Objectifs d'événement | selon l'événement |
 
 ## Doublons

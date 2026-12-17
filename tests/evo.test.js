@@ -767,9 +767,11 @@ test("event Gallery (15/12): shards from objectives, boss and duplicates, pick a
   w.eval("evoDailyProgress = () => {}");
   const cards = ev(w, "evoGalCards().map(c => ({ sp: c.sp, gen: evoGenOf(c.sp, c.ivs).gen, price: c.price }))");
   assert.equal(cards.length, 4);
-  const d = ev(w, "(() => { const d = evoEdDraftOf(evoCurrentEvent()); return { sps: [...d.weeks.flatMap(w => [...w.A, ...w.B]), ...d.C].map(x => x.sp), gens: d.weeks.map(w => w.A.map(x => evoGenOf(x.sp, x.ivs).gen).sort((a, b) => b - a)) } })()");
-  const third = d.gens[d.gens.length - 1][2];
-  for (const c of cards) { assert.ok(!d.sps.includes(c.sp), c.sp + " is in the Draft"); assert.ok(c.gen <= third, c.sp + " above the 3rd featured card"); assert.equal(w.eval(`evoGalSpecial("${c.sp}")`), false) }
+  // 17/12: strong species (Draft B allowed, never a featured A card), at most the GEN of the 2nd featured card
+  const d = ev(w, "(() => { const d = evoEdDraftOf(evoCurrentEvent()); return { sps: d.weeks.flatMap(w => w.A).map(x => x.sp), gens: d.weeks.map(w => w.A.map(x => evoGenOf(x.sp, x.ivs).gen).sort((a, b) => b - a)) } })()");
+  const second = d.gens[d.gens.length - 1][1];
+  for (const c of cards) { assert.ok(!d.sps.includes(c.sp), c.sp + " is a featured card"); assert.ok(c.gen <= second + 1, c.sp + " above the 2nd featured card"); assert.equal(w.eval(`evoGalSpecial("${c.sp}")`), false) }
+  assert.ok(cards[0].gen >= second - 1, "the best puzzle card is close to the featured ones");
   assert.equal(w.eval(`evoGalSpecial("suicune") && evoGalSpecial("volcanion") && evoGalSpecial("greninjaAsh") && evoGalSpecial("ironBundle")`), true);
   // shards: an objective done
   const before = w.eval("evoGalState().n");
@@ -1115,8 +1117,8 @@ test("lot 33: Frozen Festival lasts until 28/12 with a Christmas chapter and a 3
   const { window: w, close } = await boot();
   for (const sp of [...e.draft.weeks[2].A.map((x) => x.sp), ...e.draft.weeks[2].B]) assert.ok(w.eval(`!!pkmn["${sp}"]?.bst`), sp);
   w.evoE = e;
-  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-20'))"), false);
-  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-21T01:00:00Z'))"), true);
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-19'))"), false);
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-20T01:00:00Z'))"), true);
   assert.equal(w.eval("new Date(evoEdWeekEnd(evoE, 1)).toISOString().slice(0, 10)"), "2026-12-26", "week 2 stays open longer");
   close();
 });
@@ -1180,9 +1182,9 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   // Gift calendar: closed after 1/1, open on 24/12 with Delibird; one gift per day, catch-up allowed
   assert.equal(w.eval("evoGiftsHtml()"), "");
   w.eval("Date.now = () => Date.parse('2026-12-24T10:00:00Z')");
-  assert.equal(w.eval("evoGiftDay()"), 3);
-  assert.equal(w.eval("evoGiftOffers(3)[0].card[0]"), "delibird");
-  assert.equal(w.eval("evoGiftTake(5, 0)"), false, "no future day");
+  assert.equal(w.eval("evoGiftDay()"), 4);
+  assert.equal(w.eval("evoGiftOffers(4)[0].card[0]"), "delibird");
+  assert.equal(w.eval("evoGiftTake(6, 0)"), false, "no future day");
   const cr = w.eval("evoState().cristaux");
   assert.equal(w.eval("evoGiftTake(0, 1)"), true); assert.equal(w.eval("evoState().cristaux"), cr + 30);
   assert.equal(w.eval("evoGiftTake(0, 0)"), false, "one gift per day");
@@ -1301,5 +1303,31 @@ test("lot 48: the level button shows exactly what a level takes, missing fragmen
   w.eval(`item.bottleCap.got = 20`); assert.equal(w.eval(`evoCanTrain(${card})`), "coins");
   w.eval(`evoOpenPanel("cards"); evoShowDetail("${sp}", "base:${sp}")`);
   assert.ok(w.eval(`document.getElementById("evo-panel").textContent`).match(/7 Bottle Caps missing|Il te manque 7 capsules/));
+  close();
+});
+
+test("lot 56 (17/12): Weekly Trial = 3 fights against a trainer, rule required, rewards on each win", async () => {
+  const { window: w, close } = await boot();
+  w.eval("evoStreakState().day = evoEdDay(); for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0");
+  for (const rule of Object.keys(w.eval("evoWeeklyRules"))) {
+    const team = ev(w, `evoTrialTeam(0, 3000, "${rule}")`);
+    assert.ok(team.length >= 3, rule + ": " + team.length);
+    assert.equal(w.eval(`evoWeeklyRules["${rule}"](${JSON.stringify(team)})`), true, "the trainer follows the rule too: " + rule);
+  }
+  assert.deepEqual(ev(w, "evoTrialTeam(1)"), ev(w, "evoTrialTeam(1)"), "same team for everyone");
+  const cr = w.eval("evoState().cristaux || 0"), tk = w.eval("evoState().tickets || 0"), rt = w.eval("item.autoRefightTicket.got"), md = w.eval("evoState().medals");
+  for (let i = 0; i < 3; i++) {
+    assert.equal(w.eval("evoTrialNext()"), i);
+    assert.equal(w.eval("evoTrialBattle()"), true);
+    assert.ok(w.eval("areas.evoTrial.level") === [60, 80, 100][i]);
+    w.eval("evoSocResult(areas.evoTrial, true)");
+  }
+  assert.equal(w.eval("evoTrialNext()"), -1); assert.equal(w.eval("evoTrialBattle()"), false);
+  assert.equal(w.eval("evoState().cristaux") - cr, w.eval("EVO_ED.weekly.reduce((a, b) => a + b, 0)"));
+  assert.equal(w.eval("evoState().tickets") - tk, 1); assert.equal(w.eval("item.autoRefightTicket.got") - rt, 2); assert.equal(w.eval("evoState().medals") - md, 1);
+  // a defeat changes nothing; the HTML never shows a raw key, in both languages
+  w.eval("evoState().weekly.claimed = []; evoTrialBattle(); evoSocResult(areas.evoTrial, false)");
+  assert.equal(w.eval("evoTrialNext()"), 0);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/undefined|weekly\.\w/.test(w.eval("evoWeeklyHtml()"))) }
   close();
 });

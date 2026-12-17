@@ -1,5 +1,5 @@
 // ---- Pokechill Evo: holiday features (validated 16/12, ideas 1, 3 and 4 of docs/PROPOSITIONS_2026-12-16.md) ----
-// 1. Gift calendar (21/12 -> 1/1): one present a day, the player picks 1 of 3 shown (small rewards, never a top card).
+// 1. Gift calendar (20/12 -> 1/1): one present a day, the player picks 1 of 3 shown (small rewards, never a top card).
 //    A missed day can still be opened until the calendar ends.
 // 3. Event egg (events.json "egg"): every event boss win that counts (first win of each level, then the first win
 //    of the day) warms the egg; at "goal" it hatches into the event's card of that Pokemon. Played, never bought.
@@ -7,8 +7,8 @@
 //    your choice for a high price in event shards and cristaux. Once per event.
 
 // ---------- 1. Gift calendar ----------
-const EVO_GIFTS = { start: "2026-12-21", days: 12 }
-const EVO_GIFT_SPECIAL = { 3: "redScarf", 4: "whiteScarf", 10: "confetti", 11: "silverTiara" } // 24/12, 25/12, 31/12, 1/1
+const EVO_GIFTS = { start: "2026-12-20", days: 13 } // 17/12: Christmas moved one day earlier
+const EVO_GIFT_SPECIAL = { 4: "redScarf", 5: "whiteScarf", 11: "confetti", 12: "silverTiara" } // 24/12, 25/12, 31/12, 1/1
 function evoGiftDay(now = Date.now()) { return Math.floor((now - Date.parse(EVO_GIFTS.start)) / 86400000) }
 function evoGiftsOn(now = Date.now()) { const k = evoGiftDay(now); return k >= 0 && k < EVO_GIFTS.days }
 function evoGiftState() { const s = evoState(); return (s.gifts ||= { got: {} }) }
@@ -24,10 +24,10 @@ function evoGiftOffers(k) {
     [{ caps: 20 }, { items: [["rareCandy", 3]] }, deco(evoGiftDecor(k)) || { cristaux: 30 }],
     [{ cristaux: 30 }, { shards: 20 }, deco(evoGiftDecor(k)) || { caps: 15 }],
   ][k % 3]
-  if (k === 3) return [{ card: ["delibird", "winter"] }, deco(EVO_GIFT_SPECIAL[3]), { cristaux: 60 }] // Christmas Eve: Delibird's own gift
-  if (k === 4) return [deco(EVO_GIFT_SPECIAL[4]), { items: [["rareCandy", 5]] }, { cristaux: 50 }]
-  if (k === 10) return [deco(EVO_GIFT_SPECIAL[10]), { caps: 30 }, { shards: 30 }]
-  if (k === 11) return [deco(EVO_GIFT_SPECIAL[11]), { cristaux: 80 }, { items: [["rareCandy", 6]] }] // New Year's Day
+  if (k === 4) return [{ card: ["delibird", "winter"] }, deco(EVO_GIFT_SPECIAL[4]), { cristaux: 60 }] // Christmas Eve: Delibird's own gift
+  if (k === 5) return [deco(EVO_GIFT_SPECIAL[5]), { items: [["rareCandy", 5]] }, { cristaux: 50 }]
+  if (k === 11) return [deco(EVO_GIFT_SPECIAL[11]), { caps: 30 }, { shards: 30 }]
+  if (k === 12) return [deco(EVO_GIFT_SPECIAL[12]), { cristaux: 80 }, { items: [["rareCandy", 6]] }] // New Year's Day
   return day
 }
 function evoGiftLabel(o) {

@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.3 — 7.29.3-evo] — 2026-12-17
+
+### Modifié
+- **Épreuve de la semaine refaite** : au lieu de 1 700 KO comptés en arrière-plan, **3 combats contre un dresseur de l'Épreuve** (niveaux 60, 80, 100) dont l'équipe suit la règle de la semaine. La règle est **obligatoire** pour combattre. 50 cristaux par victoire ; la 3e ajoute 1 ticket de Draft, 2 tickets Auto-Refight et une médaille.
+- **Puzzle de la Galerie** : les Pokémon sont maintenant les plus forts des types de l'événement (hors cartes vedettes), avec une GEN proche de la 2e carte vedette. Avant, ils étaient choisis parmi des espèces plus faibles et ne finissaient jamais dans une équipe.
+- **Noël givré avancé au 20/12** (chapitre 3 du Festival Givré, dernière semaine de Draft) et le **calendrier des cadeaux** commence le 20/12 (13 cadeaux jusqu'au 1er janvier).
+
 ## [Evo 1.9.2 — 7.29.2-evo] — 2026-12-17
 
 ### Corrigé

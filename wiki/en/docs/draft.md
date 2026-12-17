@@ -29,7 +29,7 @@ Each Draft card has **its own IVs** (better in reserve B than in C), used in bat
 |---|---|
 | Wild areas | 1 every 20 wins, 20 a day at most (offline time counts) |
 | Event boss | 25 for the first win of the day, 5 after |
-| Weekly Trial | 50 per tier (Bronze, Silver, Gold): 150 a week |
+| Weekly Trial | 50 per fight won (Bronze, Silver, Gold): 150 a week |
 | Event objectives | depends on the event |
 
 ## Duplicates
