@@ -130,30 +130,49 @@ function evoRiftsTab(only) {
       ${st.mush >= EVO_MUSH_FOR_GMAX && gmaxList.length ? `<div class="evo-btn" onclick="evoRiftView.gmax = !evoRiftView.gmax; evoRenderPanel()">${t("rift.choose")}</div>` : ""}</div>${gmax}`
 }
 
-// ---- starters in the zones: each starter joins the rare spawns of one of the 3 easiest wild areas of its type ----
+// ---- Guests in the zones (17/12): the zones keep the game's own spawns. The 27 starters and the 13 regional forms
+// the shop sold take turns instead: each wild rotation (12 h, the game's own), EVO_GUESTS.n of them, the same for
+// everyone, join the rare spawns of the easiest open zone of their type. (Until 17/12 all 40 were there at once.)
 const EVO_STARTERS = ["bulbasaur", "charmander", "squirtle", "chikorita", "cyndaquil", "totodile", "treecko", "torchic", "mudkip", "turtwig", "chimchar", "piplup", "snivy", "tepig", "oshawott", "chespin", "fennekin", "froakie", "rowlet", "litten", "popplio", "grookey", "scorbunny", "sobble", "sprigatito", "fuecoco", "quaxly"]
-function evoStarterZones(list = EVO_STARTERS) {
-  const wild = Object.keys(areas).filter((a) => areas[a].type === "wild" && !areas[a].evoZone && areas[a].spawns && areas[a].rotation !== undefined)
-  const out = {}, seen = {}
+const EVO_SHOP_PKMN = typeof shop === "object" ? Object.keys(shop).filter((k) => shop[k].pkmn && shop[k].category === "pokemon") : []
+for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
+const EVO_GUESTS = { n: 4, key: null, placed: {} }
+function evoGuestList() { return [...new Set([...EVO_STARTERS, ...EVO_SHOP_PKMN.map((k) => shop[k].pkmn)])].filter((sp) => pkmn[sp]) }
+function evoWildRotationNow() {
+  let cur = rotationWildCurrent
+  if (saved.alternateWildRotation == "true") { cur = rotationWildCurrent - 1; if (cur <= 0) cur = rotationWildMax }
+  return cur
+}
+// Today's guests and their zone: { species: areaId }. Same half-day + rotation -> same answer for everyone.
+function evoGuestsPlan(now = Date.now(), rot = evoWildRotationNow()) {
+  const open = Object.keys(areas).filter((a) => areas[a].type === "wild" && !areas[a].evoZone && areas[a].spawns && areas[a].rotation == rot)
+  const r = mulberry32(Math.floor(now / 43200000) * 7333 + 11), list = evoGuestList(), out = {}
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [list[i], list[j]] = [list[j], list[i]] }
   for (const sp of list) {
-    if (!pkmn[sp]) continue
-    const tp = pkmn[sp].type.find((x) => wild.some((a) => expeditionAreaType(a) === x)) // no Flying zone: 2nd type
-    const homes = wild.filter((a) => expeditionAreaType(a) === tp).sort((a, b) => areas[a].level - areas[b].level || (a < b ? -1 : 1))
-    const n = (seen[tp] = (seen[tp] || 0) + 1) - 1
-    const home = homes[n % Math.max(1, Math.min(3, homes.length))] // spread over the 3 easiest zones of the type
-    if (!home) continue
-    const sp_ = areas[home].spawns
-    sp_.rare = [].concat(sp_.rare || [])
-    if (!sp_.rare.includes(pkmn[sp])) sp_.rare.push(pkmn[sp])
-    out[sp] = home
+    if (Object.keys(out).length >= EVO_GUESTS.n) break
+    const tp = pkmn[sp].type.find((x) => open.some((a) => expeditionAreaType(a) === x)) // no Flying zone: 2nd type
+    const home = open.filter((a) => expeditionAreaType(a) === tp).sort((a, b) => areas[a].level - areas[b].level || (a < b ? -1 : 1))[0]
+    if (home) out[sp] = home
   }
   return out
 }
-evoStarterZones()
-// The 13 regional forms the shop sold (feedback 15/12): now rare spawns in zones of their type, and gone from the shop.
-const EVO_SHOP_PKMN = typeof shop === "object" ? Object.keys(shop).filter((k) => shop[k].pkmn && shop[k].category === "pokemon") : []
-evoStarterZones(EVO_SHOP_PKMN.map((k) => shop[k].pkmn))
-for (const k of EVO_SHOP_PKMN) shop[k].condition = () => false
+function evoGuestsApply(now = Date.now()) {
+  const rot = evoWildRotationNow(), key = Math.floor(now / 43200000) + ":" + rot
+  if (EVO_GUESTS.key === key) return EVO_GUESTS.placed
+  for (const [sp, a] of Object.entries(EVO_GUESTS.placed)) { const sp_ = areas[a].spawns; sp_.rare = [].concat(sp_.rare || []).filter((p) => p !== pkmn[sp]) }
+  const plan = evoGuestsPlan(now, rot), placed = {}
+  for (const [sp, a] of Object.entries(plan)) {
+    const sp_ = areas[a].spawns
+    sp_.rare = [].concat(sp_.rare || [])
+    if (sp_.rare.includes(pkmn[sp])) continue // already a native spawn there: never removed later
+    sp_.rare.push(pkmn[sp]); placed[sp] = a
+  }
+  Object.assign(EVO_GUESTS, { key, placed })
+  return placed
+}
+evoGuestsApply()
+setInterval(() => { try { evoGuestsApply() } catch (e) {} }, 60000)
+{ const base = setWildAreas; setWildAreas = function () { try { evoGuestsApply() } catch (e) {} return base.apply(this, arguments) } }
 // ... so the shop's Pokemon category is empty: gone (feedback 16/12).
 document.querySelector(`#shop-categories > div[onclick*="'pokemon'"]`)?.remove()
 

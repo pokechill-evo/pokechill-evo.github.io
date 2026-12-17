@@ -19,9 +19,9 @@
 !!! note "Écarts avec la proposition"
     Le jeu n'a pas d'objets de fusion ni Éthernatos Infinimax : la faille ★★★★ donne directement le Pokémon fusionné, et la ★★★★★ n'a pas Infinimax.
 
-## Starters dans les zones
+## Pokémon invités dans les zones
 
-Les 27 starters (Bulbizarre à Coiffeton) apparaissent maintenant comme Pokémon rares dans les zones sauvages de leur type (réparties sur les 3 zones les plus faciles de chaque type).
+Les zones gardent les Pokémon du jeu d'origine. Les starters que le jeu place déjà dans ses zones y restent. Les autres starters et les 13 formes régionales que vendait la boutique y passent à tour de rôle : à chaque rotation des zones (toutes les 12 h), 4 d'entre eux, les mêmes pour tout le monde, rejoignent les Pokémon rares de la zone ouverte la plus facile de leur type.
 
 !!! note "Depuis la 7.14.2"
     Les Méga-Gemmes de Barbaracle, Brutalibré, Némélios et Hexadron ne sont plus en Boutique : elles se gagnent ici, dans les failles ★★.
