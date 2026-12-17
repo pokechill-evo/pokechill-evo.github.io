@@ -70,7 +70,15 @@ Everything you do during an event earns **points**; each milestone reached pays 
 
 12 milestones (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points): **200 cristaux, 25 Silver Caps, 3 Draft tickets and 8 Auto-Refight tickets** (3 at 175, 5 at 325) in all. Free, no paid track. **45 points a day at most**, all sources together: the 12 milestones take at least 10 days.
 
+## Weekly Trial
+
+Every Monday a **team rule** changes (One Type, Trio, Slow and Steady, Fortress, Underdogs, Rainbow) and a **Trial trainer** waits for **3 fights**: level 60 (Bronze), 80 (Silver), then 100 (Gold). Its team follows the same rule and is the same for everyone.
+
+The rule is **required**: if your team breaks it, the fight is cancelled as soon as it starts. Each win gives 50 cristaux; the 3rd adds **1 Draft ticket, 2 Auto-Refight tickets and a medal**. A defeat costs nothing, you can try again.
+
 ## Event Gallery
+
+The puzzle Pokemon are the **strongest of the event's types** that are not featured cards (Reserve A): they can be in Reserve B, but the puzzle card is much better (GEN close to the 2nd featured card, gold Playstyle for the first two). No legendary.
 
 A 9-piece puzzle per Pokemon, paid in event shards; each piece costs more than the last (24 → 64 for the best one, 400 in all; 10 → 26 for the smallest). The name stays hidden until the end (**Snowflakes** for the Frozen Festival), the Pokemon appears piece by piece and the 9th piece gives the card. Since 7.17 the Pokemon unlock in order, the best one last. The 4 Pokemon are not in the Draft and the best one never beats the 3rd featured card.
 

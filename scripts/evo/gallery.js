@@ -17,12 +17,15 @@ function evoGalSpecial(sp) { return EVO_GAL_SPECIAL.test(sp) || EVO_RIFTS[0].poo
 function evoGalCards(ev = evoCurrentEvent()) {
   if (ev.__gal) return ev.__gal
   const d = evoEdDraftOf(ev), ed = ev.edition || "event"
-  const inDraft = new Set([...d.weeks.flatMap((w) => [...w.A, ...w.B]), ...d.C].map((x) => x.sp))
+  // 17/12 (feedback: "the puzzle Pokemon must make you want them"): the strongest species of the event's types
+  // that are not featured (A) cards, Draft B species included, at the GEN of the 2nd featured card (was the 3rd,
+  // among weaker species only, so the puzzle gave Pokemon nobody would put in a team).
+  const inDraft = new Set(d.weeks.flatMap((w) => w.A).map((x) => x.sp))
   const g = (sp) => evoGenOf(sp, evoEdIvs([5, 5, 4, 4, 4, 5])).gen
   const gens = d.weeks[d.weeks.length - 1].A.map((x) => evoGenOf(x.sp, x.ivs).gen).sort((a, b) => b - a)
-  const top = gens[2] ?? gens[gens.length - 1] ?? 60 // the 3rd featured card, never the 1st
+  const top = gens[1] ?? gens[gens.length - 1] ?? 60 // the 2nd featured card, never the 1st
   const picks = evoEdSpeciesOfTypes(ev.types, ["A", "S", "B"]).filter((sp) => !inDraft.has(sp) && !evoGalSpecial(sp)).sort((a, b) => g(b) - g(a)).slice(0, 4)
-  const out = picks.map((sp, i) => ({ ...evoEdTemplate(sp, ed, "G", evoEdTuneIvs(sp, top - 2 * i), evoEdAutoPs(sp, i ? "silver" : "gold")), price: EVO_GAL.prices[i] }))
+  const out = picks.map((sp, i) => ({ ...evoEdTemplate(sp, ed, "G", evoEdTuneIvs(sp, top - i), evoEdAutoPs(sp, i > 1 ? "silver" : "gold")), price: EVO_GAL.prices[i] }))
   Object.defineProperty(ev, "__gal", { value: out, enumerable: false })
   return out
 }

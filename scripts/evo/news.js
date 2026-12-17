@@ -3,6 +3,10 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
+    { ico: "trophy", fr: ["Épreuve de la semaine", "3 combats contre le dresseur de l'Épreuve (niv. 60, 80, 100), avec la règle de la semaine obligatoire. La 3e victoire : ticket de Draft, 2 tickets Auto-Refight et une médaille."],
+      en: ["Weekly Trial", "3 fights against the Trial trainer (lv. 60, 80, 100), with the week's rule required. The 3rd win: a Draft ticket, 2 Auto-Refight tickets and a medal."] },
+    { ico: "festivalTicket", fr: ["Noël dès le 20/12", "Noël givré et le calendrier des cadeaux commencent un jour plus tôt. Le puzzle de la Galerie offre maintenant des Pokémon bien plus forts."],
+      en: ["Christmas from 20/12", "Frosty Christmas and the gift calendar start one day earlier. The Gallery puzzle now gives much stronger Pokemon."] },
     { ico: "oldMap", fr: ["Nouvelle adresse", "Le jeu est maintenant sur pokechill-evo.github.io. L'ancienne adresse y mène et emporte ta sauvegarde la première fois. En cas de souci : Exporter sur l'ancienne, Importer sur la nouvelle."],
       en: ["New address", "The game now lives at pokechill-evo.github.io. The old address leads there and brings your save along the first time. If anything goes wrong: Export on the old one, Import on the new one."] },
     { ico: "bottleCap", fr: ["Zones d'origine, invités qui tournent", "Les zones gardent les Pokémon du jeu d'origine. Les starters et formes régionales ajoutés passent à tour de rôle : 4 toutes les 12 h."],
@@ -43,8 +47,8 @@ const EVO_NEWS = [
   { v: "1.3", items: [
     { ico: "mysteryEgg", fr: ["Garde-robe d'accessoires", "Chapeaux, lunettes, ballons... se voient enfin sur les cartes, et tous tes Pokémon peuvent porter tous tes accessoires (fiche du Pokémon)."],
       en: ["Accessory wardrobe", "Hats, glasses, balloons... now show on the cards, and all your Pokémon can wear all your accessories (Pokémon sheet)."] },
-    { ico: "festivalTicket", fr: ["Calendrier des cadeaux", "Du 21 décembre au 1er janvier : un cadeau par jour, 1 au choix parmi 3, dans la fenêtre des quêtes du jour."],
-      en: ["Gift calendar", "From 21 December to 1 January: one present a day, pick 1 of 3, in the daily quests window."] },
+    { ico: "festivalTicket", fr: ["Calendrier des cadeaux", "Du 20 décembre au 1er janvier : un cadeau par jour, 1 au choix parmi 3, dans la fenêtre des quêtes du jour."],
+      en: ["Gift calendar", "From 20 December to 1 January: one present a day, pick 1 of 3, in the daily quests window."] },
     { ico: "fireGem", fr: ["Nuit des Feux le 28 décembre", "La suite du Festival : Feu et Fée, un œuf qui éclot en battant le boss, et un échange de fin d'événement."],
       en: ["Fireworks Night on 28 December", "The Festival goes on: Fire and Fairy, an egg that hatches as you beat the boss, and a last-days exchange."] },
   ] },

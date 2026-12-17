@@ -205,3 +205,13 @@ function evoVsTile(sp) { return `<div class="area-preview evo-vs-tile" data-pkmn
 // The 4 Z-A Megas of the shop (Barbaracle, Hawlucha, Pyroar, Falinks) are won in the ★★ rifts now (player feedback, 15/12).
 // Hidden, not deleted, so saves that hold their stock still load.
 for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) if (typeof shop === "object" && shop[k]) shop[k].condition = () => false
+
+// Weekly Trial results (weekly.js, 17/12): same path as the boss.
+{
+  const base = evoSocResult
+  evoSocResult = function (area, won) {
+    const run = evoState().socRun
+    if (area?.id === "evoTrial" && run?.kind === "trial") { evoState().socRun = null; if (won) evoTrialWin(run); saveGame(); return }
+    return base(area, won)
+  }
+}
