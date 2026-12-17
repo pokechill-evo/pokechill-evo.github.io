@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.6 — 7.29.6-evo] — 2026-12-17
+
+### Ajouté
+- **Ursaring → Ursaking** et **Duralugon → Pondralugon** avec une Roche Étrange.
+- **Une soixantaine de Pokémon qui ne s'attrapaient nulle part** rejoignent l'Expédition sauvage (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Poltchageist…).
+- **Fiche d'un Pokémon** : où gagner ses formes Évo (Méga, Gigamax, Primo, Originelle, fusions), avec ✔️ si tu l'as.
+- **Nouveautés regroupées** : si tu as manqué plusieurs mises à jour, une seule fenêtre montre tout ce qui a changé depuis ta dernière visite, version par version.
+
+### Corrigé
+- Les nouveautés ajoutées à une version déjà vue (1.9.1 à 1.9.5) ne s'affichaient pas : chaque nouveauté est maintenant retenue une par une.
+
 ## [Evo 1.9.5 — 7.29.5-evo] — 2026-12-17
 
 ### Ajouté
