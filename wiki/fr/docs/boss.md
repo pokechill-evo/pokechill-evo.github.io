@@ -68,7 +68,7 @@ Tout ce que tu fais pendant un événement rapporte des **points** ; chaque pali
 | Boss d'événement vaincu | 10 |
 | Les 3 quêtes du jour faites | 10 |
 
-12 paliers (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points) : **200 cristaux, 70 Capsules d'Argent et 3 tickets de Draft** en tout. Gratuit, sans piste payante.
+12 paliers (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points) : **200 cristaux, 25 Capsules d'Argent, 3 tickets de Draft et 8 tickets Auto-Refight** (3 au palier 175, 5 au palier 325) en tout. Gratuit, sans piste payante. **45 points par jour au maximum**, toutes sources confondues : les 12 paliers demandent au moins 10 jours.
 
 ## Galerie de l'événement
 

@@ -74,7 +74,7 @@ function evoMkBuy(id) {
   const s = evoState(), tpl = item.tpl
   evoCapsPay(item.price)
   if (!(pkmn[tpl.sp].caught > 0)) givePkmn(pkmn[tpl.sp], 1)
-  const card = evoAddCard({ uid: Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36), sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps.map((p) => [...p]), tilt: null, ivs: { ...tpl.ivs }, src: `${item.ev.id}:${item.wk}:${tpl.pool}`, at: Date.now() })
+  const card = evoAddCard({ uid: Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36), sp: tpl.sp, ed: tpl.ed, train: 0, ups: [], ps: tpl.ps.map((p) => [...p]), tilt: null, ivs: { ...tpl.ivs }, src: `${item.ev.id}:${item.wk}:${tpl.pool}`, mk: 1, at: Date.now() })
   evoAutoEquip(card)
   evoMkLog({ at: Date.now(), op: "buy", sp: tpl.sp, pool: tpl.pool, n: -item.price })
   saveGame()

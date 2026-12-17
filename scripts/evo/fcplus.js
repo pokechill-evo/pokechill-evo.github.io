@@ -33,8 +33,14 @@ setInterval(() => { try { if (saved?.evo) evoStreakCheck() } catch (e) {} }, 600
 const EVO_SWAP = { need: 5, cap: 2 }
 // 16/12: equipped cards count too (a B card is auto-equipped when it beats the base card, so the exchange almost
 // never opened); spare cards go first, then the weakest; an equipped card taken leaves the base card in its place.
+// 17/12: cards bought at the Market never count (5 B at 60 caps made a random A for 300 caps, half its price).
+// Cards bought before the "mk" mark are found in the Market log (same species, same moment).
+function evoIsMarketCard(c) {
+  if (c.mk) return true
+  return (evoState().mkLog || []).some((e) => e.op === "buy" && e.sp === c.sp && Math.abs(e.at - (c.at || 0)) < 2000)
+}
 function evoSwapCards(ev = evoCurrentEvent()) {
-  return Object.values(evoCards().cards).filter((c) => (c.src || "").startsWith(ev.id + ":") && c.src.endsWith(":B") && !c.lock)
+  return Object.values(evoCards().cards).filter((c) => (c.src || "").startsWith(ev.id + ":") && c.src.endsWith(":B") && !c.lock && !evoIsMarketCard(c))
     .sort((a, b) => evoIsEquipped(a) - evoIsEquipped(b) || evoGenOf(a.sp, evoCardIvs(a), a).gen - evoGenOf(b.sp, evoCardIvs(b), b).gen)
 }
 function evoSwapLeft(ev = evoCurrentEvent()) { return EVO_SWAP.cap - (evoEventState(ev).swaps || 0) }

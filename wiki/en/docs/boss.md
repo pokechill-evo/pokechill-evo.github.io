@@ -68,7 +68,7 @@ Everything you do during an event earns **points**; each milestone reached pays 
 | Event boss beaten | 10 |
 | All 3 daily quests done | 10 |
 
-12 milestones (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points): **200 cristaux, 70 Silver Caps and 3 Draft tickets** in all. Free, no paid track.
+12 milestones (10, 25, 45, 70, 100, 135, 175, 220, 270, 325, 385, 450 points): **200 cristaux, 25 Silver Caps, 3 Draft tickets and 8 Auto-Refight tickets** (3 at 175, 5 at 325) in all. Free, no paid track. **45 points a day at most**, all sources together: the 12 milestones take at least 10 days.
 
 ## Event Gallery
 

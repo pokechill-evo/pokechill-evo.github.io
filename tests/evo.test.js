@@ -939,8 +939,13 @@ test("lot 24 (15/12): reserve weights by GEN, What's new popup", async () => {
   assert.equal(JSON.stringify(m), JSON.stringify({ p0: 0, pts: 10, got: 1, gain: m.gain })); assert.ok(m.gain >= 25, JSON.stringify(m));
   w.eval("evoEventProgress('killsType', 100000, evoCurrentEvent().types)");
   assert.equal(w.eval("evoPassState().koPts"), 10, "KO points capped at 10 a day");
-  w.eval("evoPassAdd(1000)");
+  // 17/12: 45 points a day at most, all sources; 8 Auto-Refight tickets over the event
+  const pd = w.eval("evoPassState().pts"); w.eval("evoPassAdd(1000)");
+  assert.ok(w.eval("evoPassState().pts") - pd <= 45, "daily points cap");
+  const rt = w.eval("item.autoRefightTicket.got");
+  w.eval("for (let d = 0; d < 12; d++) { evoPassState().day = -1; evoPassAdd(1000) }");
   assert.equal(w.eval("evoPassState().got"), w.eval("EVO_PASS.length"), "never past the last milestone");
+  assert.equal(w.eval("item.autoRefightTicket.got") - rt, 8, "Auto-Refight tickets from milestones");
   assert.ok(!/undefined|pass\./.test(w.eval("evoPassHtml()")));
   close();
 });
@@ -977,6 +982,8 @@ test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle paci
   const n0 = w.eval("evoSwapCards().length");
   assert.equal(n0, w.eval(`Object.values(evoCards().cards).filter(c => c.src === "${evid}:0:B").length`), "equipped B cards count");
   assert.ok(n0 >= 5, "B cards: " + n0);
+  w.eval(`evoGetCard("swp1").mk = 1`); assert.equal(w.eval("evoSwapCards().length"), n0 - 1, "Market cards never count"); w.eval(`delete evoGetCard("swp1").mk`);
+  w.eval(`evoState().mkLog = [{ at: evoGetCard("swp2").at, op: "buy", sp: evoGetCard("swp2").sp }]`); assert.equal(w.eval("evoSwapCards().length"), n0 - 1, "older Market buys found in the log"); w.eval(`evoState().mkLog = []`);
   w.eval(`evoGetCard("swp0").lock = true`); assert.equal(w.eval("evoSwapCards().length"), n0 - 1, "locked cards are kept"); w.eval(`evoGetCard("swp0").lock = false`);
   const got = ev(w, "evoSwap(() => 0)");
   assert.ok(got && w.eval(`evoEdWeek(evoCurrentEvent()).pools.A.some(t => t.sp === "${got.sp}")`), "a Reserve A card");

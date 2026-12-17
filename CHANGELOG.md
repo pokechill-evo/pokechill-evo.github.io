@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.9.2 — 7.29.2-evo] — 2026-12-17
+
+### Corrigé
+- **Échange 5 B → 1 A via le Marché** : 5 cartes B achetées 60 capsules chacune donnaient une carte A au hasard pour 300 capsules, la moitié de son prix au Marché. Les cartes achetées au Marché ne comptent plus pour l'échange (y compris celles achetées avant, retrouvées dans l'historique du Marché). Seules les cartes tirées au Draft comptent.
+
+### Modifié
+- **Paliers de l'événement** : 45 points par jour au maximum, toutes sources confondues. Ils étaient tous atteints en 2 jours en jouant beaucoup (les tirages de Draft rapportaient 2 points chacun) ; il faut maintenant au moins 10 jours.
+- **Tickets Auto-Refight** (ceux du jeu, qui relancent une zone automatiquement, 1 ticket par relance) : 3 au palier 175 et 5 au palier 325, à la place de 45 capsules. 8 par événement.
+
 ## [Evo 1.9.1 — 7.29.1-evo] — 2026-12-17
 
 ### Modifié
