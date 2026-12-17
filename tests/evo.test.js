@@ -1425,3 +1425,19 @@ test("lot 59 (17/12): Odd Rock evolutions, missing Pokemon in the Wild Expeditio
   assert.equal(w.eval("evoFormWhereHtml('caterpie')"), "");
   close();
 });
+
+test("lot 60 (17/12): the game's descriptions have no English left in French", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`localStorage.setItem(EVO_LANG_KEY, "fr")`);
+  const bad = w.eval(`(() => {
+    const en = /\\b(Requires|Increases|Prevents|When held|Use:|Teach|chance to|weather|can't participate|Pokemon gain)\\b/, out = []
+    const chk = (src, s) => { const fr = String(evoTr(String(s || "")) || "").replace(/<[^>]*>/g, " "); if (en.test(fr)) out.push(src + ": " + fr.slice(0, 90)) }
+    for (const k in areas) if (typeof areas[k].unlockDescription === "string") chk(k, areas[k].unlockDescription)
+    for (const [d, n] of [[item, "item"], [ability, "ability"], [move, "move"], [field, "field"]]) for (const k in d) { try { if (d[k].info) chk(n + ":" + k, d[k].info()) } catch {} }
+    return out })()`);
+  assert.equal(JSON.stringify(bad), "[]");
+  assert.equal(w.eval(`evoTr('Pokemon with no Fire-type can\\'t participate')`), "Les Pokémon sans le type Feu ne peuvent pas participer");
+  assert.match(w.eval(`evoTr(areas.eventZapdos.unlockDescription)`), /^Nécessite <img src="img\/items\/epochFeather.png"> Plume d'Époque pour entrer$/);
+  assert.equal(w.eval(`format("oddRock")`), "Roche Bizarre");
+  close();
+});

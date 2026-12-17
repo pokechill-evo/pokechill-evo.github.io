@@ -44,9 +44,9 @@ Sur la fiche d'un Pokémon, sous ses évolutions, une ligne indique où gagner s
 
 ## Pokémon qui manquaient
 
-Une soixantaine de Pokémon du jeu ne s'attrapaient nulle part (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Théffroyable via Poltchageist…). Ils rejoignent l'**Expédition sauvage** : les premières formes dans le groupe commun, les Pokémon sans évolution dans le groupe peu commun. Les formes spéciales (Pikachu à casquette, Deoxys, Prismillon…) restent à part.
+Une soixantaine de Pokémon du jeu ne s'attrapaient nulle part (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Théffroyable via Poltchageist…). Ils rejoignent le **Parc Animalier** (Voyager, ses Pokémon changent toutes les 12 h) : les premières formes dans le groupe commun, les Pokémon sans évolution dans le groupe peu commun. Les formes spéciales (Pikachu à casquette, Deoxys, Prismillon…) restent à part.
 
-**Ursaring → Ursaking** et **Duralugon → Pondralugon** évoluent avec une **Roche Étrange**, comme Téraclope ou Colossinge.
+**Ursaring → Ursaking** et **Duralugon → Pondralugon** évoluent avec une **Roche Bizarre**, comme Téraclope ou Colossinge.
 
 ## Pokémon invités dans les zones
 

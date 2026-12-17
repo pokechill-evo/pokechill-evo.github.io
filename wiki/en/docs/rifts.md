@@ -44,7 +44,7 @@ On a Pokémon's sheet, under its evolutions, a line tells where to win its Evo f
 
 ## Pokémon that were missing
 
-About sixty of the game's Pokémon could be caught nowhere (Teddiursa, Natu, Skorupi, Munna, Grubbin, Galarian Meowth, Sinistcha through Poltchageist…). They join the **Wild Expedition**: first forms in the common pool, Pokémon without evolutions in the uncommon one. Special forms (Pikachu in a cap, Deoxys, Vivillon…) stay out.
+About sixty of the game's Pokémon could be caught nowhere (Teddiursa, Natu, Skorupi, Munna, Grubbin, Galarian Meowth, Sinistcha through Poltchageist…). They join the **Wildlife Park** (Travel, its Pokémon change every 12 h): first forms in the common pool, Pokémon without evolutions in the uncommon one. Special forms (Pikachu in a cap, Deoxys, Vivillon…) stay out.
 
 **Ursaring → Ursaluna** and **Duraludon → Archaludon** evolve with an **Odd Rock**, like Dusclops or Primeape.
 

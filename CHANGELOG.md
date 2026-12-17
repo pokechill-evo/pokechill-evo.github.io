@@ -2,11 +2,21 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Evo 1.9.6 — 7.29.6-evo] — 2026-12-17
+## [Evo 1.9.7 — 7.29.7-evo] — 2026-12-17
+
+### Corrigé
+- **Traduction française** : plus de 270 descriptions restaient en anglais (conditions d'entrée des zones, objets tenus, CT et Mémoires, Méga-Gemmes, cristaux Z, talents, effets de terrain). Tout est en français, et un test vérifie qu'il n'en reste aucune.
+- La Roche Bizarre garde son nom (elle avait été renommée par erreur en 1.9.6).
+- Le Parc Animalier est bien l'endroit où arrivent les Pokémon qui manquaient (et non l'Expédition sauvage, comme l'annonçait la 1.9.6).
+
+### Changé
+- **Icônes du menu** : le Journal prend la feuille de mission, l'Expédition sauvage prend le sac, pour ne plus ressembler au Dictionnaire ni à Voyager.
+
+ — 2026-12-17
 
 ### Ajouté
-- **Ursaring → Ursaking** et **Duralugon → Pondralugon** avec une Roche Étrange.
-- **Une soixantaine de Pokémon qui ne s'attrapaient nulle part** rejoignent l'Expédition sauvage (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Poltchageist…).
+- **Ursaring → Ursaking** et **Duralugon → Pondralugon** avec une Roche Bizarre.
+- **Une soixantaine de Pokémon qui ne s'attrapaient nulle part** rejoignent le Parc Animalier (Teddiursa, Natu, Rapion, Munna, Larvibule, Miaouss de Galar, Poltchageist…).
 - **Fiche d'un Pokémon** : où gagner ses formes Évo (Méga, Gigamax, Primo, Originelle, fusions), avec ✔️ si tu l'as.
 - **Nouveautés regroupées** : si tu as manqué plusieurs mises à jour, une seule fenêtre montre tout ce qui a changé depuis ta dernière visite, version par version.
 

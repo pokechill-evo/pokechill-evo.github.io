@@ -352,7 +352,7 @@ function evoAddMenus() {
   after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
-    <div class="menu-item" id="menu-item-rogue" onClick="evoOpenPanel('rogue')"><img src="img/items/oldMap.png"><span>${t("tab.rogue")}</span></div>
+    <div class="menu-item" id="menu-item-rogue" onClick="evoOpenPanel('rogue')"><img src="img/items/bag.png"><span>${t("tab.rogue")}</span></div>
 `) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
 }
 evoAddMenus()

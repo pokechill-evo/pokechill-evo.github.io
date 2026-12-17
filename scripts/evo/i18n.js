@@ -35,6 +35,7 @@ function evoTr(str) {
     const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0]
     return lead + evoFill(fr, tags, nums) + trail
   }
+  for (const [re, fn] of EVO_FR_RULES) { const m = re.exec(s.trim()); if (m) { try { const r = fn(m); if (r) return r } catch (e) {} } }
   for (const [re, rep] of EVO_FR_PATTERNS) {
     const m = re.exec(s.trim())
     if (m) return rep.replace(/\{(\d)\}/g, (_, i) => evoTr(m[i])) // captured names are translated too
@@ -48,6 +49,37 @@ const EVO_FR_PATTERNS = [
   [/^(.+) is now level (\d+)!$/, "{1} est maintenant au niveau {2} !"],
   [/^Select a pokemon to teach (.+)$/, "Choisissez un Pokémon à qui apprendre {1}"],
   [/^lvl (\d+)$/, "N. {1}"],
+]
+// Game descriptions built around a name, a type or a weather (17/12: the last English left in French mode).
+// Each rule gets the raw text (HTML included) and returns French, or null to try the next one.
+const evoFrBits = (h) => String(h).replace(/(^|>)([^<]+)(?=<|$)/g, (m, a, txt) => {
+  const t = txt.trim(); if (!t || !/[A-Za-z]/.test(t)) return m
+  const fr = EVO_FR_TEXT[t] ?? (t.endsWith("s") ? EVO_FR_TEXT[t.slice(0, -1)] : undefined)
+  return fr ? a + txt.replace(t, fr) : m
+})
+const evoFrType = (en) => EVO_FR_NAMES.type[en.toLowerCase()] || en
+const evoFrTypes = (l) => l.replace(/,? or /, " ou ").replace(/(\w)-type/g, "$1")
+const evoFrStat = { "Attack": "l'Attaque", "Defense": "la Défense", "Special Attack": "l'Attaque Spéciale", "Special Defense": "la Défense Spéciale", "Speed": "la Vitesse" }
+const EVO_FR_RULES = [
+  [/^Requires (?:an?|x(\d+)) ([\s\S]*?)(?:<img src="img\/items\/(\w+)\.png"[^>]*>)\s*([\s\S]*?) to enter$/, (m) => `Nécessite ${m[1] ? "x" + m[1] + " " : ""}${m[2]}<img src="img/items/${m[3]}.png"> ${format(m[3])} pour entrer`],
+  [/^Use: Teach the (move|ability) ([\s\S]+) to all Pokemon$/, (m) => `Utilisation : apprend ${m[1] === "move" ? "la capacité" : "le talent"} ${evoFrBits(m[2])} à tous les Pokémon`],
+  [/^Use: Teach the (move|ability) ([\s\S]+) to ([\w ,éÉèê]+?) Pokemon$/, (m) => `Utilisation : apprend ${m[1] === "move" ? "la capacité" : "le talent"} ${evoFrBits(m[2])} aux Pokémon ${evoFrTypes(m[3])}`],
+  [/^Use: Evolve a certain Pokemon([\s\S]*?)When held: Increases the damage dealt by ([\s\S]+?) by x([\d.]+)$/, (m) => `Utilisation : fait évoluer un certain Pokémon${m[1]}Tenu : multiplie par x${m[3]} les dégâts infligés par ${m[2]}`],
+  [/^Pokemon with no (\w+)-type can't participate$/, (m) => `Les Pokémon sans le type ${evoFrType(m[1])} ne peuvent pas participer`],
+  [/^Permanent ([\s\S]+?) weather$/, (m) => `Météo permanente : ${evoFrBits(m[1])}`],
+  [/^Changes the weather to ([\s\S]+?) when entering or switching into the battle$/, (m) => `Change la météo en ${evoFrBits(m[1])} en entrant au combat`],
+  [/^Changes the weather to ([\s\S]+)$/, (m) => `Change la météo en ${evoFrBits(m[1])}`],
+  [/^(\d+)% chance to inflict ([\s\S]+?) when attacked$/, (m) => `${m[1]} % de chances d'infliger ${evoFrBits(m[2])} quand il est attaqué`],
+  [/^(\d+)% chance to inflict ([\s\S]+)$/, (m) => `${m[1]} % de chances d'infliger ${evoFrBits(m[2])}`],
+  [/^Increases (Attack|Defense|Special Attack|Special Defense|Speed) by (\d+)% on ([\s\S]+?)(?: weather)?$/, (m) => `Augmente ${evoFrStat[m[1]]} de ${m[2]} % sous ${evoFrBits(m[3])}`],
+  [/^Increases the highest stat of the user by (\d+)% on ([\s\S]+?)(?: weather)?$/, (m) => `Augmente la meilleure stat du lanceur de ${m[1]} % sous ${evoFrBits(m[2])}`],
+  [/^Prevents negative stat changes and status effects while on ([\s\S]+?) weather$/, (m) => `Empêche les baisses de stats et les altérations d'état sous ${evoFrBits(m[1])}`],
+  [/^Increases the Damage dealt by x([\d.]+) when afflicted with ([\s\S]+?), and nullifies the damage overtime caused by it$/, (m) => `Multiplie les dégâts infligés par x${m[1]} sous ${evoFrBits(m[2])}, et annule les dégâts sur la durée qu'il cause`],
+  [/^All of your Pokemon gain ([\s\S]+)$/, (m) => `Tous tes Pokémon obtiennent ${evoFrBits(m[1])}`],
+  [/^Increases the power of (\w+)-type moves by (\d+)% below (\d+)% HP$/, (m) => `Augmente de ${m[2]} % la puissance des capacités de type ${evoFrType(m[1])} sous ${m[3]} % de PV`],
+  [/^Nullifies received (\w+)-type moves$/, (m) => `Annule les capacités de type ${evoFrType(m[1])} reçues`],
+  [/^When held: Regardless of the holder, every (\d+) turns, executes a coordinated (\w+)-type attack if the holder isnt fainted\. Whether its physical or special depends on the highest stat of the holder \(If they are equal, it will be random, but deal x([\d.]+) more damage\)\. This attack benefits from holder stats and typing but not from their abilities nor buffs\. Only one Z crystal can be equipped per team$/, (m) => `Tenu : quel que soit le porteur, tous les ${m[1]} tours, lance une attaque coordonnée de type ${evoFrType(m[2])} si le porteur n'est pas K.O. Elle est physique ou spéciale selon la meilleure stat du porteur (si elles sont égales, au hasard, mais avec x${m[3]} dégâts). Elle profite des stats et des types du porteur, pas de ses talents ni de ses bonus. Un seul cristal Z par équipe`],
+  [/^"(\w+)"-related moves (have their base power multiplied by x([\d.]+)|are executed twice as fast) ([\s\S]*)$/, (m) => `Les capacités de type « ${{ Fang: "Croc", Claw: "Griffe", Sharp: "Tranchant", Dance: "Danse", Punch: "Poing", Sound: "Son", Wind: "Vent", Pulse: "Onde", Head: "Tête", Kick: "Pied", Bite: "Morsure" }[m[1]] || m[1]} » ${m[3] ? `voient leur puissance multipliée par x${m[3]}` : "s'exécutent deux fois plus vite"} ${m[4].replace(/, and /, " et ")}`],
 ]
 
 function evoName(id) {

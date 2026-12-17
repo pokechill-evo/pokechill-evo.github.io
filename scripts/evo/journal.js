@@ -48,12 +48,12 @@ function evoJournalTick() {
     s.journal.done[id] = Date.now()
     for (const [it, n] of reward) evoGive(it, n)
     s.journal.unseen = (s.journal.unseen || 0) + 1
-    evoToast(`<img src="img/items/journal.png" style="height:1.8rem"><span>${t("journal.done", { mission: t(`m.${id}`, { goal }) })}</span>`, "journal")
+    evoToast(`<img src="img/items/magazineSubscription.png" style="height:1.8rem"><span>${t("journal.done", { mission: t(`m.${id}`, { goal }) })}</span>`, "journal")
   }
   if (evoChapterDone(ch) && !s.journal.done["ch_" + ch.id]) {
     s.journal.done["ch_" + ch.id] = Date.now()
     for (const [it, n] of ch.reward) evoGive(it, n)
-    evoToast(`<img src="img/items/journal.png" style="height:1.8rem"><span>${t("journal.chapter", { chapter: t(`ch.${ch.id}`) })}</span>`, "gold")
+    evoToast(`<img src="img/items/magazineSubscription.png" style="height:1.8rem"><span>${t("journal.chapter", { chapter: t(`ch.${ch.id}`) })}</span>`, "gold")
   }
   evoJournalBadge()
 }
@@ -84,7 +84,7 @@ function evoJournalHtml() {
 function evoAddJournalMenu() {
   const travel = document.getElementById("menu-item-travel")
   if (!travel || document.getElementById("menu-item-journal")) return
-  travel.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-journal" onClick="evoOpenJournal()"><img src="img/items/journal.png"><span>${t("journal.menu")}</span></div>`)
+  travel.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-journal" onClick="evoOpenJournal()"><img src="img/items/magazineSubscription.png"><span>${t("journal.menu")}</span></div>`)
 }
 
 // First Evo launch for a player who finished (or skipped) the tutorial: show what is new.

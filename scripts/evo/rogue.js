@@ -140,7 +140,7 @@ function evoRgEnd(lost = false) {
 function evoRgQuit() { if (!evoRg().run) return; evoRgRestore(); evoRgEnd() }
 
 function evoRogueHtml() {
-  if (!evoRgUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/oldMap.png" alt=""><h3>${t("tab.rogue")}</h3><p>${t("rg.locked", { name: format("oak") })}</p></div>`
+  if (!evoRgUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/bag.png" alt=""><h3>${t("tab.rogue")}</h3><p>${t("rg.locked", { name: format("oak") })}</p></div>`
   const g = evoRg(), run = g.run, paid = g.day === evoEdDay()
   const team = (l) => `<div class="evo-soc-team">${l.map((m) => `<span title="${format(m.sp)} · ${t("soc.lvl", { n: m.lvl })} · IV ${m.iv}">${evoSprite(m.sp, 2.6)}<small>${m.lvl}</small></span>`).join("")}</div>`
   const head = `<div class="evo-hint">${t("rg.how", { waves: EVO_RG.waves, lvl: EVO_RG.start })}</div><div class="evo-hint">${t(paid ? "rg.paid" : "rg.reward", { cr: EVO_RG.cr, caps: EVO_RG.caps })} · ${t("rg.best", { n: g.best || 0 })}</div>
