@@ -305,6 +305,29 @@ function evoTransferPlan(from, to) {
   const gain = lvl - to.train
   return { lvl, gain, caps: gain * EVO_TRANSFER.capsPerLevel, capped: lvl === cap && lvl < EVO_TRAIN_MAX && budget >= evoLevelValue(lvl) }
 }
+// Card evolution (validated 17/12): a card follows its Pokemon's evolution or Mega, to a form you already own.
+// The SAME card changes form (IVs, level, points, Playstyles, origin kept): it is moved, never copied, so every card
+// stays one unique Pokemon. No way back. The old form keeps its base card.
+const EVO_CARD_EVOLVE = { caps: 100 }
+function evoCardEvoTargets(card) {
+  if (!card || card.base) return []
+  const out = [], seen = new Set([card.sp]), next = [card.sp]
+  while (next.length) {
+    const id = next.shift()
+    let ev; try { ev = pkmn[id]?.evolve?.() } catch { ev = null }
+    for (const k in ev || {}) { const to = ev[k]?.pkmn?.id; if (to && pkmn[to] && !seen.has(to)) { seen.add(to); next.push(to); if (pkmn[to].caught > 0) out.push(to) } }
+  }
+  return out
+}
+function evoCardEvolve(uid, to) {
+  const s = evoCards(), card = s.cards[uid]
+  if (!card || !evoCardEvoTargets(card).includes(to) || evoCaps() < EVO_CARD_EVOLVE.caps) return null
+  item.bottleCap.got -= EVO_CARD_EVOLVE.caps
+  if (s.equipped[card.sp] === uid) delete s.equipped[card.sp]
+  card.sp = to
+  s.equipped[to] = uid // evolved to be used: it takes the new form's slot (a card already there stays in the collection)
+  return card
+}
 function evoTransferTrain(from, to) {
   const p = evoTransferPlan(from, to)
   if (!p || p.gain <= 0 || evoCaps() < p.caps) return null

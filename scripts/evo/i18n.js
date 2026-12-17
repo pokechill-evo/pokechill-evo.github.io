@@ -128,3 +128,20 @@ window.addEventListener("load", () => {
   if (!localStorage.getItem("evo.lang")) evoLanguagePicker(true)
   evoStartTranslator()
 })
+
+// 17/12: the Pokedex and Dictionary searches match the French names too (they only knew the English ids), with
+// or without accents, in both languages. Every Fuse index built after this point gets the extra names.
+const evoPlain = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+function evoSearchNames(id) {
+  const n = EVO_FR_NAMES, c = typeof EVO_FR_CUSTOM_NAMES === "object" ? EVO_FR_CUSTOM_NAMES : {}
+  const fr = c[id] || n.pkmn[id] || n.move[id] || n.ability[id] || n.item[id]
+  return fr ? [id, fr, evoPlain(fr)] : id
+}
+if (typeof Fuse === "function") {
+  const BaseFuse = Fuse
+  window.Fuse = Fuse = function (list, opts) {
+    if (opts?.keys) opts = { ...opts, keys: opts.keys.map((k) => (k?.name === "name" && typeof k.getFn === "function" ? { ...k, getFn: (o) => evoSearchNames(o.id) } : k)) }
+    return new BaseFuse(list, opts)
+  }
+  Object.assign(Fuse, BaseFuse)
+}
