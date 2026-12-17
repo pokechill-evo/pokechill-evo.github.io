@@ -63,7 +63,7 @@ function evoDailyHtml() {
 
 // ---- Quests that say where to go (feedback 16/12): an icon, one line of help, and a tap takes you there ----
 const EVO_QUEST_GO = { kills: "wild", killsType: "wild", alphas: "wild", expeditions: "exp", draftDraws: "draft", draftWins: "draft", bossTries: "boss", eventBoss: "boss" }
-const EVO_QUEST_ICO = { kills: "img/items/pokeball.png", alphas: "img/items/luckyEgg.png", expeditions: "img/items/oldMap.png", draftDraws: "img/items/ticket.png", draftWins: "img/items/ticket.png", bossTries: "img/items/vs.png", eventBoss: "img/items/vs.png" }
+const EVO_QUEST_ICO = { kills: "img/items/pokeball.png", alphas: "img/items/luckyEgg.png", expeditions: "img/items/bag.png", draftDraws: "img/items/ticket.png", draftWins: "img/items/ticket.png", bossTries: "img/items/vs.png", eventBoss: "img/items/vs.png" }
 function evoQuestRow(q) {
   const cur = Math.min(q.goal, q.cur || 0), go = !q.done && !q.locked && EVO_QUEST_GO[q.k]
   const ico = q.k === "killsType" && q.type ? `<img class="evo-quest-type" src="img/icons/${q.type}.svg" style="background:${returnTypeColor(q.type)}" alt="">` : `<img src="${EVO_QUEST_ICO[q.k] || "img/items/pokeball.png"}" alt="">`

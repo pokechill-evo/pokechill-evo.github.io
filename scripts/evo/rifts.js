@@ -300,7 +300,7 @@ function evoFormWhereHtml(id) {
 // Primeape: both were in the data with no way to evolve. Never overrides an evolution the game defines.
 for (const [from, to] of [["ursaring", "ursaluna"], ["duraludon", "archaludon"]]) if (pkmn[from] && pkmn[to] && !pkmn[from].evolve) pkmn[from].evolve = function () { return { 1: { pkmn: pkmn[to], item: item.oddRock } } }
 // Pokemon in the game's data that could be caught nowhere (no zone, reward, shop, rift or evolution: measured
-// 17/12 with the harness) join the Wild Expedition's pools: first forms in the common pool, single forms in the
+// 17/12 with the harness) join the game's Wildlife Park pools: first forms in the common pool, single forms in the
 // uncommon one. Their evolutions follow through the game's own evolutions. Special forms stay out.
 const EVO_WILD_MISSING = ["galarianMeowth", "alolanGeodude", "galarianSlowpoke", "farfetchd", "galarianFarfetchd", "lickitung", "porygon", "natu", "pineco", "shuckle", "teddiursa", "galarianCorsola", "stantler", "smeargle", "nosepass", "gulpin", "spoink", "zangoose", "anorith", "clamperl", "relicanth", "stunky", "skorupi", "carnivine", "finneon", "munna", "basculinWhite", "galarianDarumaka", "galarianYamask", "hisuianZorua", "minccino", "galarianStunfisk", "heatmor", "durant", "klefki", "grubbin", "comfey", "nickit", "falinks", "pincurchin", "stonjourner", "morpeko", "squawkabilly", "wattrel", "toedscool", "rellor", "flamigo", "poltchageist", "kleavor", "wyrdeer", "dudunsparce", "hisuianTyphlosion", "hisuianDecidueye", "hisuianAvalugg", "hisuianSliggoo", "alolanMarowak", "alolanExeggutor", "galarianWeezing", "galarianMrmime", "dipplin"]
 {
@@ -311,4 +311,3 @@ const EVO_WILD_MISSING = ["galarianMeowth", "alolanGeodude", "galarianSlowpoke",
     ;(ev && Object.keys(ev).length ? wildlifePoolCommon : wildlifePoolUncommon).push(sp)
   }
 }
-if (typeof EVO_FR_NAMES === "object" && !EVO_FR_NAMES.item.oddRock) EVO_FR_NAMES.item.oddRock = "Roche Étrange" // had no French name

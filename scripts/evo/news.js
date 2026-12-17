@@ -3,8 +3,10 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.9", items: [
-    { ico: "oddRock", fr: ["Pokémon qui manquaient", "Une soixantaine de Pokémon introuvables rejoignent l'Expédition sauvage. Ursaking et Pondralugon évoluent avec une Roche Étrange. La fiche d'un Pokémon dit où gagner ses formes Méga, Gigamax ou Primo."],
-      en: ["Missing Pokémon", "About sixty Pokémon that could not be caught join the Wild Expedition. Ursaluna and Archaludon evolve with an Odd Rock. A Pokémon's sheet tells where to win its Mega, Gigantamax or Primal forms."] },
+    { ico: "magazineSubscription", fr: ["Tout en français", "Plus de 270 descriptions restaient en anglais : objets, talents, effets de terrain, conditions d'entrée. Le Journal et l'Expédition sauvage ont de nouvelles icônes."],
+      en: ["Clearer menu", "The Journal and the Wild Expedition get their own icons, so they no longer look like the Dictionary or Travel."] },
+    { ico: "oddRock", fr: ["Pokémon qui manquaient", "Une soixantaine de Pokémon introuvables rejoignent le Parc Animalier. Ursaking et Pondralugon évoluent avec une Roche Bizarre. La fiche d'un Pokémon dit où gagner ses formes Méga, Gigamax ou Primo."],
+      en: ["Missing Pokémon", "About sixty Pokémon that could not be caught join the Wildlife Park. Ursaluna and Archaludon evolve with an Odd Rock. A Pokémon's sheet tells where to win its Mega, Gigantamax or Primal forms."] },
     { ico: "dimensionalStatue", fr: ["Méga-Dimension", "Nouveaux raids : Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire, formes Originelles, Méga-Latios/Latias/Heatran. Chaque raid 5★ a sa condition. 15 Mégas introuvables ont maintenant leur Méga-Showdown."],
       en: ["Mega-Dimension", "New raids: Primal Groudon and Kyogre, Mega Mewtwo X and Y, Stellar Terapagos, Origin forms, Mega Latios/Latias/Heatran. Each 5-star raid has its condition. 15 Megas that could not be found now have a Mega-Showdown."] },
     { ico: "megaShard", fr: ["Faire évoluer une carte", "Une carte suit son Pokémon vers une évolution ou une Méga que tu possèdes (Cizayox → Méga-Cizayox) : même carte, 100 capsules. Et la recherche trouve les noms français."],
