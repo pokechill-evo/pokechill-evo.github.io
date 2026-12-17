@@ -7718,3 +7718,25 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* News (17/12): several missed updates in one window */
 .evo-news-card { max-height: 85vh; overflow-y: auto; }
 .evo-news-v { margin: .7rem 0 .2rem; font-size: .8em; font-weight: 700; color: #ffd76a; opacity: .85; border-bottom: 1px solid rgba(255,215,106,.25); }
+
+/* Expeditions 3 (18/12): squad strength, readable return screen */
+.exp-power { margin-top: .5rem; padding: .45rem .6rem; border-radius: .6rem; background: #0003; border: 1px solid #ffffff1a; text-align: left; }
+.exp-power-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.exp-power-head span { font-weight: 700; }
+.exp-power-bar { height: .55rem; border-radius: 1rem; background: #ffffff1a; overflow: hidden; margin: .3rem 0 .2rem; }
+.exp-power-bar i { display: block; height: 100%; border-radius: 1rem; transition: width .3s; }
+.exp-power.lo .exp-power-bar i { background: linear-gradient(90deg, #b5523b, #d9824a); }
+.exp-power.mid .exp-power-bar i { background: linear-gradient(90deg, #c9a13d, #e6c75a); }
+.exp-power.hi .exp-power-bar i { background: linear-gradient(90deg, #4f9a5c, #7fd18a); }
+.exp-power small { opacity: .75; font-size: .78em; }
+.exp-res { display: flex; flex-direction: column; gap: .45rem; }
+.exp-res-squad { display: flex; gap: .4rem; justify-content: center; }
+.exp-res-mon { flex: 1; max-width: 9rem; display: flex; flex-direction: column; align-items: center; padding: .4rem .2rem; border-radius: .6rem; background: #0002; border: 1px solid #ffffff14; }
+.exp-res-mon b { font-size: .9em; } .exp-res-mon small { opacity: .8; font-size: .75em; color: #9be3a5; }
+.exp-sub { font-weight: 700; text-align: left; margin-top: .2rem; }
+.exp-loot { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.exp-tile { display: flex; flex-direction: column; align-items: center; min-width: 4.6rem; padding: .35rem .3rem; border-radius: .55rem; background: #0002; border: 1px solid #ffffff1a; }
+.exp-tile img { height: 2rem; image-rendering: pixelated; } .exp-tile b { font-size: 1rem; } .exp-tile small { font-size: .7em; opacity: .8; max-width: 5.5rem; text-align: center; }
+.exp-mastery-line { color: #e6c75a; font-weight: 600; font-size: .85em; }
+.evo-choices > div { display: flex; flex-direction: column; gap: .1rem; padding: .45rem; }
+.evo-choices > div small { opacity: .8; font-size: .75em; }
