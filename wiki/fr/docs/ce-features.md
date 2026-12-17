@@ -9,6 +9,12 @@ Débloquées à 25 espèces capturées, onglet dans la sélection des zones. Tro
 
 **Récompenses visibles avant le départ** : objets possibles de la zone, part de chacun dans les trouvailles, nombre d'objets attendus (2, 5 ou 9, +1 par étoile de maîtrise, ×1,25 avec trois types différents).
 
+**Force de l'escouade (Evo 1.10)** : une jauge de 0 à 100 calculée sur les 3 Pokémon (niveau 55 %, IV 30 %, type de la zone 15 %). Elle multiplie les objets trouvés de ×0,5 (escouade faible) à ×1,2 (escouade forte), en plus du bonus de trois types. Une escouade de niveaux 100 aux bons IV trouve donc plus du double d'une escouade de débutants. La jauge s'affiche avant le départ et au retour.
+
+**Rencontre en chemin** : une fois sur deux, l'escouade fait une rencontre au retour (grotte, orage, ruines, Pokémon blessé). Le choix audacieux réussit selon une chance affichée sur le bouton : élevée avec un type utile dans l'escouade, faible sans, et meilleure avec une escouade forte. Le choix prudent donne toujours une petite récompense.
+
+**Écran de retour** : les 3 Pokémon avec leurs niveaux gagnés, la force de l'escouade, puis les objets trouvés en vignettes.
+
 **Expérience (Evo 1.5)** : les 3 Pokémon reviennent avec +1 niveau (1 h), +3 (4 h) ou +6 (9 h), jusqu'au niveau 100, avec attaques et évolutions par niveau comme un Super Bonbon.
 
 **Maîtrise des zones** : chaque voyage terminé dans une zone lui ajoute une étoile (5 au plus) ; chaque étoile ajoute 1 objet aux voyages suivants dans cette zone. La première zone à 5 étoiles donne un accessoire de garde-robe que vous n'avez pas encore (une seule fois).

@@ -2,7 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Evo 1.9.9 — 7.29.9-evo] — 2026-12-18
+## [Evo 1.10.0 — 7.30.0-evo] — 2026-12-18
+
+### Modifié
+- **Expéditions : le choix de l'escouade compte.** Une jauge de force (0 à 100 : niveau 55 %, IV 30 %, type de la zone 15 %) multiplie les objets trouvés de ×0,5 à ×1,2, en plus du bonus de trois types. Elle est fixée au départ et affichée avant le départ et au retour.
+- **Rencontre en chemin** : le choix audacieux réussit selon une chance affichée sur le bouton (55 à 95 % avec un type utile, 10 à 40 % sans, selon la force). Avant, un type utile suffisait et la force ne comptait pas.
+- **Écran de retour refait** : les 3 Pokémon avec leurs niveaux, la jauge de force, les objets en vignettes, la maîtrise en étoiles.
+
+ — 2026-12-18
 
 ### Corrigé
 - **« En expédition » bloquait toutes les zones** : un Pokémon revenu d'Expédition restait compté absent tant que son butin n'était pas récupéré, et l'équipe ne pouvait plus partir. Il peut maintenant combattre dès son retour. Si un Pokémon est vraiment encore en route, le message dit lequel et dans combien de minutes il revient.

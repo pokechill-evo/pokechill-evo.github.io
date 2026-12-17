@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.10", items: [
+    { ico: "bag", fr: ["Expéditions : ton escouade compte", "Une jauge de force (niveau, IV, type de la zone) multiplie les objets trouvés de ×0,5 à ×1,2 : une escouade forte rapporte plus du double d'une faible. Le choix audacieux en chemin affiche sa chance de réussite, et l'écran de retour montre clairement qui revient, avec quels niveaux et quels objets."],
+      en: ["Expeditions: your squad matters", "A strength gauge (level, IVs, the zone's type) scales the items found from ×0.5 to ×1.2: a strong squad brings back more than twice what a weak one does. The bold choice on the way shows its chance of success, and the return screen clearly shows who came back, with which levels and items."] },
+    { ico: "rareCandy", fr: ["Zones débloquées", "Un Pokémon revenu d'Expédition peut combattre avant qu'on récupère son butin : plus de message « En expédition » qui bloque toutes les zones."],
+      en: ["Zones unblocked", "A Pokémon back from an Expedition can fight before its loot is claimed: no more \"On an expedition\" message blocking every zone."] },
+  ] },
   { v: "1.9", items: [
     { ico: "maxSoup", fr: ["Maxi Soupe et objets ★★★★", "3 Champis Max = une Maxi Soupe : utilise-la depuis ton sac pour rendre un Pokémon Gigamax. Les Pokémon de la faille ★★★★ tiennent maintenant un objet, et le battre te le donne."],
       en: ["Max Soup and ★★★★ items", "3 Max Mushrooms = a Max Soup: use it from your bag to make a Pokémon Gigantamax. The ★★★★ rift Pokémon now hold an item, and beating them gives it to you."] },

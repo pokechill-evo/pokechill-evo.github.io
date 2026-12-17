@@ -1477,3 +1477,25 @@ test("lot 62 (18/12): a squad back from its expedition can fight before its loot
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.match(w.eval(`t("exp.awayTeamList", { list: t("exp.awayOne", { name: "Évoli", min: 30 }) })`), /Évoli.*30/); }
   close();
 });
+
+test("lot 63 (18/12): expedition squad strength matters, the bold choice shows its chance, the return screen is readable", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`for (const id of ["charizard","blastoise","venusaur","caterpie","weedle","pidgey"]) { pkmn[id].caught = 1 }
+    Object.assign(pkmn.charizard, { level: 100, ivs: { hp: 6, atk: 6, def: 6, satk: 6, sdef: 6, spe: 6 } }); Object.assign(pkmn.blastoise, { level: 100, ivs: { hp: 6, atk: 6, def: 6, satk: 6, sdef: 6, spe: 6 } }); Object.assign(pkmn.venusaur, { level: 100, ivs: { hp: 6, atk: 6, def: 6, satk: 6, sdef: 6, spe: 6 } })
+    for (const id of ["caterpie","weedle","pidgey"]) Object.assign(pkmn[id], { level: 2, ivs: { hp: 0, atk: 0, def: 0, satk: 0, sdef: 0, spe: 0 } })`);
+  const strong = w.eval(`evoExpPower(["charizard","blastoise","venusaur"], "fire")`), weak = w.eval(`evoExpPower(["caterpie","weedle","pidgey"], "fire")`);
+  assert.ok(strong >= 85 && weak <= 5, `${strong} / ${weak}`);
+  assert.ok(w.eval(`evoExpRollsFor(9, ["charizard","blastoise","venusaur"], ${strong})`) >= 2 * w.eval(`evoExpRollsFor(9, ["caterpie","weedle","pidgey"], ${weak})`) - 1);
+  // a finished trip: the return screen lists the squad, the strength and the items
+  w.eval(`expeditionState().runs = { 1: { area: Object.keys(areas).find(a => areas[a].type === "wild" && areas[a].drops?.rare?.length && areas[a].background), members: ["charizard","blastoise","venusaur"], start: Date.now() - 4e6, end: Date.now() - 1, rolls: 2, power: ${strong} } }`);
+  for (const l of ["fr"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); openExpeditionTooltip(1)`);
+    const mid = w.eval(`document.getElementById("tooltipMid").innerHTML`);
+    assert.ok(mid.includes("exp-res-mon") && mid.includes("exp-power") && mid.includes("exp-tile"), mid.slice(0, 400));
+    assert.ok(!/undefined|exp\.|event\./.test(w.eval(`document.getElementById("tooltipMid").textContent + document.getElementById("tooltipTitle").textContent`)));
+  }
+  // the bold choice: a chance, higher with a helpful type and a strong squad
+  const c = (members, power) => w.eval(`evoEventChance({ key: "storm", members: ${JSON.stringify(members)}, power: ${power} })`);
+  assert.ok(c(["pikachu"], 100) > c(["pikachu"], 0) && c(["pikachu"], 0) > c(["caterpie"], 0));
+  close();
+});
