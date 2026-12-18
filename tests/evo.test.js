@@ -1122,16 +1122,27 @@ test("lot 32: the corner shows the game version from version.json", async () => 
   close();
 });
 
-test("lot 33: Frozen Festival lasts until 28/12 with a Christmas chapter and a 3rd Draft week", async () => {
+test("lot 65: Frozen Festival ends on 21/12, Fireworks Night covers Christmas and New Year", async () => {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
   const e = data.events.find((x) => x.id === "frozen-festival-2026");
-  assert.equal(e.end, "2026-12-28"); assert.equal(e.chapters.length, 3); assert.equal(e.draft.weeks.length, 3);
+  const ny = data.events.find((x) => x.id === "new-year-2027");
+  assert.equal(e.end, "2026-12-21"); assert.equal(ny.start, e.end); assert.equal(ny.end, "2027-01-04"); assert.equal(ny.chapters.length, 3);
+  for (const x of [e, ny]) for (const o of x.objectives) assert.ok(!o.chapter || x.chapters[o.chapter - 1], o.id);
   const { window: w, close } = await boot();
-  for (const sp of [...e.draft.weeks[2].A.map((x) => x.sp), ...e.draft.weeks[2].B]) assert.ok(w.eval(`!!pkmn["${sp}"]?.bst`), sp);
-  w.evoE = e;
-  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-19'))"), false);
-  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'xmasBoss10'), Date.parse('2026-12-20T01:00:00Z'))"), true);
-  assert.equal(w.eval("new Date(evoEdWeekEnd(evoE, 1)).toISOString().slice(0, 10)"), "2026-12-26", "week 2 stays open longer");
+  w.evoE = ny;
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'nyBoss3'), Date.parse('2026-12-31'))"), false);
+  assert.equal(w.eval("evoObjOpen(evoE, evoE.objectives.find(o => o.id === 'nyBoss3'), Date.parse('2027-01-01T01:00:00Z'))"), true);
+  assert.equal(w.eval("new Date(evoEdWeekEnd(evoE, 0)).toISOString().slice(0, 10)"), "2027-01-02", "week 1 stays open longer");
+  // Shards follow a shortened event: converted at its real end, not at the old one.
+  w.evoF = e; w.eval("evoState().gal = { [evoF.id]: { n: 50, got: {}, end: Date.parse('2026-12-28') } }");
+  assert.equal(w.eval("evoGalState(evoF).end"), Date.parse("2026-12-21"));
+  w.eval("evoState().gal[evoF.id].end = Date.parse('2026-12-28'); evoNow = Date.now; evoEventData = " + JSON.stringify(data.events) + "; Date.now = () => Date.parse('2026-12-22T12:00:00Z')");
+  assert.equal(w.eval("evoGalSettle()"), 10, "a save that still stores the old end"); w.eval("Date.now = evoNow");
+  for (const k of ny.draft.weeks) {
+    const gens = k.A.map((c) => w.eval(`evoEdGenTpl(evoEdTemplate("${c.sp}", "newyear", "A", ${JSON.stringify(c.iv)}, []))`));
+    assert.ok(gens[0] - gens[1] === 1 && gens[1] - gens[2] === 1, gens.join());
+    for (const sp of k.B) assert.ok(w.eval(`evoEdGenTpl({ sp: "${sp}", ivs: evoEdIvs([4, 4, 4, 4, 4, 4]) })`) < gens[2], sp);
+  }
   close();
 });
 
@@ -1146,7 +1157,7 @@ test("lot 34 (draft): New Year event follows the festival, its chapters keep the
   w.evoNy = ny; w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame)");
   assert.equal(w.eval("evoFrames.newyear.motif"), "fireworks");
   const h = w.eval("(() => { const n = Date.now; Date.now = () => Date.parse('2027-01-02T12:00:00Z'); try { return evoChapterHtml(evoNy) } finally { Date.now = n } })()");
-  assert.equal((h.match(/<span class=/g) || []).length, 5, "3 festival chapters + 2 New Year chapters");
+  assert.equal((h.match(/<span class=/g) || []).length, 5, "2 festival chapters + 3 New Year chapters");
   close();
 });
 
@@ -1174,7 +1185,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), /art-decor/, "16/12: accessories shown in battle and on the sheet, not on cards");
   assert.doesNotMatch(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), /art-decor/, "no accessory on Draft/market previews");
   // Current event = New Year (end of event: the exchange is open)
-  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2027-01-09T12:00:00Z')");
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2027-01-02T12:00:00Z')");
   assert.equal(w.eval("evoCurrentEvent().id"), "new-year-2027");
   // Event egg: daily boss wins count (fix: an eventBoss goal of 5 was impossible with 3 levels)
   for (let i = 0; i < 7; i++) w.eval("evoEventProgress('eventBoss', 1)");
@@ -1186,11 +1197,11 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval("evoEggHtml()"), /evo-egg done/);
   // Exchange: costly, once per event
   w.confirm = () => true;
-  assert.equal(w.eval("evoExchBuy('chiYu')"), null, "not enough shards");
+  assert.equal(w.eval("evoExchBuy('reshiram')"), null, "not enough shards");
   w.eval("evoGalState().n = 600; evoState().cristaux = 1000");
-  assert.ok(w.eval("!!evoExchBuy('chiYu')"));
+  assert.ok(w.eval("!!evoExchBuy('reshiram')"));
   assert.equal(w.eval("evoGalState().n"), 350); assert.equal(w.eval("evoState().cristaux"), 700);
-  assert.equal(w.eval("evoExchBuy('ceruledge')"), null, "only one exchange");
+  assert.equal(w.eval("evoExchBuy('xerneas')"), null, "only one exchange");
   // Gift calendar: closed after 1/1, open on 24/12 with Delibird; one gift per day, catch-up allowed
   assert.equal(w.eval("evoGiftsHtml()"), "");
   w.eval("Date.now = () => Date.parse('2026-12-24T10:00:00Z')");

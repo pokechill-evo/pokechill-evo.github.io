@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.10.2 — 7.30.2-evo] — 2026-12-18
+
+### Modifié
+- **Festival Givré** : il se termine le 20 décembre au soir au lieu du 27. Son 3e chapitre et ses deux objectifs sont retirés ; les flocons restants deviennent des Capsules.
+- **Nuit des Feux** : avancée du 21 décembre au 3 janvier, en 3 chapitres (Noël étincelant, Le compte à rebours, Minuit), avec un objectif de plus pour le 1er janvier.
+- **Réserves A** : semaine 1 Reshiram, Zacian, Ho-Oh ; semaine 2 Tokopiyon, Tokorico, Xerneas. Pyrobut, Nymphali, Malvalame et Carmadura passent en réserve B.
+
+### Corrigé
+- Les éclats d'un événement raccourci sont convertis à sa vraie date de fin.
+
 ## [Evo 1.10.1 — 7.30.1-evo] — 2026-12-18
 
 ### Modifié
