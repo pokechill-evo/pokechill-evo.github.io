@@ -3,6 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.10", items: [
+    { ico: "bottleCap", fr: ["Objets au maximum = Capsules", "Un objet déjà au maximum (20 pour un objet tenu, 10 pour un objet d'évolution) se transforme en Capsule, quelle que soit la récompense. Le bouton Méga-Dimension dit maintenant quel dresseur battre pour l'ouvrir."],
+      en: ["Maxed items = Bottle Caps", "An item already at its maximum (20 for a held item, 10 for an evolution item) turns into a Bottle Cap, whatever the reward. The Mega Dimension button now tells which trainer to beat to open it."] },
     { ico: "bag", fr: ["Expéditions : ton escouade compte", "Une jauge de force (niveau, IV, type de la zone) multiplie les objets trouvés de ×0,5 à ×1,2 : une escouade forte rapporte plus du double d'une faible. Le choix audacieux en chemin affiche sa chance de réussite, et l'écran de retour montre clairement qui revient, avec quels niveaux et quels objets."],
       en: ["Expeditions: your squad matters", "A strength gauge (level, IVs, the zone's type) scales the items found from ×0.5 to ×1.2: a strong squad brings back more than twice what a weak one does. The bold choice on the way shows its chance of success, and the return screen clearly shows who came back, with which levels and items."] },
     { ico: "rareCandy", fr: ["Zones débloquées", "Un Pokémon revenu d'Expédition peut combattre avant qu'on récupère son butin : plus de message « En expédition » qui bloque toutes les zones."],

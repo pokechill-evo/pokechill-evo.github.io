@@ -1499,3 +1499,24 @@ test("lot 63 (18/12): expedition squad strength matters, the bold choice shows i
   assert.ok(c(["pikachu"], 100) > c(["pikachu"], 0) && c(["pikachu"], 0) > c(["caterpie"], 0));
   close();
 });
+
+test("lot 64 (18/12): maxed items become Bottle Caps, the Mega Dimension button explains itself, New Year Reserve A", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`saved.currentArea = undefined; item.choiceBand.got = 19; item.bottleCap.got = 0; evoGive("choiceBand", 3)`);
+  assert.equal(w.eval("item.choiceBand.got + '/' + item.bottleCap.got"), "20/2");
+  w.eval(`item.maxSoup.got = 10; evoGive("maxSoup", 1)`);
+  assert.equal(w.eval("item.maxSoup.got"), 11, "a cooked Max Soup is never converted");
+  w.eval(`pkmn[item.abomasite.heldBonusPkmn()].caught = 0; item.abomasite.got = 20; evoGive("abomasite", 2)`);
+  assert.equal(w.eval("item.abomasite.got"), 21, "a Mega Stone keeps its 21st while its Pokemon is missing");
+  const evoStone = w.eval(`Object.keys(item).find((i) => item[i].evo && i !== "maxSoup" && item[i].type !== "held" && !item[i].heldBonusPkmn)`);
+  w.eval(`item.${evoStone}.got = 10; evoGive("${evoStone}", 1)`);
+  assert.equal(w.eval(`item.${evoStone}.got`), 10);
+  w.eval(`saved.tutorialStep = "none"; areas.vsLegendTrainerBrendan.defeated = false; localStorage.setItem(EVO_LANG_KEY, "fr"); switchMenu("dimension")`);
+  assert.match(w.eval(`document.getElementById("tooltipMid").textContent`), /Brice.*36 sur 40/);
+  w.eval(`areas.vsLegendTrainerBrendan.defeated = true; switchMenu("dimension")`);
+  assert.equal(w.eval(`document.getElementById("dimension-menu").style.display`), "flex");
+  const ny = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../data/events.json"), "utf8")).events.find((e) => e.id === "new-year-2027");
+  const gens = ny.draft.weeks[0].A.map((c) => w.eval(`evoEdGenTpl(evoEdTemplate("${c.sp}", "newyear", "A", ${JSON.stringify(c.iv)}, []))`));
+  assert.ok(gens.every((g) => g >= 60), gens.join());
+  close();
+});

@@ -34,6 +34,24 @@ function evoToast(html, kind = "", live = false) { // live: answers a click, sho
 
 // newItem feeds the end-of-fight summary: only counted during a fight, or gifts outside one (admin code, Market,
 // Draft) showed up later as "+10001" at the end of the next fight (player feedback, 15/12; nothing was given twice).
-function evoGive(id, n = 1) { if (!item[id]) return; item[id].got += n; if (saved.currentArea) item[id].newItem = (item[id].newItem || 0) + n }
+function evoGive(id, n = 1) {
+  if (!item[id]) return
+  let over = 0
+  for (let k = 0; k < n; k++) {
+    const to = id !== "maxSoup" && evoItemFull(id) ? "bottleCap" : id // a Max Soup is cooked on purpose, for several Pokemon
+    if (to !== id) over++
+    item[to].got++
+    if (saved.currentArea) item[to].newItem = (item[to].newItem || 0) + 1
+  }
+  if (over) evoToast(`<img class="evo-ico" src="img/items/bottleCap.png" alt=""><span>${t("item.full", { name: format(id), n: over, cap: format("bottleCap") })}</span>`)
+}
+// The game's own maximum, one rule for every reward (18/12): held items 20 (a Mega Stone 21 until its Pokemon is
+// caught), evolution items 10. What comes on top becomes a Bottle Cap.
+function evoItemFull(id) {
+  const it = item[id]
+  if (!it) return false
+  if (it.type === "held" || it.heldBonusPkmn) return it.got >= (it.heldBonusPkmn && pkmn[it.heldBonusPkmn()].caught === 0 ? 21 : 20)
+  return !!it.evo && it.got >= 10
+}
 
 function evoSprite(id, h = 2) { return `<img class="sprite-trim" style="height:${h}rem;image-rendering:pixelated" src="img/pkmn/sprite/${id}.png">` }

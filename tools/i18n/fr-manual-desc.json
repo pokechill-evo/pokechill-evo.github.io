@@ -39,5 +39,12 @@
 "Non super-effective damage dealt to the enemy is reduced by {0}%": "Les coups qui ne sont pas super efficaces perdent {0} % de dégâts",
 "Physical damage dealt to the enemy is halved": "Les dégâts physiques infligés à l'adversaire sont divisés par deux",
 "Special damage dealt to the enemy is halved": "Les dégâts spéciaux infligés à l'adversaire sont divisés par deux",
-"Your hit effects are twice as likely to happen": "Les effets secondaires de tes coups ont deux fois plus de chances de se produire"
+"Your hit effects are twice as likely to happen": "Les effets secondaires de tes coups ont deux fois plus de chances de se produire",
+"Defeat Elite Four Lance in VS mode to unlock": "Battez Peter du Conseil 4 en VS pour débloquer",
+"Defeat Gym Leader Brock in VS mode to unlock": "Battez le Champion d'Arène Pierre en VS pour débloquer",
+"Defeat Gym Leader Misty in VS mode to unlock": "Battez la Championne d'Arène Ondine en VS pour débloquer",
+"Defeat Legend Trainer Brendan in VS mode to unlock": "Battez le Dresseur Légende Brice en VS pour débloquer",
+"Defeat Master Trainer Geeta in VS mode to unlock": "Battez la Dresseuse Maître Alisma en VS pour débloquer",
+"Defeat Team Leader Giovanni in VS mode to unlock": "Battez le Chef Giovanni en VS pour débloquer",
+"Defeat Elite Trainer Cynthia in VS mode to unlock, or alread max level reached": "Battez la Dresseuse d'élite Cynthia en VS pour débloquer (ou niveau maximum déjà atteint)"
 }

@@ -244,6 +244,18 @@ if (typeof updateMegaDimension === "function") {
     return r
   }
 }
+{ // 18/12 "the button looks broken": locked, it names the trainer in the player's language; during a fight it says why nothing opens
+  const base = switchMenu
+  switchMenu = function (id) {
+    const r = base.apply(this, arguments)
+    if (id !== "dimension") return r
+    if (!evoRiftsUnlocked()) {
+      const vs = Object.keys(areas).filter((a) => areas[a].type === "vs"), n = vs.indexOf("vsLegendTrainerBrendan") + 1
+      document.getElementById("tooltipMid").innerHTML = t("dim.locked", { n, all: vs.length, left: vs.slice(0, n).filter((a) => !areas[a].defeated).length })
+    } else if (saved.currentArea !== undefined) evoToast(`<span>${t("dim.busy")}</span>`, "", true)
+    return r
+  }
+}
 { // the rift buttons re-render through evoRenderPanel: refresh the section too; old links to the Rifts panel open the dimension
   const base = evoRenderPanel
   evoRenderPanel = function () { if (document.getElementById("evo-dim-rifts")) evoDimRifts(); return base.apply(this, arguments) }
