@@ -9,7 +9,7 @@ const EVO_GAL = { obj: 30, evb: [20, 40, 60], evbDaily: 5, dup: { A: 30, B: 8, C
 const EVO_GAL_LEGENDS = ["articuno", "zapdos", "moltres", "galarianArticuno", "galarianZapdos", "galarianMoltres", "raikou", "entei", "suicune", "regirock", "regice", "registeel", "regieleki", "regidrago", "latias", "latios", "uxie", "mesprit", "azelf", "heatran", "cresselia", "cobalion", "terrakion", "virizion", "tornadus", "thundurus", "landorus", "enamorus", "tapuKoko", "tapuLele", "tapuBulu", "tapuFini", "silvally", "glastrier", "spectrier", "okidogi", "munkidori", "fezandipiti", "woChien", "chienPao", "tingLu", "chiYu", "walkingWake", "ironLeaves", "gougingFire", "ragingBolt", "ironBoulder", "ironCrown"]
 function evoGalName(ev = evoCurrentEvent()) { return ev.shard?.name?.[evoLang()] || ev.shard?.name?.en || t("gal.shards") }
 function evoGalIcon(ev = evoCurrentEvent()) { return `<img class="evo-ico" src="${ev.shard?.icon || `img/items/${ev.types[0]}Gem.png`}" alt="">` }
-function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {}; const st = (s.gal[ev.id] ||= { n: 0, got: {} }); st.end = Math.max(st.end || 0, Date.parse(ev.end) || 0); /* an event made longer keeps its shards */ return st }
+function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {}; const st = (s.gal[ev.id] ||= { n: 0, got: {} }); st.end = Date.parse(ev.end) || st.end || 0; /* follows an event made longer or shorter */ return st }
 
 // No legendary, mythical, Ultra Beast, Paradox or special form in the Gallery (feedback 15/12: never a top card).
 // The game keeps no legendary flag (base stats are tiers 1-6 at runtime), hence the list, plus the rift lists.
@@ -79,7 +79,7 @@ function evoGalPiece(sp) {
 function evoGalSettle() {
   const s = evoState(), cur = evoCurrentEvent().id
   let caps = 0
-  for (const [id, st] of Object.entries(s.gal || {})) if (id !== cur && !st.done && st.end && st.end < Date.now()) { caps += Math.floor(st.n / EVO_GAL.capsPer); st.n = 0; st.done = true }
+  for (const [id, st] of Object.entries(s.gal || {})) if (id !== cur && !st.done && (Date.parse(evoEventData.find((e) => e.id === id)?.end) || st.end || Infinity) < Date.now()) { caps += Math.floor(st.n / EVO_GAL.capsPer); st.n = 0; st.done = true }
   if (caps) { evoGive("bottleCap", caps); evoToast(`<span>${t("gal.settled", { n: caps })}</span>`, "gold") }
   return caps
 }

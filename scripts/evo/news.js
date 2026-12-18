@@ -3,6 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.10", items: [
+    { ico: "fireGem", fr: ["Nuit des Feux dès le 21 décembre", "Le Festival Givré se termine le 20 au soir : utilise tes flocons avant, le reste devient des Capsules. La Nuit des Feux prend la suite pour Noël et le Nouvel An, jusqu'au 3 janvier, avec Reshiram, Zacian et Ho-Oh en réserve A."],
+      en: ["Fireworks Night from 21 December", "The Frozen Festival ends on the evening of the 20th: spend your snowflakes before then, the rest turns into Bottle Caps. Fireworks Night takes over for Christmas and New Year, until 3 January, with Reshiram, Zacian and Ho-Oh in Reserve A."] },
     { ico: "bottleCap", fr: ["Objets au maximum = Capsules", "Un objet déjà au maximum (20 pour un objet tenu, 10 pour un objet d'évolution) se transforme en Capsule, quelle que soit la récompense. Le bouton Méga-Dimension dit maintenant quel dresseur battre pour l'ouvrir."],
       en: ["Maxed items = Bottle Caps", "An item already at its maximum (20 for a held item, 10 for an evolution item) turns into a Bottle Cap, whatever the reward. The Mega Dimension button now tells which trainer to beat to open it."] },
     { ico: "bag", fr: ["Expéditions : ton escouade compte", "Une jauge de force (niveau, IV, type de la zone) multiplie les objets trouvés de ×0,5 à ×1,2 : une escouade forte rapporte plus du double d'une faible. Le choix audacieux en chemin affiche sa chance de réussite, et l'écran de retour montre clairement qui revient, avec quels niveaux et quels objets."],

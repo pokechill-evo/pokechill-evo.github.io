@@ -5,7 +5,7 @@
       "id": "frozen-festival-2026",
       "riftMythic": "manaphy",
       "start": "2026-12-07",
-      "end": "2026-12-28",
+      "end": "2026-12-21",
       "name": {
         "en": "Frozen Festival",
         "fr": "Festival Givré"
@@ -41,17 +41,6 @@
           "text": {
             "en": "The cold gets stronger: a new Draft week opens and the event boss stirs. Manaphy was seen in a rift.",
             "fr": "Le froid se renforce : une nouvelle semaine de Draft s'ouvre et le boss de l'événement se réveille. Manaphy a été vu dans une faille."
-          }
-        },
-        {
-          "start": "2026-12-20",
-          "title": {
-            "en": "Frosty Christmas",
-            "fr": "Noël givré"
-          },
-          "text": {
-            "en": "The festival lasts one more week for Christmas. Snow-laden trees light up the routes, a last Draft week opens and Lorelei waits for one final challenge.",
-            "fr": "Le festival dure une semaine de plus pour Noël. Les sapins enneigés illuminent les routes, une dernière semaine de Draft s'ouvre et Olga attend un ultime défi."
           }
         }
       ],
@@ -201,76 +190,6 @@
               "vaporeon",
               "froslass"
             ]
-          },
-          {
-            "start": "2026-12-20",
-            "A": [
-              {
-                "sp": "chienPao",
-                "iv": [
-                  5,
-                  6,
-                  4,
-                  4,
-                  4,
-                  6
-                ],
-                "ps": [
-                  [
-                    "predateur",
-                    "gold"
-                  ]
-                ]
-              },
-              {
-                "sp": "baxcalibur",
-                "iv": [
-                  6,
-                  6,
-                  5,
-                  3,
-                  4,
-                  4
-                ],
-                "ps": [
-                  [
-                    "percuteur",
-                    "gold"
-                  ]
-                ]
-              },
-              {
-                "sp": "ironBundle",
-                "iv": [
-                  4,
-                  3,
-                  4,
-                  6,
-                  4,
-                  6
-                ],
-                "ps": [
-                  [
-                    "eclair",
-                    "silver"
-                  ]
-                ]
-              }
-            ],
-            "B": [
-              "abomasnow",
-              "cetitan",
-              "glalie",
-              "delibird",
-              "stantler",
-              "sealeo",
-              "piloswine",
-              "eiscue",
-              "crabominable",
-              "arctozolt",
-              "arctovish",
-              "dondozo"
-            ]
           }
         ],
         "C": [
@@ -372,26 +291,6 @@
             "card": "winter",
             "cristaux": 100
           }
-        },
-        {
-          "id": "xmasBoss10",
-          "kind": "eventBoss",
-          "goal": 5,
-          "chapter": 3,
-          "reward": {
-            "cristaux": 80
-          }
-        },
-        {
-          "id": "xmasIce2500",
-          "kind": "killsType",
-          "type": "ice",
-          "goal": 2500,
-          "chapter": 3,
-          "reward": {
-            "card": "winter",
-            "cristaux": 120
-          }
         }
       ],
       "shard": {
@@ -420,15 +319,15 @@
       "id": "new-year-2027",
       "after": "frozen-festival-2026",
       "riftMythic": "victini",
-      "start": "2026-12-28",
-      "end": "2027-01-11",
+      "start": "2026-12-21",
+      "end": "2027-01-04",
       "name": {
         "en": "Fireworks Night",
         "fr": "Nuit des Feux"
       },
       "desc": {
-        "en": "The festival ends in fireworks: Fire and Fairy Pokémon light up the sky to welcome the new year.",
-        "fr": "Le festival se termine en feux d'artifice : les Pokémon Feu et Fée illuminent le ciel pour fêter la nouvelle année."
+        "en": "From Christmas to the new year: Fire and Fairy Pokémon light up the sky, and legendaries join the Draft.",
+        "fr": "De Noël au Nouvel An : les Pokémon Feu et Fée illuminent le ciel, et des légendaires rejoignent le Draft."
       },
       "types": [
         "fire",
@@ -447,14 +346,25 @@
       },
       "chapters": [
         {
-          "start": "2026-12-28",
+          "start": "2026-12-21",
           "title": {
-            "en": "The last snowflake",
-            "fr": "Le dernier flocon"
+            "en": "Sparkling Christmas",
+            "fr": "Noël étincelant"
           },
           "text": {
-            "en": "The snow melts under the first sparks. Lorelei hands the festival over to Blaine: Fire and Fairy Pokémon gather for the countdown.",
-            "fr": "La neige fond sous les premières étincelles. Olga passe le relais à Auguste : les Pokémon Feu et Fée se rassemblent pour le compte à rebours."
+            "en": "The snow melts under the first sparks. Lorelei hands the festival over to Blaine: Fire and Fairy Pokémon gather around the tree.",
+            "fr": "La neige fond sous les premières étincelles. Olga passe le relais à Auguste : les Pokémon Feu et Fée se rassemblent autour du sapin."
+          }
+        },
+        {
+          "start": "2026-12-28",
+          "title": {
+            "en": "The countdown",
+            "fr": "Le compte à rebours"
+          },
+          "text": {
+            "en": "The last days of the year: a new Draft week opens and Blaine readies his fireworks.",
+            "fr": "Les derniers jours de l'année : une nouvelle semaine de Draft s'ouvre et Auguste prépare son feu d'artifice."
           }
         },
         {
@@ -464,33 +374,16 @@
             "fr": "Minuit"
           },
           "text": {
-            "en": "Happy new year! The sky bursts into colours, a new Draft week opens and Victini was seen in a rift.",
-            "fr": "Bonne année ! Le ciel explose de couleurs, une nouvelle semaine de Draft s'ouvre et Victini a été vu dans une faille."
+            "en": "Happy new year! The sky bursts into colours and Blaine offers one final challenge.",
+            "fr": "Bonne année ! Le ciel explose de couleurs et Auguste propose un ultime défi."
           }
         }
       ],
       "draft": {
         "weeks": [
           {
-            "start": "2026-12-28",
+            "start": "2026-12-21",
             "A": [
-              {
-                "sp": "chiYu",
-                "iv": [
-                  4,
-                  3,
-                  4,
-                  6,
-                  4,
-                  6
-                ],
-                "ps": [
-                  [
-                    "technicien",
-                    "gold"
-                  ]
-                ]
-              },
               {
                 "sp": "reshiram",
                 "iv": [
@@ -516,11 +409,28 @@
                   4,
                   3,
                   4,
-                  5
+                  6
                 ],
                 "ps": [
                   [
                     "eclair",
+                    "gold"
+                  ]
+                ]
+              },
+              {
+                "sp": "hooh",
+                "iv": [
+                  5,
+                  6,
+                  5,
+                  4,
+                  5,
+                  5
+                ],
+                "ps": [
+                  [
+                    "percuteur",
                     "silver"
                   ]
                 ]
@@ -528,7 +438,7 @@
             ],
             "B": [
               "volcarona",
-              "aromatisse",
+              "cinderace",
               "houndoom",
               "typhlosion",
               "delphox",
@@ -538,59 +448,59 @@
               "primarina",
               "flareon",
               "whimsicott",
-              "granbull"
+              "sylveon"
             ]
           },
           {
-            "start": "2027-01-01",
+            "start": "2026-12-28",
             "A": [
               {
-                "sp": "ceruledge",
+                "sp": "tapuLele",
                 "iv": [
                   5,
-                  6,
-                  4,
                   3,
                   4,
-                  5
+                  6,
+                  5,
+                  6
                 ],
                 "ps": [
                   [
-                    "predateur",
+                    "technicien",
                     "gold"
                   ]
                 ]
               },
               {
-                "sp": "armarouge",
+                "sp": "tapuKoko",
                 "iv": [
                   5,
-                  3,
-                  4,
                   6,
                   4,
-                  5
+                  4,
+                  4,
+                  6
                 ],
                 "ps": [
                   [
-                    "technicien",
-                    "silver"
+                    "eclair",
+                    "gold"
                   ]
                 ]
               },
               {
-                "sp": "florges",
+                "sp": "xerneas",
                 "iv": [
-                  5,
-                  3,
+                  6,
+                  4,
                   5,
                   6,
-                  6,
-                  4
+                  5,
+                  6
                 ],
                 "ps": [
                   [
-                    "rempart",
+                    "opportuniste",
                     "silver"
                   ]
                 ]
@@ -606,8 +516,8 @@
               "mimikyu",
               "alcremie",
               "tinkaton",
-              "dachsbun",
-              "centiskorch",
+              "ceruledge",
+              "armarouge",
               "pyroar"
             ]
           }
@@ -693,6 +603,16 @@
           "reward": {
             "card": "newyear",
             "cristaux": 100
+          }
+        },
+        {
+          "id": "nyBoss3",
+          "kind": "eventBoss",
+          "goal": 3,
+          "chapter": 3,
+          "reward": {
+            "card": "newyear",
+            "cristaux": 80
           }
         }
       ],
