@@ -407,10 +407,7 @@ for (let i = 0; i < 4; i++) {
             for (const i of rewards) {
             if (item[i.id]!=undefined) {
                 let itemId = i.id
-                if ((item[i.id].type=="held" && item[i.id].got>= 20 && item[i.id].heldBonusPkmn==undefined)
-                || (item[i.id].heldBonusPkmn && pkmn[item[i.id].heldBonusPkmn()].caught==0 && item[i.id].got>= 21)
-                || (item[i.id].heldBonusPkmn && pkmn[item[i.id].heldBonusPkmn()].caught>0 && item[i.id].got>= 20)
-                ) itemId = item.bottleCap.id
+                if (evoItemFull(i.id)) itemId = item.bottleCap.id
                 item[itemId].got++
                 item[itemId].newItem++
             } 
@@ -436,10 +433,7 @@ for (let i = 0; i < 4; i++) {
                         for (let i = 0; i < amount; i++) {
                             let itemId = rewardId;
                             
-                            if ((item[rewardId].type === "held" && item[rewardId].got >= 20 && item[rewardId].heldBonusPkmn === undefined)
-                                || (item[rewardId].heldBonusPkmn && pkmn[item[rewardId].heldBonusPkmn()].caught === 0 && item[rewardId].got >= 21)
-                                || (item[rewardId].heldBonusPkmn && pkmn[item[rewardId].heldBonusPkmn()].caught > 0 && item[rewardId].got >= 20)
-                            ) {
+                            if (evoItemFull(rewardId)) {
                                 itemId = item.bottleCap.id;
                             }
                             

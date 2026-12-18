@@ -11,3 +11,6 @@
 
 !!! warning "Unconfirmed"
     The combined effect of several held items has not been checked exhaustively.
+
+## Maxed items
+A held item stops at 20 (21 for a Mega Stone while its Pokémon is not caught), an evolution item at 10. Anything a reward gives on top becomes a **Bottle Cap**. Shop purchases and the Max Soup are not converted.

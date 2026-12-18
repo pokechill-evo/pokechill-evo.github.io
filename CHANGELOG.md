@@ -2,7 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Evo 1.10.0 — 7.30.0-evo] — 2026-12-18
+## [Evo 1.10.1 — 7.30.1-evo] — 2026-12-18
+
+### Modifié
+- **Objets au maximum** : une seule règle pour toutes les récompenses. Un objet tenu au maximum (20) ou un objet d'évolution au maximum (10) devient une Capsule, avec un message. Avant, les failles, quêtes, cadeaux, événements et rencontres continuaient d'empiler pour rien. Les achats en boutique et la Maxi Soupe ne sont pas concernés.
+- **Nouvel An, semaine 1** : Reshiram et Zacian remplacent Nymphali et Pyrobut en Réserve A.
+
+### Corrigé
+- **Bouton Méga-Dimension** : verrouillé, il dit en français quel dresseur battre et combien de victoires il reste ; pendant un combat, il explique pourquoi rien ne s'ouvre.
+- Les autres messages « Defeat … in VS mode to unlock » sont traduits.
+
+ — 2026-12-18
 
 ### Modifié
 - **Expéditions : le choix de l'escouade compte.** Une jauge de force (0 à 100 : niveau 55 %, IV 30 %, type de la zone 15 %) multiplie les objets trouvés de ×0,5 à ×1,2, en plus du bonus de trois types. Elle est fixée au départ et affichée avant le départ et au retour.

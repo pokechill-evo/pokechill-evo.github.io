@@ -492,31 +492,31 @@
                 ]
               },
               {
-                "sp": "sylveon",
+                "sp": "reshiram",
                 "iv": [
                   5,
                   3,
                   4,
                   6,
-                  6,
-                  4
+                  5,
+                  5
                 ],
                 "ps": [
                   [
-                    "protecteur",
-                    "silver"
+                    "opportuniste",
+                    "gold"
                   ]
                 ]
               },
               {
-                "sp": "cinderace",
+                "sp": "zacian",
                 "iv": [
-                  4,
+                  5,
                   6,
                   4,
                   3,
                   4,
-                  6
+                  5
                 ],
                 "ps": [
                   [

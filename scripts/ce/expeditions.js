@@ -119,7 +119,7 @@ function claimExpedition(slot) {
   for (let n = 0; n < expeditionRolls(run) && pool.length; n++) {
     const it = arrayPick(pool)
     if (!it?.id || !item[it.id]) continue
-    const id = item[it.id].type === "held" && item[it.id].got >= 20 && !item[it.id].heldBonusPkmn ? "bottleCap" : it.id // same cap as zone drops
+    const id = evoItemFull(it.id) ? "bottleCap" : it.id // same cap as zone drops
     item[id].got++
     loot[id] = (loot[id] || 0) + 1
   }
