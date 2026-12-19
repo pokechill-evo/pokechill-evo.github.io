@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.12 — 7.32.0-evo] — 2026-12-19
+
+### Ajouté
+- **Compte en ligne facultatif** (Paramètres > Mes parties et compte) : e-mail et mot de passe, mot de passe oublié, suppression du compte. Les trois parties se synchronisent à l'ouverture, en quittant la page et toutes les 10 minutes.
+- **Aucune partie perdue** : si l'appareil et le compte ont des parties différentes, le jeu demande laquelle garder, ou garde les deux. La version remplacée reste dans Restaurer une sauvegarde.
+- **Page « Tes données »** : ce qui est gardé, où et comment le supprimer. Les règles d'accès sont dans `firestore.rules`.
+
 ## [Evo 1.11 — 7.31.0-evo] — 2026-12-19
 
 ### Ajouté

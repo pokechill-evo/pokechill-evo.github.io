@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.12", items: [
+    { ico: "timeCandy", fr: ["Compte en ligne", "Paramètres > Mes parties et compte : crée un compte gratuit et retrouve tes trois parties sur tous tes appareils. C'est facultatif. Tes parties actuelles restent sur ton appareil, et si deux versions existent, c'est toi qui choisis."],
+      en: ["Online account", "Settings > My games and account: create a free account and find your three games on all your devices. It is optional. Your current games stay on your device, and if two versions exist, you choose."] },
+  ] },
   { v: "1.11", items: [
     { ico: "bag", fr: ["Trois parties", "Paramètres > Mes parties : garde jusqu'à trois parties séparées sur le même appareil et passe de l'une à l'autre quand tu veux. Ta partie actuelle devient la partie 1."],
       en: ["Three games", "Settings > My games: keep up to three separate games on the same device and switch whenever you like. Your current game becomes game 1."] },

@@ -1,0 +1,14 @@
+// Published in the Firebase console (Firestore > Rules). Each player only reads and writes their own three games.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid}/slots/{slot} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && slot in ['1', '2', '3']
+        && request.resource.data.keys().hasOnly(['save', 'at', 'info'])
+        && request.resource.data.save is bytes
+        && request.resource.data.save.size() < 900000;
+    }
+  }
+}

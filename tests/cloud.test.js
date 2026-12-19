@@ -1,0 +1,221 @@
+// Online account: two "devices" (two booted games) share one server. No test may lose a game.
+// By default the server is the small stand-in below. With FIREBASE_EMULATOR=1 the same tests run against the official
+// emulator (auth on 9099, firestore on 8080, with firestore.rules), which also checks the real rules.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const { bootGame } = require("../tools/harness");
+
+const fixture = (n) => fs.readFileSync(path.join(__dirname, "fixtures", n), "utf8");
+const EMU = !!process.env.FIREBASE_EMULATOR;
+
+function fakeServer() {
+  const users = {}, docs = {};
+  let tick = 0;
+  const res = (status, j) => ({ ok: status < 400, status, json: async () => j });
+  const err = (status, name) => res(status, { error: { code: status, message: name, status: name } });
+  const doc = (p) => ({ name: "x/" + p, fields: docs[p].fields, updateTime: docs[p].rt });
+  return async (url, o) => {
+    const u = new URL(url), body = o.body && o.headers["Content-Type"].includes("json") ? JSON.parse(o.body) : null;
+    const session = (m) => ({ localId: m, email: m, idToken: m, refreshToken: m, expiresIn: "3600" });
+    if (u.pathname.endsWith(":signUp")) { if (users[body.email]) return err(400, "EMAIL_EXISTS"); users[body.email] = body.password; return res(200, session(body.email)); }
+    if (u.pathname.endsWith(":signInWithPassword")) return users[body.email] === body.password ? res(200, session(body.email)) : err(400, "INVALID_LOGIN_CREDENTIALS");
+    if (u.pathname.endsWith(":delete")) { delete users[body.idToken]; return res(200, {}); }
+    if (u.pathname.endsWith("/token")) { const m = new URLSearchParams(o.body).get("refresh_token"); return users[m] ? res(200, { id_token: m, refresh_token: m, expires_in: "3600" }) : err(400, "USER_NOT_FOUND"); }
+    const write = u.pathname.endsWith("/documents:commit") && body.writes[0];
+    const p = write ? write.update.name.split("/documents/")[1] : decodeURIComponent(u.pathname.split("/documents/")[1]), uid = p.split("/")[1];
+    if (o.headers.Authorization !== `Bearer ${uid}`) return err(403, "PERMISSION_DENIED");
+    if (o.method === "GET" && p.endsWith("/slots")) return res(200, { documents: Object.keys(docs).filter((k) => k.startsWith(p + "/")).map(doc) });
+    if (o.method === "GET") return docs[p] ? res(200, doc(p)) : err(404, "NOT_FOUND");
+    if (o.method === "DELETE") { delete docs[p]; return res(200, {}); }
+    const { updateTime: rt, exists } = write.currentDocument;
+    if (exists === false && docs[p]) return err(409, "ALREADY_EXISTS");
+    if (rt && docs[p]?.rt !== rt) return err(400, "FAILED_PRECONDITION");
+    docs[p] = { fields: write.update.fields, rt: `t${++tick}` };
+    return res(200, { writeResults: [{ updateTime: docs[p].rt }] });
+  };
+}
+
+async function device(server, opts) {
+  const g = await bootGame(opts), w = g.window;
+  assert.deepEqual(g.errors, []);
+  w.fetch = (url, o) => server(url, o);
+  Object.assign(w, { TextEncoder, TextDecoder });
+  if (EMU) w.eval(`EVO_CLOUD.auth = "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts"; EVO_CLOUD.token = "http://127.0.0.1:9099/securetoken.googleapis.com/v1/token"; EVO_CLOUD.db = "http://127.0.0.1:8080/v1/projects/pokechill-evo/databases/(default)/documents"`);
+  return {
+    w, close: g.close,
+    async sign(email, password, create) {
+      w.eval("evoSlotsOpen()");
+      const f = w.document.getElementById("evo-cloud-form");
+      f.reportValidity = () => true; f.elements.email.value = email; f.elements.password.value = password;
+      await w.eval(`evoCloudSign(${create})`);
+    },
+    sync: (resume = false) => w.eval(`evoCloudSync(${resume})`),
+    async click(pick) { // answers the "two versions" window, after checking that it shows up
+      for (let i = 0; i < 400 && !w.document.getElementById("evo-cloud-ask"); i++) await new Promise((r) => setTimeout(r, 10));
+      const b = w.document.querySelector(`#evo-cloud-ask [data-pick="${pick}"]`);
+      assert.ok(b, `choice "${pick}" offered`); b.click();
+    },
+    play(k) { w.eval(`item.rareCandy.got = ${k}; saveGame()`); }, // a visible change in the game
+    candy: (key = "gameData") => JSON.parse(w.localStorage.getItem(key)).rareCandy.got,
+    msg: () => w.eval("evoCloudMsg"),
+    storage: () => Object.fromEntries(Object.entries(w.localStorage)),
+  };
+}
+let mailN = 0;
+const newMail = () => `player${Date.now()}${++mailN}@example.com`;
+const PASS = "test-only-password";
+const server = () => (EMU ? (url, o) => fetch(url, { ...o, keepalive: undefined }) : fakeServer());
+
+test("account: a new account keeps the game of the device and a second, empty device gets it", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(41);
+  const before = a.w.localStorage.getItem("gameData");
+  await a.sign(mail, PASS, true);
+  assert.equal(a.msg(), "");
+  assert.equal(a.candy(), 41);
+  assert.deepEqual(Object.keys(JSON.parse(a.w.localStorage.getItem("gameData"))), Object.keys(JSON.parse(before)), "the local game is untouched");
+  assert.ok(!JSON.stringify(a.storage()).includes(PASS), "the password is never stored");
+
+  const b = await device(s, {});
+  await b.sign(mail, "wrong-password", false);
+  assert.match(b.msg(), /Wrong email/);
+  assert.equal(b.w.localStorage.getItem("evo.cloud"), null);
+  await b.sign(mail, PASS, false);
+  assert.equal(b.candy(), 41, "the second device received the game");
+  assert.ok(b.w.eval("saveBlocked"), "no autosave before the reload");
+  a.close(); b.close();
+});
+
+test("account: signing in with another game on the device asks, and 'keep both' loses neither", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(41); await a.sign(mail, PASS, true);
+  const b = await device(s, { save: fixture("save-v5.0-starter.json") });
+  b.play(7);
+  const done = b.sign(mail, PASS, false);
+  await b.click("both"); await done;
+  assert.equal(b.msg(), "");
+  assert.equal(b.candy(), 7, "the game being played goes on");
+  assert.equal(b.w.eval("currentSaveSlot()"), 2, "as game 2");
+  assert.equal(b.candy("gameData_slot1"), 41, "the online game keeps its number");
+  const b2 = await device(s, { storage: b.storage() }); // the reload: nothing more to ask
+  await b2.sync(true);
+  assert.equal(b2.msg(), ""); assert.equal(b2.candy(), 7); assert.equal(b2.candy("gameData_slot1"), 41);
+  // Device A sees no change in its game 1, and receives game 2.
+  await a.sync();
+  assert.ok(a.candy() >= 41, "its own game, which went on by itself"); assert.equal(a.candy("gameData_slot2"), 7);
+  // Both are online too: a third, empty device gets the two games.
+  const c = await device(s, {});
+  await c.sign(mail, PASS, false);
+  assert.ok(c.candy() >= 41);
+  const c2 = await device(s, { storage: c.storage() });
+  await c2.sync(true);
+  assert.equal(c2.candy("gameData_slot2"), 7);
+  for (const d of [a, b, b2, c, c2]) d.close();
+});
+
+test("account: the version not kept becomes the backup, and 'later' changes nothing", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(41); await a.sign(mail, PASS, true);
+  for (const [pick, here, backup] of [["", 7, null], ["cloud", 41, 7], ["local", 7, 41]]) {
+    const b = await device(s, { save: fixture("save-v5.0-starter.json") });
+    b.play(7);
+    const done = b.sign(mail, PASS, false);
+    await b.click(pick); await done;
+    assert.equal(b.candy(), here, pick);
+    if (pick) assert.equal(b.msg(), "");
+    if (backup !== null) assert.equal(b.candy("gameData_backup"), backup, pick + " backup");
+    else assert.match(b.msg(), /two versions/);
+    b.close();
+  }
+  a.close();
+});
+
+test("account: the newer game follows the player from one device to the other; real conflicts ask", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(1); await a.sign(mail, PASS, true);
+  const b0 = await device(s, {});
+  await b0.sign(mail, PASS, false);
+  const b = await device(s, { storage: b0.storage() }); // the reload
+  b.play(2); await b.sync();
+  // Device A is opened again with the game it had already shared: it just takes the newer one.
+  const a2 = await device(s, { storage: a.storage() });
+  await a2.sync(true);
+  assert.equal(a2.candy(), 2); assert.equal(a2.candy("gameData_backup"), 1);
+  // Both play on: device A must ask instead of writing over device B.
+  const a3 = await device(s, { storage: a2.storage() });
+  a3.play(30); b.play(20); await b.sync();
+  const done = a3.sync();
+  await a3.click(""); await done;
+  assert.equal(a3.candy(), 30);
+  const c = await device(s, {});
+  await c.sign(mail, PASS, false);
+  assert.equal(c.candy(), 20, "online, device B's game was not replaced");
+  for (const d of [a, b0, b, a2, a3, c]) d.close();
+});
+
+test("account: a write by another device in the middle of a sync is refused, offline and damaged games replace nothing", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(1); await a.sign(mail, PASS, true);
+  const uid = a.w.eval("evoCloudGet().uid"), rt = a.w.eval("evoCloudGet().base[1].rt");
+  a.play(2); await a.sync(); assert.equal(a.msg(), "");
+  a.play(3);
+  await assert.rejects(a.w.eval(`evoCloudPush(${JSON.stringify(uid)}, 1, ${JSON.stringify(rt)})`), (e) => /FAILED_PRECONDITION|ABORTED/.test(e.code));
+  a.w.fetch = async () => { throw new Error("offline"); };
+  await a.sync();
+  assert.match(a.msg(), /No connection/);
+  assert.equal(a.candy(), 3);
+  const raw = a.w.localStorage.getItem("gameData");
+  for (const bad of ["{not json", JSON.stringify({ saved: {}, __meta: { format: 99 } })]) assert.throws(() => a.w.eval(`evoCloudPut(1, ${JSON.stringify(bad)})`));
+  assert.equal(a.w.localStorage.getItem("gameData"), raw);
+  a.close();
+});
+
+test("account: signing out or deleting the account keeps the games of the device; texts exist in both languages", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(5); await a.sign(mail, PASS, true);
+  await a.w.eval("evoCloudSignOut()");
+  assert.equal(a.w.localStorage.getItem("evo.cloud"), null); assert.equal(a.candy(), 5);
+  await a.sign(mail, PASS, false);
+  a.w.eval("evoCloudMode = 'del'; evoCloudSay('')");
+  const f = a.w.document.getElementById("evo-cloud-form");
+  f.reportValidity = () => true; f.elements.password.value = PASS;
+  await a.w.eval("evoCloudDelete()");
+  assert.match(a.msg(), /deleted/);
+  assert.equal(a.candy(), 5);
+  await a.sign(mail, PASS, false);
+  assert.match(a.msg(), /Wrong email/, "the account is gone");
+  for (const l of ["fr", "en"]) {
+    a.w.eval(`localStorage.setItem("evo.lang", "${l}")`);
+    const src = fs.readFileSync(path.join(__dirname, "..", "scripts", "evo", "cloud.js"), "utf8");
+    for (const [, k] of src.matchAll(/t\("((?:cloud|slot)\.[\w.]*\w)"/g)) assert.notEqual(a.w.eval(`t("${k}")`), k, `${l} ${k}`);
+    assert.ok(!/undefined|cloud\.\w+</.test(a.w.eval("evoCloudHtml()")));
+  }
+  a.close();
+});
+
+test("account: nobody reads or writes another player's games", { skip: !EMU && "needs the Firebase emulator" }, async () => {
+  const s = server(), m1 = newMail(), m2 = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  await a.sign(m1, PASS, true);
+  const b = await device(s, { save: fixture("save-v5.0-starter.json") });
+  await b.sign(m2, PASS, true);
+  const uid = a.w.eval("evoCloudGet().uid"), denied = (p) => assert.rejects(p, (e) => e.code === "PERMISSION_DENIED");
+  const save = `{ fields: { save: { bytesValue: "AAAA" } } }`;
+  await denied(b.w.eval(`evoCloudDb("GET", "/players/${uid}/slots")`));
+  await denied(b.w.eval(`evoCloudDb("GET", "/players/${uid}/slots/1")`));
+  await denied(b.w.eval(`evoCloudDb("PATCH", "/players/${uid}/slots/1", ${save})`));
+  await denied(b.w.eval(`evoCloudDb("DELETE", "/players/${uid}/slots/1")`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}/slots/4", ${save})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}/slots/2", { fields: { save: { bytesValue: "AAAA" }, other: { stringValue: "x" } } })`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}/slots/2", { fields: { save: { bytesValue: btoa("x".repeat(900000)) } } })`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}", ${save})`));
+  a.close(); b.close();
+});
