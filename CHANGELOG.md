@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.11 — 7.31.0-evo] — 2026-12-19
+
+### Ajouté
+- **Mes parties** (Paramètres) : trois parties séparées sur le même appareil, chacune avec sa copie de secours. La partie en cours est sauvegardée avant chaque changement ; la partie existante devient la partie 1. Exporter, Importer et Restaurer agissent sur la partie en cours.
+
+### Modifié
+- **Effacer les données** n'efface plus que la partie en cours, pas les autres parties de l'appareil.
+- Un onglet resté ouvert sur une autre partie ne peut plus écrire par-dessus la partie en cours.
+
 ## [Evo 1.10.3 — 7.30.3-evo] — 2026-12-19
 
 ### Modifié

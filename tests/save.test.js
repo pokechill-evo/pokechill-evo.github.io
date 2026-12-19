@@ -130,3 +130,46 @@ test("a Community Edition save still loads in the original 5.0 game", { skip: !O
   assert.equal(og.eval("pkmn.incineroar.level"), 100);
   close();
 });
+
+
+test("three games: switching parks the current game whole and brings the other one back", async () => {
+  const save = fixture("save-v5.0-starter.json");
+  const { window: w, close } = await boot({ save });
+  w.eval("saveGame()");
+  const one = w.localStorage.getItem("gameData"), backup = w.localStorage.getItem("gameData_backup");
+  assert.ok(w.eval("switchSaveSlot(2)"));
+  assert.equal(w.localStorage.getItem("gameData"), null, "game 2 starts empty");
+  assert.equal(w.localStorage.getItem("gameData_backup"), null, "game 2 cannot restore game 1's backup");
+  assert.deepEqual({ ...JSON.parse(w.localStorage.getItem("gameData_slot1")).__meta, savedAt: 0 }, { ...JSON.parse(one).__meta, savedAt: 0 });
+  assert.equal(w.localStorage.getItem("gameData_backup_slot1"), backup);
+  w.eval("saveBlocked = false; saveGame()"); // an old tab still on game 1
+  assert.equal(w.localStorage.getItem("gameData"), null, "a tab on game 1 never writes into game 2");
+  const storage = Object.fromEntries(Object.entries(w.localStorage));
+  close();
+
+  const { window: w2, close: c2 } = await boot({ storage });
+  assert.equal(w2.eval("saved.firstTimePlaying"), true);
+  assert.ok(w2.document.getElementById("evo-slot-back"), "a way back from the first screen");
+  w2.eval("givePkmn(pkmn.turtwig, 10); updatePreviewTeam(); saveGame(); evoSlotsOpen()");
+  assert.equal(w2.document.querySelectorAll(".evo-slot").length, 3);
+  assert.ok(w2.eval("switchSaveSlot(1)"));
+  assert.equal(w2.localStorage.getItem("gameData"), storage.gameData_slot1, "game 1 comes back unchanged");
+  assert.equal(JSON.parse(w2.localStorage.getItem("gameData_slot2")).turtwig.caught, 1);
+  assert.equal(w2.localStorage.getItem("gameData_slot1"), null);
+  c2();
+});
+
+test("three games: a full storage changes nothing, and a wipe only touches the current game", async () => {
+  const { window: w, close } = await boot({ save: fixture("save-v5.0-starter.json"), storage: { gameData_slot2: "parked", "gameData_backup_slot2": "b2" } });
+  w.eval("saveGame()");
+  const snap = () => { const o = Object.fromEntries(Object.entries(w.localStorage)); o.gameData = JSON.stringify({ ...JSON.parse(o.gameData), __meta: 0 }); return o; };
+  const before = snap();
+  w.eval(`{ const P = Storage.prototype, set = P.setItem; window.__n = 0; P.setItem = function (k, v) { if (k === SAVE_SLOT_KEY && !window.__n++) throw new Error("full"); return set.call(this, k, v) } }`);
+  assert.equal(w.eval("switchSaveSlot(2)"), false);
+  assert.deepEqual(snap(), before);
+  w.eval("clearData()");
+  assert.equal(w.localStorage.getItem("gameData"), null);
+  assert.equal(w.localStorage.getItem("gameData_slot2"), "parked");
+  assert.equal(w.localStorage.getItem("gameData_backup_slot2"), "b2");
+  close();
+});

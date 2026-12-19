@@ -32,3 +32,5 @@ Chapters of missions that lead to each system, with rewards (Quests menu).
 
 ## Saves
 Automatic safety copy before migration, import or wipe; *Restore Backup* in the settings. Old 5.0 saves load as they are.
+
+**My games** (1.11): in the Settings, up to three separate games on the same device. The current game is saved before each change. *Export*, *Import*, *Restore Backup* and *Wipe Data* only act on the current game.

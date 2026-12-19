@@ -7740,3 +7740,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .exp-mastery-line { color: #e6c75a; font-weight: 600; font-size: .85em; }
 .evo-choices > div { display: flex; flex-direction: column; gap: .1rem; padding: .45rem; }
 .evo-choices > div small { opacity: .8; font-size: .75em; }
+
+/* My games (19/12) */
+#evo-slots { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 1rem; }
+.evo-slots-card { width: min(27rem, 100%); max-height: 92vh; overflow-y: auto; cursor: default; }
+.evo-slot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; text-align: left; padding: .7rem .8rem; margin: .5rem 0; border-radius: .6rem; background: rgba(0,0,0,.25); border: 1px solid transparent; }
+.evo-slot.on { border-color: #60c2df; }
+.evo-slots-card .evo-slot p { margin: .1rem 0; opacity: .9; } .evo-slot small { opacity: .7; } .evo-slot b { overflow-wrap: anywhere; }
+.evo-slot .evo-btn, .evo-slots-card .evo-tuto-foot .evo-btn, #evo-slot-back { color: inherit; font: inherit; white-space: nowrap; min-height: 2.6rem; }
+.evo-slot-cur { white-space: nowrap; color: #8fd9ee; }
+#evo-slot-back { position: fixed; top: .2rem; right: .4rem; min-height: 2.3rem; z-index: 1099; color: #f3ecdc; }
