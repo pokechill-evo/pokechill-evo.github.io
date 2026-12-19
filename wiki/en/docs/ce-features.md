@@ -34,3 +34,5 @@ Chapters of missions that lead to each system, with rewards (Quests menu).
 Automatic safety copy before migration, import or wipe; *Restore Backup* in the settings. Old 5.0 saves load as they are.
 
 **My games** (1.11): in the Settings, up to three separate games on the same device. The current game is saved before each change. *Export*, *Import*, *Restore Backup* and *Wipe Data* only act on the current game.
+
+**Online account** (1.12, optional): in *My games and account*, an email and a password are enough to find the three games on all your devices. Syncing happens on opening, when leaving the page and every 10 minutes. If two devices each went on separately, the game asks which one to keep, or keeps both; the other version stays in *Restore Backup*. [Your data](https://pokechill-evo.github.io/privacy.html)

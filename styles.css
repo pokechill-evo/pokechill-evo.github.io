@@ -7742,11 +7742,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-choices > div small { opacity: .8; font-size: .75em; }
 
 /* My games (19/12) */
-#evo-slots { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 1rem; }
+#evo-slots, .evo-slots-back { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 1rem; }
 .evo-slots-card { width: min(27rem, 100%); max-height: 92vh; overflow-y: auto; cursor: default; }
 .evo-slot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; text-align: left; padding: .7rem .8rem; margin: .5rem 0; border-radius: .6rem; background: rgba(0,0,0,.25); border: 1px solid transparent; }
 .evo-slot.on { border-color: #60c2df; }
 .evo-slots-card .evo-slot p { margin: .1rem 0; opacity: .9; } .evo-slot small { opacity: .7; } .evo-slot b { overflow-wrap: anywhere; }
 .evo-slot .evo-btn, .evo-slots-card .evo-tuto-foot .evo-btn, #evo-slot-back { color: inherit; font: inherit; white-space: nowrap; min-height: 2.6rem; }
 .evo-slot-cur { white-space: nowrap; color: #8fd9ee; }
+.evo-slots-back { z-index: 1101; }
+#evo-cloud-box { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid rgba(255,255,255,.15); }
+#evo-cloud-form input { display: block; width: 100%; box-sizing: border-box; margin: .4rem 0; padding: .6rem .7rem; font: inherit; font-size: 16px; color: #f3ecdc; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: .5rem; user-select: text; -webkit-user-select: text; }
+.evo-cloud-btns { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .6rem 0; }
+.evo-cloud-btns .evo-btn { color: inherit; font: inherit; min-height: 2.6rem; justify-content: center; flex: 1 1 auto; }
+#evo-cloud-msg:empty { display: none; } #evo-cloud-msg { color: #ffd98a; }
+.evo-slots-card .evo-cloud-small { font-size: .88em; opacity: .85; } .evo-cloud-small a { color: inherit; display: inline-block; padding: .4rem .1rem; }
 #evo-slot-back { position: fixed; top: .2rem; right: .4rem; min-height: 2.3rem; z-index: 1099; color: #f3ecdc; }

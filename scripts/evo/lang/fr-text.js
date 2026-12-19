@@ -3406,7 +3406,7 @@ const EVO_FR_TEXT = {"Defeat Elite Four Lance in VS mode to unlock":"Battez Pete
 "Tags":"Étiquettes",
 "caught":"capturés",
 "Settings":"Paramètres",
-"My games":"Mes parties",
+"My games and account":"Mes parties et compte",
 "Export Data":"Exporter les données",
 "Import Data":"Importer les données",
 "Data to Text":"Données en texte",

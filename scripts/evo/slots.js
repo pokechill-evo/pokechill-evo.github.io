@@ -12,12 +12,13 @@ function evoSlotInfo(n) {
     }
   } catch (e) { return { broken: true } }
 }
+const evoSlotWhen = (at) => new Date(at).toLocaleString(evoLang() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "short", timeStyle: "short" })
 function evoSlotsHtml() {
   const cur = currentSaveSlot(), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
   return Array.from({ length: SAVE_SLOTS }, (_, i) => i + 1).map((n) => {
     const g = evoSlotInfo(n)
     const what = !g ? t("slot.empty") : g.broken ? t("slot.broken") : t("slot.sum", { caught: g.caught, vs: g.vs })
-    const when = g?.at ? `<small>${t("slot.saved", { when: new Date(g.at).toLocaleString(evoLang() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "short", timeStyle: "short" }) })}</small>` : ""
+    const when = g?.at ? `<small>${t("slot.saved", { when: evoSlotWhen(g.at) })}</small>` : ""
     return `<div class="evo-slot ${n === cur ? "on" : ""}"><div><b>${t("slot.n", { n })}${g?.name ? ` · ${esc(g.name)}` : ""}</b><p>${what}</p>${when}</div>
       ${n === cur ? `<span class="evo-slot-cur">${t("slot.current")}</span>` : `<button class="evo-btn" onclick="evoSlotGo(${n})">${t(g ? "slot.play" : "slot.new")}</button>`}</div>`
   }).join("")
@@ -27,7 +28,7 @@ function evoSlotsOpen() {
   document.getElementById("evo-slots")?.remove()
   const el = document.createElement("div")
   el.id = "evo-slots"
-  el.innerHTML = `<div class="evo-tuto-card evo-slots-card" onclick="event.stopPropagation()"><h3>${t("slot.title")}</h3><p>${t("slot.info")}</p>${evoSlotsHtml()}
+  el.innerHTML = `<div class="evo-tuto-card evo-slots-card" onclick="event.stopPropagation()"><h3>${t("slot.title")}</h3><p>${t("slot.info")}</p><div id="evo-slot-list">${evoSlotsHtml()}</div><div id="evo-cloud-box">${evoCloudHtml()}</div>
     <div class="evo-tuto-foot"><span></span><button class="evo-btn" onclick="document.getElementById('evo-slots').remove()">${t("slot.close")}</button></div></div>`
   el.onclick = () => el.remove()
   document.body.appendChild(el)
