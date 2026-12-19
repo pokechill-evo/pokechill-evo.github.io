@@ -32,3 +32,5 @@ Des chapitres de missions qui guident vers chaque système, avec récompenses (m
 
 ## Sauvegardes
 Copie de sécurité automatique avant migration, import ou effacement ; *Restaurer une sauvegarde* dans les paramètres. Les anciennes sauvegardes 5.0 se chargent telles quelles.
+
+**Mes parties** (1.11) : dans les Paramètres, jusqu'à trois parties séparées sur le même appareil. La partie en cours est sauvegardée avant chaque changement. *Exporter*, *Importer*, *Restaurer* et *Effacer les données* n'agissent que sur la partie en cours.

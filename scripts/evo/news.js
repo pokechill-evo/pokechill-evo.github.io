@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.11", items: [
+    { ico: "bag", fr: ["Trois parties", "Paramètres > Mes parties : garde jusqu'à trois parties séparées sur le même appareil et passe de l'une à l'autre quand tu veux. Ta partie actuelle devient la partie 1."],
+      en: ["Three games", "Settings > My games: keep up to three separate games on the same device and switch whenever you like. Your current game becomes game 1."] },
+  ] },
   { v: "1.10", items: [
     { ico: "goldenBottleCap", fr: ["Draft semaine 1 rouvert", "Le premier Draft du Festival Givré est de retour jusqu'au dimanche 20 décembre à 12 h (heure de Paris)."],
       en: ["Week 1 Draft reopened", "The first Frozen Festival Draft is back until Sunday 20 December, 12:00 Paris time."] },

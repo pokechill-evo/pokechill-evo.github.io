@@ -22,6 +22,48 @@ let saveBlocked = false           // true when the stored save must not be overw
 let preservedSaveEntries = {}     // top-level entries this build does not know; written back untouched
 let saveErrorShown = false
 
+// ---- three games on one device (19/12) ----
+// The game being played always stays in SAVE_KEY (old saves, export, import and the original game are unchanged).
+// The other games are parked whole, with their own backup, under "<key>_slot<n>".
+const SAVE_SLOTS = 3
+const SAVE_SLOT_KEY = "gameData_slot" // number of the game being played
+const SAVE_SLOT_PARTS = [SAVE_KEY, SAVE_BACKUP_KEY, SAVE_BACKUP_INFO_KEY, SAVE_CORRUPT_KEY]
+const saveSlotPart = (key, n) => `${key}_slot${n}`
+function currentSaveSlot() { const n = Number(localStorage.getItem(SAVE_SLOT_KEY)); return n >= 1 && n <= SAVE_SLOTS ? n : 1 }
+const loadedSaveSlot = currentSaveSlot() // a tab left open on another game must never write over this one
+
+// Parks the current game and puts game n in its place. All or nothing: on a full storage everything is put back.
+function switchSaveSlot(n) {
+  const from = currentSaveSlot()
+  if (from !== loadedSaveSlot || n === from || !(n >= 1 && n <= SAVE_SLOTS)) return false
+  saveGame()
+  const keys = SAVE_SLOT_PARTS.flatMap((k) => [k, saveSlotPart(k, from), saveSlotPart(k, n)]).concat(SAVE_SLOT_KEY)
+  const before = keys.map((k) => [k, localStorage.getItem(k)])
+  const put = (k, v) => (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v))
+  const old = Object.fromEntries(before)
+  try {
+    for (const k of SAVE_SLOT_PARTS) put(saveSlotPart(k, from), old[k])
+    for (const k of SAVE_SLOT_PARTS) put(k, old[saveSlotPart(k, n)])
+    localStorage.setItem(SAVE_SLOT_KEY, String(n))
+  } catch (err) {
+    console.error("Pokechill: could not switch game", err)
+    for (const [k] of before) localStorage.removeItem(k) // frees the room first, so the originals always fit back
+    for (const [k, v] of before) put(k, v)
+    return false
+  }
+  for (const k of SAVE_SLOT_PARTS) localStorage.removeItem(saveSlotPart(k, n))
+  saveBlocked = true // the page reloads on the other game
+  window.location.reload()
+  return true
+}
+
+// Another tab switched game: this one follows instead of playing on unsaved.
+window.addEventListener("storage", (e) => {
+  if (e.key !== SAVE_SLOT_KEY || currentSaveSlot() === loadedSaveSlot) return
+  saveBlocked = true
+  window.location.reload()
+})
+
 function saveDataKind(key) {
   if (key === "saved" || key === "team" || key === "__meta") return "core"
   if (pkmn[key] || item[key] || shop[key] || areas[key]) return "known"
@@ -96,7 +138,7 @@ function restoreBackup() {
 
 function saveGame() {
   if (saved.firstTimePlaying == true) return //scary!
-  if (saveBlocked) return
+  if (saveBlocked || currentSaveSlot() !== loadedSaveSlot) return
   let data = {};
 
   // Entries unknown to this build (e.g. from a newer version) are written back as they were.
@@ -482,7 +524,10 @@ window.addEventListener("pagehide", () => saveGame());
 function clearData() {
   // Keep the deleted save as a backup so an accidental reset can be undone (Settings > Restore Backup).
   const raw = localStorage.getItem(SAVE_KEY);
+  // Only the game being played is wiped: the other games parked on this device stay.
+  const parked = Object.entries(localStorage).filter(([k]) => /_slot/.test(k));
   localStorage.clear();
+  for (const [k, v] of parked) localStorage.setItem(k, v);
   if (raw) {
     try {
       localStorage.setItem(SAVE_BACKUP_KEY, raw);
