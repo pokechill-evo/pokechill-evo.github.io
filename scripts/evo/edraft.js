@@ -83,7 +83,7 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
   if (ev.draft?.weeks) {
     // Playstyle pacing (decision 15/12): no purple (elite) Playstyle in a Draft unless the event sets "elitePs": true.
     const pace = (ps) => ps && !ev.elitePs ? ps.map(([k, q]) => [k, q === "elite" || q === "prism" ? "gold" : q]) : ps
-    weeks = ev.draft.weeks.map((w) => ({ start: Date.parse(w.start), A: w.A.map((c) => evoEdTemplate(c.sp, ed, "A", c.iv, pace(c.ps))), B: w.B.map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B)) }))
+    weeks = ev.draft.weeks.map((w) => ({ start: Date.parse(w.start), end: w.end && Date.parse(w.end), A: w.A.map((c) => evoEdTemplate(c.sp, ed, "A", c.iv, pace(c.ps))), B: w.B.map((sp) => evoEdTemplate(sp, ed, "B", EVO_ED_IV.B)) }))
     C = ev.draft.C.map((sp) => evoEdTemplate(sp, ed, "C", EVO_ED_IV.C, []))
   } else {
     const strong = evoEdSpeciesOfTypes(ev.types, ["A", "S"]).sort((a, b) => evoGenOf(b, evoEdIvs([5, 5, 4, 4, 4, 5])).gen - evoGenOf(a, evoEdIvs([5, 5, 4, 4, 4, 5])).gen)
@@ -100,8 +100,8 @@ function evoEdDraftOf(ev = evoCurrentEvent()) {
 }
 // Every week already started stays open until the event ends (feedback 15/12: Drafts run side by side, as in FC).
 // Decision 15/12: an older week closes 2 days before the next one (week 1 of 2: 5 days left when week 2 opens
-// with 7); the last week runs to the end of the event.
-function evoEdWeekEnd(ev, k) { const d = evoEdDraftOf(ev); return Number(new Date(ev.end)) - 2 * 86400000 * (d.weeks.length - 1 - k) }
+// with 7); the last week runs to the end of the event. A week can set its own "end" in data/events.json.
+function evoEdWeekEnd(ev, k) { const d = evoEdDraftOf(ev); return d.weeks[k].end || Number(new Date(ev.end)) - 2 * 86400000 * (d.weeks.length - 1 - k) }
 function evoEdOpenWeeks(ev = evoCurrentEvent(), now = Date.now()) { const d = evoEdDraftOf(ev); return d.weeks.map((w, k) => k).filter((k) => (k === 0 || d.weeks[k].start <= now) && (k === d.weeks.length - 1 || now < evoEdWeekEnd(ev, k))) }
 function evoEdWeek(ev = evoCurrentEvent(), now = Date.now(), sel = typeof evoEdView === "object" ? evoEdView.sel : undefined) {
   const d = evoEdDraftOf(ev)

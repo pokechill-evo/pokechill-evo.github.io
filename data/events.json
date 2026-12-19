@@ -48,7 +48,7 @@
         "_doc": "Event Draft (docs/GAME_DESIGN_V8.md section 7). Reserve A and B change each week, Reserve C is shared. iv order: hp, atk, def, satk, sdef, spe. Featured GENs follow each other by 1 point.",
         "weeks": [
           {
-            "start": "2026-12-07",
+            "start": "2026-12-07", "end": "2026-12-20T11:00:00Z",
             "A": [
               {
                 "sp": "arcanine",

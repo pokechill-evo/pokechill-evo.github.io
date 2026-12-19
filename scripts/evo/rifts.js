@@ -2,7 +2,7 @@
 // Five tiers of rifts, plus an event rift. Each day every tier opens on one Pokemon (the same for everyone);
 // you fight it alone, at a high level. The first win over a Pokemon gives it to you (for a Mega with a stone
 // in the game: the stone and the base Pokemon); a tier opens after a win in the tier below.
-// 1: cover legendaries · 2: Legends Z-A Megas (not Zygarde, Zeraora, Heatran, Magearna nor the Z Megas:
+// 1: Legends Z-A Megas · 2: cover legendaries (swapped on 19/12, the legendaries are stronger). Megas (not Zygarde, Zeraora, Heatran, Magearna nor the Z Megas:
 //    mythicals and legendaries stay out of this tier, 16/12)
 // 3: Gigantamax forms (not Urshifu, Melmetal), each first win also gives a Max Mushroom; 3 mushrooms = a
 //    Gigantamax of your choice · 4: fusions (Necrozma, Kyurem, Calyrex: the game has no fusion items, so the
@@ -10,9 +10,8 @@
 // Event rift: one mythical Pokemon per week. After a Pokemon is yours, the tier's first win of the day pays cristaux.
 
 const EVO_RIFTS = [
-  { lvl: 100, bars: 2, cr: 5, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
-  { lvl: 100, bars: 2, cr: 10, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] }, // no mythicals here (Mega Darkrai, Mega Magearna): they belong to the event rift
-  { lvl: 100, bars: 3, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 100, bars: 2, cr: 5, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] },
+  { lvl: 100, bars: 2, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 3, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
   // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
   { lvl: 100, bars: 3, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran"] },
   { lvl: 100, bars: 4, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"] },
@@ -45,15 +44,36 @@ function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev") return !!evoRiftM
 function evoMegaBase(mega) { if (!/^mega/.test(mega)) return null; const b = mega.replace(/^mega/, "").replace(/[XY]$/, ""), id = b[0].toLowerCase() + b.slice(1); return pkmn[id] ? id : null }
 function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { return item[k].evo && item[k].heldBonusPkmn?.() === mega } catch (e) { return false } }) }
 
-// The stone still to win for a Mega already beaten (16/12). Saves from before already hold it: never a second one.
-function evoRiftStoneDue(sp, st = evoRiftState()) { const stone = /^mega/.test(sp) && evoMegaStone(sp); return !!stone && !st.stone?.[sp] && !(item[stone]?.got > 0) }
+// 19/12 (tester): every win over the stronger version gives a stone, up to the game's maximum (20 stones = full held bonus).
+function evoRiftStoneDue(sp, st = evoRiftState()) { const stone = /^mega/.test(sp) && evoMegaStone(sp); return !!stone && !evoItemFull(stone) }
 function evoRiftHard(sp, st = evoRiftState()) { return !!st.won[sp] && evoRiftStoneDue(sp, st) }
+// 19/12 (tester: "I bring one Ghost type and the fight is over"): the moves were drawn at random. They are now chosen:
+// the strongest move first, then each time the one that most improves the damage against every possible typing.
+// The same set for everyone. Moves that weaken their user are left out.
+const EVO_RIFT_MOVES = {}
+function evoRiftMoves(sp) {
+  if (EVO_RIFT_MOVES[sp]) return EVO_RIFT_MOVES[sp]
+  const p = pkmn[sp], hits = (m) => m.multihit ? (m.multihit[0] + m.multihit[1]) / 2 : 1
+  const ids = Object.keys(move).filter((k) => { const m = move[k]; return m.power > 0 && (m === p.signature || m.moveset?.includes("all") || p.type.some((tp) => m.moveset?.includes(tp))) && !/(down\d|confused|burn)['"`]\s*,\s*['"`](self|team)/.test(String(m.hitEffect || "")) })
+  const val = (m, type) => (m.power * hits(m) + Math.max(0, (m.split === "physical" ? p.bst.atk : p.bst.satk) * 30 - 90)) * (p.type.includes(m.type) ? 1.5 : 1) * typeEffectiveness(m.type, type) * 2000 / (m.timer || 2000)
+  const foes = EVO_TYPES.flatMap((a, i) => EVO_TYPES.slice(i).map((b) => a === b ? [a] : [a, b]))
+  const best = foes.map(() => 0), out = []
+  while (out.length < 4) {
+    // the square root makes covering a typing that walls the set worth more than hitting a weak one harder
+    const gain = (k) => foes.reduce((n, f, i) => n + Math.sqrt(Math.max(best[i], val(move[k], f))), 0) + foes.reduce((n, f) => n + val(move[k], f), 0) / 1000
+    const left = ids.filter((k) => !out.includes(k) && !out.some((o) => move[o].type === move[k].type))
+    if (!left.length) break
+    const k = left.map((x) => [gain(x), x]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0][1]
+    out.push(k); foes.forEach((f, i) => { best[i] = Math.max(best[i], val(move[k], f)) })
+  }
+  return (EVO_RIFT_MOVES[sp] = out)
+}
 function evoRiftBattle(i) {
   if (!evoRiftOpen(i)) return false
   const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i)
   if (!sp) return false
   const area = evoSocArea("evoRift", t("rift.name", { name: format(sp) }), "shadow")
-  evoSocFill(area, [{ sp, lvl: r.lvl, mv: [] }])
+  evoSocFill(area, [{ sp, lvl: r.lvl, mv: evoRiftMoves(sp) }])
   area.background = "dimension1"
   const f = evoRiftField(sp)
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
@@ -65,14 +85,14 @@ function evoRiftBattle(i) {
 function evoRiftWin(run) {
   const st = evoRiftState(), r = run.i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[run.i], sp = run.sp
   st.tiers[run.i] = true
-  const got = []
-  if (!st.won[sp]) {
+  const got = [], first = !st.won[sp]
+  if (first) {
     st.won[sp] = Date.now()
     const stone = /^mega/.test(sp) && evoMegaStone(sp), baseId = stone && evoMegaBase(sp)
     if (stone) { // 16/12: the Pokemon on the first win; its stone only against the stronger version (evoRiftHard)
       if (baseId && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); pkmn[baseId].newPokemon = true; got.push(format(baseId)) }
       if (evoRiftStoneDue(sp, st)) got.push(t("rift.stoneNext"))
-    } else if (run.i === 1 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
+    } else if (run.i === 0 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
       const b = evoMegaBase(sp)
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
       got.push(format(b))
@@ -83,8 +103,9 @@ function evoRiftWin(run) {
     } else { givePkmn(pkmn[sp], 1); pkmn[sp].newPokemon = true; got.push(format(sp)) }
     if (r.mush) { st.mush++; got.push(t("rift.mush1")) }
   } else if (run.hard && evoRiftStoneDue(sp, st)) {
-    const stone = evoMegaStone(sp); evoGive(stone, 1); (st.stone ||= {})[sp] = true; got.push(format(stone))
-  } else if (!st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
+    const stone = evoMegaStone(sp); evoGive(stone, 1); got.push(`${format(stone)} (${Math.min(20, item[stone].got)}/20)`)
+  }
+  if (!first && !st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
   const held = evoRiftHeld(sp) // its held item, once (also for a Pokemon beaten before 18/12)
   if (held && !st.held?.[sp]) { (st.held ||= {})[sp] = true; evoGive(held, 1); got.push(format(held)) }
   evoToast(`${evoSprite(sp)}<span>${t("rift.won")}${got.length ? " +" + got.join(", +") : ""}</span>`, "gold", true)
@@ -146,8 +167,8 @@ function evoRiftsTab(only) {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
     const stone = /^mega/.test(sp) && evoMegaStone(sp), base = stone && evoMegaBase(sp)
-    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardPkmn", { name: format(stone) }))
-      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
+    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardStone", { name: format(stone), n: Math.min(20, item[stone].got || 0) }))
+      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 0 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>

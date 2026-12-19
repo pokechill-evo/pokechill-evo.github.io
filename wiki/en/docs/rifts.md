@@ -7,12 +7,14 @@
 
 | Rift | Pokémon | Level | Reward | Then, per day |
 |---|---|---|---|---|
-| ★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 5 cristaux |
-| ★★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | 1st win: the base Pokémon · its Mega Stone: beat its stronger version (3 bars) | 10 |
+| ★ | Legends Z-A Megas (not Zygarde, Zeraora, Heatran, the Z Megas nor mythicals) | 100 · 2 bars | 1st win: the base Pokémon · its Mega Stone: beat its stronger version (3 bars), one stone per win, up to 20 | 5 cristaux |
+| ★★ | Cover legendaries (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 bars | the Pokémon | 10 |
 | ★★★ | Gigantamax forms (not Urshifu nor Melmetal) | 100 · 3 bars | the base Pokémon + 1 Max Mushroom (3 Mushrooms = a Max Soup; Gigantamax forms are rank SS at most) | 15 |
 | ★★★★ | Fusions and rare forms: Necrozma Dusk Mane / Dawn Wings, Kyurem Black / White, Calyrex Ice / Shadow Rider , Origin Dialga / Palkia / Giratina, Mega Latios, Mega Latias, Mega Heatran | 100 · 3 bars | the fused Pokémon | 20 |
 | ★★★★★ | Mega Rayquaza, Mega Zygarde, Ultra Necrozma, Primal Groudon, Primal Kyogre, Mega Mewtwo X and Y, Stellar Terapagos | 100 · 4 bars | the Pokémon | 25 |
 | Event | the event's mythical (Manaphy for the Frozen Festival), in the Event panel's Boss tab, open to everyone; none if the event has none | 100 · 3 bars | the Pokémon | 15 |
+
+**Moves** (1.10.3): each Pokémon has up to 4 fixed moves, chosen for their power and to hit as many types as possible. Relying on a single immunity is no longer enough.
 
 **Max Mushrooms and Max Soup**: with 3 Max Mushrooms you cook a **Max Soup** (button under the rifts). It is an evolution item, like a Mega Stone: from your bag, use it on a Pokémon that has a Gigantamax form (Charizard, Pikachu, Gengar…) to unlock that form. The Pokémon's sheet lists it with its evolutions.
 
@@ -62,7 +64,7 @@ About sixty of the game's Pokémon could be caught nowhere (Teddiursa, Natu, Sko
 The zones keep the original game's Pokémon. The starters the game already places in its zones stay there. The other starters and the 13 regional forms the shop used to sell visit in turns: at each zone rotation (every 12 h), 4 of them, the same for everyone, join the rare Pokémon of the easiest open zone of their type.
 
 !!! note "Since 7.14.2"
-    The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★★ rifts.
+    The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★ rifts.
 
 ## Wild Expedition
 

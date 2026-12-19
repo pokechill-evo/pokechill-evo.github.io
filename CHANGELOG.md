@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.10.3 — 7.30.3-evo] — 2026-12-19
+
+### Modifié
+- **Failles, attaques** : les Pokémon des failles avaient des attaques tirées au hasard. Ils en ont maintenant jusqu'à 4, choisies pour leur force et pour couvrir le plus de types possible : un seul type résistant ou immunisé ne suffit plus.
+- **Failles ★ et ★★ échangées** : les Méga-Évolutions de Légendes Z-A passent en ★, les légendaires de jaquette en ★★.
+- **Draft, semaine 1 du Festival Givré** : rouverte jusqu'au dimanche 20 décembre à 12 h (heure de Paris), l'avancée de la fin de l'événement l'avait fermée trop tôt.
+- **Méga-Gemmes** : chaque victoire contre la version renforcée donne une gemme, jusqu'au maximum (20), au lieu d'une seule en tout.
+
+### Corrigé
+- **IV des cartes** : une carte d'hiver, d'événement ou de Draft ignorait les IV entraînés du Pokémon et pouvait être moins bonne que la carte classique. Elle prend maintenant le meilleur des deux, stat par stat.
+
 ## [Evo 1.10.2 — 7.30.2-evo] — 2026-12-18
 
 ### Modifié
