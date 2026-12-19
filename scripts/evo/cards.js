@@ -137,7 +137,13 @@ function evoBattleIvs(p) {
   return evoCardIvs(evoEquippedCard(p.id)) || p.ivs
 }
 // The card's IVs: Draft cards have their own, others use the Pokemon's (null). Stat points are % bonuses now.
-function evoCardIvs(card) { return card?.ivs || null }
+// 19/12 (tester): a card you own takes the better of its IV and the Pokemon's, stat by stat. Training a Pokemon to
+// IV 6 made its free classic card beat its winter card. Previews (no uid in the collection) keep the card's own.
+function evoCardIvs(card) {
+  if (!card?.ivs) return null
+  const own = card.uid && evoState().cards?.[card.uid] && pkmn[card.sp]?.ivs
+  return own ? Object.fromEntries(Object.keys({ ...own, ...card.ivs }).map((k) => [k, Math.max(own[k] || 0, card.ivs[k] || 0)])) : card.ivs
+}
 function evoActiveCard() { const id = team[exploreActiveMember]?.pkmn?.id; return id ? evoEquippedCard(id) : null }
 function evoHpRatio(id) { const p = pkmn[id]; return p?.playerHpMax ? p.playerHp / p.playerHpMax : 1 }
 

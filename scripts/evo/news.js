@@ -3,6 +3,12 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.10", items: [
+    { ico: "goldenBottleCap", fr: ["Draft semaine 1 rouvert", "Le premier Draft du Festival Givré est de retour jusqu'au dimanche 20 décembre à 12 h (heure de Paris)."],
+      en: ["Week 1 Draft reopened", "The first Frozen Festival Draft is back until Sunday 20 December, 12:00 Paris time."] },
+    { ico: "dimensionalStatue", fr: ["Failles plus coriaces", "Les Pokémon des failles ont de vraies attaques, qui couvrent beaucoup de types. Les Mégas passent en ★ et les légendaires en ★★. Chaque victoire contre une Méga renforcée donne sa Méga-Gemme, jusqu'à 20."],
+      en: ["Tougher rifts", "Rift Pokémon now have real move sets that cover many types. Megas move to ★ and legendaries to ★★. Each win over a stronger Mega gives its Mega Stone, up to 20."] },
+    { ico: "rareCandy", fr: ["Cartes et IV", "Une carte d'hiver, d'événement ou de Draft profite maintenant des IV que tu as entraînés : elle n'est plus moins bonne que la carte classique."],
+      en: ["Cards and IVs", "A winter, event or Draft card now benefits from the IVs you trained: it is no longer worse than the classic card."] },
     { ico: "fireGem", fr: ["Nuit des Feux dès le 21 décembre", "Le Festival Givré se termine le 20 au soir : utilise tes flocons avant, le reste devient des Capsules. La Nuit des Feux prend la suite pour Noël et le Nouvel An, jusqu'au 3 janvier, avec Reshiram, Zacian et Ho-Oh en réserve A."],
       en: ["Fireworks Night from 21 December", "The Frozen Festival ends on the evening of the 20th: spend your snowflakes before then, the rest turns into Bottle Caps. Fireworks Night takes over for Christmas and New Year, until 3 January, with Reshiram, Zacian and Ho-Oh in Reserve A."] },
     { ico: "bottleCap", fr: ["Objets au maximum = Capsules", "Un objet déjà au maximum (20 pour un objet tenu, 10 pour un objet d'évolution) se transforme en Capsule, quelle que soit la récompense. Le bouton Méga-Dimension dit maintenant quel dresseur battre pour l'ouvrir."],

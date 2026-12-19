@@ -7,12 +7,14 @@
 
 | Faille | Pokémon | Niveau | Récompense | Ensuite, par jour |
 |---|---|---|---|---|
-| ★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 5 cristaux |
-| ★★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | 1re victoire : le Pokémon de base · sa pierre Méga : battre sa version renforcée (3 barres) | 10 |
+| ★ | Méga-Évolutions de Légendes Z-A (sauf Zygarde, Zeraora, Heatran, les Méga Z et les fabuleux) | 100 · 2 barres | 1re victoire : le Pokémon de base · sa pierre Méga : battre sa version renforcée (3 barres), une gemme par victoire, jusqu'à 20 | 5 cristaux |
+| ★★ | Légendaires de jaquette (Mewtwo, Lugia, Groudon… Terapagos) | 100 · 2 barres | le Pokémon | 10 |
 | ★★★ | Formes Gigamax (sauf Shifours et Melmetal) | 100 · 3 barres | le Pokémon de base + 1 Champi Max (3 Champis = une Maxi Soupe ; les Gigamax sont rang SS au plus) | 15 |
 | ★★★★ | Fusions et formes rares : Necrozma Crinière du Couchant / Ailes de l'Aurore, Kyurem Noir / Blanc, Sylveroy Cavalier du Froid / d'Effroi , Dialga / Palkia / Giratina Originel, Méga-Latios, Méga-Latias, Méga-Heatran | 100 · 3 barres | le Pokémon fusionné | 20 |
 | ★★★★★ | Méga-Rayquaza, Méga-Zygarde, Ultra-Necrozma, Primo-Groudon, Primo-Kyogre, Méga-Mewtwo X et Y, Terapagos Stellaire | 100 · 4 barres | le Pokémon | 25 |
 | Événement | le fabuleux de l'événement (Manaphy pour le Festival Givré), dans l'onglet Boss de l'Événement, ouvert à tous ; rien si l'événement n'en a pas | 100 · 3 barres | le Pokémon | 15 |
+
+**Attaques** (1.10.3) : chaque Pokémon a jusqu'à 4 attaques fixes, choisies pour leur force et pour toucher le plus de types possible. Compter sur une seule immunité ne suffit plus.
 
 **Champis Max et Maxi Soupe** : avec 3 Champis Max, tu cuisines une **Maxi Soupe** (bouton sous les failles). C'est un objet d'évolution, comme une Méga-Gemme : depuis ton sac, utilise-la sur un Pokémon qui a une forme Gigamax (Dracaufeu, Pikachu, Ectoplasma…) pour débloquer cette forme. La fiche du Pokémon l'indique dans ses évolutions.
 
@@ -62,7 +64,7 @@ Une soixantaine de Pokémon du jeu ne s'attrapaient nulle part (Teddiursa, Natu,
 Les zones gardent les Pokémon du jeu d'origine. Les starters que le jeu place déjà dans ses zones y restent. Les autres starters et les 13 formes régionales que vendait la boutique y passent à tour de rôle : à chaque rotation des zones (toutes les 12 h), 4 d'entre eux, les mêmes pour tout le monde, rejoignent les Pokémon rares de la zone ouverte la plus facile de leur type.
 
 !!! note "Depuis la 7.14.2"
-    Les Méga-Gemmes de Barbaracle, Brutalibré, Némélios et Hexadron ne sont plus en Boutique : elles se gagnent ici, dans les failles ★★.
+    Les Méga-Gemmes de Barbaracle, Brutalibré, Némélios et Hexadron ne sont plus en Boutique : elles se gagnent ici, dans les failles ★.
 
 ## Expédition sauvage
 
