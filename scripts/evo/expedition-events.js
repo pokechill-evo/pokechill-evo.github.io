@@ -45,7 +45,7 @@ function evoResolveEvent(bold) {
   const loot = result.map(([id, n]) => {
     if (id.startsWith("pkmn:")) { const p = id.slice(5); return `${evoSprite(p)} ${t("event.joined", { name: format(p) })}` }
     evoGive(id, n)
-    return `<img src="img/items/${id}.png" style="height:2rem"> ${format(id)} x${n}`
+    return `<img src="${itemImg(id)}" style="height:2rem"> ${format(id)} x${n}`
   })
   document.getElementById("tooltipTitle").innerHTML = t(`event.${ev.key}`)
   document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(ev.members)}<br>${t(`event.${ev.key}.${outcome}`)}<br>${loot.join("<br>") || t("event.nothing")}`

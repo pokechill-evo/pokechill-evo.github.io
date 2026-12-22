@@ -34,7 +34,7 @@ const evoChapters = [
 function evoChapterDone(ch) { const d = evoState().journal.done; return ch.missions.every(([id]) => d[id]) }
 function evoCurrentChapter() { return evoChapters.findIndex((ch) => !evoChapterDone(ch)) }
 
-function evoRewardHtml(list) { return list.map(([id, n]) => `<span class="evo-reward" title="${format(id)}"><img src="img/items/${id}.png">x${n}</span>`).join("") }
+function evoRewardHtml(list) { return list.map(([id, n]) => `<span class="evo-reward" title="${format(id)}"><img src="${itemImg(id)}">x${n}</span>`).join("") }
 
 // Checks the open chapter (and only it: the journal is a path, not a checklist of everything).
 function evoJournalTick() {

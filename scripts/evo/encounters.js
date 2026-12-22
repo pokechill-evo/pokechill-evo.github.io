@@ -74,7 +74,7 @@ function evoOnWildFaint() {
     if (rng(1 / 4)) evoGiveCard(id, "alpha")
     const rare = areas[saved.currentArea].drops?.rare
     let loot = ""
-    if (rare?.length) { const it = arrayPick(rare).id; evoGive(it); loot = ` <img src="img/items/${it}.png" style="height:1.6rem">` }
+    if (rare?.length) { const it = arrayPick(rare).id; evoGive(it); loot = ` <img src="${itemImg(it)}" style="height:1.6rem">` }
     if (typeof updateItemsGot === "function") updateItemsGot()
     evoToast(`${evoSprite(id)} <span>${t("alpha.beaten", { name: format(id) })}</span>${loot}`, "alpha")
   }

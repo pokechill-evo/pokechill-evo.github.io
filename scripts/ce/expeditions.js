@@ -195,7 +195,7 @@ function openExpeditionTooltip(slot, shuffle) {
     const loot = claimExpedition(slot)
     document.getElementById("tooltipTitle").innerHTML = t("exp.complete")
     document.getElementById("tooltipMid").innerHTML = `${expeditionSprites(run.members)}<br>${t("exp.cameBack", { area: format(run.area) })}<br>` +
-      Object.keys(loot).map((i) => `<img src="img/items/${i}.png" style="height:2rem"> ${format(i)} x${loot[i]}`).join("<br>")
+      Object.keys(loot).map((i) => `<img src="${itemImg(i)}" style="height:2rem"> ${format(i)} x${loot[i]}`).join("<br>")
     document.getElementById("tooltipBottom").innerHTML = ``
     document.getElementById("tooltipBottom").style.display = "none"
     openTooltip(); setExpeditionAreas(); return
@@ -234,7 +234,7 @@ function expeditionRewardsHtml(dest, squad) {
   const diverse = squad.length === 3 && new Set(squad.map((m) => pkmn[m].type[0])).size === 3
   const rolls = Math.round(dest.rolls * (diverse ? 1.25 : 1))
   return `<div class="exp-rewards"><div class="exp-rewards-head">${t("exp.rewards")} · ${t("exp.rolls", { n: rolls })}${diverse ? ` <span class="exp-bonus">×1.25</span>` : ""}</div>
-    <div class="exp-reward-list">${Object.keys(count).sort((a, b) => count[b] - count[a]).map((id) => `<span class="exp-reward"><img src="img/items/${id}.png" alt=""><span>${format(id)}<small>${t("exp.chance", { p: Math.round(count[id] / pool.length * 100), n: +(rolls * count[id] / pool.length).toFixed(1) })}</small></span></span>`).join("")}</div>
+    <div class="exp-reward-list">${Object.keys(count).sort((a, b) => count[b] - count[a]).map((id) => `<span class="exp-reward"><img src="${itemImg(id)}" alt=""><span>${format(id)}<small>${t("exp.chance", { p: Math.round(count[id] / pool.length * 100), n: +(rolls * count[id] / pool.length).toFixed(1) })}</small></span></span>`).join("")}</div>
     <div class="exp-note">${t(diverse ? "exp.varied" : "exp.notVaried")} ${t("exp.eventNote")}</div></div>`
 }
 

@@ -86,6 +86,16 @@ function format(input) {
         .replace(/Mega /gi, 'M. ');
 }
 
+// Picture paths use the type's own id, never format(): its translation gave "tmFeu.png" in French (22/12).
+function capType(type) { return type[0].toUpperCase() + type.slice(1) }
+function itemImg(id) {
+    const it = item[id]
+    if (it?.type === "tm") return `img/items/tm${capType(move[it.move].type)}.png`
+    if (it?.type === "decor") return `img/decor/${id}.png`
+    if (it?.type === "memory") return `img/items/${it.image}Memory.png`
+    return `img/items/${id}.png`
+}
+
 function arrayPick(array, n = 1, seed) {
   if (!Array.isArray(array) || array.length === 0) return [];
 
@@ -657,8 +667,8 @@ function updateItemsGot(){
 
         divItem.dataset.item = i
 
-        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/${item[i].type === "decor" ? "decor" : "items"}/${i}.png"> <span>x${item[i].newItem}</span>`;
-        if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${format(move[item[i].move].type)}.png"> <span>x${item[i].newItem}</span>`;
+        if (item[i].type !== "tm") divItem.innerHTML = `<img src="${itemImg(i)}"> <span>x${item[i].newItem}</span>`;
+        if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${capType(move[item[i].move].type)}.png"> <span>x${item[i].newItem}</span>`;
 
 
         document.getElementById("explore-drops").appendChild(divItem);
@@ -1009,8 +1019,8 @@ function leaveCombat(){
         const divItem = document.createElement("div");
         divItem.className = "area-end-item";
         divItem.dataset.item = i
-        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/${item[i].type === "decor" ? "decor" : "items"}/${i}.png"><span>+${item[i].newItem}</span>`;
-        if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${format(move[item[i].move].type)}.png"><span>+${item[i].newItem}</span>`;
+        if (item[i].type !== "tm") divItem.innerHTML = `<img src="${itemImg(i)}"><span>+${item[i].newItem}</span>`;
+        if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${capType(move[item[i].move].type)}.png"><span>+${item[i].newItem}</span>`;
         document.getElementById("area-end-item-list").appendChild(divItem);
 
         item[i].newItem = 0;
@@ -1796,7 +1806,7 @@ function updateTeamItems(){
 
         const div = document.createElement("img");
         if (document.getElementById(`team-${slot}-held-item`)) document.getElementById(`team-${slot}-held-item`).dataset.item = team[slot].item
-        div.src = `img/items/${team[slot].item}.png`;
+        div.src = `${itemImg(team[slot].item)}`;
         if (document.getElementById(`team-${slot}-held-item`)) document.getElementById(`team-${slot}-held-item`).appendChild(div);
         
     };
@@ -6649,7 +6659,7 @@ function updateItemBag(){
 
 
         div.dataset.item = i
-        if (item[i].type == "tm") div.innerHTML = `<img src="img/items/tm${format(move[item[i].move].type)}.png"> <span class="item-list-name">${format(i)} ${subtitle}<strong style="opacity:0.6; font-weight:200; white-space:nowrap; font-size:0.9rem; margin-left:0.2rem"> (${move[item[i].move].power} BP, ${format(move[item[i].move].split).slice(0, 3)})</strong> </span>  <span>x${item[i].got}</span>`
+        if (item[i].type == "tm") div.innerHTML = `<img src="img/items/tm${capType(move[item[i].move].type)}.png"> <span class="item-list-name">${format(i)} ${subtitle}<strong style="opacity:0.6; font-weight:200; white-space:nowrap; font-size:0.9rem; margin-left:0.2rem"> (${move[item[i].move].power} BP, ${format(move[item[i].move].split).slice(0, 3)})</strong> </span>  <span>x${item[i].got}</span>`
         else if (item[i].type == "memory") div.innerHTML = `<img src="img/items/${item[i].image}Memory.png"> <span class="item-list-name">${format(i)} ${subtitle}</span> <span>x${item[i].got}</span>`
         else if (item[i].type == "decor") div.innerHTML = `<img src="img/decor/${i}.png" style="scale:1; margin:0 -1rem"> <span class="item-list-name">${format(i)} ${subtitle}</span> <span>x${item[i].got}</span>`
         else div.innerHTML = `<img src="img/items/${i}.png"> <span class="item-list-name">${format(i)} ${subtitle}</span> <span>x${item[i].got}</span>`

@@ -685,7 +685,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 6 SpA / 6 SpD / 6 Spe
       
       // Item icon if exists
       const itemIcon = mon.item 
-        ? `<img src="img/items/${mon.item}.png" class="custom-challenge-item-icon" title="${format(mon.item)}" alt="${format(mon.item)}">` 
+        ? `<img src="${itemImg(mon.item)}" class="custom-challenge-item-icon" title="${format(mon.item)}" alt="${format(mon.item)}">` 
         : '';
       
       entry.innerHTML = `
@@ -805,7 +805,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 6 SpA / 6 SpD / 6 Spe
 
         if (item[rewardId] !== undefined) {
           rewardItem.dataset.item = rewardId;
-          rewardItem.innerHTML = `<img src="img/items/${rewardId}.png" alt="${format(rewardId)}">`;
+          rewardItem.innerHTML = `<img src="${itemImg(rewardId)}" alt="${format(rewardId)}">`;
         } else {
           rewardItem.dataset.pkmn = rewardId;
           rewardItem.innerHTML = `<img src="img/pkmn/sprite/${rewardId}.png" alt="${format(rewardId)}">`;

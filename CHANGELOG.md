@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.18 — 7.38.1-evo] — 2026-12-22
+
+### Corrigé
+- Images cassées en français : les CT (sauf Normal, Dragon et Poison) et les accessoires gagnés en combat retrouvent leur image partout.
+
 ## [Evo 1.18 — 7.38.0-evo] — 2026-12-22
 
 ### Modifié

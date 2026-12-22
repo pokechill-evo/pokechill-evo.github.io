@@ -1866,3 +1866,15 @@ test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates i
   assert.deepEqual(errors, []);
   close();
 });
+
+test("every item has a real picture, in French and in English (22/12: TMs asked for tmFeu.png)", async () => {
+  const { window: w, close } = await boot();
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
+    const missing = ev(w, "Object.keys(item).filter(k => k !== 'nothing').map(k => [k, itemImg(k)])").filter(([, p]) => !fs.existsSync(path.join(__dirname, "..", p)));
+    assert.deepEqual(missing, [], l);
+  }
+  const dir = path.join(__dirname, "..", "scripts");
+  for (const f of fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".js"))) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), "utf8"), /tm\$\{format\(/, f);
+  close();
+});
