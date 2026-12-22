@@ -10,7 +10,6 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Règles Firestore : profils et temps lisibles par les joueurs connectés, écrits seulement par leur propriétaire, champs et tailles vérifiés (temps entre 10 s et 24 h).
 - Confidentialité : ce qui devient public et qui le voit. Supprimer son compte efface aussi le profil et les temps.
 ### Modifié
-- La Fracture garde les réflexes des VS : appui long (ou clic droit) sur un méchant pour voir son équipe et le terrain, appui sur un Pokémon pour sa fiche.
 - Écran de fin de combat : « Aucun nouvel objet ni Pokémon » traduit en français.
 
 ## [Evo 1.16 — 7.36.0-evo] — 2026-12-22
@@ -26,7 +25,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Méga-Dimension : après un combat (Kyurem Blanc, Méga-Rayquaza…), on revenait parfois sur l'ancienne Méga-Dimension et ses vieux portails. Le menu est maintenant affiché avant d'être redessiné.
 - Boss de la semaine : la fenêtre avec Méga-Mewtwo au milieu du combat contre Giovanni (l'arrivée du 7ᵉ Pokémon caché) est remplacée par un simple message.
 - Météo : Danse Pluie, Zénith, Crachin, Sécheresse et les autres changent bien la météo. Avant, une nouvelle météo était refusée pendant 29 tours, même quand la précédente était déjà finie ou qu'une autre était active.
-- Plus aucune Capsule d'Or : Zone de Combat, Tour Spirale, journal, expéditions et Fracture donnent directement des Capsules d'Argent (1 Capsule d'Or = 10 Capsules d'Argent, même valeur). Les aperçus de récompenses affichent les Capsules d'Argent.
+- Plus aucune Capsule d'Or : Zone de Combat, Tour Spirale, journal et expéditions donnent directement des Capsules d'Argent (1 Capsule d'Or = 10 Capsules d'Argent, même valeur). Les aperçus de récompenses affichent les Capsules d'Argent.
 - Restaurant : le curry se paie en Capsules d'Argent (prix ×10). Il était impayable depuis la fusion des monnaies.
 - Boutique des Noigrumes : le Ticket d'événement contre des Noigrumes Blancs n'est plus vendu.
 - Talents cachés : chaque Pokémon en a maintenant un (le talent officiel quand le jeu l'a, sinon un talent adapté à son type).
@@ -35,7 +34,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Evo 1.15 — 7.35.0-evo] — 2026-12-22
 
 ### Ajouté
-- La Fracture : après le Professeur Chen, l'onglet VS devient la Fracture (révélation animée, les dresseurs VS restent accessibles). Dix fractures menées par les méchants, chacune avec une condition de combat ; Sceau de l'Écho (cristaux du jour) et Sceau de la Corruption (rejouer jusqu'à 5 niveaux plus durs).
+- Une surprise attend celles et ceux qui terminent les VS.
 - Nuit des Feux : « Les 12 coups de minuit », un combat par jour jusqu'au 1er janvier, enchaînés, de plus en plus forts (niveau 50 à 100, 1 à 6 Pokémon) avec une règle de terrain différente ; Étincelles à chaque coup, carte Nouvel An au 12e. Et « Bonne résolution » : un engagement par semaine parmi trois, récompensé seulement s'il est tenu.
 
 ## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
