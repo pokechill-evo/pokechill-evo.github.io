@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Non publié]
+## [Evo 1.18 — 7.38.0-evo] — 2026-12-22
 
 ### Modifié
 - Méga-Dimension : les boss à 4 barres de vie (★★, ★★★, faille de l'événement) passent à 550 000 PV et ceux à 5 barres (★★★★, ★★★★★) à 800 000 PV. La GEN conseillée est maintenant calculée sur de vrais combats : 51 pour 2 barres, 67 pour 3, 72 pour 4 et 79 pour 5 (au lieu de 92 et 110, que personne ne pouvait atteindre). Une équipe bien construite (objets, boosts, talents, types) gagne en dessous.
@@ -14,6 +14,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Bingo du Nouvel An : grille de 9 cases remplie en jouant (Feu, Fée, silhouettes, Draft, Alpha, coups de minuit, expéditions, bouquet final, boss). Chaque ligne, colonne ou diagonale : 15 Étincelles ; carton plein : 120 cristaux et une carte Nouvel An.
 - Bouquet final (31/12 et 1/1, UTC) : jeu de mémoire, les badges de type s'allument et il faut les rejouer dans l'ordre, un de plus à chaque manche. 3 spectacles par jour, comptés au lancement. Paliers sur la meilleure série : 4 → 15 Étincelles, 6 → 40 cristaux, 8 → accessoire Comète, 10 → 5 Super Bonbons.
 - Draft Nouvel An : semaine 3 le 1/1 avec Heatran (Rempart or), Tokotoro (Vengeur or) et Tokopisco (Technicien argent) en Réserve A, Pierroteknik et 11 Pokémon Feu/Fée en Réserve B. Les semaines 1 et 2 gardent leurs dates de fin (2/1 et 4/1). La Galerie ne change pas.
+### Corrigé
+- Failles : le Pokémon gagné à la 1re victoire s'affiche « New! » sur l'écran de fin. Il était compté deux fois et affichait « Iv's Up! ».
+- Failles : la version renforcée annonce le bon nombre de barres (5 en ★★★★ et ★★★★★, 4 en ★★ et ★★★), et plus toujours 3.
+- Failles sur téléphone : la carte d'une faille n'est plus écrasée (une ligne par mot, GEN coupée) ; les infos passent sous le Pokémon et le bouton.
+- Noms français officiels : Necrozma Ailes de l'Aurore et Necrozma Crinière du Couchant.
 
 ## [Evo 1.17 — 7.37.0-evo] — 2026-12-22
 

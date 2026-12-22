@@ -113,20 +113,21 @@ function evoRiftWin(run) {
   st.tiers[run.i] = true
   const got = [], first = !st.won[sp], drop = evoRiftDrop(sp)
   let gave = false
+  // 23/12: the end screen gives a newPokemon (caught, moves, "New!"), as for the game's trainer rewards; givePkmn too counted it twice ("IVs up!")
   if (first) {
     st.won[sp] = Date.now()
     const stone = /^mega/.test(sp) && drop, baseId = stone && evoMegaBase(sp)
     if (stone) { // a Mega with a stone: its base Pokemon (the stone makes it Mega)
-      if (baseId && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); pkmn[baseId].newPokemon = true; got.push(format(baseId)) }
+      if (baseId && !(pkmn[baseId].caught > 0)) { pkmn[baseId].newPokemon = true; got.push(format(baseId)) }
     } else if (run.i === 0 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
       const b = evoMegaBase(sp)
-      if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
+      if (!(pkmn[b].caught > 0)) { pkmn[b].newPokemon = true }
       got.push(format(b))
     } else if (r.mush && /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // 15/12: the base form, the Gigantamax form comes from Max Mushrooms
       const b = sp.replace(/Gmax$/, "")
-      if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
+      if (!(pkmn[b].caught > 0)) { pkmn[b].newPokemon = true }
       got.push(format(b))
-    } else { givePkmn(pkmn[sp], 1); pkmn[sp].newPokemon = true; got.push(format(sp)) }
+    } else { pkmn[sp].newPokemon = true; got.push(format(sp)) }
     if (r.mush) { st.mush++; got.push(t("rift.mush1")) }
   }
   // 22/12 (tester): the first win gives the stone (or the 4-star item) too, then each win over the stronger version
@@ -241,13 +242,13 @@ function evoRiftsTab(only) {
     const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
     const stone = evoRiftDrop(sp), base = stone && (/^mega/.test(sp) ? evoMegaBase(sp) : sp)
-    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardStone", { name: format(stone), n: Math.min(20, item[stone].got || 0) }))
+    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone), bars: evoRiftBars(r, true) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardStone", { name: format(stone), n: Math.min(20, item[stone].got || 0), bars: evoRiftBars(r, true) }))
       : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 0 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
-      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftBars(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP (card-face.js) */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
+      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftBars(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP (card-face.js) */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard", { bars: evoRiftBars(r, true) })}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
         ${evoRiftHeld(sp) ? `<div class="evo-hint evo-rift-field">${t("rift.held")} <img class="evo-ico" src="img/items/${evoRiftHeld(sp)}.png" alt=""> <b>${format(evoRiftHeld(sp))}</b> (${t("rift.held." + (EVO_HELD_LIKE[evoRiftHeld(sp)] || evoRiftHeld(sp)))})${st.held?.[sp] ? "" : " · " + t("rift.heldWin")}</div>` : ""}
         ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}

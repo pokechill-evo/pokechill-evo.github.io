@@ -116,14 +116,14 @@ function evoFracWin(run) {
   if (first) {
     st.won[f.id] = Date.now()
     if (f.reward && item[f.reward[0]]) { evoGive(f.reward[0], f.reward[1]); got.push(`${f.reward[1]} ${format(f.reward[0])}`) }
-    if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { givePkmn(pkmn[f.gift], 1); pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
+    if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
     if (f.decor && item[f.decor]) { evoGive(f.decor, 1); got.push(format(f.decor)) }
     if (f.unlock) got.push(t("frac.sig." + f.unlock))
   } else if (evoFracHas("daily", st) && !st.paid[f.id]) { st.paid[f.id] = true; got.push(`${evoCristauxGain((f.cr + run.cl) * 2)} ${t("evb.cristaux")}`) } // replays always carry the unstable field: ×2
   if (run.cl > (st.corr[f.id] || 0)) { st.corr[f.id] = run.cl; evoGive("bottleCap", run.cl * 10); got.push(`${run.cl * 10} ${format("bottleCap")}`) }
   if (f.sig?.hidden) { // Eternamax beaten: the Fracture ribbon for the team, and once a day a 1 in 20 chance at a shiny Eternatus
     for (const s in team) if (team[s]?.pkmn) giveRibbon(team[s].pkmn, "evoFracture")
-    if (pkmn[f.gift]?.caught > 0) giveRibbon(pkmn[f.gift], "evoFracture")
+    if (pkmn[f.gift]?.caught > 0 || pkmn[f.gift]?.newPokemon) giveRibbon(pkmn[f.gift], "evoFracture")
     got.push(t("frac.ribbon"))
     if (!st.paid.eterna && pkmn[f.gift] && !pkmn[f.gift].shiny) { st.paid.eterna = true; if (Math.random() < 1 / 20) { pkmn[f.gift].shiny = true; got.push("✦" + format(f.gift) + "✦") } }
   }

@@ -11,6 +11,8 @@ const EVO_NEWS = [
       en: ["Grand finale", "On New Year's Eve and New Year's Day only: watch the fireworks and light them again in the same order. Your best run unlocks rewards, including the Comet accessory."] },
     { ico: "ticket", fr: ["Draft : semaine 3", "Le jour de l'An, une dernière semaine de Draft avec Heatran, Tokotoro et Tokopisco, et Pierroteknik en Réserve B."],
       en: ["Draft: week 3", "On New Year's Day, a last Draft week with Heatran, Tapu Bulu and Tapu Fini, and Blacephalon in Reserve B."] },
+    { ico: "dimensionalStatue", fr: ["Méga-Dimension plus juste", "Les boss à 4 et 5 barres ont beaucoup moins de PV, et la GEN conseillée est maintenant réaliste. Les cartes des failles sont aussi lisibles sur téléphone."],
+      en: ["A fairer Mega Dimension", "Bosses with 4 and 5 health bars have far less HP, and the recommended GEN is now realistic. Rift cards are readable on phones too."] },
   ] },
   { v: "1.17", items: [
     { ico: "heartScale", fr: ["Amis en ligne et classement du boss", "Avec un compte, l'onglet Amis revient : ajoute tes amis avec leur code en ligne, vois leur pseudo, leur équipe, leur GEN et leur temps au boss, et lance un combat amical contre leur équipe du moment. Le boss de la semaine a son classement : les 50 meilleurs temps, ton rang, et un filtre Amis."],

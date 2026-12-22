@@ -7317,6 +7317,8 @@ transform: translateY(-1rem);
 .evo-rift-gmax { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
 .evo-rift-pick { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: .3rem; border-radius: .4rem; background: rgba(255,255,255,.06); }
 .evo-rift-pick:hover { background: rgba(255,255,255,.15); }
+/* 23/12: on a phone the info column was ~80px wide (one word a line, GEN chip cut): stars, sprite and button on top, info below */
+@media (max-width: 600px) { .evo-rift { flex-wrap: wrap; } .evo-rift-info { order: 3; flex-basis: 100%; } .evo-rift > :last-child:not(.evo-rift-info) { margin-left: auto; } }
 /* ---- Evo lot 14: team cards (right click / long press reach the Pokemon box again) ---- */
 .evo-teamcard, .evo-teamcard * { pointer-events: none; }
 #team-preview .explore-sprite.evo-has-card { display: flex !important; align-items: center; justify-content: center; align-self: center; left: 0 !important; translate: none !important; }

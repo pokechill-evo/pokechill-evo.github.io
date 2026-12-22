@@ -852,9 +852,9 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
   w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
-  assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
+  assert.ok(w.eval("pkmn.venusaur.newPokemon === true && !(pkmn.venusaurGmax.caught > 0)"));
   w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 0, sp: 'megaClefable' })");
-  assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
+  assert.ok(w.eval("pkmn.clefable.newPokemon === true && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
   w.eval("item.clefablite.got = item.clefablite.got || 0"); assert.equal(w.eval("item.clefablite.got"), 1, "22/12: the first win gives the stone too");
   assert.match(w.eval("evoRiftsTab()"), /./);
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable' })");
@@ -1517,11 +1517,14 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
     assert.ok(fs2.existsSync(path2.join(__dirname, "..", "img/items", it + ".png")), "icon " + it);
   }
   w.eval("item.rustedSword.got = 0; delete evoRiftState().won.zacianCrowned; delete (evoRiftState().held || {}).zacianCrowned; pkmn.zacianCrowned.caught = 0; evoRiftWin({ i: 3, sp: 'zacianCrowned' })");
-  assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.caught > 0)"), "1:true", "first win: the Pokemon and one sword, not two");
+  assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.newPokemon === true)"), "1:true", "first win: the Pokemon and one sword, not two");
+  assert.equal(w.eval("pkmn.zacianCrowned.caught"), 0, "23/12: only the end screen counts it (counted twice, it showed IVs up, not New)");
+  assert.match(w.eval("(evoRiftView.sel = 3, evoRiftToday = () => \"zacianCrowned\", evoRiftsTab())"), /5 (bars|barres)/, "23/12: the stronger version has 5 bars in 4 stars, not 3");
   assert.equal(w.eval("evoRiftHard('zacianCrowned')"), true, "then farmed against the stronger version");
+  assert.equal(w.eval("localStorage.setItem(EVO_LANG_KEY, \"fr\"), format(\"necrozmaDawnWings\") + \" / \" + format(\"necrozmaDuskMane\")"), "Necrozma Ailes de l'Aurore / Necrozma Crinière du Couchant", "23/12: official French names");
   w.eval("evoRiftWin({ i: 3, sp: 'zacianCrowned', hard: true })"); assert.equal(w.eval("item.rustedSword.got"), 2);
   w.eval("item.latiasite.got = 0; pkmn.latias.caught = 0; delete evoRiftState().won.megaLatias; evoRiftWin({ i: 3, sp: 'megaLatias' })");
-  assert.equal(w.eval("item.latiasite.got + ':' + (pkmn.latias.caught > 0)"), "1:true", "a 4-star Mega: its base form and its stone");
+  assert.equal(w.eval("item.latiasite.got + ':' + (pkmn.latias.newPokemon === true)"), "1:true", "a 4-star Mega: its base form and its stone");
   close();
 });
 
