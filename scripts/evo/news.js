@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.15", items: [
+    { ico: "vs", fr: ["La Fracture", "Après le Professeur Chen, l'onglet VS devient la Fracture : dix combats contre les méchants du jeu, chacun avec sa condition de combat, des récompenses, et des Sceaux qui débloquent les cristaux du jour et la Corruption (jusqu'à 5 niveaux)."],
+      en: ["The Fracture", "After Professor Oak, the VS tab becomes the Fracture: ten fights against the game's villains, each with its own battle condition, rewards, and Sigils that unlock daily cristaux and Corruption (up to 5 levels)."] },
+  ] },
   { v: "1.14", items: [
     { ico: "dimensionalStatue", fr: ["Failles renforcées", "★ : les Méga de Légendes Z-A, toutes rang S, avec Méga-Brutapode et Méga-Baggaïd. ★★★★ : toutes rang SS, avec Shifours Gigamax (deux formes)."],
       en: ["Stronger rifts", "★: Legends Z-A Megas, all rank S, with Mega Scolipede and Mega Scrafty. ★★★★: all rank SS, with Gigantamax Urshifu (both forms)."] },

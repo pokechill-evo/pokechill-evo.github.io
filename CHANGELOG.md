@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.15] — non publié
+
+### Ajouté
+- La Fracture : après le Professeur Chen, l'onglet VS devient la Fracture (révélation animée, les dresseurs VS restent accessibles). Dix fractures menées par les méchants, chacune avec une condition de combat ; Sceau de l'Écho (cristaux du jour) et Sceau de la Corruption (rejouer jusqu'à 5 niveaux plus durs).
+
 ## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
 
 ### Modifié

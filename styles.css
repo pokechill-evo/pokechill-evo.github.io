@@ -7758,3 +7758,27 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 #evo-cloud-msg:empty { display: none; } #evo-cloud-msg { color: #ffd98a; }
 .evo-slots-card .evo-cloud-small { font-size: .88em; opacity: .85; } .evo-cloud-small a { color: inherit; display: inline-block; padding: .4rem .1rem; }
 #evo-slot-back { position: fixed; top: .2rem; right: .4rem; min-height: 2.3rem; z-index: 1099; color: #f3ecdc; }
+
+/* ---- Evo: the Fracture (after the VS, 22/12): dark red world, emblem badges with a bevelled metal rim, colour = tier ---- */
+.evo-frac-tab img { filter: hue-rotate(300deg) saturate(2.5) brightness(.9); animation: rotate 20s infinite linear; }
+.evo-frac-tab span { color: #ff6a5a; }
+.evo-frac-world { background: radial-gradient(ellipse at top, rgba(150,20,30,.35), rgba(15,4,8,.6) 70%); border-radius: .6rem; padding: .4rem .6rem .8rem; }
+.evo-frac { display: flex; align-items: center; gap: .7rem; padding: .6rem; margin: .5rem 0; border-radius: .6rem; background: linear-gradient(120deg, rgba(160,25,35,.32), rgba(20,5,10,.6)); border: 1px solid rgba(255,90,80,.35); }
+.evo-frac.locked { opacity: .45; filter: grayscale(.7); }
+.evo-frac-team { display: flex; flex-wrap: wrap; gap: .1rem; margin: .2rem 0; }
+.evo-frac-corr { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; margin-top: .3rem; font-size: .85rem; color: #ff8a7a; }
+.evo-frac-emblem { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 3px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.5); border: 3px solid; background: radial-gradient(circle at 50% 35%, #3a0d12, #12040a); }
+.evo-frac-emblem img { height: 3rem; image-rendering: pixelated; }
+.evo-frac-emblem.bronze { border-color: #c98a52; } .evo-frac-emblem.silver { border-color: #c9ced3; } .evo-frac-emblem.gold { border-color: #e3b341; } .evo-frac-emblem.crimson { border-color: #e0413a; }
+.evo-frac-emblem.dim img { filter: brightness(.35); }
+.evo-frac-sigs { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0; }
+.evo-frac-sig { flex: 1 1 14rem; display: flex; align-items: center; gap: .5rem; padding: .4rem; border-radius: .5rem; background: rgba(0,0,0,.3); opacity: .6; }
+.evo-frac-sig.on { opacity: 1; border: 1px solid rgba(255,120,100,.5); }
+#evo-frac-reveal { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: evoFracBg 3.2s ease-out forwards; }
+.evo-frac-crack { position: absolute; left: 50%; top: 0; width: 4px; height: 100%; background: linear-gradient(#ff3b2f, #fff, #ff3b2f); box-shadow: 0 0 25px 8px rgba(255,40,30,.8); transform: scaleY(0) skewX(-12deg); animation: evoFracCrack .7s .2s ease-in forwards; }
+.evo-frac-reveal-txt { position: relative; text-align: center; color: #ffd0c8; opacity: 0; animation: evoFracTxt .8s 1.1s ease-out forwards; padding: 1rem; }
+.evo-frac-reveal-txt h2 { font-size: 2.4rem; color: #ff4b3a; text-shadow: 0 0 18px #a00; margin: 0 0 .5rem; }
+@keyframes evoFracCrack { to { transform: scaleY(1) skewX(-12deg); } }
+@keyframes evoFracTxt { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes evoFracBg { 0%, 30% { background: #000; } 38% { background: #b3121a; } 100% { background: radial-gradient(ellipse, #3a060c, #000 75%); } }
