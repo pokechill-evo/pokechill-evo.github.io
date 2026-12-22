@@ -98,12 +98,12 @@ test("account: signing in with another game on the device asks, and 'keep both' 
   const done = b.sign(mail, PASS, false);
   await b.click("both"); await done;
   assert.equal(b.msg(), "");
-  assert.equal(b.candy(), 7, "the game being played goes on");
-  assert.equal(b.w.eval("currentSaveSlot()"), 2, "as game 2");
-  assert.equal(b.candy("gameData_slot1"), 41, "the online game keeps its number");
+  assert.equal(b.candy(), 41, "the game that is further on is the one on screen");
+  assert.equal(b.w.eval("currentSaveSlot()"), 1, "with the same number as online");
+  assert.equal(b.candy("gameData_slot2"), 7, "the one of this device is game 2");
   const b2 = await device(s, { storage: b.storage() }); // the reload: nothing more to ask
   await b2.sync(true);
-  assert.equal(b2.msg(), ""); assert.equal(b2.candy(), 7); assert.equal(b2.candy("gameData_slot1"), 41);
+  assert.equal(b2.msg(), ""); assert.ok(b2.candy() >= 41); assert.equal(b2.candy("gameData_slot2"), 7);
   // Device A sees no change in its game 1, and receives game 2.
   await a.sync();
   assert.ok(a.candy() >= 41, "its own game, which went on by itself"); assert.equal(a.candy("gameData_slot2"), 7);
@@ -115,6 +115,31 @@ test("account: signing in with another game on the device asks, and 'keep both' 
   await c2.sync(true);
   assert.equal(c2.candy("gameData_slot2"), 7);
   for (const d of [a, b, b2, c, c2]) d.close();
+});
+
+test("account: 'keep both' on the device that is further on does not interrupt its game", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-starter.json") });
+  a.play(7); await a.sign(mail, PASS, true);
+  const b = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  b.play(41);
+  const done = b.sign(mail, PASS, false);
+  await b.click("both"); await done;
+  assert.equal(b.msg(), ""); assert.equal(b.candy(), 41);
+  assert.equal(b.w.eval("currentSaveSlot()"), 2); assert.equal(b.candy("gameData_slot1"), 7);
+  a.close(); b.close();
+});
+
+test("account: a brand-new device can sign in before starting a game, and a refusal by the server is said", async () => {
+  const d = await device(async (url) => url.includes(":signIn")
+    ? { ok: true, status: 200, json: async () => ({ localId: "u", email: "u@example.com", idToken: "i", refreshToken: "r", expiresIn: "3600" }) }
+    : { ok: false, status: 403, json: async () => ({ error: { status: "PERMISSION_DENIED" } }) }, {});
+  const back = d.w.document.getElementById("evo-slot-back");
+  assert.ok(back, "a button on the very first screen");
+  assert.match(back.textContent, /account/);
+  await d.sign("u@example.com", PASS, false);
+  assert.match(d.msg(), /refuses/);
+  d.close();
 });
 
 test("account: the version not kept becomes the backup, and 'later' changes nothing", async () => {

@@ -92,18 +92,18 @@ function evoCloudPut(n, text) {
 }
 
 // Keeps both: the online game keeps its number (the other devices know it there), the one of this device moves to the
-// free place. The game being played stays in SAVE_KEY: only its number changes, so it is never copied nor interrupted.
-function evoCloudSplit(n, free, text) {
+// free place. stay = the game being played is the one further on: it stays on screen and only its number changes.
+function evoCloudSplit(n, free, text, stay) {
   evoCloudCheck(text)
   if (evoCloudRaw(free)) throw evoCloudErr("STORAGE")
   const mine = evoCloudRaw(n)
   try {
-    if (n === currentSaveSlot()) {
+    if (stay && n === currentSaveSlot()) {
       localStorage.setItem(saveSlotPart(SAVE_KEY, n), text)
       localStorage.setItem(SAVE_SLOT_KEY, String(free))
     } else {
       localStorage.setItem(evoCloudKeyOf(SAVE_KEY, free), mine)
-      localStorage.setItem(saveSlotPart(SAVE_KEY, n), text)
+      localStorage.setItem(evoCloudKeyOf(SAVE_KEY, n), text)
     }
   } catch (e) { throw evoCloudErr("STORAGE") }
 }
@@ -172,7 +172,7 @@ async function evoCloudSync(resume) {
       else if (pick === "both") {
         const d = await evoCloudDownload(uid, n)
         if (n === cur) saveGame()
-        evoCloudSplit(n, free, d.text)
+        evoCloudSplit(n, free, d.text, !evoCloudAhead(R, evoSlotInfo(n)))
         if (n === cur) { saveBlocked = true; reload = true }
         evoCloudBase(uid, n, { rt: d.rt, at: d.at })
         await evoCloudPush(uid, free, null)
@@ -192,17 +192,20 @@ async function evoCloudSync(resume) {
   if (reload) window.location.reload()
 }
 
+const evoCloudAhead = (R, L) => (R.caught - (L?.caught || 0) || R.vs - (L?.vs || 0)) > 0 // the online game is further on
 // Two different versions of the same game: the player decides. Resolves to "both", "local", "cloud" or null (later).
 function evoCloudAsk(n, R, free) {
   return new Promise((done) => {
     const L = evoSlotInfo(n) || {}, el = document.createElement("div")
     el.id = "evo-cloud-ask"
     el.className = "evo-slots-back"
+    const go = evoCloudAhead(R, L) // then picking it up is the first answer: a new device usually holds a game just started
+    const online = `<button class="evo-btn ${go ? "on" : ""}" data-pick="cloud">${t("cloud.keepOnline")}</button>`
     const side = (title, g) => `<div class="evo-slot"><div><b>${title}</b><p>${t("slot.sum", { caught: g.caught || 0, vs: g.vs || 0 })}</p>${g.at ? `<small>${t("slot.saved", { when: evoSlotWhen(g.at) })}</small>` : ""}</div></div>`
     el.innerHTML = `<div class="evo-tuto-card evo-slots-card"><h3>${t("cloud.askTitle", { n })}</h3><p>${t("cloud.askInfo")}</p>
       ${side(t("cloud.here"), L)}${side(t("cloud.online"), R)}
-      <div class="evo-cloud-btns">${free ? `<button class="evo-btn on" data-pick="both">${t("cloud.both", { n: free })}</button>` : ""}
-        <button class="evo-btn" data-pick="local">${t("cloud.keepHere")}</button><button class="evo-btn" data-pick="cloud">${t("cloud.keepOnline")}</button>
+      <div class="evo-cloud-btns">${go ? online : ""}${free ? `<button class="evo-btn ${go ? "" : "on"}" data-pick="both">${t("cloud.both", { n: free })}</button>` : ""}
+        <button class="evo-btn" data-pick="local">${t("cloud.keepHere")}</button>${go ? "" : online}
         <button class="evo-btn" data-pick="">${t("cloud.later")}</button></div><p class="evo-cloud-small">${t("cloud.askBackup")}</p></div>`
     el.onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) { el.remove(); done(b.dataset.pick || null) } }
     document.body.appendChild(el)
@@ -217,7 +220,7 @@ function evoCloudForget() {
   localStorage.removeItem(EVO_CLOUD_KEY); evoCloudTok = null; evoCloudMode = ""; evoCloudLater.clear()
 }
 function evoCloudText(e) {
-  const k = { OFFLINE: "offline", EMAIL_EXISTS: "exists", INVALID_LOGIN_CREDENTIALS: "badLogin", EMAIL_NOT_FOUND: "badLogin", INVALID_PASSWORD: "badLogin", INVALID_EMAIL: "badEmail", MISSING_EMAIL: "badEmail", WEAK_PASSWORD: "weak", PASSWORD_DOES_NOT_MEET_REQUIREMENTS: "weak", TOO_MANY_ATTEMPTS_TRY_LATER: "tooMany", RESOURCE_EXHAUSTED: "quota", QUOTA_EXCEEDED: "quota", SESSION: "session", STORAGE: "storage", BAD_SAVE: "badSave", TOO_BIG: "tooBig", OLD_BROWSER: "oldBrowser" }[e.code]
+  const k = { OFFLINE: "offline", EMAIL_EXISTS: "exists", INVALID_LOGIN_CREDENTIALS: "badLogin", EMAIL_NOT_FOUND: "badLogin", INVALID_PASSWORD: "badLogin", INVALID_EMAIL: "badEmail", MISSING_EMAIL: "badEmail", WEAK_PASSWORD: "weak", PASSWORD_DOES_NOT_MEET_REQUIREMENTS: "weak", TOO_MANY_ATTEMPTS_TRY_LATER: "tooMany", RESOURCE_EXHAUSTED: "quota", QUOTA_EXCEEDED: "quota", SESSION: "session", STORAGE: "storage", BAD_SAVE: "badSave", TOO_BIG: "tooBig", OLD_BROWSER: "oldBrowser", PERMISSION_DENIED: "denied" }[e.code]
   if (!k) console.error("Pokechill: online account", e)
   return t("cloud.e." + (k || "other"))
 }
@@ -280,7 +283,7 @@ function evoCloudHtml() {
   if (evoCloudMode === "del") return `<h3>${t("cloud.del")}</h3><p>${t("cloud.delInfo")}</p>
     <form id="evo-cloud-form" onsubmit="event.preventDefault(); evoCloudDelete()">${pass}
     <div class="evo-cloud-btns"><button class="evo-btn warn" type="submit">${t("cloud.delGo")}</button><button class="evo-btn" type="button" onclick="evoCloudMode = ''; evoCloudSay('')">${t("cloud.cancel")}</button></div></form>${msg}`
-  return `<h3>${t("cloud.title")}</h3><p>${evoCloudEsc(s.email)}<br><small>${s.at ? t("cloud.last", { when: evoSlotWhen(s.at) }) : t("cloud.never")}</small></p>${msg}
+  return `<h3>${t("cloud.title")}</h3><p>${evoCloudEsc(s.email)}<br><small>${s.at ? t("cloud.last", { when: evoSlotWhen(s.at), n: Object.keys(s.base || {}).length }) : t("cloud.never")}</small></p>${msg}
     <div class="evo-cloud-btns"><button class="evo-btn" onclick="evoCloudLater.clear(); evoCloudSync(false)">${t("cloud.sync")}</button><button class="evo-btn" onclick="evoCloudSignOut()">${t("cloud.out")}</button></div>
     <p class="evo-cloud-small"><a href="#" onclick="event.preventDefault(); evoCloudMode = 'del'; evoCloudSay('')">${t("cloud.del")}</a> · ${data}</p>`
 }

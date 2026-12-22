@@ -11,13 +11,14 @@
 
 const EVO_RIFTS = [
   { lvl: 100, bars: 2, cr: 5, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] },
-  { lvl: 100, bars: 2, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 3, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 100, bars: 4, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 4, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
   // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
-  { lvl: 100, bars: 3, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran"] },
-  { lvl: 100, bars: 4, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"] },
+  { lvl: 100, bars: 5, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran"] },
+  { lvl: 100, bars: 5, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"] },
 ]
+// 22/12 (tester): health bars raised, 4 for tiers 2-3 and the event, 5 for tiers 4-5 (Mega Gyarados beat them all).
 // Daily cristaux halved on 15/12 (tools/economy-sim-1215.js: the rifts were the biggest source, 180 a day).
-const EVO_RIFT_EVENT = { lvl: 100, bars: 3, cr: 15, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
+const EVO_RIFT_EVENT = { lvl: 100, bars: 4, cr: 15, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
 // 17/12: each 5-star raid has its own permanent battle condition (the game's field effects), shown before the fight.
 const EVO_RIFT_FIELD = { megaRayquaza: "deltaStream", megaZygarde: "coarseSandstorm", ultraNecrozma: "ironBody", groudonPrimal: "harshSun", kyogrePrimal: "heavyRain", megaMewtwoX: "reverseField", megaMewtwoY: "wonderWard", terapagosStellar: "neutralisingGas" }
 function evoRiftField(sp) { const f = EVO_RIFT_FIELD[sp]; return f && field[f] ? f : null }
@@ -37,7 +38,7 @@ function evoRiftToday(i) {
 }
 // Feedback 15/12 ("too easy, and no requirement"): the rifts open with the game's Mega-Dimension (Brendan beaten),
 // and are fought like the game's own Mega-Showdowns: level 100, 2 to 4 health bars (the game's tier2-4 difficulty).
-const EVO_RIFT_DIFF = { 2: typeof tier2difficulty !== "undefined" ? tier2difficulty : 70, 3: typeof tier3difficulty !== "undefined" ? tier3difficulty : 200, 4: typeof tier4difficulty !== "undefined" ? tier4difficulty : 600 }
+const EVO_RIFT_DIFF = { 2: typeof tier2difficulty !== "undefined" ? tier2difficulty : 70, 3: typeof tier3difficulty !== "undefined" ? tier3difficulty : 200, 4: typeof tier4difficulty !== "undefined" ? tier4difficulty : 600, 5: typeof tier5difficulty !== "undefined" ? tier5difficulty : 1200 }
 function evoRiftsUnlocked() { return !!areas.vsLegendTrainerBrendan?.defeated || !!evoState().admin }
 function evoRiftOpen(i, st = evoRiftState()) { if (i === "ev") return !!evoRiftMythic() /* open to all, in the Event panel (decision 15/12) */; return evoRiftsUnlocked() && (i === 0 || (i === "ev" ? !!st.tiers[0] : !!st.tiers[i - 1])) }
 // The Mega stone of a Mega, when the game has one (it then evolves the base Pokemon).
@@ -78,7 +79,7 @@ function evoRiftBattle(i) {
   const f = evoRiftField(sp)
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
-  area.difficulty = EVO_RIFT_DIFF[hard ? Math.min(4, Math.max(3, r.bars + 1)) : r.bars]
+  area.difficulty = EVO_RIFT_DIFF[hard ? Math.min(5, Math.max(3, r.bars + 1)) : r.bars]
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true
 }
@@ -105,6 +106,7 @@ function evoRiftWin(run) {
   } else if (run.hard && evoRiftStoneDue(sp, st)) {
     const stone = evoMegaStone(sp); evoGive(stone, 1); got.push(`${format(stone)} (${Math.min(20, item[stone].got)}/20)`)
   }
+  if (first || !st.paid[run.i]) { evoGive("whiteApricorn", 1); got.push(format("whiteApricorn")) } // 22/12: they came from the old Mega-Showdowns
   if (!first && !st.paid[run.i]) { st.paid[run.i] = true; got.push(`${evoCristauxGain(r.cr)} ${t("evb.cristaux")}`) }
   const held = evoRiftHeld(sp) // its held item, once (also for a Pokemon beaten before 18/12)
   if (held && !st.held?.[sp]) { (st.held ||= {})[sp] = true; evoGive(held, 1); got.push(format(held)) }

@@ -1677,6 +1677,7 @@ const tier1difficulty = 25;
 const tier2difficulty = 70;
 const tier3difficulty = 200;
 const tier4difficulty = 600;
+const tier5difficulty = 1200; // Pokechill Evo (22/12): five health bars, strongest rifts
 
 
 
