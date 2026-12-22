@@ -572,6 +572,7 @@ for (let t of thresholds) {
     if (areas[saved.currentArea].difficulty == tier3difficulty) wildPkmnHp = 398000
     if (areas[saved.currentArea].difficulty == tier4difficulty) wildPkmnHp = 1302000
     if (areas[saved.currentArea].difficulty == tier5difficulty) wildPkmnHp = 2170000 // Evo: 5 bars
+    if (areas[saved.currentArea].evoHp) wildPkmnHp = areas[saved.currentArea].evoHp // Evo: rift HP (rifts.js)
 
     
 

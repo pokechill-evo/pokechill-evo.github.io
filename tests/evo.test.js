@@ -846,6 +846,8 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
+  assert.equal(w.eval("areas.evoRift.evoHp"), 800000, "24/12: 5-bar rifts have their own, reachable HP");
+  assert.equal(w.eval("evoGenReco(100, 5)"), 79, "the reco is computed from that same HP");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
@@ -1181,7 +1183,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
-  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [42, 61, 92, 110], "rift reco follows the bars' real HP (22/12)");
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [51, 67, 72, 79], "rift reco follows the bars' real HP (24/12: measured GEN^4 damage, 4-5 bars lowered)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
