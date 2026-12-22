@@ -278,6 +278,7 @@ async function evoCloudDelete() {
   try {
     const r = await evoCloudAuth("signInWithPassword", { email: s.email, password: f.elements.password.value, returnSecureToken: true })
     evoCloudTok = { uid: r.localId, v: r.idToken, exp: Date.now() + r.expiresIn * 1000 }
+    if (typeof evoOnErase === "function") await evoOnErase(r.localId) // public profile and boss times (online.js)
     for (let n = 1; n <= SAVE_SLOTS; n++) await evoCloudDb("DELETE", evoCloudDoc(r.localId, n))
     await evoCloudAuth("delete", { idToken: r.idToken })
     evoCloudForget()

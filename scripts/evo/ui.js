@@ -53,8 +53,8 @@ function evoRenderPanel() {
   if (!el || el.style.display === "none") return
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
-  if (evoPanelTab === "friends" || evoPanelTab === "league") evoPanelTab = "cards"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml(), fracture: () => evoFractureTab() }[evoPanelTab]()
+  if (evoPanelTab === "league") evoPanelTab = "cards"
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, friends: evoFriendsTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml(), fracture: () => evoFractureTab() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
@@ -354,7 +354,8 @@ function evoAddMenus() {
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
     <div class="menu-item" id="menu-item-rogue" onClick="evoOpenPanel('rogue')"><img src="img/items/bag.png"><span>${t("tab.rogue")}</span></div>
-`) // Friends and League tabs paused (15/12): a friend's team is only a fight, the League needs real players
+    <div class="menu-item" id="menu-item-friends" onClick="evoOpenPanel('friends')"><img src="img/items/heartScale.png"><span>${t("tab.friends")}</span></div>
+`) // League tab paused (15/12): it needs real players. Friends back (lot 85): online with an account, by code without
 }
 evoAddMenus()
 // The game's sheets (Pokemon, item, move) live inside the main screen, under the Evo panels: moved to the page's

@@ -11,29 +11,69 @@ const fixture = (n) => fs.readFileSync(path.join(__dirname, "fixtures", n), "utf
 const EMU = !!process.env.FIREBASE_EMULATOR;
 
 function fakeServer() {
-  const users = {}, docs = {};
+  const users = {}, docs = {}; // users: email -> password; uid = the email without its symbols (like a real uid)
   let tick = 0;
   const res = (status, j) => ({ ok: status < 400, status, json: async () => j });
   const err = (status, name) => res(status, { error: { code: status, message: name, status: name } });
-  const doc = (p) => ({ name: "x/" + p, fields: docs[p].fields, updateTime: docs[p].rt });
+  const doc = (p) => ({ name: "projects/x/databases/(default)/documents/" + p, fields: docs[p].fields, updateTime: docs[p].rt });
+  const id = (m) => m.replace(/[^A-Za-z0-9]/g, "");
+  const val = (v) => v && (v.integerValue !== undefined ? Number(v.integerValue) : v.stringValue);
+  // A small copy of firestore.rules (the emulator checks the real ones).
+  const only = (f, keys) => Object.keys(f).every((k) => keys.includes(k));
+  const str = (v, n) => typeof v?.stringValue === "string" && v.stringValue.length <= n, int = (v) => v?.integerValue !== undefined, list = (v, n) => v?.arrayValue && (v.arrayValue.values || []).length <= n;
+  function allowed(p, auth, f) { // f = fields written, null for a read or a delete
+    const seg = p.split("/");
+    if (seg[0] === "players") return auth === seg[1] && (!f || (["1", "2", "3"].includes(seg[3]) && only(f, ["save", "at", "info"]) && f.save?.bytesValue && f.save.bytesValue.length < 1200000));
+    if (seg[0] === "profiles" && seg.length === 2) return f === undefined ? !!auth : auth === seg[1] && (!f || (only(f, ["name", "code", "team", "gen", "updated"]) && str(f.name, 16) && str(f.code, 12) && list(f.team, 6) && int(f.gen) && int(f.updated)));
+    if (seg[0] === "boss" && seg[2] === "times" && seg.length === 4) return f === undefined ? !!auth : auth === seg[3] && (!f || (only(f, ["name", "ms", "team", "at"]) && str(f.name, 16) && int(f.ms) && val(f.ms) >= 10000 && val(f.ms) <= 86400000 && list(f.team, 6) && int(f.at) && (!docs[p] || val(f.ms) < val(docs[p].fields.ms))));
+    return false;
+  }
+  function query(parent, q) {
+    let out = Object.keys(docs).filter((k) => k.startsWith(parent) && k.slice(parent.length).split("/").length === 2 && k.slice(parent.length).split("/")[0] === q.from[0].collectionId);
+    const w = q.where?.fieldFilter;
+    if (w) out = out.filter((k) => w.op === "EQUAL" ? val(docs[k].fields[w.field.fieldPath]) === val(w.value) : val(docs[k].fields[w.field.fieldPath]) < val(w.value));
+    if (q.orderBy) out.sort((a, b) => val(docs[a].fields.ms) - val(docs[b].fields.ms));
+    return q.limit ? out.slice(0, q.limit) : out;
+  }
   return async (url, o) => {
     const u = new URL(url), body = o.body && o.headers["Content-Type"].includes("json") ? JSON.parse(o.body) : null;
-    const session = (m) => ({ localId: m, email: m, idToken: m, refreshToken: m, expiresIn: "3600" });
+    const session = (m) => ({ localId: id(m), email: m, idToken: id(m), refreshToken: m, expiresIn: "3600" });
     if (u.pathname.endsWith(":signUp")) { if (users[body.email]) return err(400, "EMAIL_EXISTS"); users[body.email] = body.password; return res(200, session(body.email)); }
     if (u.pathname.endsWith(":signInWithPassword")) return users[body.email] === body.password ? res(200, session(body.email)) : err(400, "INVALID_LOGIN_CREDENTIALS");
-    if (u.pathname.endsWith(":delete")) { delete users[body.idToken]; return res(200, {}); }
-    if (u.pathname.endsWith("/token")) { const m = new URLSearchParams(o.body).get("refresh_token"); return users[m] ? res(200, { id_token: m, refresh_token: m, expires_in: "3600" }) : err(400, "USER_NOT_FOUND"); }
-    const write = u.pathname.endsWith("/documents:commit") && body.writes[0];
-    const p = write ? write.update.name.split("/documents/")[1] : decodeURIComponent(u.pathname.split("/documents/")[1]), uid = p.split("/")[1];
-    if (o.headers.Authorization !== `Bearer ${uid}`) return err(403, "PERMISSION_DENIED");
-    if (o.method === "GET" && p.endsWith("/slots")) return res(200, { documents: Object.keys(docs).filter((k) => k.startsWith(p + "/")).map(doc) });
+    if (u.pathname.endsWith(":delete")) { for (const m in users) if (id(m) === body.idToken) delete users[m]; return res(200, {}); }
+    if (u.pathname.endsWith("/token")) { const m = new URLSearchParams(o.body).get("refresh_token"); return users[m] ? res(200, { id_token: id(m), refresh_token: m, expires_in: "3600" }) : err(400, "USER_NOT_FOUND"); }
+    const auth = Object.keys(users).map(id).find((x) => o.headers.Authorization === `Bearer ${x}`) || null;
+    const [, rest] = decodeURIComponent(u.pathname).split("/documents"), [where, op] = rest.replace(/^\//, "").split(":");
+    const name = (n) => n.split("/documents/")[1];
+    if (op === "commit") {
+      const writes = body.writes.map((w) => ({ w, p: name(w.update?.name || w.delete) }));
+      for (const { w, p } of writes) {
+        if (!allowed(p, auth, w.delete ? null : w.update.fields)) return err(403, "PERMISSION_DENIED");
+        const { updateTime: rt, exists } = w.currentDocument || {};
+        if (exists === false && docs[p]) return err(409, "ALREADY_EXISTS");
+        if (rt && docs[p]?.rt !== rt) return err(400, "FAILED_PRECONDITION");
+      }
+      for (const { w, p } of writes) if (w.delete) delete docs[p]; else docs[p] = { fields: w.update.fields, rt: `t${++tick}` };
+      return res(200, { writeResults: writes.map(({ p }) => ({ updateTime: docs[p]?.rt })), commitTime: `t${tick}` });
+    }
+    if (op === "batchGet") {
+      const ps = body.documents.map(name);
+      if (ps.some((p) => !allowed(p, auth))) return err(403, "PERMISSION_DENIED");
+      return res(200, ps.map((p) => (docs[p] ? { found: doc(p) } : { missing: p })));
+    }
+    if (op === "runQuery" || op === "runAggregationQuery") {
+      const q = body.structuredQuery || body.structuredAggregationQuery.structuredQuery, parent = where ? where + "/" : "";
+      if (!allowed(parent + q.from[0].collectionId + "/x", auth)) return err(403, "PERMISSION_DENIED");
+      const hits = query(parent, q);
+      return res(200, op === "runQuery" ? (hits.length ? hits.map((p) => ({ document: doc(p) })) : [{ readTime: "t" }]) : [{ result: { aggregateFields: { n: { integerValue: String(hits.length) } } } }]);
+    }
+    const p = where;
+    if (o.method === "GET" && p.endsWith("/slots")) return auth === p.split("/")[1] ? res(200, { documents: Object.keys(docs).filter((k) => k.startsWith(p + "/")).map(doc) }) : err(403, "PERMISSION_DENIED");
+    if (!allowed(p, auth, o.method === "PATCH" ? body.fields : o.method === "DELETE" ? null : undefined)) return err(403, "PERMISSION_DENIED");
     if (o.method === "GET") return docs[p] ? res(200, doc(p)) : err(404, "NOT_FOUND");
     if (o.method === "DELETE") { delete docs[p]; return res(200, {}); }
-    const { updateTime: rt, exists } = write.currentDocument;
-    if (exists === false && docs[p]) return err(409, "ALREADY_EXISTS");
-    if (rt && docs[p]?.rt !== rt) return err(400, "FAILED_PRECONDITION");
-    docs[p] = { fields: write.update.fields, rt: `t${++tick}` };
-    return res(200, { writeResults: [{ updateTime: docs[p].rt }] });
+    docs[p] = { fields: body.fields, rt: `t${++tick}` }; // PATCH without precondition: create or replace
+    return res(200, doc(p));
   };
 }
 
@@ -280,4 +320,96 @@ test("account: nobody reads or writes another player's games", { skip: !EMU && "
   await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}/slots/2", { fields: { save: { bytesValue: btoa("x".repeat(900000)) } } })`));
   await denied(a.w.eval(`evoCloudDb("PATCH", "/players/${uid}", ${save})`));
   a.close(); b.close();
+});
+
+// ---- online friends and weekly boss ranking (lot 85) ----
+test("online: a friend added by code sees the live profile, the boss ranking is ordered, nobody writes another player's data", { timeout: 120000 }, async () => {
+  const s = server(), m1 = newMail(), m2 = newMail(), W = 100000 + Math.floor(Math.random() * 1e8); // a week of its own: the emulator keeps earlier runs
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  const b = await device(s, { save: fixture("save-v5.0-starter.json") });
+  for (const d of [a, b]) d.w.eval(`evoWeekIndex = () => ${W}`);
+  await a.sign(m1, PASS, true); await b.sign(m2, PASS, true);
+  a.w.eval(`evoProfile().name = "Ondine"; saved.previewTeams ||= {}; saved.currentPreviewTeam ||= "preview1"; const cur = (saved.previewTeams[saved.currentPreviewTeam] ||= {}); cur.slot1 = { pkmn: "starmie" }; cur.slot2 = { pkmn: "psyduck" }`);
+  assert.match(a.w.eval("evoFriendsTab()"), /real name/, "the yes is asked before anything is public");
+  assert.match(a.w.eval("evoBossHtml()"), /real name/);
+  const codeA = a.w.eval("evoProfile().id"), uidA = a.w.eval("evoCloudGet().uid"), uidB = b.w.eval("evoCloudGet().uid");
+  assert.equal((await b.w.eval(`evoOnAccept().then(() => evoOnAdd(${JSON.stringify(codeA)}))`)).error, "notFound", "no profile before the yes");
+  await a.w.eval("evoOnAccept()"); await b.w.eval("evoOnAccept()");
+  const r = await b.w.eval(`evoOnAdd(${JSON.stringify(codeA)})`);
+  assert.equal(r.ok, true); assert.equal(r.friend.name, "Ondine");
+  const teamA = a.w.eval("JSON.stringify(evoMyTeam().map((m) => m.sp))");
+  assert.ok(JSON.parse(teamA).length > 0);
+  assert.equal(JSON.stringify(r.friend.team.map((m) => m.sp)), teamA, "the friend's showcase team");
+  assert.equal((await b.w.eval(`evoOnAdd(${JSON.stringify(b.w.eval("evoProfile().id"))})`)).error, "self");
+  assert.equal((await b.w.eval(`evoOnAdd("ZZZZZZZZ")`)).error, "notFound");
+  // the friend changes name and team: seen at the next refresh
+  await a.w.eval(`(() => { const cur = saved.previewTeams[saved.currentPreviewTeam]; for (let i = 2; i <= 6; i++) cur["slot" + i] = {}; evoSetName("Ondine2"); return evoOnPublish(true) })()`);
+  await b.w.eval("evoOnRefresh(true)");
+  const f = JSON.parse(b.w.eval(`JSON.stringify(evoState().friends[${JSON.stringify(uidA)}])`));
+  assert.equal(f.name, "Ondine2"); assert.equal(f.team.length, 1); assert.equal(f.team[0].sp, JSON.parse(teamA)[0]);
+  assert.match(b.w.eval("evoFriendsTab()"), /Ondine2[\s\S]*online/);
+  b.w.eval(`for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  assert.equal(b.w.eval(`evoFriendBattle(${JSON.stringify(uidA)})`), true);
+  assert.equal(b.w.eval("areas.evoFriend.team.slot1.id"), f.team[0].sp, "the friendly battle fights the live team");
+  // weekly boss times: only a better one replaces the old one; the ranking is ordered
+  await a.w.eval(`evoOnPostTime(${W}, 30000, ["pikachu"])`);
+  await b.w.eval(`evoOnPostTime(${W}, 20000, [])`);
+  await a.w.eval(`evoOnPostTime(${W}, 40000, [])`);
+  await a.w.eval("evoOnBoardLoad()");
+  const board = (d) => JSON.parse(d.w.eval("JSON.stringify(evoOnBoard)"));
+  let B = board(a);
+  assert.equal(B.err, "");
+  assert.deepEqual(B.top.map((x) => [x.uid, x.ms]), [[uidB, 20000], [uidA, 30000]]);
+  assert.equal(B.rank, 2); assert.deepEqual(B.top[1].team, ["pikachu"]);
+  assert.deepEqual(B.mates.map((x) => x.uid), [uidA], "A has no friend");
+  await b.w.eval("evoOnBoardLoad()"); B = board(b);
+  assert.deepEqual(B.mates.map((x) => x.uid), [uidB, uidA], "friends filter");
+  assert.equal(await b.w.eval(`evoOnView.at = 0, evoOnRefresh(true).then(() => evoState().friends[${JSON.stringify(uidA)}].best)`), 30000, "the friend's best time this week");
+  assert.match(b.w.eval("evoBossHtml()"), /Ondine2[\s\S]*0:30\.0/);
+  // the rules
+  const denied = (p) => assert.rejects(p, (e) => e.code === "PERMISSION_DENIED");
+  const prof = (o) => `{ fields: evoOnMap(Object.assign({ name: "x", code: "ABCDEFGH", team: [], gen: 1, updated: 1 }, ${JSON.stringify(o)})) }`;
+  const time = (o) => `{ fields: evoOnMap(Object.assign({ name: "x", ms: 15000, team: [], at: 1 }, ${JSON.stringify(o)})) }`;
+  await denied(b.w.eval(`evoCloudDb("PATCH", "/profiles/${uidA}", ${prof({})})`));
+  await denied(b.w.eval(`evoCloudDb("DELETE", "/profiles/${uidA}")`));
+  await denied(b.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 15000 })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/profiles/${uidA}", ${prof({ name: "x".repeat(17) })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/profiles/${uidA}", ${prof({ team: [1, 2, 3, 4, 5, 6, 7] })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/profiles/${uidA}", ${prof({ email: "a@b.c" })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 9999 })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 86400001 })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 25000, extra: 1 })})`));
+  await denied(a.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 35000 })})`), "a worse time never replaces the best");
+  await a.w.eval(`evoCloudDb("PATCH", "/boss/${W}/times/${uidA}", ${time({ ms: 25000 })})`); // a better one does
+  // deleting the account erases the profile and the times
+  a.w.eval("evoSlotsOpen(); evoCloudMode = 'del'; evoCloudSay('')");
+  const form = a.w.document.getElementById("evo-cloud-form");
+  form.reportValidity = () => true; form.elements.password.value = PASS;
+  await a.w.eval("evoCloudDelete()");
+  assert.match(a.msg(), /deleted/);
+  await b.w.eval("evoOnBoardLoad()");
+  assert.deepEqual(board(b).top.map((x) => x.uid), [uidB]);
+  assert.equal((await b.w.eval(`evoOnAdd(${JSON.stringify(codeA)})`)).error, "notFound");
+  a.close(); b.close();
+});
+
+test("online: without an account the friends tab and the boss work offline and no server is called", async () => {
+  let calls = 0;
+  const d = await device(async () => { calls++; throw new Error("no server"); }, { save: fixture("save-v5.0-midgame.json") });
+  assert.match(d.w.eval("evoFriendsTab()"), /With an account[\s\S]*PK-/);
+  assert.match(d.w.eval("evoBossHtml()"), /Sign in/);
+  d.w.eval(`evoSetName("Misty"); evoProfile().pub = true`);
+  await d.w.eval("evoOnPublish(true)"); await d.w.eval(`evoOnPostTime(evoWeekIndex(), 30000, [])`); await d.w.eval("evoOnRefresh(true)"); await d.w.eval("evoOnBoardLoad()");
+  d.w.document.body.insertAdjacentHTML("beforeend", '<input id="evo-soc-paste" value="ABCDEFGH">');
+  d.w.eval("evoSocDoAdd()");
+  assert.match(d.w.eval("evoSocView.msg"), /not a friend code/, "an 8-character code is read as an offline code");
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(calls, 0);
+  for (const l of ["fr", "en"]) {
+    d.w.eval(`localStorage.setItem("evo.lang", "${l}")`);
+    const src = fs.readFileSync(path.join(__dirname, "..", "scripts", "evo", "online.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "scripts", "evo", "social.js"), "utf8");
+    for (const [, k] of src.matchAll(/t\("(on\.[\w.]*\w)"/g)) assert.notEqual(d.w.eval(`t("${k}")`), k, `${l} ${k}`);
+    for (const k of ["notFound", "twice", "self", "full"]) assert.notEqual(d.w.eval(`t("on.err.${k}")`), `on.err.${k}`);
+  }
+  d.close();
 });

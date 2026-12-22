@@ -126,10 +126,13 @@ function evoBossClock(ms) {
 function evoBossWin(run) {
   const st = evoBossState()
   if (run.week !== st.week) return
-  const ms = Date.now() - (run.start || Date.now()), gen = evoBossTeamGen(ceBattleTeamIds()) || evoBossTeamGen(), m = evoBossMult(gen)
+  const ids = ceBattleTeamIds(), ms = Date.now() - (run.start || Date.now()), gen = evoBossTeamGen(ids) || evoBossTeamGen(), m = evoBossMult(gen)
   const first = !st.won
   st.won++
-  if (run.start && (!st.best || ms < st.best.ms)) st.best = { ms, gen, at: Date.now() } // no clock, no time: never a 0:00 record
+  if (run.start && (!st.best || ms < st.best.ms)) { // no clock, no time: never a 0:00 record
+    st.best = { ms, gen, at: Date.now(), team: ids }
+    if (typeof evoOnPostTime === "function") evoOnPostTime(st.week, ms, ids) // online ranking (online.js), signed-in players who said yes
+  }
   if (first) {
     const cr = Math.round(EVO_BOSS_REWARD.cristaux * m), caps = Math.round(EVO_BOSS_REWARD.caps * m)
     evoCristauxGain(cr); evoGive("bottleCap", caps)
@@ -190,7 +193,7 @@ function evoBossHtml() {
     <div class="evo-boss-team">${b.team.filter((sp) => pkmn[sp]).map(evoVsTile).join("")}${b.hidden ? `<span class="evo-boss-hidden" title="${t("boss.hidden")}">?</span>` : ""}</div>
     <div class="evo-hint">${st.won ? t("boss.done", { cr: st.reward?.cr || 0, caps: st.reward?.caps || 0 }) : t("boss.reward", { cr: Math.round(EVO_BOSS_REWARD.cristaux * m), caps: Math.round(EVO_BOSS_REWARD.caps * m), gen, m: m.toLocaleString(evoLang()) })}</div>
     <div class="evo-row"><div class="evo-btn big" onclick="evoBossBattle()">${t("boss.fight")}</div>${st.best ? `<span class="evo-boss-best">${t("boss.best", { time: evoBossTime(st.best.ms) })}</span>` : ""}</div>
-    <!-- times board and friend codes hidden (15/12): online features with codes are set aside for now -->
+    ${typeof evoOnBoardHtml === "function" ? evoOnBoardHtml() : ""}
   </div>`
 }
 
