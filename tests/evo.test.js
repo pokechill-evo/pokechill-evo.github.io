@@ -1556,3 +1556,41 @@ test("lot 66 (19/12): rift Pokemon fight with a chosen set, a card never has wor
   assert.equal(w.eval(`evoCardIvs({ sp: "${sp}", ivs: { atk: 4 } }).atk`), 4, "previews keep the card's own IVs");
   close();
 });
+
+test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, old saves load", async () => {
+  const { window: w, close } = await boot(); // the midgame fixture has no Fracture state: an old save
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  w.eval("areas.vsPokemonProfessorOak.defeated = false; saved.currentArea = undefined");
+  assert.equal(w.eval("evoFracBattle(0)"), false, "closed before Oak");
+  assert.match(w.eval("evoFractureTab()"), /evo-rift-lock/);
+  for (const f of ev(w, "EVO_FRACTURES.map(f => f.team.filter(sp => pkmn[sp]).length)")) assert.ok(f >= 5, "every fracture has a real team");
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
+  assert.ok(w.eval("!!document.getElementById('evo-frac-reveal')"), "the reveal plays");
+  w.eval("document.getElementById('evo-frac-reveal').click()");
+  assert.equal(w.eval("document.querySelector('#menu-item-vs span').textContent"), w.eval("t('tab.fracture')"), "the VS tab is now the Fracture");
+  assert.equal(w.eval("evoPanelTab"), "fracture");
+  w.eval("evoClosePanel(); switchMenu('vs')");
+  assert.equal(w.eval("document.getElementById('evo-panel').style.display"), "flex", "the tab opens the Fracture panel");
+  assert.match(w.eval("document.getElementById('evo-panel').innerHTML"), /evo-frac-emblem/);
+  assert.equal(w.eval("evoFracBattle(1)"), false, "fracture 2 waits for fracture 1");
+  assert.equal(w.eval("evoFracBattle(0)"), true);
+  assert.equal(w.eval("areas.evoFracture.level"), 150);
+  assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
+  const caps = w.eval("item.goldenBottleCap.got");
+  w.eval("evoOnTrainerWin(areas.evoFracture)");
+  assert.equal(w.eval("item.goldenBottleCap.got") - caps, 5, "first win reward");
+  assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
+  const cr = w.eval("evoState().cristaux");
+  w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 1, "Echo sigil: cristaux once a day");
+  assert.equal(w.eval("evoFracCorrMax(0)"), 0, "no corruption before fracture 3");
+  w.eval("for (const i of [1, 2]) { evoFracBattle(i); evoOnTrainerWin(areas.evoFracture) }");
+  assert.equal(w.eval("evoFracCorrMax(0)"), 1);
+  w.eval("evoFracBattle(0, 1)");
+  assert.equal(w.eval("areas.evoFracture.level"), 160); assert.equal(w.eval("areas.evoFracture.difficulty"), 39);
+  w.eval("saved.currentArea = 'evoFracture'; try { leaveCombat() } catch {}");
+  assert.equal(w.eval("evoFracState().corr.rocket || 0"), 0, "a defeat records nothing");
+  assert.equal(w.eval("evoState().socRun"), null);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab()"), /frac\.|boss\.f\./, "every string exists"); }
+  close();
+});

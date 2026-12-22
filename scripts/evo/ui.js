@@ -54,7 +54,7 @@ function evoRenderPanel() {
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
   if (evoPanelTab === "friends" || evoPanelTab === "league") evoPanelTab = "cards"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml() }[evoPanelTab]()
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml(), fracture: () => evoFractureTab() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
