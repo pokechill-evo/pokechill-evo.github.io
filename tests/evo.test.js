@@ -685,9 +685,9 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   w.eval("evoRiftBattle(0)");
   const sp = w.eval("evoState().socRun.sp");
   assert.equal(w.eval("areas.evoRift.level"), 100); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
-  // 22/12: 1★ holds the cover legendaries again, the first win gives the Pokemon itself
-  w.eval(`pkmn["${sp}"].caught = 0; evoOnTrainerWin(areas.evoRift)`);
-  assert.equal(w.eval(`pkmn["${sp}"].caught`), 1, "the first win gives the Pokemon");
+  const base = w.eval(`evoMegaBase("${sp}")`); // 19/12: 1★ holds the Z-A Megas, the first win gives their normal form
+  w.eval(`pkmn["${base}"].caught = 0; evoOnTrainerWin(areas.evoRift)`);
+  assert.equal(w.eval(`pkmn["${base}"].caught`), 1, "the first win gives the Pokemon");
   const cr = w.eval("evoState().cristaux");
   w.eval("evoRiftBattle(0); evoOnTrainerWin(areas.evoRift); evoRiftBattle(0); evoOnTrainerWin(areas.evoRift)");
   assert.equal(w.eval("evoState().cristaux") - cr, 5, "then cristaux once a day (halved 15/12)");
@@ -824,8 +824,8 @@ test("15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z-A Megas l
   assert.equal(w.eval("returnPkmnDivision(pkmn.pikachuAsh)"), base, "no boost against another boss");
   w.eval("evoBossBoost(false)");
   for (const k of ["shopbarbaracite", "shophawluchanite", "shoppyroarite", "shopfalinksite"]) assert.equal(w.eval(`shop.${k}.condition()`), false, k);
-  const rift = ev(w, "evoRiftPool(EVO_RIFTS[1])");
-  for (const sp of ["megaBarbaracle", "megaHawlucha", "megaPyroar", "megaFalinks"]) assert.ok(rift.includes(sp), sp + " in the ★★ rifts (22/12)");
+  const rift = ev(w, "evoRiftPool(EVO_RIFTS[0])");
+  for (const sp of ["megaBarbaracle", "megaHawlucha", "megaPyroar", "megaFalinks"]) assert.ok(rift.includes(sp), sp + " in the ★ rifts");
   close();
 });
 
@@ -847,23 +847,23 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
-  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
   w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
   assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
-  w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 1, sp: 'megaClefable' })");
+  w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 0, sp: 'megaClefable' })");
   assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
   assert.ok(!(w.eval("item.clefablite.got") > 0), "never the stone in the same fight (16/12)");
   assert.match(w.eval("evoRiftsTab()"), /./);
-  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable' })");
+  w.eval("evoRiftWin({ i: 0, sp: 'megaClefable' })");
   assert.ok(!(w.eval("item.clefablite.got") > 0), "an ordinary win again: still no stone");
-  w.eval("evoRiftToday = () => 'megaClefable'; evoRiftState().tiers[0] = true; evoRiftBattle(1)");
-  assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "stronger version: one more bar");
-  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).every(sp => returnPkmnDivision(pkmn[sp]) === 'S') && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
-  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('megaScrafty') && evoRiftPool(EVO_RIFTS[3]).includes('urshifuRapidGmax')"));
+  w.eval("evoRiftToday = () => 'megaClefable'; evoRiftBattle(0)");
+  assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier3difficulty"), "stronger version: one more bar");
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).every(sp => returnPkmnDivision(pkmn[sp]) === 'S') && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).includes('megaScrafty') && evoRiftPool(EVO_RIFTS[3]).includes('urshifuRapidGmax')"));
   assert.match(w.eval("evoRiftsTab()"), /evo-rift-hard/);
-  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable', hard: true })");
+  w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })");
   assert.ok(w.eval("item.clefablite.got > 0"), "the stone against the stronger version");
-  w.eval("evoRiftWin({ i: 1, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 2, "19/12: one stone per win");
+  w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 2, "19/12: one stone per win");
   w.eval("item.clefablite.got = 21"); assert.equal(w.eval("evoRiftHard('megaClefable')"), false, "maxed stone: back to the ordinary version");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);

@@ -3,8 +3,8 @@
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
   { v: "1.14", items: [
-    { ico: "dimensionalStatue", fr: ["Failles réorganisées", "★ : les légendaires de jaquette. ★★ : les Méga de Légendes Z-A, toutes rang S, avec Méga-Brutapode et Méga-Baggaïd. ★★★★ : toutes rang SS, avec Shifours Gigamax (deux formes)."],
-      en: ["Rifts reorganised", "★: cover legendaries. ★★: Legends Z-A Megas, all rank S, with Mega Scolipede and Mega Scrafty. ★★★★: all rank SS, with Gigantamax Urshifu (both forms)."] },
+    { ico: "dimensionalStatue", fr: ["Failles renforcées", "★ : les Méga de Légendes Z-A, toutes rang S, avec Méga-Brutapode et Méga-Baggaïd. ★★★★ : toutes rang SS, avec Shifours Gigamax (deux formes)."],
+      en: ["Stronger rifts", "★: Legends Z-A Megas, all rank S, with Mega Scolipede and Mega Scrafty. ★★★★: all rank SS, with Gigantamax Urshifu (both forms)."] },
   ] },
   { v: "1.13", items: [
     { ico: "dimensionalStatue", fr: ["Failles plus coriaces", "Les boss de la Méga-Dimension ont plus de barres de vie : 4 pour les failles ★★ et ★★★, 5 pour ★★★★ et ★★★★★. Chaque victoire du jour donne aussi un Noigrume Blanc."],
