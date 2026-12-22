@@ -48,5 +48,21 @@
 "Defeat Team Leader Giovanni in VS mode to unlock": "Battez le Chef Giovanni en VS pour débloquer",
 "Defeat Elite Trainer Cynthia in VS mode to unlock, or alread max level reached": "Battez la Dresseuse d'élite Cynthia en VS pour débloquer (ou niveau maximum déjà atteint)",
 "Moves that execute faster than usual have their base power multiplied by x{0}": "Les capacités qui s'exécutent plus vite que d'habitude ont leur puissance de base multipliée par x{0}",
-"Permanent Upgrade: Daily export rewards award an extra Fashion Case": "Amélioration permanente : les récompenses d'export quotidiennes donnent une Mallette de mode en plus"
+"Permanent Upgrade: Daily export rewards award an extra Fashion Case": "Amélioration permanente : les récompenses d'export quotidiennes donnent une Mallette de mode en plus",
+"Weather changes are disabled": "La météo ne peut plus changer",
+"Abilities are disabled": "Les talents sont désactivés",
+"Items are disabled": "Les objets sont désactivés",
+"Halves the damage received of Ghost-type moves": "Moitié des dégâts subis des capacités de type Spectre",
+"Nullifies received Poison-type moves": "Annule les capacités de type Poison reçues",
+"Nullifies received Ice-type moves": "Annule les capacités de type Glace reçues",
+"Nullifies received Psychic-type moves": "Annule les capacités de type Psy reçues",
+"Nullifies received Fairy-type moves": "Annule les capacités de type Fée reçues",
+"Nullifies received Grass-type moves": "Annule les capacités de type Plante reçues",
+"Increases the chance of encountering a wild shiny pokemon by {0}%. Works always for everyone regardless of the user": "Augmente de {0} % la chance de rencontrer un Pokémon sauvage chromatique. S'applique à tous les joueurs indépendamment de l'utilisateur",
+"Ghost and Dark-type moves are executed x{0} faster than usual": "Les capacités de type Spectre et Ténèbres sont exécutées x{0} plus vite que d'habitude",
+"Multiplies by x{0} the power of Dark-type moves of all team members": "Multiplie par x{0} la puissance des capacités de type Ténèbres de toute l'équipe",
+"Multiplies by x{0} the damage of Ghost-type moves of all team members": "Multiplie par x{0} les dégâts des capacités de type Spectre de toute l'équipe",
+"When held: Increase the damage of Ghost-Type moves by x{0}": "Tenu : augmente les dégâts des capacités de type Spectre de x{0}",
+"When held: Increases damage dealt by x{0} and enables Dark-Type moves to receive STAB bonuses": "Tenu : augmente les dégâts infligés de x{0} et permet aux capacités de type Ténèbres d'obtenir le bonus STAB",
+"When held: Increases the chance of encountering a wild shiny pokemon by {0}%. Works always for everyone regardless of the holder": "Tenu : augmente de {0} % la chance de rencontrer un Pokémon sauvage chromatique. S'applique toujours à tous, indépendamment du porteur"
 }

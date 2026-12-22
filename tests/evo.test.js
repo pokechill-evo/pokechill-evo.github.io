@@ -1463,6 +1463,22 @@ test("lot 60 (17/12): the game's descriptions have no English left in French", a
   close();
 });
 
+test("lot 90 (24/12): every ability and battle condition has a French name, and condition tooltips are French", async () => {
+  const { window: w, close } = await boot();
+  // A name is French when the French names or texts know it (some official names are spelled as in English: Insomnia, Torrent...).
+  const miss = w.eval(`(() => { const out = []
+    for (const [d, n] of [[ability, "ability"], [field, "field"]]) for (const id in d) {
+      localStorage.setItem(EVO_LANG_KEY, "en"); const en = format(id)
+      localStorage.setItem(EVO_LANG_KEY, "fr"); if (!evoName(id) && EVO_FR_TEXT[evoTemplate(en).key] === undefined) out.push(n + ":" + id + "=" + en) }
+    return JSON.stringify(out) })()`);
+  assert.equal(miss, "[]");
+  assert.equal(w.eval(`format("deltaStream")`), "Souffle Delta");
+  assert.equal(w.eval(`format("neutralisingGas")`), "Gaz Inhibiteur");
+  assert.equal(w.eval(`field.harshSun.info().replace(/<[^>]*>/g, "")`), "Météo permanente : Soleil", "the info itself is French, not only through evoTr");
+  assert.doesNotMatch(w.eval(`evoTr(ability.curseGuard.info())`), /Fantôme/, "Ghost is Spectre in French");
+  close();
+});
+
 test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon hold an item", async () => {
   const { window: w, close } = await boot();
   // soup: cooked from 3 mushrooms, an evolution item of every Gigantamax base form

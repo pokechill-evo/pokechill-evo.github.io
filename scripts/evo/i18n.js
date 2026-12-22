@@ -102,7 +102,7 @@ function evoName(id) {
     const en = original(input)
     return evoLang() === "fr" ? EVO_FR_TEXT[evoTemplate(en).key] ?? en : en
   }
-  for (const dict of [move, ability, item]) for (const id in dict) {
+  for (const dict of [move, ability, item, field]) for (const id in dict) { // 24/12: battle conditions too (their tooltip split the text, so it stayed English)
     const o = dict[id]
     if (typeof o.info !== "function") continue
     const info = o.info
