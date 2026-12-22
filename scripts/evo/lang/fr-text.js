@@ -1851,6 +1851,8 @@ const EVO_FR_TEXT = {"Defeat Elite Four Lance in VS mode to unlock":"Battez Pete
 "Macho Brace":"Bracelet Macho",
 "Lock Capsule":"Poké Écrin",
 "Destiny Knot":"Nœud Destin",
+"Abort":"Arrêter",
+"Finish":"Terminer",
 "Abomasite":"Blizzarite",
 "Aerodactylite":"Ptéraïte",
 "Aggronite":"Galekingite",

@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.19 — 7.39.0-evo] — 2026-12-22
+
+### Modifié
+- Génétique : on choisit les gènes à transmettre (IV, attaques, talent, chromatique). Chaque gène ajoute de l'instabilité, la compatibilité (détaillée à l'écran) en retire. Trois issues, chances affichées avant de lancer : Réussite (tous les gènes), Mutation (un seul gène, +1 étoile dans une stat, −1 dans une autre), Rejet (rien, le donneur se repose 24 h).
+- Génétique : l'objet se choisit au départ et il est rendu si on arrête l'opération. Objets Pouvoir et Nœud Destin : leur gène n'ajoute rien ; Bracelet Macho et Poké Écrin : moitié moins ; Pierre Stase : relance le talent et change la moitié des rejets en mutations.
+- Génétique : l'hôte revient toujours au niveau 1 mais garde ses attaques apprises. Même famille : le chromatique passe toujours. Une opération lancée avant la mise à jour se termine avec les anciennes règles.
+### Ajouté
+- Génétique, « Chercher un donneur » : recherche par attaque et / ou talent, avec les chances de réussite, les Pokémon qui peuvent l'apprendre et ceux à attraper (et où).
+### Corrigé
+- Pokérus : avec moins de 200 Pokémon et la Ligue battue, le tirage du Pokérus plantait et interrompait la fin du chargement (remises à zéro du jour, décorations de la boutique…).
+
 ## [Evo 1.18 — 7.38.1-evo] — 2026-12-22
 
 ### Corrigé

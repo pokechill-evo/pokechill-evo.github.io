@@ -7830,3 +7830,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-frac-hero small, .evo-frac-pills span { display: inline-block; }
 .evo-frac-help p { display: flex; align-items: center; gap: .8rem; margin: .7rem 0; } .evo-frac-help img { width: 2.2rem; height: 2.2rem; object-fit: contain; image-rendering: pixelated; flex: none; }
 .evo-frac-note { margin-top: .4rem; padding: .4rem .6rem; border-radius: .3rem; background: #1c0a0e; color: #ffe3dc; } .evo-frac-note b { color: #ff8a7a; }
+
+/* Genetics v2 (22/12) */
+#evo-genes { width: 95%; color: #eee8f5; }
+#evo-genes:empty, .evo-gene-v2 .genetics-overview, .evo-gene-v2 #genetics-bar-power, .evo-gene-v2 .genetics-parameter:has(#genetics-bar-power) { display: none; }
+#genetics-start.off { opacity: .4; pointer-events: none; }
+.evo-gene-why { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; margin-bottom: .5rem; }
+.evo-gene-why span { font-size: .8rem; padding: .1rem .6rem; border-radius: 1rem; background: #8d5aa8; } .evo-gene-why .no { background: #ffffff1c; }
+.evo-gene-find { width: 100%; justify-content: center; margin-bottom: .4rem; box-sizing: border-box; }
+.evo-gene-row { display: flex; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid #ffffff14; }
+.evo-gene-row > b { flex: 0 0 5.6rem; font-size: .85rem; opacity: .75; padding-top: .35rem; } .evo-gene-row > div { display: flex; flex-wrap: wrap; gap: .3rem; }
+.evo-gene { display: inline-flex; align-items: center; gap: .4rem; min-height: 1.9rem; padding: 0 .7rem; border-radius: 1rem; background: #ffffff14; border: 1px solid #ffffff22; cursor: pointer; font-size: .9rem; user-select: none; }
+.evo-gene.on { background: #8d5aa8; border-color: #e58fff; } .evo-gene small { opacity: .65; } .evo-gene img { height: 1.3rem; image-rendering: pixelated; }
+.evo-gene-bar { display: flex; height: 1.1rem; border-radius: 1rem; overflow: hidden; margin-top: .9rem; background: #0004; } .evo-gene-bar i { transition: width .25s; }
+.evo-gene-bar .ok { background: #6fcf7c; } .evo-gene-bar .mut { background: #c78be8; } .evo-gene-bar .rej { background: #e0675a; }
+.evo-gene-odds { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .9rem; } .evo-gene-odds .ok { color: #8fe39a; } .evo-gene-odds .mut { color: #dcb0f5; } .evo-gene-odds .rej { color: #ff9a8e; }
+.evo-gene-hint { text-align: center; opacity: .8; margin: .5rem 0; font-size: .9rem; }
+.evo-gene-end { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; } .evo-gene-end > img { height: 6rem; image-rendering: pixelated; } .evo-gene-end h3 { margin: 0; }
+.evo-gene-end.ok h3 { color: #8fe39a; } .evo-gene-end.mut h3 { color: #dcb0f5; } .evo-gene-end.rej h3 { color: #ff9a8e; } .evo-gene-end.rej > img { filter: grayscale(.8); }
+.evo-gene-end > span { padding: .15rem .8rem; border-radius: 1rem; background: #ffffff18; } .evo-gene-end .down { color: #ff9a8e; } .evo-gene-end .up { color: #a9efb2; }
+.evo-gene-items > div { display: flex; align-items: center; gap: .8rem; padding: .5rem; border-radius: .5rem; cursor: pointer; } .evo-gene-items > div:hover { background: #ffffff14; } .evo-gene-items img { height: 2rem; image-rendering: pixelated; } .evo-gene-items small { display: block; opacity: .75; }
+.evo-gene-q { display: flex; gap: .4rem; } .evo-gene-q input { flex: 1 1 0; min-width: 0; font: inherit; font-size: 16px; padding: .5rem .7rem; border-radius: .5rem; border: 1px solid #ffffff33; background: #0004; color: inherit; }
+.evo-gene-res h4 { margin: .8rem 0 .3rem; } .evo-gene-res h4 small { opacity: .6; } .evo-gene-res > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .4rem; }
+.evo-gene-res > div > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .4rem .2rem; border-radius: .5rem; background: #ffffff12; cursor: pointer; } .evo-gene-res > div > div b { font-size: .8rem; } .evo-gene-res > div > div small { font-size: .75rem; opacity: .8; } .evo-gene-res .dim { opacity: .55; }
