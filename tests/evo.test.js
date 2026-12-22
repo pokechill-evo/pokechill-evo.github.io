@@ -2025,3 +2025,55 @@ test("rifts (22/12): every boss attacks with the stat its setup move boosts", as
   assert.deepEqual(ev(w, "[...new Set([...EVO_RIFTS, EVO_RIFT_EVENT].flatMap((r) => evoRiftPool(r)))].filter((sp) => evoRiftBossMoves(sp).slice(1).filter((m) => move[m].split === evoRiftSplit(sp)).length < 2)"), []);
   close();
 });
+
+test("strains: 24 distinct recipes, discovery, wrong pair, reinforcement, collapse, serum, replaced", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(geneSetup); w.eval("evoState().strains = undefined; evoGeneMode = 'strain'; item.stableSerum.got = 0");
+  assert.deepEqual(ev(w, "[Object.keys(EVO_STRAINS).length, Object.keys(EVO_STRAIN_BY).length, EVO_TYPES.filter((x) => !Object.values(EVO_STRAINS).some((s) => s.t.includes(x))), Object.values(EVO_STRAINS).flatMap((s) => s.t).filter((x) => !EVO_TYPES.includes(x))]"), [24, 24, [], []]);
+  for (const l of ["en", "fr"]) assert.deepEqual(ev(w, `(localStorage.setItem(EVO_LANG_KEY, "${l}"), Object.keys(EVO_STRAINS).filter((k) => [1, 2, 3].some((n) => /sx\\.|undefined|NaN|\\{/.test(t("sx.n." + k) + evoStrainText(k, n)))))`), []);
+  const op = (host, donor, pick, roll, item = null) => { w.eval(`saved.geneticOperation = undefined; saved.geneticPlan = undefined; saved.geneticRest = {}; for (const i of ["${host}", "${donor}"]) { pkmn[i].caught = 1; pkmn[i].level = 100 }; saved.geneticHost = "${host}"; saved.geneticSample = "${donor}"; evoGeneMode = "strain"; evoStrainPick = { pair: ${pick ? `"${pick}"` : null}, item: ${item ? `"${item}"` : null} }; setGeneticMenu()`); if (!w.eval("evoGeneStart()") && !w.eval("evoStrainStart(true)")) return "refused"; w.eval(`saved.geneticPlan.roll = ${roll}; saved.geneticOperation = 0`); return w.eval("evoGeneFinish()") };
+  assert.doesNotMatch(w.eval("saved.geneticHost = 'charizard'; saved.geneticSample = 'gyarados'; setGeneticMenu(); document.getElementById('evo-genes').innerHTML"), /Vapeur/, "a recipe is never told before it is found");
+  assert.equal(op("charizard", "gyarados", "fire+water", 0), "ok");
+  assert.deepEqual(ev(w, "[evoStrainOf('charizard'), evoStrainState().found, pkmn.charizard.level, evoGeneResting('gyarados') > 0]"), [{ k: "steam", l: 1 }, { steam: 1 }, 100, true]);
+  assert.equal(op("charizard", "gyarados", "flying+water", 0), "none"); assert.equal(w.eval("evoStrainOf('charizard').k"), "steam", "a wrong pair costs nothing but the donor's rest");
+  assert.equal(w.eval("evoStrainPlan() === null"), true);
+  w.eval("saved.geneticRest = {}; saved.geneticSample = 'gyarados'; setGeneticMenu()"); assert.ok(!ev(w, "evoStrainPlan().pairs.map((x) => x.key)").includes("fire+water"), "the Strain already carried cannot be redone: it would fall back to level 1");
+  // reinforce: 30 % then 50 %, less with compatibility
+  assert.deepEqual(ev(w, "[evoStrainRisk(1, 0), evoStrainRisk(2, 0), evoStrainRisk(3, 0), evoStrainRisk(3, 3)]"), [0, 30, 50, 35]);
+  assert.equal(op("charizard", "arcanine", "up", 99), "ok"); assert.equal(w.eval("evoStrainOf('charizard').l"), 2);
+  w.eval("item.stableSerum.got = 1"); assert.equal(op("charizard", "arcanine", "up", 0, "stableSerum"), "mut"); assert.deepEqual(ev(w, "[evoStrainOf('charizard').l, item.stableSerum.got, evoStrainResting('charizard')]"), [1, 0, 0]);
+  assert.equal(op("charizard", "arcanine", "up", 0), "rej"); assert.equal(w.eval("evoStrainOf('charizard')"), null); assert.ok(w.eval("evoStrainResting('charizard') > 23 * 3600e3")); assert.equal(w.eval("evoStrainState().found.steam"), 2);
+  // a collapsed Pokemon cannot fight nor go back in the machine
+  assert.equal(op("charizard", "gyarados", "fire+water", 0), "refused");
+  w.eval("saved.currentAreaBuffer = Object.keys(areas).find((a) => areas[a].type === 'wild'); saved.currentArea = undefined; saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: 'charizard' }; injectPreviewTeam()"); assert.equal(w.eval("saved.currentArea"), undefined);
+  // the other mode still works, and both screens draw
+  w.eval("saved.geneticHost = 'gyarados'; saved.geneticSample = 'arcanine'; saved.geneticRest = {}; evoGeneMode = 'genes'; setGeneticMenu()"); assert.match(w.eval("document.getElementById('evo-genes').innerHTML"), /evo-gene-row/);
+  w.eval("evoStrainTab('strain'); evoGenodex()"); assert.doesNotMatch(w.eval("document.getElementById('evo-genes').innerHTML + document.getElementById('evo-pop').innerHTML"), /undefined|sx\./);
+  assert.deepEqual(errors, []); close();
+});
+
+test("strains: each power works in combat, none in Training or for lent Pokemon", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(`saved.currentArea = Object.keys(areas).find((a) => areas[a].type === "wild"); pkmn.pikachu.caught = 1; exploreActiveMember = "slot1"; for (const s in team) team[s].pkmn = undefined; ["pikachu", "charizard", "gyarados"].forEach((id, n) => { team["slot" + (n + 1)].pkmn = pkmn[id]; pkmn[id].playerHpMax = 1000; pkmn[id].playerHp = 1000 }); team.slot1.buffs = {}; saved.currentPkmn = "bulbasaur"
+    window.__set = (k, l = 3, hp = 1000) => { evoStrainRun = { id: null, hits: 0, foeHits: 0, foeTaken: 0, store: 0, saved: {} }; evoStrainState().on = { pikachu: { k, l } }; pkmn.pikachu.playerHp = hp; for (const b in wildBuffs) wildBuffs[b] = 0; barProgressWild = 50 }; window.__fire = move.flamethrower; window.__phys = move.tackle`);
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ≈ ${b}`), hits = (n, type = "normal") => ev(w, `Array.from({ length: ${n} }, () => evoStrainAttack(100, "${type}"))`), set = (...a) => w.eval(`__set(${a.map((x) => JSON.stringify(x)).join(",")})`), hurt = (d, mv = "__phys") => w.eval(`evoStrainDefend(${d}, ${mv})`);
+  set("thermal"); hits(6).forEach((x, i) => near(x, i % 3 === 2 ? 190 : 100));
+  set("magma"); hurt(200); near(hits(1)[0], 140); near(hits(1)[0], 100);
+  set("conductor"); hits(1); near(w.eval("barProgressWild"), 38);
+  set("swamp", 3, 400); hits(1); near(w.eval("pkmn.pikachu.playerHp"), 430);
+  set("bloom"); hits(1); assert.ok(w.eval("wildBuffs.poisoned") >= 3);
+  set("railgun"); assert.deepEqual(hits(2), [200, 100]);
+  set("forge"); near(hits(8)[7], 135);
+  set("lastBreath", 3, 300); near(hits(1)[0], 160); set("lastBreath"); near(hits(1)[0], 100);
+  set("swarm"); near(hits(1)[0], 110);
+  set("paradox"); near(hits(1, "water")[0], 150); near(hits(1)[0], 100);
+  set("bedrock"); near(hurt(900), 150); set("foresight"); near(hurt(100), 60); set("grounding"); near(hurt(100, "__fire"), 75); near(hurt(100), 100); set("updraft"); near(hurt(100), 75);
+  set("shell"); near(hurt(100), 65); set("shell", 3, 400); near(hurt(100), 100);
+  set("luckyStar", 3, 100); near(hurt(500), 0); near(w.eval("pkmn.pikachu.playerHp"), 300); near(hurt(500), 500);
+  set("nectar", 3, 100); hits(1); w.eval("evoAfterSpawn('bulbasaur', 10)"); near(w.eval("pkmn.pikachu.playerHp"), 290);
+  w.eval("Math.random = () => 0"); set("steam"); near(hurt(100), 0); set("echo"); near(hits(1)[0], 200); set("perfect"); near(hits(1)[0], 200);
+  set("void"); w.eval("wildBuffs.atkup2 = 3"); hits(1); assert.equal(w.eval("wildBuffs.atkup2"), 0);
+  set("frost"); hits(1); assert.ok(w.eval("wildBuffs.freeze") > 0); set("corrosion"); hits(1); assert.ok(w.eval("wildBuffs.defdown1 > 0 && wildBuffs.sdefdown1 > 0")); set("soulLink"); hurt(10); assert.ok(w.eval("wildBuffs.confused") > 0);
+  set("perfect"); w.eval("window.__a = saved.currentArea; saved.currentArea = areas.training.id"); near(hits(1)[0], 100); w.eval("saved.currentArea = 'evoZone'; evoState().zone = { ...evoZoneState(), snap: { pikachu: {} } }"); near(hits(1)[0], 100);
+  assert.deepEqual(errors, []); close();
+});

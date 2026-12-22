@@ -144,6 +144,7 @@ function evoGeneRender() {
   menu.classList.toggle("evo-gene-v2", !old)
   if (old) { el.innerHTML = ""; return }
   const start = document.getElementById("genetics-start"), pair = evoGenePair(), find = `<div class="evo-btn evo-gene-find" onclick="evoGeneFinder()">🔍 ${t("gx.find")}</div>`
+  if (evoGeneMode === "strain") return evoStrainRender(el, start) // strains.js
   start.classList.remove("off")
   if (!pair) { start.classList.add("off"); el.innerHTML = `${find}<p class="evo-gene-hint">${t(saved.geneticHost ? "gx.pickDonor" : "gx.pickHost")}</p>`; return }
   const [h, d] = pair, o = evoGeneOffer(h, d), plan = saved.geneticPlan, key = h.id + "/" + d.id
