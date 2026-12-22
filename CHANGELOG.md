@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Modifié
+- La Fracture garde les réflexes des VS : appui long (ou clic droit) sur un méchant pour voir son équipe et le terrain, appui sur un Pokémon pour sa fiche.
+- Écran de fin de combat : « Aucun nouvel objet ni Pokémon » traduit en français.
+
 ## [Evo 1.16 — 7.36.0-evo] — 2026-12-22
 
 ### Modifié

@@ -3506,6 +3506,7 @@ const EVO_FR_TEXT = {"Defeat Elite Four Lance in VS mode to unlock":"Battez Pete
 "(Requires an":"(Nécessite un",
 "Auto-Refight Ticket)":"Ticket Combat auto)",
 "Battle Summary":"Résumé du combat",
+"No new items or Pokemon :(":"Aucun nouvel objet ni Pokémon :(",
 "New Items!":"Nouveaux objets !",
 "New Pokemon!":"Nouveaux Pokémon !",
 "Tag:":"Étiquette :",

@@ -35,17 +35,32 @@ function evoFracHas(m, st = evoFracState()) { return EVO_FRACTURES.some((f) => f
 function evoFracCorrMax(i, st = evoFracState()) { const f = EVO_FRACTURES[i]; return st.won[f.id] && evoFracHas("corrupt", st) ? Math.min(EVO_FRAC_CORR_MAX, (st.corr[f.id] || 0) + 1) : 0 }
 const evoFracView = { corr: {} }
 
+// The fight's area. Also built under another id for the hold-to-preview, like a VS trainer (22/12, owner: keep the VS habits).
+function evoFracPrep(id, i, cl = 0) {
+  const f = EVO_FRACTURES[i], lvl = f.lvl + 10 * cl
+  const area = evoSocArea(id, t("frac.n." + f.id), f.sprite)
+  evoSocFill(area, f.team.filter((sp) => pkmn[sp]).map((sp) => ({ sp, lvl, mv: [] })))
+  area.background = "volcano"
+  area.difficulty = Math.round(f.diff * (1 + 0.3 * cl))
+  area.fieldEffect = field[f.field] ? [field[f.field].id] : undefined // the area is reused: always reset
+  area.level = lvl
+  return area
+}
+// Hold (or right-click) a villain: the game's own trainer preview (team, field). A Pokémon: its sheet, as in the VS list.
+document.addEventListener("contextmenu", (e) => {
+  const el = e.target.closest?.("[data-frac]")
+  if (!el || e.target.closest("[data-pkmn]")) return
+  const i = Number(el.dataset.frac)
+  if (!EVO_FRACTURES[i]) return
+  evoFracPrep("evoFracPreview", i, evoFracView.corr[i] || 0)
+  tooltipData("trainer", "evoFracPreview")
+})
 function evoFracBattle(i, cl = evoFracView.corr[i] || 0) {
   const st = evoFracState()
   if (!evoFracOpen(i, st)) return false
   const f = EVO_FRACTURES[i]
   cl = Math.max(0, Math.min(cl, evoFracCorrMax(i, st)))
-  const lvl = f.lvl + 10 * cl
-  const area = evoSocArea("evoFracture", t("frac.n." + f.id), f.sprite)
-  evoSocFill(area, f.team.filter((sp) => pkmn[sp]).map((sp) => ({ sp, lvl, mv: [] })))
-  area.background = "volcano"
-  area.difficulty = Math.round(f.diff * (1 + 0.3 * cl))
-  area.fieldEffect = field[f.field] ? [field[f.field].id] : undefined // the area is reused: always reset
+  evoFracPrep("evoFracture", i, cl)
   evoSocStart("evoFracture", { kind: "fracture", i, cl, day: evoEdDay() })
   return true
 }
@@ -128,10 +143,10 @@ function evoFractureTab() {
     const reward = !won ? `${f.reward[1]} ${format(f.reward[0])}${f.gift ? " + " + format(f.gift) : ""}${f.unlock ? " + " + t("frac.sig." + f.unlock) : ""}`
       : evoFracHas("daily", st) ? (st.paid[f.id] ? t("rift.paid") : t("rift.daily", { n: f.cr + cl })) : t("frac.beaten")
     const corr = max ? `<div class="evo-frac-corr">${t("frac.corr")} ${[...Array(max + 1).keys()].map((c) => `<span class="evo-btn small ${c === cl ? "on" : ""}" onclick="evoFracView.corr[${i}]=${c}; evoRenderPanel()">${c}</span>`).join("")}</div>` : ""
-    return `<div class="evo-frac ${open ? "" : "locked"}" data-i="${i}">
+    return `<div class="evo-frac ${open ? "" : "locked"}" data-i="${i}" data-frac="${i}">
       ${evoFracEmblem(i, won)}
       <div class="evo-rift-info"><b>${t("frac.n." + f.id)}</b> <small>${t("evb.lvl", { lvl: f.lvl + 10 * cl })}</small>
-        <div class="evo-frac-team">${f.team.filter((sp) => pkmn[sp]).map((sp) => evoSprite(sp, 1.6)).join("")}</div>
+        <div class="evo-frac-team">${f.team.filter((sp) => pkmn[sp]).map((sp) => `<span class="evo-frac-pk" data-pkmn="${sp}" onclick="event.stopPropagation(); tooltipData('pkmn', '${sp}')" title="${format(sp)}">${evoSprite(sp, 1.6)}</span>`).join("")}</div>
         <div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + f.field)}</b></div>
         <div class="evo-hint">${reward}</div>${corr}</div>
       ${open ? `<div class="evo-btn" onclick="evoFracBattle(${i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("frac.next")}</span>`}</div>`
