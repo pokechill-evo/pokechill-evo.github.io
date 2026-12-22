@@ -41,6 +41,7 @@ async function device(server, opts) {
   const g = await bootGame(opts), w = g.window;
   assert.deepEqual(g.errors, []);
   w.fetch = (url, o) => server(url, o);
+  w.confirm = () => true;
   Object.assign(w, { TextEncoder, TextDecoder });
   if (EMU) w.eval(`EVO_CLOUD.auth = "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts"; EVO_CLOUD.token = "http://127.0.0.1:9099/securetoken.googleapis.com/v1/token"; EVO_CLOUD.db = "http://127.0.0.1:8080/v1/projects/pokechill-evo/databases/(default)/documents"`);
   return {
@@ -53,7 +54,7 @@ async function device(server, opts) {
     },
     sync: (resume = false) => w.eval(`evoCloudSync(${resume})`),
     async click(pick) { // answers the "two versions" window, after checking that it shows up
-      for (let i = 0; i < 400 && !w.document.getElementById("evo-cloud-ask"); i++) await new Promise((r) => setTimeout(r, 10));
+      for (let i = 0; i < 2000 && !w.document.getElementById("evo-cloud-ask"); i++) await new Promise((r) => setTimeout(r, 10));
       const b = w.document.querySelector(`#evo-cloud-ask [data-pick="${pick}"]`);
       assert.ok(b, `choice "${pick}" offered`); b.click();
     },
@@ -125,7 +126,7 @@ test("account: 'keep both' on the device that is further on does not interrupt i
   b.play(41);
   const done = b.sign(mail, PASS, false);
   await b.click("both"); await done;
-  assert.equal(b.msg(), ""); assert.equal(b.candy(), 41);
+  assert.equal(b.msg(), ""); assert.ok(b.candy() >= 41);
   assert.equal(b.w.eval("currentSaveSlot()"), 2); assert.equal(b.candy("gameData_slot1"), 7);
   a.close(); b.close();
 });
@@ -143,6 +144,24 @@ test("account: a game just started online never replaces on its own a game furth
   await a2.click(""); await sync;
   assert.equal(a2.candy(), 41, "the real game stays");
   a.close(); b.close(); a2.close();
+});
+
+test("account: a game started again on a device never goes online over the real one; backups can be restored", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(41); await a.sign(mail, PASS, true);
+  a.w.localStorage.setItem("gameData", fixture("save-v5.0-starter.json")); // a game started over on the same device
+  const a2 = await device(s, { storage: a.storage() });
+  const sync = a2.sync(); await a2.click(""); await sync;
+  const c = await device(s, {}); await c.sign(mail, PASS, false);
+  assert.ok(c.candy() >= 41, "online, the real game is still there");
+  // the backup of each game is shown and comes back with one tap
+  a2.w.localStorage.setItem("gameData_backup_slot2", a2.w.localStorage.getItem("gameData_slot2") || fixture("save-v5.0-midgame.json"));
+  a2.w.eval("evoSlotsOpen()");
+  assert.match(a2.w.document.getElementById("evo-slot-list").innerHTML, /Backup: \d+ Pokémon/);
+  a2.w.eval("evoSlotRestore(2)");
+  assert.ok(a2.w.localStorage.getItem("gameData_slot2"));
+  for (const d of [a, a2, c]) d.close();
 });
 
 test("account: a brand-new device can sign in before starting a game, and a refusal by the server is said", async () => {

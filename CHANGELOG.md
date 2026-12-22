@@ -7,7 +7,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### Modifié
 - Failles : ★ et ★★ échangées (les légendaires de jaquette d'abord). Les ouvertures déjà faites sont gardées.
 - ★★ : toutes les Méga rang S, ajout de Méga-Brutapode et Méga-Baggaïd. ★★★★ : tout rang SS, ajout de Shifours Gigamax (Poing Final et Mille Poings), qui tiennent un objet.
-- Compte : une partie à peine commencée ne remplace plus jamais seule une partie plus avancée.
+- Compte : une partie à peine commencée ne remplace plus jamais seule une partie plus avancée, même après avoir recommencé une partie sur le même appareil. Choisir la version la moins avancée demande une confirmation.
+- Mes parties : la copie de secours de chaque partie est affichée, avec un bouton Restaurer (les deux versions s’échangent, rien n’est perdu).
 - Draft du Nouvel An, semaine 2 : nouveaux styles de jeu pour la Réserve A.
 
 ## [Evo 1.13 — 7.33.0-evo] — 2026-12-19

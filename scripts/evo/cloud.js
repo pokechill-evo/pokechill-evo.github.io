@@ -157,7 +157,9 @@ async function evoCloudSync(resume) {
       const at = n === cur && seen ? seen : evoCloudAt(raw)
       if (!R) { if (raw) await evoCloudPush(uid, n, null); continue }
       if (!raw) { await take(n); continue }
-      if (B && R.rt === B.rt) { if (evoCloudAt(raw) !== B.at) await evoCloudPush(uid, n, R.rt); continue }
+      // 22/12: a game less advanced than the online one (a new game, a reset) is never sent without asking
+      if (B && R.rt === B.rt && !evoCloudAhead(R, evoSlotInfo(n) || {})) { if (evoCloudAt(raw) !== B.at) await evoCloudPush(uid, n, R.rt); continue }
+      if (B && R.rt === B.rt && evoCloudAt(raw) === B.at) continue
       if (at && R.at === at) { evoCloudBase(uid, n, { rt: R.rt, at }); continue } // the same save, shared another way
       // Only the online game moved on, or this device has a few minutes of older play (kept as the backup).
       // 22/12: never on its own when the game of this device is further on (a game just started had replaced a real one)
@@ -208,7 +210,13 @@ function evoCloudAsk(n, R, free) {
       <div class="evo-cloud-btns">${go ? online : ""}${free ? `<button class="evo-btn ${go ? "" : "on"}" data-pick="both">${t("cloud.both", { n: free })}</button>` : ""}
         <button class="evo-btn" data-pick="local">${t("cloud.keepHere")}</button>${go ? "" : online}
         <button class="evo-btn" data-pick="">${t("cloud.later")}</button></div><p class="evo-cloud-small">${t("cloud.askBackup")}</p></div>`
-    el.onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) { el.remove(); done(b.dataset.pick || null) } }
+    el.onclick = (e) => {
+      const b = e.target.closest("[data-pick]")
+      if (!b) return
+      const less = b.dataset.pick === "local" ? evoCloudAhead(R, L) : b.dataset.pick === "cloud" && evoCloudAhead(L, R) // 22/12: the version further on is about to be replaced
+      if (less && !confirm(t("cloud.lessSure", { a: (b.dataset.pick === "local" ? R : L).caught || 0, b: (b.dataset.pick === "local" ? L : R).caught || 0 }))) return
+      el.remove(); done(b.dataset.pick || null)
+    }
     document.body.appendChild(el)
   })
 }
