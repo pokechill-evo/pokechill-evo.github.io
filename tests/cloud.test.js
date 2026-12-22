@@ -130,6 +130,21 @@ test("account: 'keep both' on the device that is further on does not interrupt i
   a.close(); b.close();
 });
 
+test("account: a game just started online never replaces on its own a game further on", async () => {
+  const s = server(), mail = newMail();
+  const a = await device(s, { save: fixture("save-v5.0-midgame.json") });
+  a.play(41); await a.sign(mail, PASS, true);
+  const b = await device(s, { save: fixture("save-v5.0-starter.json") });
+  b.play(7);
+  const done = b.sign(mail, PASS, false);
+  await b.click("local"); await done; // the small game goes online
+  const a2 = await device(s, { storage: a.storage() }); // device A, not played since
+  const sync = a2.sync(true);
+  await a2.click(""); await sync;
+  assert.equal(a2.candy(), 41, "the real game stays");
+  a.close(); b.close(); a2.close();
+});
+
 test("account: a brand-new device can sign in before starting a game, and a refusal by the server is said", async () => {
   const d = await device(async (url) => url.includes(":signIn")
     ? { ok: true, status: 200, json: async () => ({ localId: "u", email: "u@example.com", idToken: "i", refreshToken: "r", expiresIn: "3600" }) }

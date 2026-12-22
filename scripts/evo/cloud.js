@@ -160,7 +160,8 @@ async function evoCloudSync(resume) {
       if (B && R.rt === B.rt) { if (evoCloudAt(raw) !== B.at) await evoCloudPush(uid, n, R.rt); continue }
       if (at && R.at === at) { evoCloudBase(uid, n, { rt: R.rt, at }); continue } // the same save, shared another way
       // Only the online game moved on, or this device has a few minutes of older play (kept as the backup).
-      if (B && (at === B.at || (resume && at > B.at && at - B.at < EVO_CLOUD_SMALL && R.at > at))) {
+      // 22/12: never on its own when the game of this device is further on (a game just started had replaced a real one)
+      if (B && !evoCloudAhead(evoSlotInfo(n) || {}, R) && (at === B.at || (resume && at > B.at && at - B.at < EVO_CLOUD_SMALL && R.at > at))) {
         await take(n)
         if (reload) evoCloudSet(uid, { note: n }); else evoToast(t("cloud.newer", { n }), "", true) // said after the reload
         continue
