@@ -37,7 +37,7 @@ function evoGiftLabel(o) {
   if (o.caps) return `<img src="img/items/bottleCap.png" alt=""><b>${o.caps}</b><small>${t("gift.caps")}</small>`
   if (o.shards) return `${evoGalIcon()}<b>${o.shards}</b><small>${evoEsc(evoGalName())}</small>`
   const [id, n] = o.items[0]
-  return `<img src="img/items/${id}.png" alt=""><b>x${n}</b><small>${format(id)}</small>`
+  return `<img src="${itemImg(id)}" alt=""><b>x${n}</b><small>${format(id)}</small>`
 }
 function evoGiftTake(k, i) {
   const st = evoGiftState(), o = evoGiftOffers(k)[i]
@@ -239,7 +239,7 @@ function evoResPledge(id) {
   }
 }
 function evoResText(o) { return t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" }) }
-function evoResReward(r) { return [r.shards ? `${evoGalIcon()}${r.shards}` : "", r.cristaux ? `${EVO_CRISTAL}${r.cristaux}` : "", ...(r.items || []).map(([id, n]) => `<img class="evo-ico" src="img/items/${id}.png" alt="">x${n}`)].filter(Boolean).join(" ") }
+function evoResReward(r) { return [r.shards ? `${evoGalIcon()}${r.shards}` : "", r.cristaux ? `${EVO_CRISTAL}${r.cristaux}` : "", ...(r.items || []).map(([id, n]) => `<img class="evo-ico" src="${itemImg(id)}" alt="">x${n}`)].filter(Boolean).join(" ") }
 function evoResHtml(ev = evoCurrentEvent()) {
   if (!ev.resolutions?.length) return ""
   const p = evoResWeek(ev), o = p && ev.resolutions.find((x) => x.id === p.id)

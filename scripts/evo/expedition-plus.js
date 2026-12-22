@@ -140,7 +140,7 @@ expeditionRewardsHtml = function (dest, squad) {
   const power = evoExpPower(squad, dest.type), rolls = squad.length === 3 ? evoExpRollsFor(dest.rolls, squad, power) : dest.rolls
   const diverse = squad.length === 3 && new Set(squad.map((m) => pkmn[m].type[0])).size === 3
   return `${squad.length ? evoExpGauge(power) : ""}<div class="exp-rewards"><div class="exp-rewards-head">${t("exp.rewards")} · ${t("exp.rolls", { n: rolls })}${diverse ? ` <span class="exp-bonus">${t("exp.variedTag")}</span>` : ""}</div>
-    <div class="exp-reward-list">${Object.keys(count).sort((a, b) => count[b] - count[a]).map((id) => `<span class="exp-reward"><img src="img/items/${id}.png" alt=""><span>${format(id)}<small>${t("exp.chance", { p: Math.round(count[id] / pool.length * 100), n: Math.round(count[id] / pool.length * rolls * 10) / 10 })}</small></span></span>`).join("")}</div>
+    <div class="exp-reward-list">${Object.keys(count).sort((a, b) => count[b] - count[a]).map((id) => `<span class="exp-reward"><img src="${itemImg(id)}" alt=""><span>${format(id)}<small>${t("exp.chance", { p: Math.round(count[id] / pool.length * 100), n: Math.round(count[id] / pool.length * rolls * 10) / 10 })}</small></span></span>`).join("")}</div>
     <div class="exp-note">${t(diverse ? "exp.varied" : "exp.notVaried")}</div></div>`
 }
 // The on-the-way event: a chance, shown on the bold button.
@@ -163,7 +163,7 @@ evoResolveEvent = function (bold) {
   const loot = result.map(([id, n]) => {
     if (id.startsWith("pkmn:")) { const p = id.slice(5); return `<span class="exp-tile">${evoSprite(p)}<b>${t("event.joined", { name: format(p) })}</b></span>` }
     evoGive(id, n)
-    return `<span class="exp-tile"><img src="img/items/${id}.png" alt=""><b>x${n}</b><small>${format(id)}</small></span>`
+    return `<span class="exp-tile"><img src="${itemImg(id)}" alt=""><b>x${n}</b><small>${format(id)}</small></span>`
   })
   document.getElementById("tooltipTitle").innerHTML = t(`event.${ev.key}`)
   document.getElementById("tooltipMid").innerHTML = `<div class="exp-res"><div class="exp-res-line">${expeditionSprites(ev.members)}</div><p>${t(`event.${ev.key}.${outcome}`)}</p>
@@ -199,7 +199,7 @@ evoEventHtml = function () {
       <div class="exp-res-squad">${L.members.map((m) => `<div class="exp-res-mon">${evoSprite(m, 2.4)}<b>${format(m)}</b><small>${L.levels?.[m] ? t(L.levels[m] === 1 ? "exp.lvUp1" : "exp.lvUp", { n: L.levels[m], lvl: pkmn[m].level }) : t("evb.lvl", { lvl: pkmn[m].level })}</small></div>`).join("")}</div>
       ${evoExpGauge(L.power)}
       <div class="exp-sub">${t("exp.found")}</div>
-      <div class="exp-loot">${Object.keys(L.loot).map((i) => `<span class="exp-tile"><img src="img/items/${i}.png" alt=""><b>x${L.loot[i]}</b><small>${format(i)}</small></span>`).join("") || `<small>${t("event.nothing")}</small>`}
+      <div class="exp-loot">${Object.keys(L.loot).map((i) => `<span class="exp-tile"><img src="${itemImg(i)}" alt=""><b>x${L.loot[i]}</b><small>${format(i)}</small></span>`).join("") || `<small>${t("event.nothing")}</small>`}
         ${L.shards ? `<span class="exp-tile">${evoGalIcon()}<b>+${L.shards}</b><small>${evoGalName()}</small></span>` : ""}
         ${L.decor ? `<span class="exp-tile"><img src="img/${item[L.decor].type === "decor" ? "decor" : "items"}/${L.decor}.png" alt=""><b>+1</b><small>${format(L.decor)}</small></span>` : ""}</div>
       ${L.mastery ? `<div class="exp-sub exp-mastery-line">${"★".repeat(L.mastery)}${"☆".repeat(EVO_EXP.masteryMax - L.mastery)} ${t("exp.mastery", { n: L.mastery, max: EVO_EXP.masteryMax })}</div>` : ""}
