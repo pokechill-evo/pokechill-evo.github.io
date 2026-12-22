@@ -687,7 +687,7 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.equal(w.eval("areas.evoRift.level"), 100); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
   const base = w.eval(`evoMegaBase("${sp}")`); // 19/12: 1★ holds the Z-A Megas, the first win gives their normal form
   w.eval(`pkmn["${base}"].caught = 0; evoOnTrainerWin(areas.evoRift)`);
-  assert.equal(w.eval(`pkmn["${base}"].caught`), 1, "the first win gives the Pokemon");
+  assert.equal(w.eval(`pkmn["${base}"].newPokemon`), true, "the first win gives the Pokemon (on the end screen)");
   const cr = w.eval("evoState().cristaux");
   w.eval("evoRiftBattle(0); evoOnTrainerWin(areas.evoRift); evoRiftBattle(0); evoOnTrainerWin(areas.evoRift)");
   assert.equal(w.eval("evoState().cristaux") - cr, 5, "then cristaux once a day (halved 15/12)");
@@ -846,13 +846,15 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
+  assert.equal(w.eval("areas.evoRift.evoHp"), 800000, "24/12: 5-bar rifts have their own, reachable HP");
+  assert.equal(w.eval("evoGenReco(100, 5)"), 79, "the reco is computed from that same HP");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
   w.eval("pkmn.venusaur.caught = 0; pkmn.venusaurGmax.caught = 0; delete evoRiftState().won.venusaurGmax; evoRiftWin({ i: 2, sp: 'venusaurGmax' })");
-  assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
+  assert.ok(w.eval("pkmn.venusaur.newPokemon === true && !(pkmn.venusaurGmax.caught > 0)"));
   w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 0, sp: 'megaClefable' })");
-  assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
+  assert.ok(w.eval("pkmn.clefable.newPokemon === true && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
   w.eval("item.clefablite.got = item.clefablite.got || 0"); assert.equal(w.eval("item.clefablite.got"), 1, "22/12: the first win gives the stone too");
   assert.match(w.eval("evoRiftsTab()"), /./);
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable' })");
@@ -1181,7 +1183,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
-  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [42, 61, 92, 110], "rift reco follows the bars' real HP (22/12)");
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [51, 67, 72, 79], "rift reco follows the bars' real HP (24/12: measured GEN^4 damage, 4-5 bars lowered)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
@@ -1461,6 +1463,22 @@ test("lot 60 (17/12): the game's descriptions have no English left in French", a
   close();
 });
 
+test("lot 90 (24/12): every ability and battle condition has a French name, and condition tooltips are French", async () => {
+  const { window: w, close } = await boot();
+  // A name is French when the French names or texts know it (some official names are spelled as in English: Insomnia, Torrent...).
+  const miss = w.eval(`(() => { const out = []
+    for (const [d, n] of [[ability, "ability"], [field, "field"]]) for (const id in d) {
+      localStorage.setItem(EVO_LANG_KEY, "en"); const en = format(id)
+      localStorage.setItem(EVO_LANG_KEY, "fr"); if (!evoName(id) && EVO_FR_TEXT[evoTemplate(en).key] === undefined) out.push(n + ":" + id + "=" + en) }
+    return JSON.stringify(out) })()`);
+  assert.equal(miss, "[]");
+  assert.equal(w.eval(`format("deltaStream")`), "Souffle Delta");
+  assert.equal(w.eval(`format("neutralisingGas")`), "Gaz Inhibiteur");
+  assert.equal(w.eval(`field.harshSun.info().replace(/<[^>]*>/g, "")`), "Météo permanente : Soleil", "the info itself is French, not only through evoTr");
+  assert.doesNotMatch(w.eval(`evoTr(ability.curseGuard.info())`), /Fantôme/, "Ghost is Spectre in French");
+  close();
+});
+
 test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon hold an item", async () => {
   const { window: w, close } = await boot();
   // soup: cooked from 3 mushrooms, an evolution item of every Gigantamax base form
@@ -1499,11 +1517,14 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
     assert.ok(fs2.existsSync(path2.join(__dirname, "..", "img/items", it + ".png")), "icon " + it);
   }
   w.eval("item.rustedSword.got = 0; delete evoRiftState().won.zacianCrowned; delete (evoRiftState().held || {}).zacianCrowned; pkmn.zacianCrowned.caught = 0; evoRiftWin({ i: 3, sp: 'zacianCrowned' })");
-  assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.caught > 0)"), "1:true", "first win: the Pokemon and one sword, not two");
+  assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.newPokemon === true)"), "1:true", "first win: the Pokemon and one sword, not two");
+  assert.equal(w.eval("pkmn.zacianCrowned.caught"), 0, "23/12: only the end screen counts it (counted twice, it showed IVs up, not New)");
+  assert.match(w.eval("(evoRiftView.sel = 3, evoRiftToday = () => \"zacianCrowned\", evoRiftsTab())"), /5 (bars|barres)/, "23/12: the stronger version has 5 bars in 4 stars, not 3");
   assert.equal(w.eval("evoRiftHard('zacianCrowned')"), true, "then farmed against the stronger version");
+  assert.equal(w.eval("localStorage.setItem(EVO_LANG_KEY, \"fr\"), format(\"necrozmaDawnWings\") + \" / \" + format(\"necrozmaDuskMane\")"), "Necrozma Ailes de l'Aurore / Necrozma Crinière du Couchant", "23/12: official French names");
   w.eval("evoRiftWin({ i: 3, sp: 'zacianCrowned', hard: true })"); assert.equal(w.eval("item.rustedSword.got"), 2);
   w.eval("item.latiasite.got = 0; pkmn.latias.caught = 0; delete evoRiftState().won.megaLatias; evoRiftWin({ i: 3, sp: 'megaLatias' })");
-  assert.equal(w.eval("item.latiasite.got + ':' + (pkmn.latias.caught > 0)"), "1:true", "a 4-star Mega: its base form and its stone");
+  assert.equal(w.eval("item.latiasite.got + ':' + (pkmn.latias.newPokemon === true)"), "1:true", "a 4-star Mega: its base form and its stone");
   close();
 });
 
@@ -1583,11 +1604,46 @@ test("fracture (22/12): hold a villain for the trainer preview, a Pokémon for i
   w.eval("areas.vsPokemonProfessorOak.defeated = true");
   const h = w.eval("evoFractureTab()");
   assert.match(h, /data-frac="0"/);
-  assert.match(h, /data-pkmn="\w+"/);
+  w.eval("evoFracState().won.rocket = 1; evoFracSheet(0)"); assert.match(w.eval("document.getElementById('evo-pop').innerHTML"), /data-pkmn="\w+"/, "rematch sheet: the team"); w.eval("evoPopClose(); evoFracState().won = {}");
   w.eval(`document.body.insertAdjacentHTML("beforeend", '<div id="fx">' + evoFractureTab() + '</div>')`);
-  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-rift-info b').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
+  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-frac-name').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
   assert.ok(w.eval("areas.evoFracPreview && areas.evoFracPreview.team.slot1.id === EVO_FRACTURES[0].team[0]"), "the preview area holds the villain's team");
   assert.equal(w.eval("areas.evoFracPreview.level"), w.eval("EVO_FRACTURES[0].lvl"));
+  close();
+});
+
+test("fracture: villain signatures, unstable field of the day, Eternamax phase, ribbon and trophies", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; saved.currentArea = undefined");
+  for (const f of ev(w, "EVO_FRACTURES.map(f => [f.decor, !!item[f.decor], !!f.sig])")) assert.deepEqual(f.slice(1), [true, true], "every villain has a signature and a real decor: " + f[0]);
+  assert.ok(w.eval("EVO_FRAC_UNSTABLE.every(x => field[x])"), "the unstable fields exist");
+  // Giovanni's Pokémon come in with Attack sharply raised; Magma burns the team (no crash with an empty team)
+  const gi = w.eval("EVO_FRACTURES.findIndex(f => f.id === 'giovanni')");
+  w.eval(`for (const f of EVO_FRACTURES.slice(0, ${gi})) evoFracState().won[f.id] = 1; evoFracBattle(${gi}); saved.currentArea = 'evoFracture'; wildBuffs.atkup2 = 0; team = { slot1: { pkmn: pkmn.bulbasaur, buffs: {} } }; exploreActiveMember = 'slot1'`);
+  assert.equal(w.eval("evoFracOnSpawn('nidoking')"), true);
+  assert.ok(w.eval("wildBuffs.atkup2 > 0"), "Giovanni: Attack sharply raised on entry");
+  w.eval("pkmn.bulbasaur.ability = 'overgrow'; evoState().socRun.i = 1; evoFracOnSpawn('camerupt')"); // no Wonder Skin: it may block the burn
+  assert.ok(w.eval("team.slot1.buffs.burn > 0"), "Magma: the team is burnt on entry");
+  assert.ok(w.eval("evoFracFields(0).includes(evoFracUnstable())"), "a beaten fracture carries the unstable field");
+  assert.ok(!w.eval("evoFracFields(" + gi + ").includes(evoFracUnstable()) && evoFracUnstable() !== EVO_FRACTURES[" + gi + "].field"), "a first clear has no unstable field");
+  // the Heart: six, then Eternamax with twice the health
+  const hi = w.eval("EVO_FRACTURES.length - 1");
+  w.eval(`saved.currentArea = undefined; evoFracState().won.giovanni = 1; evoFracBattle(${hi}); saved.currentArea = 'evoFracture'`);
+  assert.equal(w.eval("areas.evoFracture.evoHidden"), "eternatusEternamax");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoFracture)"), true, "phase 2 comes in");
+  assert.equal(w.eval("areas.evoFracture.team.slot1.id"), "eternatusEternamax");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoFracture)"), false, "only once");
+  assert.equal(w.eval("evoAfterSpawn('eternatusEternamax', 100)"), 200);
+  w.eval("saved.currentArea = undefined; team = { slot1: { pkmn: pkmn.bulbasaur, buffs: {} } }; evoOnTrainerWin(areas.evoFracture)");
+  assert.ok(w.eval("pkmn.eternatus.newPokemon === true && pkmn.bulbasaur.ribbons.includes('evoFracture') && pkmn.eternatus.ribbons.includes('evoFracture')"), "Eternatus + the Fracture ribbon");
+  assert.equal(w.eval("evoFracState().paid.eterna"), true, "the shiny roll is once a day");
+  assert.ok(w.eval("item.mysticSmoke.got > 0"), "the Heart's decor");
+  w.eval("evoFracState().corr.rocket = 3");
+  const h = w.eval("evoFractureTab()");
+  assert.match(h, /10\/10/); assert.doesNotMatch(h, /vs-card/, "all beaten: medals only");
+  assert.match(h, /<i>3<\/i>/, "best Corruption on the medal");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab() + ribbon.evoFracture.name"), /frac\.|boss\.f\./, "every string exists"); }
   close();
 });
 
@@ -1596,27 +1652,28 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   w.eval("areas.vsPokemonProfessorOak.defeated = false; saved.currentArea = undefined");
   assert.equal(w.eval("evoFracBattle(0)"), false, "closed before Oak");
-  assert.match(w.eval("evoFractureTab()"), /evo-rift-lock/);
+  w.eval("updateVS()"); assert.doesNotMatch(w.eval("document.getElementById('vs-listing').innerHTML"), /evo-frac/, "the VS list is untouched before Oak");
   for (const f of ev(w, "EVO_FRACTURES.map(f => f.team.filter(sp => pkmn[sp]).length)")) assert.ok(f >= 5, "every fracture has a real team");
-  w.eval("areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
+  w.eval("saved.tutorialStep = `none`; areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
   assert.ok(w.eval("!!document.getElementById('evo-frac-reveal')"), "the reveal plays");
   w.eval("document.getElementById('evo-frac-reveal').click()");
   assert.equal(w.eval("document.querySelector('#menu-item-vs span').textContent"), w.eval("t('tab.fracture')"), "the VS tab is now the Fracture");
-  assert.equal(w.eval("evoPanelTab"), "fracture");
-  w.eval("evoClosePanel(); switchMenu('vs')");
-  assert.equal(w.eval("document.getElementById('evo-panel').style.display"), "flex", "the tab opens the Fracture panel");
-  assert.match(w.eval("document.getElementById('evo-panel').innerHTML"), /evo-frac-emblem/);
+  assert.equal(w.eval("document.getElementById('vs-menu').style.display"), "flex", "it opens in the VS menu");
+  assert.equal(w.eval("document.querySelectorAll('#vs-listing .evo-frac-card').length"), 10);
+  assert.equal(w.eval("document.querySelectorAll('#vs-listing .evo-frac-card.locked').length"), 9, "the next ones are ???, as in VS");
+  assert.match(w.eval("document.getElementById('vs-selector').innerHTML"), /updateFrontier/, "the Battle Frontier stays one tap away");
+  w.eval("evoFracTrainers = true; updateVS()"); assert.match(w.eval("document.getElementById('vs-listing').innerHTML"), /data-trainer/, "skipped VS trainers stay reachable"); w.eval("evoFracTrainers = false; updateVS()");
   assert.equal(w.eval("evoFracBattle(1)"), false, "fracture 2 waits for fracture 1");
   assert.equal(w.eval("evoFracBattle(0)"), true);
   assert.equal(w.eval("areas.evoFracture.level"), 150);
-  assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
+  assert.deepEqual(ev(w, "areas.evoFracture.fieldEffect"), ev(w, "[field.stealthRocks.id, field.unnerve.id]"), "Rocket: its field + Pickpockets (items disabled)");
   const caps = w.eval("item.bottleCap.got");
   w.eval("evoOnTrainerWin(areas.evoFracture)");
   assert.ok(w.eval("item.bottleCap.got") - caps >= 50, "first win reward: 50 Bottle Caps (was 5 golden)");
   assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
   const cr = w.eval("evoState().cristaux");
   w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
-  assert.equal(w.eval("evoState().cristaux") - cr, 1, "Echo sigil: cristaux once a day");
+  assert.equal(w.eval("evoState().cristaux") - cr, 2, "Echo sigil: cristaux once a day, doubled by the unstable fracture");
   assert.equal(w.eval("evoFracCorrMax(0)"), 0, "no corruption before fracture 3");
   w.eval("for (const i of [1, 2]) { evoFracBattle(i); evoOnTrainerWin(areas.evoFracture) }");
   assert.equal(w.eval("evoFracCorrMax(0)"), 1);
@@ -1729,5 +1786,83 @@ test("lot 82 eco: no golden caps handed out, curry paid in Bottle Caps, no event
   assert.equal(w.eval("pkmn.lugia.hiddenAbility.id"), "multiscale");
   assert.equal(w.eval("pkmn.mewtwo.hiddenAbility.id"), "strategist", "no official one in the game: fits its type");
   assert.equal(w.eval("pkmn.bulbasaur.hiddenAbility.id"), "thickFat", "existing ones are kept");
+  close();
+});
+
+test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates injected)", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const { window: w, close, errors } = await boot();
+  const at = (d) => w.eval(`Date.now = () => Date.parse('${d}')`);
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame)");
+  at("2026-12-24T10:00:00Z");
+  const e = "evoCurrentEvent()";
+  // Silhouette: the same question all day, 6 choices, 2 guesses saved at once, half the shards on the 2nd
+  const q = ev(w, `evoSilOf(${e})`);
+  assert.deepEqual(ev(w, `evoSilOf(${e})`), q); assert.equal(q.choices.length, 6); assert.ok(q.choices.includes(q.sp));
+  const wrong = q.choices.find((sp) => sp !== q.sp), sh = w.eval("evoGalState().n");
+  assert.equal(w.eval(`evoSilGuess("${wrong}")`), false);
+  assert.equal(w.eval(`evoSilGuess("${wrong}")`), null, "the same guess twice is refused");
+  assert.equal(w.eval(`evoSilGuess("${q.sp}")`), true); assert.equal(w.eval("evoGalState().n"), sh + 5);
+  assert.equal(w.eval(`evoSilGuess("${q.sp}")`), null, "one win a day");
+  at("2026-12-25T10:00:00Z");
+  const q2 = ev(w, `evoSilOf(${e})`), cr = w.eval("evoState().cristaux || 0");
+  assert.equal(w.eval(`evoSilGuess("${q2.sp}")`), true); assert.equal(w.eval("evoState().cristaux"), cr + 15, "first time: shards and cristaux");
+  at("2026-12-26T10:00:00Z");
+  const q3 = ev(w, `evoSilOf(${e})`);
+  for (const sp of q3.choices.filter((x) => x !== q3.sp).slice(0, 2)) w.eval(`evoSilGuess("${sp}")`);
+  assert.equal(w.eval(`evoSilGuess("${q3.sp}")`), null, "no third guess");
+  // Bingo: 2 silhouettes found so far; the top row (Fire, silhouettes, draws) pays a line
+  assert.equal(w.eval("evoBingoState(evoCurrentEvent()).n.sil"), 2);
+  const sh2 = w.eval("evoGalState().n");
+  w.eval("evoEventProgress('killsType', 300, ['fire']); evoEventProgress('killsType', 999, ['water']); evoEventProgress('draftDraws', 10)");
+  assert.equal(w.eval("Object.keys(evoBingoState(evoCurrentEvent()).lines).length"), 0);
+  w.eval("evoEventProgress('silhouette', 1)");
+  assert.deepEqual(Object.keys(ev(w, "evoBingoState(evoCurrentEvent()).lines")), ["0"]); assert.ok(w.eval("evoGalState().n") >= sh2 + 15);
+  // Grand finale: shut before 31/12, 3 shows a day, milestones on the best run
+  assert.equal(w.eval("evoBqStart()"), false);
+  at("2026-12-31T20:00:00Z");
+  assert.equal(w.eval("evoBqStart()"), true);
+  for (let n = 3; n <= 8; n++) {
+    const seq = ev(w, "evoBqRun.seq"); assert.equal(seq.length, n);
+    seq.forEach((k, i) => assert.equal(w.eval(`evoBqTap(${k})`), i < n - 1 ? "ok" : "next"));
+  }
+  const seq = ev(w, "evoBqRun.seq");
+  assert.equal(w.eval(`evoBqTap(${(seq[0] + 1) % 6})`), "fail");
+  assert.equal(w.eval("evoBqState(evoCurrentEvent()).best"), 8);
+  assert.deepEqual(Object.keys(ev(w, "evoBqState(evoCurrentEvent()).paid")).sort(), ["4", "6", "8"]);
+  assert.ok(w.eval("item.comet.got") >= 1, "the Comet accessory");
+  assert.equal(w.eval("evoBingoState(evoCurrentEvent()).n.bouquet"), 1);
+  assert.equal(w.eval("evoBqStart() && evoBqStart()"), true); assert.equal(w.eval("evoBqStart()"), false, "3 shows a day");
+  w.eval("evoBqEnd(0)");
+  // Full card: the rest of the squares, then a New Year card
+  const cards = w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length");
+  w.eval("evoEventProgress('killsType', 300, ['fairy']); evoEventProgress('alphas', 5); evoEventProgress('expeditions', 3); evoEventProgress('eventBoss', 4)");
+  for (let k = 1; k <= 6; k++) w.eval(`evoMidWin({ ev: "new-year-2027", k: ${k} })`);
+  assert.ok(w.eval("evoBingoState(evoCurrentEvent()).full") > 0);
+  assert.equal(Object.keys(ev(w, "evoBingoState(evoCurrentEvent()).lines")).length, 8);
+  assert.ok(w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length") >= cards + 1);
+  // Screens in both languages, no missing key
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
+    const html = w.eval("evoEventTab()");
+    for (const c of ["evo-sil", "evo-bingo", "evo-bq", "evo-mid"]) assert.match(html, new RegExp(c));
+    assert.doesNotMatch(html, /\b(sil|bingo|bq|obj)\.[a-zA-Z]+\b(?![^<]*>)/);
+    w.eval("evoBqPlay()"); // a show in the popup, then closed: it counts as over
+  }
+  // Draft week 3 opens on New Year's Day; weeks 1 and 2 keep their end dates; the Gallery is unchanged
+  w.evoNy = data.events.find((x) => x.id === "new-year-2027");
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2026-12-31T12:00:00Z'))"), [0, 1]);
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-01T12:00:00Z'))"), [0, 1, 2]);
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-03T12:00:00Z'))"), [1, 2]);
+  assert.equal(w.eval("new Date(evoEdWeekEnd(evoNy, 1)).toISOString().slice(0, 10)"), "2027-01-04");
+  assert.deepEqual(ev(w, "evoGalCards(evoNy).map(c => c.sp)"), ["chiYu", "armarouge", "ceruledge", "hisuianArcanine", "arcanine"]);
+  const ps = ev(w, "Object.keys(EVO_PS_TIER)");
+  for (const k of w.evoNy.draft.weeks) for (const c of k.A) for (const [p] of c.ps) assert.ok(ps.includes(p), p);
+  // After the event: nothing shown, progress does not throw
+  at("2027-01-06T10:00:00Z");
+  assert.notEqual(w.eval("evoCurrentEvent().id"), "new-year-2027");
+  assert.equal(w.eval("evoNyHtml(evoCurrentEvent())"), "");
+  w.eval("evoEventProgress('silhouette', 1); evoEventProgress('killsType', 1, ['fire'])");
+  assert.deepEqual(errors, []);
   close();
 });

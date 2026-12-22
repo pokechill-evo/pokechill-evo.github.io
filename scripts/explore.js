@@ -572,6 +572,7 @@ for (let t of thresholds) {
     if (areas[saved.currentArea].difficulty == tier3difficulty) wildPkmnHp = 398000
     if (areas[saved.currentArea].difficulty == tier4difficulty) wildPkmnHp = 1302000
     if (areas[saved.currentArea].difficulty == tier5difficulty) wildPkmnHp = 2170000 // Evo: 5 bars
+    if (areas[saved.currentArea].evoHp) wildPkmnHp = areas[saved.currentArea].evoHp // Evo: rift HP (rifts.js)
 
     
 
@@ -656,7 +657,7 @@ function updateItemsGot(){
 
         divItem.dataset.item = i
 
-        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/items/${i}.png"> <span>x${item[i].newItem}</span>`;
+        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/${item[i].type === "decor" ? "decor" : "items"}/${i}.png"> <span>x${item[i].newItem}</span>`;
         if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${format(move[item[i].move].type)}.png"> <span>x${item[i].newItem}</span>`;
 
 
@@ -1008,7 +1009,7 @@ function leaveCombat(){
         const divItem = document.createElement("div");
         divItem.className = "area-end-item";
         divItem.dataset.item = i
-        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/items/${i}.png"><span>+${item[i].newItem}</span>`;
+        if (item[i].type !== "tm") divItem.innerHTML = `<img src="img/${item[i].type === "decor" ? "decor" : "items"}/${i}.png"><span>+${item[i].newItem}</span>`;
         if (item[i].type == "tm") divItem.innerHTML = `<img src="img/items/tm${format(move[item[i].move].type)}.png"><span>+${item[i].newItem}</span>`;
         document.getElementById("area-end-item-list").appendChild(divItem);
 
