@@ -1578,6 +1578,19 @@ test("lot 66 (19/12): rift Pokemon fight with a chosen set, a card never has wor
   close();
 });
 
+test("fracture (22/12): hold a villain for the trainer preview, a Pokémon for its sheet, like the VS list", async () => {
+  const { window: w, close } = await boot();
+  w.eval("areas.vsPokemonProfessorOak.defeated = true");
+  const h = w.eval("evoFractureTab()");
+  assert.match(h, /data-frac="0"/);
+  assert.match(h, /data-pkmn="\w+"/);
+  w.eval(`document.body.insertAdjacentHTML("beforeend", '<div id="fx">' + evoFractureTab() + '</div>')`);
+  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-rift-info b').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
+  assert.ok(w.eval("areas.evoFracPreview && areas.evoFracPreview.team.slot1.id === EVO_FRACTURES[0].team[0]"), "the preview area holds the villain's team");
+  assert.equal(w.eval("areas.evoFracPreview.level"), w.eval("EVO_FRACTURES[0].lvl"));
+  close();
+});
+
 test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, old saves load", async () => {
   const { window: w, close } = await boot(); // the midgame fixture has no Fracture state: an old save
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);

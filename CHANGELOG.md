@@ -2,13 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Non publié]
+## [Evo 1.17 — 7.37.0-evo] — 2026-12-22
 
 ### Ajouté
 - Amis en ligne (joueurs connectés) : l'onglet Amis revient. Profil public (pseudo, code ami court, équipe vitrine, GEN) publié seulement après accord du joueur, avec un avertissement de ne pas mettre son vrai nom ; ajout d'un ami par son code, pseudo, équipe et temps au boss toujours à jour, combat amical contre son équipe du moment, retrait. Sans compte, les codes PK-… restent comme avant.
 - Boss de la semaine : classement en ligne (50 meilleurs temps, ton rang, filtre Amis). Le temps est mesuré du début réel du combat à la victoire ; seul un meilleur temps remplace l'ancien. Sans compte, une note invite à se connecter.
 - Règles Firestore : profils et temps lisibles par les joueurs connectés, écrits seulement par leur propriétaire, champs et tailles vérifiés (temps entre 10 s et 24 h).
 - Confidentialité : ce qui devient public et qui le voit. Supprimer son compte efface aussi le profil et les temps.
+### Modifié
+- La Fracture garde les réflexes des VS : appui long (ou clic droit) sur un méchant pour voir son équipe et le terrain, appui sur un Pokémon pour sa fiche.
+- Écran de fin de combat : « Aucun nouvel objet ni Pokémon » traduit en français.
 
 ## [Evo 1.16 — 7.36.0-evo] — 2026-12-22
 
