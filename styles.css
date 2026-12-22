@@ -7748,6 +7748,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-slot.on { border-color: #60c2df; }
 .evo-slots-card .evo-slot p { margin: .1rem 0; opacity: .9; } .evo-slot small { opacity: .7; } .evo-slot b { overflow-wrap: anywhere; }
 .evo-slot .evo-btn, .evo-slots-card .evo-tuto-foot .evo-btn, #evo-slot-back { color: inherit; font: inherit; white-space: nowrap; min-height: 2.6rem; }
+.evo-slot-bk { display: block; opacity: .75; } .evo-slot-bk a { color: inherit; padding: .3rem .1rem; display: inline-block; }
 .evo-slot-cur { white-space: nowrap; color: #8fd9ee; }
 .evo-slots-back { z-index: 1101; }
 #evo-cloud-box { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid rgba(255,255,255,.15); }
