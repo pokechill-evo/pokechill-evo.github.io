@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Modifié
+- Méga-Dimension : ★ ajoute Méga-Golemastoc et Méga-Crabominable (rang S), et la 1re victoire sur une Méga donne aussi sa Méga-Gemme (puis la version renforcée pour en farmer) ; Méga-Brutapode et Méga-Baggaïd ont maintenant leur gemme. ★★ : Sylveroy retiré. ★★★★ : Zacian Épée Suprême et Zamazenta Bouclier Suprême ajoutés ; chaque Pokémon tient et donne son propre objet (Épée Rouillée, Bouclier Rouillé, Méga-Gemmes Latias / Latios / Heatran, Maxi Miel, Pointeau ADN, Nécrosol, Nécroluna, Rênes de l'Unité), qui augmente ses dégâts quand il le tient, comme une Méga-Gemme. ★★★★★ : Éthernatos Infinimax ajouté.
+
 ## [Evo 1.15 — 7.35.0-evo] — 2026-12-22
 
 ### Ajouté

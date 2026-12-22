@@ -2738,7 +2738,7 @@ function exploreCombatPlayer() {
 
 
         //held items w specific damage bonus
-        if (item[team[exploreActiveMember].item]?.heldBonusPkmn && item[team[exploreActiveMember].item].heldBonusPkmn() == team[exploreActiveMember].pkmn.id) totalPower *= item[team[exploreActiveMember].item].heldBonusPower()
+        if (item[team[exploreActiveMember].item]?.heldBonusPkmn && (item[team[exploreActiveMember].item].heldBonusPkmn() == team[exploreActiveMember].pkmn.id || item[team[exploreActiveMember].item].heldBonusAlso?.includes(team[exploreActiveMember].pkmn.id))) totalPower *= item[team[exploreActiveMember].item].heldBonusPower()
 
         if (nextMove.power === 0) totalPower = 0
 
@@ -6785,7 +6785,7 @@ function updateItemBag(){
 
         if (item[i].type !== "held") {
             if (item[i].heldBonusPower === undefined) continue;
-            if (saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn!==item[i].heldBonusPkmn?.()) continue;
+            if (saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn!==item[i].heldBonusPkmn?.() && !item[i].heldBonusAlso?.includes(saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn)) continue;
         }
               //prevents equipping duplicated items
         if (saved.previewTeams[saved.currentPreviewTeam].slot1.item == i) continue

@@ -12640,7 +12640,6 @@ pkmn.golurk = {
     hiddenAbility: ability.moxie,
 }
 
-/*
 pkmn.megaGolurk = {
   type: ["ground","ghost"],
   bst: {
@@ -12650,9 +12649,9 @@ pkmn.megaGolurk = {
     satk: 70,
     sdef: 105,
     spe: 55,
-  }
+  },
+    hiddenAbility: ability.moxie,
 }
-*/
 
 // 624 Pawniard → Bisharp → Kingambit
 pkmn.pawniard = {
@@ -15330,8 +15329,6 @@ pkmn.crabominable = {
     signature : move.iceHammer
 }
 
-/*
-
 pkmn.megaCrabominable = {
   type: ["fighting","ice"],
   bst: {
@@ -15341,10 +15338,10 @@ pkmn.megaCrabominable = {
     satk: 62,
     sdef: 107,
     spe: 33,
-  }
+  },
+    hiddenAbility: ability.icyPelt,
+    signature : move.iceHammer
 }
-
-*/
 
 // 741 Oricorio
 pkmn.oricorioBaile = {
@@ -18061,6 +18058,20 @@ pkmn.eternatus = {
     def: 95,
     satk: 145,
     sdef: 95,
+    spe: 130,
+  },
+    hiddenAbility: ability.supremeOverlord,
+}
+
+// Eternamax Eternatus (Evo 22/12: the 5-star rift)
+pkmn.eternatusEternamax = {
+  type: ["poison","dragon"],
+  bst: {
+    hp: 255,
+    atk: 115,
+    def: 250,
+    satk: 125,
+    sdef: 250,
     spe: 130,
   },
     hiddenAbility: ability.supremeOverlord,
