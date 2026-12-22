@@ -11,16 +11,16 @@
 // and the Heart ends on Eternamax Eternatus (phase 2): the Fracture ribbon, a daily 1/20 shiny roll.
 
 const EVO_FRACTURES = [
-  { id: "rocket", sig: { field: "unnerve" }, decor: "blackScarf", sprite: "rocketGruntM", lvl: 150, diff: 30, field: "stealthRocks", cr: 1, unlock: "daily", reward: ["bottleCap", 50], team: ["arbok", "weezing", "muk", "golbat", "raticate", "houndoom"] },
-  { id: "magma", sig: { team: "burn" }, decor: "redHeaddress", sprite: "maxie", lvl: 155, diff: 34, field: "harshSun", cr: 1, reward: ["autoRefightTicket", 1], team: ["camerupt", "mightyena", "torkoal", "crobat", "weezing", "groudon"] },
-  { id: "aqua", sig: { team: "spedown1" }, decor: "blueScarf", sprite: "archie", lvl: 160, diff: 38, field: "heavyRain", cr: 2, unlock: "corrupt", reward: ["abilityCapsule", 1], team: ["sharpedo", "crawdaunt", "walrein", "mightyena", "crobat", "kyogre"] },
-  { id: "galactic", sig: { team: "confused" }, decor: "comet", sprite: "cyrus", lvl: 165, diff: 42, field: "trickField", cr: 2, reward: ["bottleCap", 100], team: ["weavile", "honchkrow", "crobat", "gyarados", "houndoom", "giratina"] },
-  { id: "plasma", sig: { team: "freeze", turns: 2 }, decor: "purpleHeaddress", sprite: "ghetsis", lvl: 170, diff: 46, field: "weakeningCurse", cr: 3, reward: ["autoRefightTicket", 2], team: ["hydreigon", "bisharp", "seismitoad", "eelektross", "cofagrigus", "kyuremBlack"] },
-  { id: "colress", sig: { self: ["defup1", "sdefup1"] }, decor: "gorgeousSpecs", sprite: "colress", lvl: 175, diff: 50, field: "ironBody", cr: 3, reward: ["abilityCapsule", 2], team: ["magnezone", "klinklang", "metagross", "beheeyem", "porygonZ", "genesect"] },
-  { id: "aether", sig: { self: ["atkup1", "satkup1"] }, decor: "coloredParasol", sprite: "lusamine2", lvl: 180, diff: 54, field: "wonderWard", cr: 4, reward: ["bottleCap", 150], team: ["bewear", "clefable", "milotic", "mismagius", "lilligant", "necrozma"] },
-  { id: "skull", sig: { team: "poisoned" }, decor: "blackSpecs", sprite: "guzma", lvl: 185, diff: 58, field: "noMercy", cr: 4, reward: ["autoRefightTicket", 3], team: ["golisopod", "scizor", "pinsir", "ariados", "masquerain", "buzzwole"] },
-  { id: "giovanni", sig: { self: ["atkup2"] }, decor: "wealthyCoins", sprite: "giovanni", lvl: 190, diff: 62, field: "unnerve", cr: 5, reward: ["abilityCapsule", 3], team: ["nidoking", "nidoqueen", "rhyperior", "garchomp", "persian", "mewtwo"] },
-  { id: "heart", sig: { hidden: "eternatusEternamax" }, decor: "mysticSmoke", sprite: "shadow", lvl: 200, diff: 70, field: "neutralisingGas", cr: 5, reward: ["bottleCap", 300], gift: "eternatus", team: ["darkrai", "yveltal", "giratinaOrigin", "guzzlord", "hoopaUnbound", "eternatus"] },
+  { id: "rocket", bg: "town", sig: { field: "unnerve" }, decor: "blackScarf", sprite: "rocketGruntM", lvl: 150, diff: 30, field: "stealthRocks", cr: 1, unlock: "daily", reward: ["bottleCap", 50], team: ["arbok", "weezing", "muk", "golbat", "raticate", "houndoom"] },
+  { id: "magma", bg: "volcano", sig: { team: "burn" }, decor: "redHeaddress", sprite: "maxie", lvl: 155, diff: 34, field: "harshSun", cr: 1, reward: ["autoRefightTicket", 1], team: ["camerupt", "mightyena", "torkoal", "crobat", "weezing", "groudon"] },
+  { id: "aqua", bg: "sea", sig: { team: "spedown1" }, decor: "blueScarf", sprite: "archie", lvl: 160, diff: 38, field: "heavyRain", cr: 2, unlock: "corrupt", reward: ["abilityCapsule", 1], team: ["sharpedo", "crawdaunt", "walrein", "mightyena", "crobat", "kyogre"] },
+  { id: "galactic", bg: "mountain", sig: { team: "confused" }, decor: "comet", sprite: "cyrus", lvl: 165, diff: 42, field: "trickField", cr: 2, reward: ["bottleCap", 100], team: ["weavile", "honchkrow", "crobat", "gyarados", "houndoom", "giratina"] },
+  { id: "plasma", bg: "iceCave", sig: { team: "freeze", turns: 2 }, decor: "purpleHeaddress", sprite: "ghetsis", lvl: 170, diff: 46, field: "weakeningCurse", cr: 3, reward: ["autoRefightTicket", 2], team: ["hydreigon", "bisharp", "seismitoad", "eelektross", "cofagrigus", "kyuremBlack"] },
+  { id: "colress", bg: "lab", sig: { self: ["defup1", "sdefup1"] }, decor: "gorgeousSpecs", sprite: "colress", lvl: 175, diff: 50, field: "ironBody", cr: 3, reward: ["abilityCapsule", 2], team: ["magnezone", "klinklang", "metagross", "beheeyem", "porygonZ", "genesect"] },
+  { id: "aether", bg: "trench", sig: { self: ["atkup1", "satkup1"] }, decor: "coloredParasol", sprite: "lusamine2", lvl: 180, diff: 54, field: "wonderWard", cr: 4, reward: ["bottleCap", 150], team: ["bewear", "clefable", "milotic", "mismagius", "lilligant", "necrozma"] },
+  { id: "skull", bg: "cave", sig: { team: "poisoned" }, decor: "blackSpecs", sprite: "guzma", lvl: 185, diff: 58, field: "noMercy", cr: 4, reward: ["autoRefightTicket", 3], team: ["golisopod", "scizor", "pinsir", "ariados", "masquerain", "buzzwole"] },
+  { id: "giovanni", bg: "tower", sig: { self: ["atkup2"] }, decor: "wealthyCoins", sprite: "giovanni", lvl: 190, diff: 62, field: "unnerve", cr: 5, reward: ["abilityCapsule", 3], team: ["nidoking", "nidoqueen", "rhyperior", "garchomp", "persian", "mewtwo"] },
+  { id: "heart", bg: "space", sig: { hidden: "eternatusEternamax" }, decor: "mysticSmoke", sprite: "shadow", lvl: 200, diff: 70, field: "neutralisingGas", cr: 5, reward: ["bottleCap", 300], gift: "eternatus", team: ["darkrai", "yveltal", "giratinaOrigin", "guzzlord", "hoopaUnbound", "eternatus"] },
 ]
 const EVO_FRAC_CORR_MAX = 5
 const EVO_FRAC_TIER = ["bronze", "bronze", "bronze", "silver", "silver", "silver", "gold", "gold", "gold", "crimson"] // colour = tier only
@@ -50,7 +50,7 @@ function evoFracPrep(id, i, cl = 0) {
   const f = EVO_FRACTURES[i], lvl = f.lvl + 10 * cl
   const area = evoSocArea(id, t("frac.n." + f.id), f.sprite)
   evoSocFill(area, f.team.filter((sp) => pkmn[sp]).map((sp) => ({ sp, lvl, mv: [] })))
-  area.background = "volcano"
+  area.background = f.bg
   area.difficulty = Math.round(f.diff * (1 + 0.3 * cl))
   const fx = evoFracFields(i)
   area.fieldEffect = fx.length ? fx.map((x) => field[x].id) : undefined // the area is reused: always reset
@@ -94,11 +94,13 @@ ribbon.evoFracture = { get name() { return t("frac.ribbon") }, get description()
 // Hold (or right-click) a villain: the game's own trainer preview (team, field). A Pokémon: its sheet, as in the VS list.
 document.addEventListener("contextmenu", (e) => {
   const el = e.target.closest?.("[data-frac]")
-  if (!el || e.target.closest("[data-pkmn]")) return
+  if (!el || el.classList.contains("locked") || e.target.closest("[data-pkmn]")) return
   const i = Number(el.dataset.frac)
   if (!EVO_FRACTURES[i]) return
-  evoFracPrep("evoFracPreview", i, evoFracView.corr[i] || 0)
+  const f = EVO_FRACTURES[i], first = !evoFracState().won[f.id], area = evoFracPrep("evoFracPreview", i, first ? 0 : evoFracView.corr[i] || 0)
+  area.reward = first ? [item[f.reward[0]], pkmn[f.gift]].filter(Boolean) : undefined
   tooltipData("trainer", "evoFracPreview")
+  document.getElementById("preview-field-effects")?.insertAdjacentHTML("afterend", `<div class="evo-frac-note"><b>${t("frac.s." + f.id)}</b> ${t("frac.sd." + f.id)}</div>`)
 })
 function evoFracBattle(i, cl = evoFracView.corr[i] || 0) {
   const st = evoFracState()
@@ -142,14 +144,13 @@ function evoFracWin(run) {
   exitCombat = function () {
     const frac = saved.lastAreaJoined === "evoFracture"
     const r = base.apply(this, arguments)
-    if (frac) evoOpenPanel("fracture")
+    if (frac) evoFracGo()
     return r
   }
 }
 window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoFracture") saved.lastAreaJoined = undefined })
 
 // ---- the tab: VS becomes the Fracture once the reveal has played ----
-let evoFracVsDirect = false
 function evoFracMenu() {
   const el = document.getElementById("menu-item-vs")
   if (!el) return
@@ -159,13 +160,11 @@ function evoFracMenu() {
   if (img) img.src = on ? "img/icons/bhole.png" : "img/items/vs.png"
   if (span) span.textContent = on ? t("tab.fracture") : "VS"
 }
-function evoFracToVs() { evoClosePanel(); evoFracVsDirect = true; try { switchMenu("vs") } finally { evoFracVsDirect = false } }
 {
   const base = switchMenu
   switchMenu = function (id) {
-    if (id !== "vs" || evoFracVsDirect || !evoFracUnlocked() || saved.currentArea !== undefined) return base.apply(this, arguments)
-    if (!evoFracState().seen) return evoFracReveal()
-    evoOpenPanel("fracture")
+    if (id !== "vs" || !evoFracUnlocked() || evoFracState().seen || saved.currentArea !== undefined) return base.apply(this, arguments)
+    return evoFracReveal()
   }
 }
 // The reveal: a crack, a red flash, the title. Tap to skip. Plays once, then the tab is swapped.
@@ -178,39 +177,82 @@ function evoFracReveal() {
   el.id = "evo-frac-reveal"
   el.innerHTML = `<div class="evo-frac-crack"></div><div class="evo-frac-reveal-txt"><h2>${t("tab.fracture")}</h2><p>${t("frac.reveal")}</p></div>`
   document.body.appendChild(el)
-  const done = () => { clearTimeout(timer); el.remove(); evoFracMenu(); evoOpenPanel("fracture") }
+  const done = () => { clearTimeout(timer); el.remove(); evoFracMenu(); evoFracGo() }
   const timer = setTimeout(done, 3200)
   el.addEventListener("click", done)
 }
 setInterval(() => { try { if (evoFracUnlocked() && !evoFracState().seen && saved.currentArea === undefined && !document.getElementById("evo-panel")?.style.display?.includes("flex")) evoFracReveal(); evoFracMenu() } catch (e) {} }, 2000)
 evoFracMenu()
 
-// ---- the panel ----
-function evoFracEmblem(i, won) { return `<div class="evo-frac-emblem ${EVO_FRAC_TIER[i]} ${won ? "" : "dim"}"><img src="img/trainers/${EVO_FRACTURES[i].sprite}.png" alt=""></div>` }
+// ---- the screen: it lives in the VS menu, with the VS cards (22/12, owner: "we lost the VS landmarks, too much text") ----
+// Tap the next villain = pick your team, hold = the VS preview. Beaten villains become medals: tap one for a rematch.
+function evoFracEmblem(i) { return `<div class="evo-frac-emblem ${EVO_FRAC_TIER[i]}"><img src="img/trainers/${EVO_FRACTURES[i].sprite}.png" alt=""></div>` }
+function evoFracBg(f) { return `style="background-image:linear-gradient(90deg, #1c0a0eee 25%, #1c0a0e55 75%), url(img/bg/${f.bg}.png)"` }
+function evoFracLevel(f, cl = 0) { return t("evb.lvl", { lvl: f.lvl + 10 * cl }) }
 function evoFractureTab() {
-  if (!evoFracUnlocked()) return `<div class="evo-rift-lock"><img src="img/trainers/oak.png" alt=""><h3>${t("tab.fracture")}</h3><p>${t("frac.locked")}</p></div>`
-  const st = evoFracState()
-  const row = (f, i) => {
-    const open = evoFracOpen(i, st), won = !!st.won[f.id], max = evoFracCorrMax(i, st), cl = Math.min(evoFracView.corr[i] || 0, max)
-    const reward = !won ? `${f.reward[1]} ${format(f.reward[0])}${f.gift ? " + " + format(f.gift) : ""}${f.decor ? " + " + format(f.decor) : ""}${f.unlock ? " + " + t("frac.sig." + f.unlock) : ""}`
-      : evoFracHas("daily", st) ? (st.paid[f.id] ? t("rift.paid") : t("rift.daily", { n: (f.cr + cl) * 2 })) : t("frac.beaten")
-    const corr = max ? `<div class="evo-frac-corr">${t("frac.corr")} ${[...Array(max + 1).keys()].map((c) => `<span class="evo-btn small ${c === cl ? "on" : ""}" onclick="evoFracView.corr[${i}]=${c}; evoRenderPanel()">${c}</span>`).join("")}</div>` : ""
-    return `<div class="evo-frac ${open ? "" : "locked"}" data-i="${i}" data-frac="${i}">
-      ${evoFracEmblem(i, won)}
-      <div class="evo-rift-info"><b>${t("frac.n." + f.id)}</b> <small>${t("evb.lvl", { lvl: f.lvl + 10 * cl })}</small>
-        <div class="evo-frac-team">${f.team.filter((sp) => pkmn[sp]).map((sp) => `<span class="evo-frac-pk" data-pkmn="${sp}" onclick="event.stopPropagation(); tooltipData('pkmn', '${sp}')" title="${format(sp)}">${evoSprite(sp, 1.6)}</span>`).join("")}</div>
-        <div class="evo-hint evo-rift-field">${t("boss.field")} <b>${evoFracFields(i, st).map((x) => t("boss.f." + x)).join(" · ")}</b></div>
-        <div class="evo-hint evo-frac-sigline"><b>${t("frac.s." + f.id)}</b> ${t("frac.sd." + f.id)}</div>
-        <div class="evo-hint">${reward}</div>${corr}</div>
-      ${open ? `<div class="evo-btn" onclick="evoFracBattle(${i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("frac.next")}</span>`}</div>`
+  const st = evoFracState(), all = EVO_FRACTURES.map((f, i) => [f, i]), won = all.filter(([f]) => st.won[f.id])
+  const medal = ([f, i]) => `<div class="evo-frac-medal" data-frac="${i}" onclick="evoFracSheet(${i})" title="${t("frac.n." + f.id)}">${evoFracEmblem(i)}${st.corr[f.id] ? `<i>${st.corr[f.id]}</i>` : ""}${evoFracHas("daily", st) && !st.paid[f.id] ? '<em class="evo-frac-due"></em>' : ""}</div>`
+  const card = ([f, i]) => evoFracOpen(i, st)
+    ? `<div class="vs-card evo-frac-card" data-frac="${i}" onclick="evoFracBattle(${i})"><div class="vs-card-bg" ${evoFracBg(f)}></div>
+        <span class="explore-ticket-left"><span class="evo-frac-name">${t("frac.n." + f.id)}</span><span><strong>${evoFracLevel(f)}</strong><strong class="sig">${t("frac.t." + f.id)}</strong></span></span>
+        <div class="vs-card-left"><img class="sprite-trim" src="img/trainers/${f.sprite}.png" alt=""></div></div>`
+    : `<div class="vs-card evo-frac-card locked"><div class="vs-card-bg" ${evoFracBg(f)}></div>
+        <span class="explore-ticket-left"><span class="evo-frac-name">???</span><span><strong>${evoFracLevel(f)}</strong></span></span>
+        <div class="vs-card-left"><img class="sprite-trim" src="img/trainers/${f.sprite}.png" alt=""></div></div>`
+  return `${won.length ? `<div class="evo-frac-medals"><b>${t("frac.rematch")} <small>${won.length}/${all.length}</small></b><div>${won.map(medal).join("")}</div></div>` : ""}
+    ${won.length === all.length ? `<div class="evo-frac-end">${t("frac.end")}</div>` : all.filter(([f]) => !st.won[f.id]).map(card).join("")}`
+}
+// Rematch sheet: team, conditions, corruption dial, fight.
+function evoFracSheet(i) {
+  const st = evoFracState(), f = EVO_FRACTURES[i], max = evoFracCorrMax(i, st), cl = Math.min(evoFracView.corr[i] || 0, max)
+  const daily = evoFracHas("daily", st) && (st.paid[f.id] ? "✔ " + t("frac.paidToday") : `${EVO_CRISTAL}${(f.cr + cl) * 2}`)
+  const step = (n, txt) => `<span class="evo-btn ${n < 0 || n > max ? "off" : ""}" ${n < 0 || n > max ? "" : `onclick="evoFracView.corr[${i}]=${n}; evoFracSheet(${i})"`}>${txt}</span>`
+  evoPopup(`<div class="evo-frac-hero" ${evoFracBg(f)} data-frac="${i}"><div><b>${t("frac.n." + f.id)}</b><small>${evoFracLevel(f, cl)}</small></div><img src="img/trainers/${f.sprite}.png" alt=""></div>
+    <div class="evo-frac-team">${f.team.filter((sp) => pkmn[sp]).map((sp) => `<span data-pkmn="${sp}" title="${format(sp)}">${evoSprite(sp, 2.6)}</span>`).join("")}</div>
+    <div class="evo-frac-pills"><span class="sig">${t("frac.t." + f.id)}</span>${evoFracFields(i, st).filter((x) => x !== f.sig?.field).map((x) => `<span ${x === evoFracUnstable() ? 'class="day"' : ""}>${t("boss.f." + x)}</span>`).join("")}</div>
+    ${max ? `<div class="evo-frac-dial"><b>${t("frac.corr")}</b>${step(cl - 1, "−")}<strong>${cl}</strong>${step(cl + 1, "+")}</div>` : ""}
+    ${daily ? `<div class="evo-frac-daily">${t("frac.daily")} ${daily}</div>` : ""}`)
+  document.querySelector("#evo-pop .evo-tuto-foot").innerHTML = `<a class="evo-tuto-skip" onclick="evoPopClose()">${t("close")}</a><b class="evo-btn" onclick="evoPopClose(); evoFracBattle(${i})">${t("boss.fight")}</b>`
+}
+function evoFracHelp() {
+  const line = (ico, k) => `<p><img src="img/${ico}.png" alt=""><span>${t(k)}</span></p>`
+  evoPopup(`<h3>${t("tab.fracture")}</h3><div class="evo-frac-help">${line("trainers/" + EVO_FRACTURES[0].sprite, "frac.h1")}${line("items/vs", "frac.h2")}${line("icons/bhole", "frac.h3")}${evoFracHas("corrupt") ? line("trainers/" + EVO_FRACTURES[2].sprite, "frac.h4") : ""}</div>`)
+  document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("close")
+}
+// Opens the VS menu on the Fracture (after the reveal, after a fight).
+function evoFracGo() {
+  evoClosePanel()
+  switchMenu("vs")
+  if (document.getElementById("menu-button")?.classList.contains("menu-button-open")) openMenu()
+}
+let evoFracTrainers = false // true = the last VS trainers are shown instead
+{
+  const base = updateVS, front = updateFrontier, on = () => evoFracUnlocked() && !!evoFracState().seen
+  const tab = (el, txt) => { const s = el?.querySelector("svg"); if (s) el.replaceChildren(s, txt) }
+  updateVS = function () {
+    const r = base.apply(this, arguments)
+    if (!on()) return r
+    const sel = document.getElementById("vs-selector"), left = Object.values(areas).some((a) => a.type === "vs" && !a.defeated)
+    const [mine, frontier] = sel.children
+    if (left) { // trainers skipped before Oak stay reachable
+      const vs = mine.cloneNode(true)
+      tab(vs, t("frac.toVs")); vs.setAttribute("onclick", "evoFracTrainers = true; updateVS()")
+      sel.insertBefore(vs, frontier)
+      if (!evoFracTrainers) vs.removeAttribute("style")
+    }
+    tab(mine, t("tab.fracture")); mine.setAttribute("onclick", "evoFracTrainers = false; updateVS()")
+    if (left && evoFracTrainers) { mine.removeAttribute("style"); return r }
+    mine.style.cssText = "background:#8a1f28; outline:solid 1px #ff5a4a; color:white; z-index:2"
+    const head = document.getElementById("vs-menu-header"), [title, help] = head.querySelectorAll("span")
+    tab(title, t("tab.fracture"))
+    if (help) { delete help.dataset.help; help.setAttribute("onclick", "evoFracHelp()"); help.style.cursor = "pointer" }
+    head.style.backgroundImage = "linear-gradient(#5a0a1455, #1c0a0ecc), url(img/bg/volcano.png)"
+    document.getElementById("vs-listing").innerHTML = evoFractureTab()
+    return r
   }
-  const sig = (m) => { const f = EVO_FRACTURES.find((x) => x.unlock === m), on = evoFracHas(m, st); return `<div class="evo-frac-sig ${on ? "on" : ""}">${evoFracEmblem(EVO_FRACTURES.indexOf(f), on)}<div><b>${t("frac.sig." + m)}</b><div class="evo-hint">${on ? t("frac.sigd." + m) : t("frac.sigLock", { name: t("frac.n." + f.id) })}</div></div></div>` }
-  return `<div class="evo-frac-world">
-    <div class="evo-hint">${t("frac.intro")}</div>
-    <div class="evo-frac-trophies"><b>${t("frac.trophies", { n: EVO_FRACTURES.filter((f) => st.won[f.id]).length, max: EVO_FRACTURES.length })}</b>
-      <div>${EVO_FRACTURES.map((f, i) => `<span class="evo-frac-trophy" title="${t("frac.n." + f.id)}">${evoFracEmblem(i, !!st.won[f.id])}${st.corr[f.id] ? `<i>${st.corr[f.id]}</i>` : ""}</span>`).join("")}</div></div>
-    <div class="evo-frac-sig on evo-frac-unstable"><div><b>${t("frac.unstable")}</b> ${t("boss.f." + evoFracUnstable())}<div class="evo-hint">${t("frac.unstableD")}</div></div></div>
-    <div class="evo-frac-sigs">${sig("daily")}${sig("corrupt")}</div>
-    ${EVO_FRACTURES.map(row).join("")}
-    <div class="evo-btn" onclick="evoFracToVs()"><img src="img/items/vs.png" alt="">${t("frac.toVs")}</div></div>`
+  updateFrontier = function () {
+    const r = front.apply(this, arguments), first = document.getElementById("vs-selector")?.firstElementChild
+    if (on() && first) tab(first, t("tab.fracture"))
+    return r
+  }
 }

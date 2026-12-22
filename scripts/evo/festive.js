@@ -257,7 +257,7 @@ function evoResHtml(ev = evoCurrentEvent()) {
 // "bingo": a 3x3 card filled by normal play; each row/column/diagonal pays, the full card pays more.
 // "bouquet": New Year's Eve and Day only, a memory game (repeat the fireworks), a few shows a day, milestone rewards.
 const evoUtcDay = (now = Date.now()) => Math.floor(now / 86400000)
-function evoNyReward(r = {}) { return [evoResReward(r), r.decor ? `<img class="evo-ico" src="img/decor/${r.decor}.png" alt="">${format(r.decor)}` : "", r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].filter(Boolean).join(" ") }
+function evoNyReward(r = {}) { return [evoResReward(r), r.decor ? `<img class="evo-ico" src="img/decor/${r.decor}.png" alt="">${format(r.decor)}` : "", r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ny.card", { ed: t("ed." + r.card) })}</span>` : ""].filter(Boolean).join(" ") }
 function evoNyPay(r, ev, why) { if (r.shards) evoGalGain(r.shards, why); if (r.decor) evoGive(r.decor, 1); evoGiveReward(r, ev) }
 
 // 7a. Who's that Pokemon?
@@ -404,6 +404,7 @@ function evoBqPress(k) {
 function evoBqPlay() {
   if (!evoBqStart()) return false
   evoPopup(`<h3>🎇 ${t("bq.title")}</h3><div id="evo-bq"><div class="evo-hint" id="evo-bq-say"></div><div class="evo-bq-pads">${evoBqPads()}</div></div>`)
+  document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("bq.stop") // closing ends the show
   evoBqShow()
   return true
 }
@@ -411,7 +412,7 @@ function evoBqHtml(ev) {
   const b = ev.bouquet
   if (!b) return ""
   const st = evoBqState(ev), now = Date.now(), open = evoBqOpen(ev, now), left = open ? evoBqLeft(ev) : 0
-  const steps = (b.steps || []).map((m) => `<span class="evo-reward ${st.paid[m.at] ? "got" : ""}">${st.paid[m.at] ? "✔ " : ""}${m.at} · ${evoNyReward(m)}</span>`).join("")
+  const steps = (b.steps || []).map((m) => `<span class="evo-reward ${st.paid[m.at] ? "got" : ""}">${st.paid[m.at] ? "✔ " : ""}<b>${m.at}</b> → ${evoNyReward(m)}</span>`).join("")
   const act = !open ? `<span class="evo-hint">${now < Date.parse(b.start) ? t("bq.opens", { time: evoEdLeft(Date.parse(b.start) - now) }) : t("bq.over")}</span>`
     : left > 0 ? `<div class="evo-btn" onclick="evoBqPlay()">${t("bq.launch")}</div>` : `<span class="evo-hint">${t("bq.none")}</span>`
   return `<div class="evo-gifts evo-bq"><div class="evo-quests-head"><h3>🎇 ${t("bq.title")}</h3><span class="evo-quests-count">${t("bq.best", { n: st.best })}${open ? ` · ${t("bq.left", { n: left })}` : ""}</span></div>

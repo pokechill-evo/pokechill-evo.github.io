@@ -687,7 +687,7 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.equal(w.eval("areas.evoRift.level"), 100); assert.equal(w.eval("areas.evoRift.team.slot1.id"), sp);
   const base = w.eval(`evoMegaBase("${sp}")`); // 19/12: 1★ holds the Z-A Megas, the first win gives their normal form
   w.eval(`pkmn["${base}"].caught = 0; evoOnTrainerWin(areas.evoRift)`);
-  assert.equal(w.eval(`pkmn["${base}"].caught`), 1, "the first win gives the Pokemon");
+  assert.equal(w.eval(`pkmn["${base}"].newPokemon`), true, "the first win gives the Pokemon (on the end screen)");
   const cr = w.eval("evoState().cristaux");
   w.eval("evoRiftBattle(0); evoOnTrainerWin(areas.evoRift); evoRiftBattle(0); evoOnTrainerWin(areas.evoRift)");
   assert.equal(w.eval("evoState().cristaux") - cr, 5, "then cristaux once a day (halved 15/12)");
@@ -1604,9 +1604,9 @@ test("fracture (22/12): hold a villain for the trainer preview, a Pokémon for i
   w.eval("areas.vsPokemonProfessorOak.defeated = true");
   const h = w.eval("evoFractureTab()");
   assert.match(h, /data-frac="0"/);
-  assert.match(h, /data-pkmn="\w+"/);
+  w.eval("evoFracState().won.rocket = 1; evoFracSheet(0)"); assert.match(w.eval("document.getElementById('evo-pop').innerHTML"), /data-pkmn="\w+"/, "rematch sheet: the team"); w.eval("evoPopClose(); evoFracState().won = {}");
   w.eval(`document.body.insertAdjacentHTML("beforeend", '<div id="fx">' + evoFractureTab() + '</div>')`);
-  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-rift-info b').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
+  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-frac-name').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
   assert.ok(w.eval("areas.evoFracPreview && areas.evoFracPreview.team.slot1.id === EVO_FRACTURES[0].team[0]"), "the preview area holds the villain's team");
   assert.equal(w.eval("areas.evoFracPreview.level"), w.eval("EVO_FRACTURES[0].lvl"));
   close();
@@ -1636,13 +1636,13 @@ test("fracture: villain signatures, unstable field of the day, Eternamax phase, 
   assert.equal(w.eval("evoBossNextPhase(areas.evoFracture)"), false, "only once");
   assert.equal(w.eval("evoAfterSpawn('eternatusEternamax', 100)"), 200);
   w.eval("saved.currentArea = undefined; team = { slot1: { pkmn: pkmn.bulbasaur, buffs: {} } }; evoOnTrainerWin(areas.evoFracture)");
-  assert.ok(w.eval("pkmn.eternatus.caught > 0 && pkmn.bulbasaur.ribbons.includes('evoFracture') && pkmn.eternatus.ribbons.includes('evoFracture')"), "Eternatus + the Fracture ribbon");
+  assert.ok(w.eval("pkmn.eternatus.newPokemon === true && pkmn.bulbasaur.ribbons.includes('evoFracture') && pkmn.eternatus.ribbons.includes('evoFracture')"), "Eternatus + the Fracture ribbon");
   assert.equal(w.eval("evoFracState().paid.eterna"), true, "the shiny roll is once a day");
   assert.ok(w.eval("item.mysticSmoke.got > 0"), "the Heart's decor");
   w.eval("evoFracState().corr.rocket = 3");
   const h = w.eval("evoFractureTab()");
-  assert.match(h, new RegExp(w.eval("t('frac.trophies', { n: EVO_FRACTURES.length, max: EVO_FRACTURES.length })").replace("/", "\\/")));
-  assert.match(h, /<i>3<\/i>/, "best Corruption on the trophy");
+  assert.match(h, /10\/10/); assert.doesNotMatch(h, /vs-card/, "all beaten: medals only");
+  assert.match(h, /<i>3<\/i>/, "best Corruption on the medal");
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab() + ribbon.evoFracture.name"), /frac\.|boss\.f\./, "every string exists"); }
   close();
 });
@@ -1652,16 +1652,17 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   w.eval("areas.vsPokemonProfessorOak.defeated = false; saved.currentArea = undefined");
   assert.equal(w.eval("evoFracBattle(0)"), false, "closed before Oak");
-  assert.match(w.eval("evoFractureTab()"), /evo-rift-lock/);
+  w.eval("updateVS()"); assert.doesNotMatch(w.eval("document.getElementById('vs-listing').innerHTML"), /evo-frac/, "the VS list is untouched before Oak");
   for (const f of ev(w, "EVO_FRACTURES.map(f => f.team.filter(sp => pkmn[sp]).length)")) assert.ok(f >= 5, "every fracture has a real team");
-  w.eval("areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
+  w.eval("saved.tutorialStep = `none`; areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
   assert.ok(w.eval("!!document.getElementById('evo-frac-reveal')"), "the reveal plays");
   w.eval("document.getElementById('evo-frac-reveal').click()");
   assert.equal(w.eval("document.querySelector('#menu-item-vs span').textContent"), w.eval("t('tab.fracture')"), "the VS tab is now the Fracture");
-  assert.equal(w.eval("evoPanelTab"), "fracture");
-  w.eval("evoClosePanel(); switchMenu('vs')");
-  assert.equal(w.eval("document.getElementById('evo-panel').style.display"), "flex", "the tab opens the Fracture panel");
-  assert.match(w.eval("document.getElementById('evo-panel').innerHTML"), /evo-frac-emblem/);
+  assert.equal(w.eval("document.getElementById('vs-menu').style.display"), "flex", "it opens in the VS menu");
+  assert.equal(w.eval("document.querySelectorAll('#vs-listing .evo-frac-card').length"), 10);
+  assert.equal(w.eval("document.querySelectorAll('#vs-listing .evo-frac-card.locked').length"), 9, "the next ones are ???, as in VS");
+  assert.match(w.eval("document.getElementById('vs-selector').innerHTML"), /updateFrontier/, "the Battle Frontier stays one tap away");
+  w.eval("evoFracTrainers = true; updateVS()"); assert.match(w.eval("document.getElementById('vs-listing').innerHTML"), /data-trainer/, "skipped VS trainers stay reachable"); w.eval("evoFracTrainers = false; updateVS()");
   assert.equal(w.eval("evoFracBattle(1)"), false, "fracture 2 waits for fracture 1");
   assert.equal(w.eval("evoFracBattle(0)"), true);
   assert.equal(w.eval("areas.evoFracture.level"), 150);
