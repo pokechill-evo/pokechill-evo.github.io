@@ -2077,3 +2077,47 @@ test("strains: each power works in combat, none in Training or for lent Pokemon"
   set("perfect"); w.eval("window.__a = saved.currentArea; saved.currentArea = areas.training.id"); near(hits(1)[0], 100); w.eval("saved.currentArea = 'evoZone'; evoState().zone = { ...evoZoneState(), snap: { pikachu: {} } }"); near(hits(1)[0], 100);
   assert.deepEqual(errors, []); close();
 });
+
+test("mastery: every attack has two paths, progress, stake, defeat, victory, choice for good, team given back", async () => {
+  const { window: w, close, errors } = await boot();
+  assert.deepEqual(ev(w, `Object.keys(move).filter((m) => move[m].power > 0 && !(evoMasteryPaths(m)?.length === 2 && evoMasteryPaths(m).every((k) => EVO_MASTERY[k]) && evoMasteryPaths(m)[0] !== evoMasteryPaths(m)[1]))`), []);
+  assert.deepEqual(ev(w, `[evoMasteryPaths("flamethrower"), evoMasteryPaths("swordsDance")]`), [["effect", "burst"], null]);
+  assert.deepEqual(ev(w, `Object.keys(EVO_MASTERY).filter((k) => !Object.keys(move).some((m) => evoMasteryPaths(m)?.includes(k)))`), [], "no evolution is unreachable");
+  for (const l of ["en", "fr"]) assert.deepEqual(ev(w, `(localStorage.setItem(EVO_LANG_KEY, "${l}"), Object.keys(EVO_MASTERY).filter((k) => /mx\\.|undefined|NaN|\\{/.test(t("mx.n." + k) + evoMasteryText(k))))`), []);
+  w.eval(`areas.vsTeamLeaderGiovanni.defeated = true; evoState().mastery = {}; saved.currentArea = undefined; Object.assign(pkmn.charizard, { caught: 1, level: 100, movepool: ["flamethrower", "ember"], moves: { slot1: "flamethrower", slot2: "ember" } }); saved.currentPreviewTeam = "preview1"; saved.previewTeams.preview1.slot1 = { pkmn: "charizard" }; window.__before = JSON.stringify(saved.previewTeams.preview1); saved.trainingPokemon = "charizard"`);
+  assert.equal(w.eval(`evoMirrorBattle("charizard", "flamethrower")`), false, "not ready");
+  const duel = () => { w.eval(`saved.currentArea = undefined; evoState().mastery.charizard = { flamethrower: { p: EVO_MASTERY_NEED } }`); assert.equal(w.eval(`evoMirrorBattle("charizard", "flamethrower")`), true) };
+  duel(); w.eval("exitPkmnTeam()"); assert.deepEqual(ev(w, `[evoMasteryOf("charizard", "flamethrower").p, saved.currentPreviewTeam, evoState().socRun]`), [1500, "preview1", null], "leaving the team screen costs nothing");
+  duel(); w.eval(`saved.previewTeams.evoMirror.slot2 = { pkmn: "pikachu" }; pkmn.pikachu.caught = 1; injectPreviewTeam()`);
+  assert.deepEqual(ev(w, `[saved.currentArea, Object.values(team).map((s) => s.pkmn?.id).filter(Boolean), evoMasteryOf("charizard", "flamethrower").p, areas.evoMirror.team.slot1.id, typeEffectiveness("water", ["fire"])]`), ["evoMirror", ["charizard"], 750, "charizard", 1], "alone, stake paid at the start"); assert.equal(w.eval(`document.getElementById("training-menu").style.display`), "none", "the fight is visible");
+  w.eval("leaveCombat()"); assert.deepEqual(ev(w, `[evoMasteryOf("charizard", "flamethrower"), saved.currentPreviewTeam, JSON.stringify(saved.previewTeams.preview1) === __before]`), [{ p: 750 }, "preview1", true]);
+  duel(); w.eval(`injectPreviewTeam(); evoSocResult(areas.evoMirror, true)`); assert.deepEqual(ev(w, `evoMasteryOf("charizard", "flamethrower")`), { p: 1500, w: 1 });
+  assert.equal(w.eval(`evoMasteryPick("charizard", "flamethrower", "gamble")`), false); assert.equal(w.eval(`evoMasteryPick("charizard", "flamethrower", "burst")`), true); assert.equal(w.eval(`evoMasteryPick("charizard", "flamethrower", "effect")`), false, "for good");
+  w.eval(`saved.currentArea = undefined; evoTrainMode = "mastery"; setTrainingMenu(); tooltipData("pkmnEditor", "charizard")`);
+  assert.match(w.eval(`document.getElementById("evo-mastery").innerHTML`), /Rafale/); assert.match(w.eval(`document.getElementById("evo-mx-tag").textContent`), /Rafale/); assert.doesNotMatch(w.eval(`document.getElementById("evo-mastery").innerHTML`), /undefined|mx\./);
+  w.eval(`evoMasteryTab("training")`); assert.notEqual(w.eval(`document.getElementById("training-list").style.display`), "none"); assert.ok(w.eval(`document.getElementById("training-list").children.length`) > 3);
+  assert.deepEqual(errors, []); close();
+});
+
+test("mastery: each evolution works in combat, nothing in Training", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(`saved.currentArea = Object.keys(areas).find((a) => areas[a].type === "wild"); evoState().strains = undefined; exploreActiveMember = "slot1"; for (const s in team) team[s].pkmn = undefined; ["pikachu", "charizard"].forEach((id, n) => { team["slot" + (n + 1)].pkmn = pkmn[id]; pkmn[id].playerHpMax = 1000; pkmn[id].playerHp = 1000 }); saved.currentPkmn = "bulbasaur"; wildPkmnHpMax = 1000; wildPkmnHp = 1000
+    window.__m = (k) => { evoState().mastery = { pikachu: { tackle: { p: 1500, b: k } } }; Object.assign(evoMasteryRun, { id: null, used: {}, relay: null }); pkmn.pikachu.playerHp = 1000; wildPkmnHp = 1000; barProgressPlayer = 0; barProgressWild = 50 }`);
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ≈ ${b}`), m = (k) => w.eval(`__m("${k}")`), hit = (mv = "tackle", type = "normal") => w.eval(`evoMasteryAttack(100, "${mv}", "${type}")`);
+  m("crush"); near(hit(), 180); near(w.eval(`evoMasterySpeed("tackle")`), 1.4); near(w.eval(`evoMasterySpeed("ember")`), 1);
+  m("burst"); near(hit(), 55); near(w.eval(`evoMasterySpeed("tackle")`), 0.5);
+  m("pierce"); near(hit("tackle", "water"), 200); near(hit(), 100);
+  m("finish"); near(hit(), 100); w.eval("wildPkmnHp = 300"); near(hit(), 200);
+  m("ambush"); near(hit(), 145); near(hit(), 100); w.eval("evoAfterSpawn('bulbasaur', 10)"); near(hit(), 145);
+  m("payback"); near(hit(), 100); w.eval("pkmn.pikachu.playerHp = 500"); near(hit(), 130);
+  m("momentum"); hit(); near(w.eval("barProgressPlayer"), 25); m("hinder"); hit(); near(w.eval("barProgressWild"), 30);
+  m("drain"); w.eval("pkmn.pikachu.playerHp = 500"); hit(); near(w.eval("pkmn.pikachu.playerHp"), 520);
+  m("relay"); near(hit(), 100); near(hit(), 100); near(hit("ember"), 140); near(hit("ember"), 100);
+  m("gamble"); w.eval("window.__r = Math.random; Math.random = () => 0"); near(hit(), 200); w.eval("Math.random = () => 0.9"); near(hit(), 50); w.eval("Math.random = __r");
+  m("share"); w.eval("pkmn.charizard.playerHp = 100"); hit(); near(w.eval("pkmn.charizard.playerHp"), 140);
+  m("effect"); assert.equal(w.eval(`evoMasteryOn("tackle")`), "effect");
+  assert.deepEqual(ev(w, `[evoMasteryOf("pikachu", "ember"), evoMasteryOf("pikachu", "swordsDance")]`), [null, null]);
+  hit("ember"); hit("ember"); assert.equal(w.eval(`evoMasteryOf("pikachu", "ember").p`), 2);
+  w.eval(`saved.currentArea = areas.training.id`); m("crush"); near(hit(), 100); near(w.eval(`evoMasterySpeed("tackle")`), 1); hit("ember"); assert.equal(w.eval(`evoMasteryOf("pikachu", "ember")`), null);
+  assert.deepEqual(errors, []); close();
+});

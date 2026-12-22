@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.22", items: [
+    { ico: "protein", fr: ["La Maîtrise des attaques", "À force d'être utilisée en combat, une attaque peut évoluer. Suis sa progression dans l'Entraînement, puis choisis entre deux voies. L'autre se ferme pour toujours."],
+      en: ["Move Mastery", "Used often enough in combat, a move can evolve. Follow its progress in Training, then choose between two paths. The other one closes for good."] },
+    { ico: "choiceBand", fr: ["Bats ton propre reflet", "Pour faire évoluer l'attaque, ton Pokémon affronte seul son reflet. S'il perd, l'attaque perd la moitié de sa progression."],
+      en: ["Beat your own reflection", "To evolve the move, your Pokémon fights its reflection alone. If it loses, the move loses half its progress."] },
+  ] },
   { v: "1.21", items: [
     { ico: "dnaSplicer", fr: ["Les Souches", "Dans la Génétique, croise un type de ton Pokémon avec un type du donneur. La bonne paire crée un pouvoir qui n'existe nulle part ailleurs. Il y en a 24, et les recettes sont secrètes."],
       en: ["Strains", "In Genetics, cross a type of your Pokémon with a type of the donor. The right pair creates a power found nowhere else. There are 24, and the recipes are secret."] },

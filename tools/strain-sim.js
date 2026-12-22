@@ -1,6 +1,6 @@
 // Strain balance: what each Strain changes in real fights, alone against a sturdy trainer team (6 opponents).
 // Prints the damage dealt before fainting, compared with the same fight without a Strain (100).
-// Run: [L=3] [N=10] node tools/strain-sim.js [strain...]
+// Run: [L=3] [N=10] node tools/strain-sim.js [strain...] or m:<evolution> (move mastery, on every attack of the Pokemon)
 const fs = require("fs"), path = require("path"), { bootGame } = require("./harness")
 ;(async () => {
   const L = Number(process.env.L || 3), N = Number(process.env.N || 10)
@@ -14,7 +14,7 @@ const fs = require("fs"), path = require("path"), { bootGame } = require("./harn
       rnd(1000 + n)
       w.eval(`{ window.__dmg = 0; saved.currentArea = undefined; const pool = evoZonePool(["A"]), sp = evoZoneDraw(pool, 1, Math.random)[0], mv = evoZoneMoves(sp, ${n * 77 + 5}), p = pkmn[sp]
         Object.assign(p, { caught: 1, level: 100, movepool: mv, ability: undefined, moves: { slot1: mv[0], slot2: mv[1], slot3: mv[2], slot4: mv[3] } }); p.ivs = Object.fromEntries(EVO_GENE_STATS.map((s) => [s, 4]))
-        const st = evoStrainState(); st.on = {}; ${k ? `st.on[sp] = { k: "${k}", l: ${L} }` : ""}
+        const st = evoStrainState(); st.on = {}; evoState().mastery = {}; ${/^m:/.test(k || "") ? `evoState().mastery[sp] = Object.fromEntries(mv.filter((x) => move[x].power > 0).map((x) => [x, { p: 1500, b: "${k.slice(2)}" }]))` : k ? `st.on[sp] = { k: "${k}", l: ${L} }` : ""}
         const area = evoSocArea("evoSim", "sim", "youngster"); evoSocFill(area, evoZoneDraw(evoZonePool(["B"]), 6, Math.random).map((x) => ({ sp: x, lvl: 100, mv: evoZoneMoves(x, 9) }))); Object.assign(area, { background: "gym", difficulty: 9 })
         saved.previewTeams[saved.currentPreviewTeam] = Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => ["slot" + i, i === 1 ? { pkmn: sp } : {}]))
         evoSocStart("evoSim", { kind: "sim" }); injectPreviewTeam() }`)

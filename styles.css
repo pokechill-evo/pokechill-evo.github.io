@@ -7880,3 +7880,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-genodex { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .4rem; } .evo-genodex > div { display: flex; flex-direction: column; gap: .3rem; padding: .5rem; border-radius: .5rem; background: #ffffff14; } .evo-genodex .off { opacity: .55; } .evo-genodex div > span { display: flex; gap: .25rem; } .evo-genodex small { opacity: .8; } .evo-genodex em { display: flex; flex-wrap: wrap; }
 .evo-gene-end.none h3 { color: #cfc7da; }
 #evo-strain-tag { cursor: pointer; display: flex; flex-direction: column; margin-top: .4rem; padding: .3rem .6rem; border-radius: .4rem; background: #8d5aa8; color: #fff; font-size: .85rem; } #evo-strain-tag small { opacity: .9; }
+
+/* Move mastery (22/12) */
+#evo-mastery { width: 95%; color: #eee8f5; }
+.evo-mx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .6rem; min-height: 3rem; padding: .6rem .7rem; margin-bottom: .4rem; border-radius: .5rem; background: #ffffff12; border: 1px solid #ffffff22; cursor: pointer; } .evo-mx-row > span { display: flex; align-items: center; gap: .5rem; } .evo-mx-row small { opacity: .8; } .evo-mx-row .txt { flex-basis: 100%; }
+.evo-mx-row.on { background: #8d5aa866; border-color: #e58fff; } .evo-mx-row.off { opacity: .5; cursor: default; } .evo-mx-row em { font-style: normal; font-weight: 700; color: #f0c9ff; }
+.evo-mx-bar { flex-basis: 100%; height: .5rem; border-radius: 1rem; overflow: hidden; background: #0004; } .evo-mx-bar i { display: block; height: 100%; background: #e58fff; }
+.evo-mx-paths { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .evo-mx-paths > div { display: flex; flex-direction: column; gap: .3rem; padding: .7rem; border-radius: .5rem; background: #ffffff14; border: 1px solid #ffffff22; } .evo-mx-paths .can { cursor: pointer; } .evo-mx-paths .can:hover, .evo-mx-paths .on { border-color: #e58fff; background: #8d5aa866; } .evo-mx-paths .off { opacity: .4; }
+#evo-mx-tag { display: flex; flex-direction: column; margin-top: .4rem; padding: .3rem .6rem; border-radius: .4rem; background: #5b4a86; color: #fff; font-size: .85rem; }
