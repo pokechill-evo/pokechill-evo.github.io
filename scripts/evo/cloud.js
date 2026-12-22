@@ -22,7 +22,11 @@ const evoCloudErr = (code) => Object.assign(new Error(code), { code })
 // ---- server ----
 async function evoCloudFetch(url, opts) {
   let r
-  try { r = await fetch(url, opts) } catch (e) { throw evoCloudErr("OFFLINE") }
+  try { r = await fetch(url, opts) } catch (e) {
+    // 22/12: Safari refuses some keepalive sends (a big game, ~60 kB): the same send again without it before saying "offline"
+    if (!opts?.keepalive) throw Object.assign(evoCloudErr("OFFLINE"), { why: String(e?.message || e) })
+    try { r = await fetch(url, { ...opts, keepalive: false }) } catch (e2) { throw Object.assign(evoCloudErr("OFFLINE"), { why: String(e2?.message || e2) }) }
+  }
   const j = await r.json().catch(() => ({}))
   if (!r.ok) throw evoCloudErr(String((url.startsWith(EVO_CLOUD.db) ? j.error?.status : j.error?.message) || r.status).split(/[ :]/)[0])
   return j
@@ -48,7 +52,7 @@ async function evoCloudDb(method, path, body) {
   const headers = { Authorization: `Bearer ${await evoCloudToken()}` }
   if (body) headers["Content-Type"] = "application/json"
   const text = body && JSON.stringify(body)
-  return evoCloudFetch(`${EVO_CLOUD.db}${path}`, { method, headers, body: text, keepalive: !!text && text.length < 60000 })
+  return evoCloudFetch(`${EVO_CLOUD.db}${path}`, { method, headers, body: text, keepalive: !!text && text.length < 20000 }) // shortcut: big games are sent without keepalive, a sync cut by closing the page is redone next visit
 }
 const evoCloudDoc = (uid, n) => `/players/${uid}/slots/${n}`
 
@@ -232,7 +236,7 @@ function evoCloudForget() {
 function evoCloudText(e) {
   const k = { OFFLINE: "offline", EMAIL_EXISTS: "exists", INVALID_LOGIN_CREDENTIALS: "badLogin", EMAIL_NOT_FOUND: "badLogin", INVALID_PASSWORD: "badLogin", INVALID_EMAIL: "badEmail", MISSING_EMAIL: "badEmail", WEAK_PASSWORD: "weak", PASSWORD_DOES_NOT_MEET_REQUIREMENTS: "weak", TOO_MANY_ATTEMPTS_TRY_LATER: "tooMany", RESOURCE_EXHAUSTED: "quota", QUOTA_EXCEEDED: "quota", SESSION: "session", STORAGE: "storage", BAD_SAVE: "badSave", TOO_BIG: "tooBig", OLD_BROWSER: "oldBrowser", PERMISSION_DENIED: "denied" }[e.code]
   if (!k) console.error("Pokechill: online account", e)
-  return t("cloud.e." + (k || "other"))
+  return t("cloud.e." + (k || "other")) + (e.why ? ` (${e.why})` : "") // the browser's own words, for a report
 }
 function evoCloudSay(msg) { evoCloudMsg = msg; evoCloudDraw() }
 async function evoCloudSign(create) {
