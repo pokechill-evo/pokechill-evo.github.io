@@ -1878,3 +1878,85 @@ test("every item has a real picture, in French and in English (22/12: TMs asked 
   for (const f of fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".js"))) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), "utf8"), /tm\$\{format\(/, f);
   close();
 });
+
+const geneSetup = `for (const id of ["charizard", "arcanine", "charmander", "gyarados"]) { const p = pkmn[id]; p.caught = 1; p.level = 100; p.shiny = undefined; p.pokerus = undefined; p.ivs = { hp: 1, atk: 1, def: 1, satk: 1, sdef: 1, spe: 1 }; p.movepool = ["ember"]; p.moves = { slot1: "ember" } }
+  pkmn.arcanine.ivs.atk = 5; pkmn.arcanine.movepool = ["ember", "flamethrower"]; pkmn.arcanine.ability = "intimidate"; pkmn.charizard.ability = "blaze";
+  saved.geneticOperation = undefined; saved.geneticPlan = undefined; saved.geneticRest = {}; saved.geneticHost = "charizard"; saved.geneticSample = "arcanine"; setGeneticMenu()`;
+
+test("genetics v2: genes add instability, outcomes match the odds shown, item paid at the start and given back on abort", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(geneSetup);
+  const o = ev(w, "evoGeneOffer(pkmn.charizard, pkmn.arcanine)");
+  assert.ok(o.compat.n >= 1); assert.deepEqual(o.mv, ["flamethrower"]); assert.equal(o.ab, "intimidate"); assert.equal(o.iv.atk[0], 1);
+  const risk = (p) => ev(w, `evoGeneRisk(evoGeneOffer(pkmn.charizard, pkmn.arcanine), ${JSON.stringify({ iv: [], mv: [], ab: false, sh: false, item: null, ...p })})`);
+  const r0 = risk({}), r1 = risk({ iv: ["atk"] }), r2 = risk({ iv: ["atk"], mv: ["flamethrower"] });
+  assert.ok(r0.ok > r1.ok && r1.ok > r2.ok, "each gene costs stability");
+  for (const r of [r0, r1, r2]) assert.equal(r.ok + r.mut + r.rej, 100);
+  assert.equal(risk({ iv: ["atk"], item: "powerBracer" }).ok, r0.ok, "the right Power item makes its gene free");
+  assert.ok(risk({ iv: ["atk"], item: "everstone" }).rej < r1.rej);
+  assert.ok(risk({ iv: ["atk"], item: "machoBrace" }).ok > r1.ok); assert.ok(risk({ mv: ["flamethrower"], item: "lockCapsule" }).ok > risk({ mv: ["flamethrower"] }).ok);
+  // start through the real button, item consumed, then aborted
+  w.eval("item.powerBracer.got = 1; evoGeneToggle('iv', 'atk'); evoGeneItem('powerBracer'); document.getElementById('genetics-start').click()");
+  assert.ok(w.eval("saved.geneticOperation > 1 && saved.geneticPlan.iv[0] === 'atk'"), "started");
+  assert.equal(w.eval("item.powerBracer.got"), 0);
+  w.eval("evoGeneAbort()"); assert.equal(w.eval("item.powerBracer.got"), 1); assert.equal(w.eval("saved.geneticOperation"), undefined); assert.equal(w.eval("pkmn.charizard.level"), 100);
+  assert.deepEqual(errors, []); close();
+});
+
+test("genetics v2: success, mutation and rejection; moves kept, donor rests 24 h, nobody lost", async () => {
+  const { window: w, close, errors } = await boot();
+  const run = (roll, extra = "") => { w.eval(geneSetup); w.eval(`item.everstone.got = 0; ${extra}; evoGenePick = { iv: ["atk"], mv: ["flamethrower"], ab: true, sh: false, item: "destinyKnot" }; if (!evoGeneStart()) throw new Error("not started"); saved.geneticPlan.roll = ${roll}; saved.geneticOperation = 0`); return w.eval("evoGeneFinish()"); };
+  const easy = "pkmn.charizard.pokerus = true; item.destinyKnot.got = 1"; // compat 2
+  assert.equal(run(0, easy), "ok");
+  assert.ok(w.eval("pkmn.charizard.ivs.atk >= 3 && pkmn.charizard.ability === 'intimidate' && pkmn.charizard.movepool.includes('flamethrower') && pkmn.charizard.movepool.includes('ember')"));
+  assert.equal(w.eval("pkmn.charizard.level"), 1); assert.equal(w.eval("saved.geneticHost"), undefined);
+  assert.equal(w.eval("pkmn.arcanine.movepool.length"), 2, "the donor keeps everything");
+  for (let i = 0; i < 15; i++) {
+    w.eval(geneSetup); const max = w.eval("evoGeneRisk(evoGeneOffer(pkmn.charizard, pkmn.arcanine), { iv: ['atk'], mv: [], ab: false, sh: false }).ok");
+    w.eval(`evoGenePick = { iv: ["atk"], mv: [], ab: false, sh: false, item: null }; evoGeneStart(); saved.geneticPlan.roll = ${max}; saved.geneticOperation = 0`);
+    assert.equal(w.eval("evoGeneFinish()"), "mut");
+    const iv = ev(w, "Object.values(pkmn.charizard.ivs)");
+    assert.ok(iv.every((x) => x >= 0 && x <= 6)); assert.equal(iv.filter((x) => x === 0).length, 1, "one stat lost a star");
+  }
+  assert.equal(run(99.99, easy), "rej");
+  assert.deepEqual(ev(w, "pkmn.charizard.ivs"), { hp: 1, atk: 1, def: 1, satk: 1, sdef: 1, spe: 1 });
+  assert.equal(w.eval("pkmn.charizard.ability"), "blaze");
+  assert.ok(w.eval("evoGeneResting('arcanine') > 23 * 3600e3"));
+  w.eval("saved.geneticHost = 'gyarados'; saved.geneticSample = 'arcanine'; setGeneticMenu()"); assert.equal(w.eval("pkmn.gyarados.level === 100 && evoGeneStart()"), false, "a resting donor cannot be used");
+  // same family: shiny always passes, even on a rejection
+  w.eval(geneSetup); w.eval("pkmn.charmander.shiny = true; pkmn.charizard.pokerus = undefined; saved.geneticSample = 'charmander'; setGeneticMenu()");
+  assert.equal(w.eval("evoGenePick.sh"), true, "picked by default");
+  w.eval("evoGeneStart(); saved.geneticPlan.roll = 99.99; saved.geneticOperation = 0; evoGeneFinish()"); assert.equal(w.eval("pkmn.charizard.shiny"), true);
+  assert.deepEqual(errors, []); close();
+});
+
+test("genetics v2: finder by move and ability, in French; an old operation ends with the old rules", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(geneSetup); w.eval(`localStorage.setItem(EVO_LANG_KEY, "fr")`);
+  const m = w.eval("evoGeneByName(move, 'lance-flamm')"); assert.equal(m, "flamethrower", "accent and case free, partial name");
+  w.eval("pkmn.charizard.pokerus = true");
+  const r = ev(w, "evoGeneSearch('flamethrower', 'intimidate')");
+  assert.ok(r.ready.some((e) => e.id === "arcanine" && e.ok > 0)); assert.ok(r.can.every((e) => e.miss.length)); assert.ok(r.wild.every((e) => w.eval(`!(pkmn.${e.id}.caught > 0) && !!areas.${e.area}`)));
+  w.eval("evoGeneFinder(); document.getElementById('evo-gf-m').value = format('flamethrower'); evoGeneResults()");
+  assert.match(w.eval("document.getElementById('evo-gf-r').innerHTML"), /data-pkmn="arcanine"/);
+  w.eval("saved.geneticSample = undefined; evoGeneUse('arcanine', 'flamethrower', false)");
+  assert.deepEqual(ev(w, "[saved.geneticSample, evoGenePick.mv]"), ["arcanine", ["flamethrower"]], "one tap: donor placed, gene picked");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoGeneRender(); evoGeneItems()`); assert.doesNotMatch(w.eval("document.getElementById('evo-genes').innerHTML + document.getElementById('evo-pop').innerHTML + tooltipData.name + t('gx.help') + EVO_GENE_ITEMS.map(i => item[i].info()).join()"), /gx\./); }
+  // the timer turns "Arrêter" into "Terminer" by itself, in French too
+  w.eval(`localStorage.setItem(EVO_LANG_KEY, "fr"); evoGeneStart(); document.getElementById("genetics-start").textContent = evoTr("Abort"); saved.geneticOperation = 0.5`);
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.match(w.eval("document.getElementById('genetics-start').textContent"), /^(Finish|Terminer)$/);
+  // operation started before the update: no plan
+  w.eval("saved.geneticPlan = undefined; saved.geneticOperation = 0; saved.geneticOperationTotal = 600; setGeneticMenu()");
+  assert.equal(w.eval("document.getElementById('genetics-menu').classList.contains('evo-gene-v2')"), false, "old screen");
+  w.eval("saved.geneticOperation = undefined; saved.geneticSample = 'arcanine'; setGeneticMenu('end')");
+  assert.equal(w.eval("pkmn.charizard.level"), 1);
+  assert.deepEqual(errors, []); close();
+});
+
+test("pokerus: a small collection past the League still gets one carrier, without a crash", async () => {
+  const { window: w, close } = await boot();
+  w.eval("areas.vsEliteFourLance.defeated = true; saved.lastPokerusReset = undefined; for (const i in pkmn) pkmn[i].caught = 0; for (const i of ['bulbasaur', 'pikachu']) pkmn[i].caught = 1; assignPokerus()");
+  assert.equal(w.eval("Object.keys(pkmn).filter((i) => pkmn[i].pokerus).length"), 1);
+  close();
+});

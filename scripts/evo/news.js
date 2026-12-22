@@ -2,6 +2,14 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.19", items: [
+    { ico: "destinyKnot", fr: ["La Génétique change", "Touche les gènes à transmettre : IV, attaques, talent, chromatique. Plus tu en prends, plus c'est risqué. Les chances sont affichées avant de lancer : Réussite, Mutation (un seul gène passe, une stat monte, une autre baisse) ou Rejet (rien ne passe, le donneur se repose 24 h)."],
+      en: ["Genetics has changed", "Tap the genes to pass on: IVs, moves, ability, shiny. The more you take, the riskier it gets. The odds are shown before you start: Success, Mutation (one gene passes, one stat goes up, another goes down) or Rejection (nothing passes, the donor rests for 24 h)."] },
+    { ico: "everstone", fr: ["Objet au départ, attaques gardées", "L'objet de génétique se choisit maintenant avant de lancer, pour calmer l'opération. Et ton Pokémon revient toujours au niveau 1, mais il garde toutes ses attaques."],
+      en: ["Item first, moves kept", "The genetics item is now chosen before the start, to calm the operation. Your Pokémon still goes back to level 1, but it keeps all its moves."] },
+    { ico: "abilityPatch", fr: ["Chercher un donneur", "Dans la machine, écris une attaque, un talent ou les deux : le jeu montre qui les a, avec les chances de réussite, et qui attraper sinon. Une touche place le donneur."],
+      en: ["Find a donor", "In the machine, type a move, an ability or both: the game shows who has them, with the odds of success, and who to catch otherwise. One tap places the donor."] },
+  ] },
   { v: "1.18", items: [
     { ico: "pokeball", fr: ["Quel est ce Pokémon ?", "Nouveau dans l'onglet Compte à rebours : une silhouette par jour parmi les Pokémon du Draft. Deux essais pour la trouver et gagner des Étincelles et des cristaux."],
       en: ["Who's that Pokémon?", "New in the Countdown tab: one silhouette a day among the Draft Pokémon. Two guesses to find it and earn Sparks and cristaux."] },

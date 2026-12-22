@@ -5828,6 +5828,7 @@ if (document.getElementById("pokedex-search").value!="") {
 
    
             if (pkmn[i].id == saved.geneticHost) continue
+            if (evoGeneResting(i)) continue // Evo: rejected donors rest 24 h
 
 
             div.addEventListener("click", e => { 
@@ -8570,7 +8571,7 @@ function assignPokerus(){
     // pick 1 per 100 pokes you have
     const pickCount = Math.max(1, Math.floor(eligiblePokemon.length / 100));
 
-    const selectedPokemon= arrayPick(eligiblePokemon, pickCount)
+    const selectedPokemon= [].concat(arrayPick(eligiblePokemon, pickCount)) // arrayPick returns the id itself when n = 1
 
     if (selectedPokemon.length==0) return
 
@@ -8923,7 +8924,7 @@ if (mod==="end"){
 setInterval(() => {
     if (saved.geneticOperation==undefined) return
     if (saved.geneticOperation===1)  {saved.geneticOperation--; setGeneticMenu();}
-    if (saved.geneticOperation<1 && document.getElementById("genetics-start").textContent == "Abort") setGeneticMenu();
+    if (saved.geneticOperation<1 && ["Abort", evoTr("Abort")].includes(document.getElementById("genetics-start").textContent)) setGeneticMenu();
     if (saved.geneticOperation==0) return
     if (saved.geneticOperation<0) saved.geneticOperation=1
     //if (document.visibilityState === "visible") saved.geneticOperation--
