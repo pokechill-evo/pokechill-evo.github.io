@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.16", items: [
+    { ico: "dimensionalStatue", fr: ["Méga-Dimension renforcée", "En ★, Méga-Golemastoc et Méga-Crabominable arrivent, et chaque Méga donne sa Méga-Gemme dès la 1re victoire. En ★★★★, chaque Pokémon porte et donne son objet signature (Épée Rouillée, Pointeau ADN, Rênes de l'Unité…). Éthernatos Infinimax en ★★★★★. Bouton Recombattre, boss qui se boostent, météo des capacités réparée."],
+      en: ["Stronger Mega Dimension", "In ★, Mega Golurk and Mega Crabominable arrive, and every Mega gives its Mega Stone from the first win. In ★★★★, each Pokémon holds and drops its signature item (Rusted Sword, DNA Splicers, Reins of Unity…). Eternamax Eternatus in ★★★★★. Fight-again button, bosses that set up, move weather fixed."] },
+  ] },
   { v: "1.15", items: [
     { ico: "vs", fr: ["La Fracture", "Après le Professeur Chen, l'onglet VS devient la Fracture : dix combats contre les méchants du jeu, chacun avec sa condition de combat, des récompenses, et des Sceaux qui débloquent les cristaux du jour et la Corruption (jusqu'à 5 niveaux)."],
       en: ["The Fracture", "After Professor Oak, the VS tab becomes the Fracture: ten fights against the game's villains, each with its own battle condition, rewards, and Sigils that unlock daily cristaux and Corruption (up to 5 levels)."] },
