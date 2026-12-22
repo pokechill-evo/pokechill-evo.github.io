@@ -15,7 +15,7 @@ function evoPsBadge([name, q], card) {
   const qq = card ? evoQuality(card, q) : q
   return `<span class="evo-ps q-${qq}" title="${evoEsc(evoPsText(name, qq))}">${EVO_PS_ICON[name]} ${t(`ps.${name}`)}</span>`
 }
-function evoTypeIcons(sp) { return pkmn[sp].type.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}" title="${format(tp)}">`).join("") }
+function evoTypeIcons(sp) { return pkmn[sp].type.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}" title="${evoTypeName(tp)}">`).join("") }
 
 function evoCardHtml(card, opts = {}) {
   const sp = card.sp
@@ -243,7 +243,7 @@ function evoEventTab() {
   const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
   const objs = ev.objectives.map((o) => {
     const done = !!st.claimed[o.id], shut = typeof evoObjOpen === "function" && !evoObjOpen(ev, o)
-    return evoQuestRow({ k: o.kind, type: o.type, text: t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" }), cur: st.progress[o.id] || 0, goal: o.goal, done, locked: shut ? t("chap.lock", { n: o.chapter }) : "", reward: reward(o.reward) })
+    return evoQuestRow({ k: o.kind, type: o.type, text: t("obj." + o.kind, { goal: o.goal, type: o.type ? evoTypeName(o.type) : "" }), cur: st.progress[o.id] || 0, goal: o.goal, done, locked: shut ? t("chap.lock", { n: o.chapter }) : "", reward: reward(o.reward) })
   }).join("")
   return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
       <div class="evo-hint">${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>

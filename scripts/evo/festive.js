@@ -238,7 +238,7 @@ function evoResPledge(id) {
     return r
   }
 }
-function evoResText(o) { return t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" }) }
+function evoResText(o) { return t("obj." + o.kind, { goal: o.goal, type: o.type ? evoTypeName(o.type) : "" }) }
 function evoResReward(r) { return [r.shards ? `${evoGalIcon()}${r.shards}` : "", r.cristaux ? `${EVO_CRISTAL}${r.cristaux}` : "", ...(r.items || []).map(([id, n]) => `<img class="evo-ico" src="${itemImg(id)}" alt="">x${n}`)].filter(Boolean).join(" ") }
 function evoResHtml(ev = evoCurrentEvent()) {
   if (!ev.resolutions?.length) return ""
@@ -338,7 +338,7 @@ function evoBingoHtml(ev) {
   const cells = b.cells.map((c, i) => {
     const cur = st.n[c.id] || 0, done = cur >= c.goal
     const ico = c.kind === "killsType" ? `<img class="evo-quest-type" src="img/icons/${c.type}.svg" style="background:${returnTypeColor(c.type)}" alt="">` : `<img src="${EVO_BINGO_ICO[c.kind] || EVO_QUEST_ICO[c.kind] || "img/items/pokeball.png"}" alt="">`
-    return `<div class="evo-bingo-cell ${done ? "done" : ""} ${inLine.has(i) ? "line" : ""}">${done ? "✔" : ico}<small>${t("obj." + c.kind, { goal: c.goal, type: c.type ? format(c.type) : "" })}</small>
+    return `<div class="evo-bingo-cell ${done ? "done" : ""} ${inLine.has(i) ? "line" : ""}">${done ? "✔" : ico}<small>${t("obj." + c.kind, { goal: c.goal, type: c.type ? evoTypeName(c.type) : "" })}</small>
       <span class="evo-bar small"><span style="width:${Math.min(1, cur / c.goal) * 100}%"></span><em>${Math.min(cur, c.goal)}/${c.goal}</em></span></div>`
   }).join("")
   return `<div class="evo-gifts evo-bingo"><div class="evo-quests-head"><h3>🎯 ${t("bingo.title")}</h3><span class="evo-quests-count">${st.full ? "✔" : t("bingo.lines", { n: Object.keys(st.lines).length })}</span></div>

@@ -126,7 +126,7 @@ function evoMarketTab() {
   const types = [...new Set(evoMkCatalog().flatMap((x) => pkmn[x.tpl.sp].type))].sort()
   const sel = (k, opts) => `<select class="evo-search" onchange="evoMkView.${k}=this.value; evoRenderPanel()">${opts.map(([val, label]) => `<option value="${val}" ${v[k] === val ? "selected" : ""}>${label}</option>`).join("")}</select>`
   const tools = `<div class="evo-toolbar evo-mk-tools">${sel("sort", [["price-", t("mk.sortPrice") + " ↓"], ["price+", t("mk.sortPrice") + " ↑"], ["gen-", "GEN ↓"], ["gen+", "GEN ↑"]])}
-    ${sel("type", [["", t("mk.anyType")], ...types.map((tp) => [tp, format(tp)])])}${sel("prof", [["", t("mk.anyProf")], ...["atk", "satk", "tank", "spe", "flex"].map((p) => [p, t("prof." + p)])])}
+    ${sel("type", [["", t("mk.anyType")], ...types.map((tp) => [tp, evoTypeName(tp)])])}${sel("prof", [["", t("mk.anyProf")], ...["atk", "satk", "tank", "spe", "flex"].map((p) => [p, t("prof." + p)])])}
     <span class="evo-hint">${t("mk.count", { n: list.length })}</span></div>`
   const why = { owned: t("mk.whyOwned"), eclats: t("mk.whyEclats") }
   return head + tools + `<div class="evo-grid evo-mk-grid">${list.map((x) => { const ok = evoMkCanBuy(x); return `<div class="evo-ed-cell evo-mk-cell">${evoCardHtml(evoEdCardOf(x.tpl), { small: true, noShiny: true })}

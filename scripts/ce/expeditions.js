@@ -159,7 +159,7 @@ function setExpeditionAreas() {
     const area = run ? run.area : dest.area
     const div = document.createElement("div")
     div.className = "explore-ticket"
-    let status = `<span class="exp-chips"><b>⏱ ${dest.hours} h</b><b style="background:${returnTypeColor(dest.type)}">${format(dest.type)}</b>${dest.minLevel > 1 ? `<b>${t("exp.lv", { lvl: dest.minLevel })}</b>` : ""}<b>🎁 ${t("exp.items", { n: dest.rolls })}</b></span>`
+    let status = `<span class="exp-chips"><b>⏱ ${dest.hours} h</b><b style="background:${returnTypeColor(dest.type)}">${evoTypeName(dest.type)}</b>${dest.minLevel > 1 ? `<b>${t("exp.lv", { lvl: dest.minLevel })}</b>` : ""}<b>🎁 ${t("exp.items", { n: dest.rolls })}</b></span>`
     if (run && Date.now() < run.end) status = `<strong style="background:#B18451">${t("exp.returns", { time: expeditionTimeLeft(run) })}</strong>`
     else if (run) status = `<strong style="background:#4f9bd1">${t("exp.back")}</strong>`
     else if (st.claimed[slot]) status = `<strong style="background:#7a7a7a">${t("exp.explored")}</strong>`
@@ -252,9 +252,9 @@ function expeditionRenderPick() {
   if (member !== null) return expeditionRenderList(dest)
   const ok = expeditionSquadOk(dest, slot, squad)
   const hasType = squad.some((m) => pkmn[m]?.type.includes(dest.type))
-  document.getElementById("tooltipMid").innerHTML = `<div class="exp-need">${t("exp.needs", { h: dest.hours, type: format(dest.type) })}${dest.minLevel > 1 ? ` · ${t("exp.lv", { lvl: dest.minLevel })}` : ""}</div>
+  document.getElementById("tooltipMid").innerHTML = `<div class="exp-need">${t("exp.needs", { h: dest.hours, type: evoTypeName(dest.type) })}${dest.minLevel > 1 ? ` · ${t("exp.lv", { lvl: dest.minLevel })}` : ""}</div>
     <div class="exp-squad">${[0, 1, 2].map((i) => { const m = squad[i]; return `<div class="exp-member ${m && pkmn[m].type.includes(dest.type) ? "lead" : ""}" onclick="expeditionPick.member = ${i}; expeditionRenderPick()" title="${t("exp.change")}">${m ? `<img class="sprite-trim" src="img/pkmn/sprite/${m}.png" alt=""><b>${format(m)}</b><small>${t("exp.lvOf", { lvl: pkmn[m].level })} · ${pkmn[m].type.map(format).join(" / ")}</small>` : `<span class="exp-empty">+</span><small>${t("exp.choose")}</small>`}</div>` }).join("")}</div>
-    <div class="exp-hint">${!expeditionEligible(dest, slot).length ? t(dest.minLevel > 1 ? "exp.needSquadLv" : "exp.needSquad", { lvl: dest.minLevel, type: format(dest.type) }) : !hasType ? t("exp.needType", { type: format(dest.type) }) : squad.length < 3 ? t("exp.needThree") : t("exp.tapToChange")}</div>
+    <div class="exp-hint">${!expeditionEligible(dest, slot).length ? t(dest.minLevel > 1 ? "exp.needSquadLv" : "exp.needSquad", { lvl: dest.minLevel, type: evoTypeName(dest.type) }) : !hasType ? t("exp.needType", { type: evoTypeName(dest.type) }) : squad.length < 3 ? t("exp.needThree") : t("exp.tapToChange")}</div>
     ${expeditionRewardsHtml(dest, squad)}`
   document.getElementById("tooltipBottom").style.display = "flex"
   document.getElementById("tooltipBottom").innerHTML = `<div class="exp-actions">
@@ -270,7 +270,7 @@ function expeditionRenderList(dest) {
   const list = expeditionEligible(dest, P.slot).filter((m) => !others.includes(m) && (!P.onlyType || pkmn[m].type.includes(dest.type)) && (!q || format(m).toLowerCase().includes(q)))
     .sort((a, b) => (pkmn[b].type.includes(dest.type) - pkmn[a].type.includes(dest.type)) || pkmn[b].level - pkmn[a].level)
   document.getElementById("tooltipMid").innerHTML = `<div class="exp-filter"><input id="exp-search" placeholder="${t("exp.search")}" value="${P.filter.replace(/"/g, "")}" oninput="expeditionPick.filter = this.value; expeditionRenderList(expeditionDestinations(expeditionState().day)[expeditionPick.slot]); const e = document.getElementById('exp-search'); e.focus(); e.setSelectionRange(e.value.length, e.value.length)">
-      <label><input type="checkbox" ${P.onlyType ? "checked" : ""} onchange="expeditionPick.onlyType = this.checked; expeditionRenderPick()"> ${t("exp.onlyType", { type: format(dest.type) })}</label></div>
+      <label><input type="checkbox" ${P.onlyType ? "checked" : ""} onchange="expeditionPick.onlyType = this.checked; expeditionRenderPick()"> ${t("exp.onlyType", { type: evoTypeName(dest.type) })}</label></div>
     <div class="exp-list">${list.slice(0, 60).map((m) => `<div class="exp-option ${pkmn[m].type.includes(dest.type) ? "lead" : ""}" onclick="expeditionPick.squad[expeditionPick.member] = '${m}'; expeditionPick.member = null; expeditionRenderPick()"><img class="sprite-trim" src="img/pkmn/sprite/${m}.png" alt=""><span><b>${format(m)}</b><small>${t("exp.lvOf", { lvl: pkmn[m].level })} · ${pkmn[m].type.map(format).join(" / ")}</small></span></div>`).join("") || `<div class="exp-hint">${t("exp.noneFound")}</div>`}</div>
     ${list.length > 60 ? `<div class="exp-hint">${t("exp.more", { n: list.length - 60 })}</div>` : ""}`
   document.getElementById("tooltipBottom").innerHTML = `<div class="exp-actions"><div class="exp-btn" onclick="expeditionPick.member = null; expeditionRenderPick()">${t("exp.backBtn")}</div></div>`

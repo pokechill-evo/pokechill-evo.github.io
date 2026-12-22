@@ -45,7 +45,30 @@ function evoTr(str) {
 
 // Sentences built around names (names are already translated by format()).
 const EVO_FR_PATTERNS = [
-  [/^(.+) has learnt (.+)!$/, "{1} a appris {2} !"],
+  [/^(.+) Revival$/, "Réveil : {1}"],
+  [/^(.+) has been unlocked!$/, "{1} débloqué !"],
+  [/^(.+) now has a (.+) nature!$/, "{1} a maintenant la nature {2} !"],
+  [/^(.+) now has (.+)!$/, "{1} a maintenant {2} !"],
+  [/^(\S+) nature$/, "Nature {1}"],
+  [/^Select a Pokemon to teach (.+)$/, "Choisis un Pokémon à qui apprendre {1}"],
+  [/^Select a Pokemon to use the (.+)$/, "Choisis un Pokémon pour utiliser {1}"],
+  [/^Thanks for the (.+)!$/, "Merci pour {1} !"],
+  [/^★ (.+) \(Uncommon!\)$/, "★ {1} (peu commun !)"], [/^★ (.+) \(Rare!\)$/, "★ {1} (rare !)"],
+  [/^★ New ability: (.+)!$/, "★ Nouveau talent : {1} !"],
+  [/^⟐ Egg Move inherited: (.+)!$/, "⟐ Capacité Œuf héritée : {1} !"],
+  [/^◇ Move inherited: (.+)!$/, "◇ Capacité héritée : {1} !"],
+  [/^Difficulty: (.+)$/, "Difficulté : {1}"],
+  [/^Signature Move: (.+)$/, "Capacité signature : {1}"], [/^Egg Move: (.+)$/, "Capacité Œuf : {1}"],
+  [/^Unlocks (.+) at level (\d+) (\S+)$/, "Débloque {1} au niveau {2} {3}"],
+  [/^Unlocks (.+) by using an? (.+) at level (\d+)\+ (\S+)$/, "Débloque {1} avec {2} (niveau {3}+) {4}"],
+  [/^(?:Found|Can be dropped) in the (?:wild|event|dungeon)(?: area)? (.+) \(Rotation (\w+)\)$/, "Se trouve dans : {1} (rotation {2})"],
+  [/^(?:Obtained in|Reward from) the event (.+) \(Rotation (\w+)\)$/, "Récompense de l'événement : {1} (rotation {2})"],
+  [/^Restore the backup save from (.+) \(.*\)\?$/s, "Restaurer la sauvegarde de secours du {1} ?"],
+  [/^Your save could not be read \((.+)\)\.$/, "Ta sauvegarde n'a pas pu être lue ({1})."],
+  [/^It was not deleted(?: \(copy kept in this browser under "(.+)"\))?\. If you have an exported save, use Settings > Import Data or Restore Backup\.$/, "Elle n'a pas été effacée. Si tu as une sauvegarde exportée, utilise Paramètres > Importer les données ou Restaurer une sauvegarde."],
+  [/^This is not a valid save file \(JSON error: (.+)\)\.$/, "Ce fichier n'est pas une sauvegarde valide (erreur : {1})."],
+  [/^Import failed: browser storage is full \((.+)\)\.$/, "Import impossible : le stockage du navigateur est plein ({1})."],
+  [/^(.+?)(?: has)? learnt (.+)!$/, "{1} a appris {2} !"],
   [/^(.+) is now level (\d+)!$/, "{1} est maintenant au niveau {2} !"],
   [/^Select a pokemon to teach (.+)$/, "Choisissez un Pokémon à qui apprendre {1}"],
   [/^lvl (\d+)$/, "N. {1}"],
@@ -61,10 +84,37 @@ const evoFrBits = (h) => String(h).replace(/(^|>)([^<]+)(?=<|$)/g, (m, a, txt) =
   const fr = EVO_FR_TEXT[t] ?? (t.endsWith("s") ? EVO_FR_TEXT[t.slice(0, -1)] : undefined)
   return fr ? a + txt.replace(t, fr) : m
 })
+// format("psychic") is the move (Psyko); the type is Psy.
+const evoTypeName = (type) => (evoLang() === "fr" && EVO_FR_NAMES.type[type]) || format(type)
+const evoFrList = (l) => (l === "all" ? "tous" : l.replace(/,? and /g, " et ")) // joinWithAnd()
+const evoFrTypeList = (l) => evoFrList(l).replace(/\bPsyko\b/g, "Psy")
+const evoFrRarity = { Common: "commun", Uncommon: "peu commun", Rare: "rare" }
+const evoFrStatId = { hp: "PV", atk: "Attaque", def: "Défense", satk: "Attaque Spéciale", sdef: "Défense Spéciale", spe: "Vitesse" }
 const evoFrType = (en) => EVO_FR_NAMES.type[en.toLowerCase()] || en
 const evoFrTypes = (l) => l.replace(/,? or /, " ou ").replace(/(\w)-type/g, "$1")
 const evoFrStat = { "Attack": "l'Attaque", "Defense": "la Défense", "Special Attack": "l'Attaque Spéciale", "Special Defense": "la Défense Spéciale", "Speed": "la Vitesse" }
 const EVO_FR_RULES = [
+  // type chips and lists
+  [/^\(?(normal|fire|water|electric|grass|ice|fighting|poison|ground|flying|psychic|bug|rock|ghost|dragon|dark|steel|fairy)\)?( x[\d.]+)?$/i, (m) => m[0].replace(m[1], evoFrType(m[1]))],
+  [/^(\S+), (\d+) Power, (Physical|Special|Physique|Spéciale)$/, (m) => `${evoFrTypeList(m[1])}, puissance ${m[2]}, ${evoTr(m[3]).toLowerCase()}`],
+  [/^(\d+) Power, (\S+)$/, (m) => `Puissance ${m[1]}, ${evoTr(m[2]).toLowerCase()}`],
+  [/^\((\d+) BP, (\S+)\)$/, (m) => `(Puiss. ${m[1]}, ${evoTr(m[2])})`],
+  [/^Affected by (.+)$/, (m) => `Influencée par ${evoFrList(m[1])}`],
+  [/^Learnable by (.+) types(?: \((\w+)\))?$/, (m) => `Pour les types : ${evoFrTypeList(m[1])}${m[2] ? ` (${evoFrRarity[m[2]]})` : ""}`],
+  [/^Additionally, appears as the Hidden ability of (.+)$/, (m) => `Aussi le talent caché de ${evoFrList(m[1])}`],
+  [/^This ability can only appear as the Hidden Ability of (.+)$/, (m) => `Seulement le talent caché de ${evoFrList(m[1])}`],
+  [/^This move can only appear as the Signature Move of (.*?)(?:\s+and the Egg Move of (.+))?$/, (m) => [m[1] && `Capacité signature de ${evoFrList(m[1])}`, m[2] && `${m[1] ? "c" : "C"}apacité Œuf de ${evoFrList(m[2])}`].filter(Boolean).join(" ; ")],
+  [/^Current Type Rotation: (.+)$/, (m) => `Type du moment : ${evoFrTypeList(m[1])}`],
+  // battle stats
+  [/^(ATK|DEF|SATK|SDEF|SPE) ([▲▼]+)$/, (m) => `${{ ATK: "ATQ", DEF: "DÉF", SATK: "ATQ SPÉ", SDEF: "DÉF SPÉ", SPE: "VIT" }[m[1]]} ${m[2]}`],
+  [/^Increased (.+ points?)!$/, (m) => `${[...m[1].matchAll(/(\w+) (\d+) point/g)].map((x) => `${evoFrStatId[x[1]]} +${x[2]}`).join(", ")} !`],
+  // trainers and events: their cards show the name without "Vs"
+  [/^[A-Z][\w .]+$/, (m) => EVO_FR_TEXT["Vs " + m[0]]?.replace(/^VS /, "")],
+  [/^(Rookie|Veteran|Ace|Expert|Master) Trainer (\S+)$/, (m) => `${{ Rookie: "Dresseur débutant", Veteran: "Vétéran", Ace: "Topdresseur", Expert: "Dresseur expert", Master: "Maître" }[m[1]]} ${(EVO_FR_TEXT["Frontier " + m[2]] || m[2]).replace(/^.* : /, "")}`],
+  [/^(.+) Mega-Showdown(?: ([XY]))?$/, (m) => `Méga-Duel : ${evoTr(m[1])}${m[2] ? " " + m[2] : ""}`],
+  [/^Requires (?:an?|x(\d+))$/, (m) => `Nécessite${m[1] ? " x" + m[1] : ""}`],
+  [/^([^<]+) to enter$/, (m) => `${EVO_FR_TEXT[m[1]] ?? EVO_FR_TEXT[m[1].replace(/s$/, "")] ?? m[1]} pour entrer`],
+  [/^You have until (\w+) (\d+) to claim$/, (m) => `À récupérer avant le ${new Date(`${m[1]} ${m[2]}, 2000`).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`],
   [/^Requires (?:an?|x(\d+)) ([\s\S]*?)(?:<img src="img\/items\/(\w+)\.png"[^>]*>)\s*([\s\S]*?) to enter$/, (m) => `Nécessite ${m[1] ? "x" + m[1] + " " : ""}${m[2]}<img src="img/items/${m[3]}.png"> ${format(m[3])} pour entrer`],
   [/^Use: Teach the (move|ability) ([\s\S]+) to all Pokemon$/, (m) => `Utilisation : apprend ${m[1] === "move" ? "la capacité" : "le talent"} ${evoFrBits(m[2])} à tous les Pokémon`],
   [/^Use: Teach the (move|ability) ([\s\S]+) to ([\w ,éÉèê]+?) Pokemon$/, (m) => `Utilisation : apprend ${m[1] === "move" ? "la capacité" : "le talent"} ${evoFrBits(m[2])} aux Pokémon ${evoFrTypes(m[3])}`],
@@ -112,6 +162,12 @@ function evoName(id) {
     const info = o.info
     o.info = function () { return evoTr(info.apply(this, arguments)) }
   }
+}
+
+// Native messages are not in the page: the observer below never sees them.
+for (const k of ["alert", "confirm"]) {
+  const original = window[k]
+  window[k] = (msg) => original.call(window, evoLang() === "en" ? msg : String(msg).split("\n").map(evoTr).join("\n"))
 }
 
 // ---- interface text, as it appears ----

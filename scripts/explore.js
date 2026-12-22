@@ -2013,8 +2013,8 @@ document.addEventListener("selectstart", (e) => {
 
 
 function returnPkmnTypes(id){
-    if (pkmn[id].type[1] != undefined) return `<div style="background:${returnTypeColor(pkmn[id].type[0])}">${format(pkmn[id].type[0])}</div><div style="background:${returnTypeColor(pkmn[id].type[1])}">${format(pkmn[id].type[1])}</div>`
-    else return `<div style="background:${returnTypeColor(pkmn[id].type[0])}">${format(pkmn[id].type[0])}</div>`
+    if (pkmn[id].type[1] != undefined) return `<div style="background:${returnTypeColor(pkmn[id].type[0])}">${evoTypeName(pkmn[id].type[0])}</div><div style="background:${returnTypeColor(pkmn[id].type[1])}">${evoTypeName(pkmn[id].type[1])}</div>`
+    else return `<div style="background:${returnTypeColor(pkmn[id].type[0])}">${evoTypeName(pkmn[id].type[0])}</div>`
 }
 
 
