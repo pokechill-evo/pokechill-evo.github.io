@@ -186,7 +186,7 @@ async function evoCloudSync(resume) {
         await evoCloudPush(uid, n, d.rt)
       } else { evoCloudLater.add(n); asked = true }
     }
-    evoCloudSet(uid, { at: Date.now() })
+    evoCloudSet(uid, { at: Date.now(), n: Object.keys(online).length })
     evoCloudSay(asked ? t("cloud.postponed") : "")
   } catch (e) {
     // Another device wrote at the same moment: nothing was replaced, the next sync sees both versions.
@@ -202,6 +202,7 @@ function evoCloudAsk(n, R, free) {
     const L = evoSlotInfo(n) || {}, el = document.createElement("div")
     el.id = "evo-cloud-ask"
     el.className = "evo-slots-back"
+    el.style.zIndex = 100001 // 22/12: above the language choice of a brand-new device, which hid it
     const go = evoCloudAhead(R, L) // then picking it up is the first answer: a new device usually holds a game just started
     const online = `<button class="evo-btn ${go ? "on" : ""}" data-pick="cloud">${t("cloud.keepOnline")}</button>`
     const side = (title, g) => `<div class="evo-slot"><div><b>${title}</b><p>${t("slot.sum", { caught: g.caught || 0, vs: g.vs || 0 })}</p>${g.at ? `<small>${t("slot.saved", { when: evoSlotWhen(g.at) })}</small>` : ""}</div></div>`
@@ -292,7 +293,7 @@ function evoCloudHtml() {
   if (evoCloudMode === "del") return `<h3>${t("cloud.del")}</h3><p>${t("cloud.delInfo")}</p>
     <form id="evo-cloud-form" onsubmit="event.preventDefault(); evoCloudDelete()">${pass}
     <div class="evo-cloud-btns"><button class="evo-btn warn" type="submit">${t("cloud.delGo")}</button><button class="evo-btn" type="button" onclick="evoCloudMode = ''; evoCloudSay('')">${t("cloud.cancel")}</button></div></form>${msg}`
-  return `<h3>${t("cloud.title")}</h3><p>${evoCloudEsc(s.email)}<br><small>${s.at ? t("cloud.last", { when: evoSlotWhen(s.at), n: Object.keys(s.base || {}).length }) : t("cloud.never")}</small></p>${msg}
+  return `<h3>${t("cloud.title")}</h3><p>${evoCloudEsc(s.email)}<br><small>${s.at ? t("cloud.last", { when: evoSlotWhen(s.at), n: s.n ?? Object.keys(s.base || {}).length }) : t("cloud.never")}</small></p>${msg}
     <div class="evo-cloud-btns"><button class="evo-btn" onclick="evoCloudLater.clear(); evoCloudSync(false)">${t("cloud.sync")}</button><button class="evo-btn" onclick="evoCloudSignOut()">${t("cloud.out")}</button></div>
     <p class="evo-cloud-small"><a href="#" onclick="event.preventDefault(); evoCloudMode = 'del'; evoCloudSay('')">${t("cloud.del")}</a> · ${data}</p>`
 }
