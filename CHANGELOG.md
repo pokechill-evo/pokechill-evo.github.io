@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
+
+### Modifié
+- Failles : ★ et ★★ échangées (les légendaires de jaquette d'abord). Les ouvertures déjà faites sont gardées.
+- ★★ : toutes les Méga rang S, ajout de Méga-Brutapode et Méga-Baggaïd. ★★★★ : tout rang SS, ajout de Shifours Gigamax (Poing Final et Mille Poings), qui tiennent un objet.
+- Compte : une partie à peine commencée ne remplace plus jamais seule une partie plus avancée.
+- Draft du Nouvel An, semaine 2 : nouveaux styles de jeu pour la Réserve A.
+
 ## [Evo 1.13 — 7.33.0-evo] — 2026-12-19
 
 ### Corrigé

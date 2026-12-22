@@ -14,7 +14,7 @@ function evoGalState(ev = evoCurrentEvent()) { const s = evoState(); s.gal ||= {
 // No legendary, mythical, Ultra Beast, Paradox or special form in the Gallery (feedback 15/12: never a top card).
 // The game keeps no legendary flag (base stats are tiers 1-6 at runtime), hence the list, plus the rift lists.
 const EVO_GAL_SPECIAL = /^(galarian)?(articuno|zapdos|moltres)|raikou|entei|suicune|^regi|latia|latio|uxie|mesprit|azelf|heatran|cresselia|phione|cobalion|terrakion|virizion|tornadus|thundurus|landorus|enamorus|^tapu|typeNull|silvally|cosmo|nihilego|buzzwole|pheromosa|xurkitree|celesteela|kartana|guzzlord|poipole|naganadel|stakataka|blacephalon|kubfu|urshifu|glastrier|spectrier|wochien|chienpao|tinglu|chiyu|okidogi|munkidori|fezandipiti|ogerpon|pecharunt|melmetal|^iron[A-Z]|greatTusk|screamTail|bruteBonnet|flutterMane|slitherWing|sandyShocks|roaringMoon|walkingWake|gougingFire|ragingBolt|Ash$/
-function evoGalSpecial(sp) { return EVO_GAL_SPECIAL.test(sp) || EVO_RIFTS[1].pool.includes(sp) || EVO_RIFT_EVENT.pool.includes(sp) }
+function evoGalSpecial(sp) { return EVO_GAL_SPECIAL.test(sp) || EVO_RIFTS[0].pool.includes(sp) || EVO_RIFT_EVENT.pool.includes(sp) }
 function evoGalCards(ev = evoCurrentEvent()) {
   if (ev.__gal) return ev.__gal
   const d = evoEdDraftOf(ev), ed = ev.edition || "event"
