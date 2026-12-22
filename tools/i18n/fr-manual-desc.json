@@ -13,7 +13,7 @@
 "When held: Increases damage dealt by x{0} and enables Bug-Type moves to receive STAB bonuses": "Tenu : multiplie les dégâts infligés par x{0} et donne le bonus de type (STAB) aux capacités Insecte",
 "Obtained in ★ and ★★ mega-dimension raids. Exchanged in the Poke-Mart": "S'obtient dans les raids ★ et ★★ de la Méga-Dimension. S'échange au Poké-Mart",
 "Genetics-aiding item: Rerolls the ability of the Host Pokemon. It has an increased chance to reroll uncommon and rare abilities": "Objet de génétique : retire au sort le talent du Pokémon hôte, avec plus de chances d'obtenir un talent peu commun ou rare",
-"Permanent Upgrade: Trainers in the battle frontier award +{0} extra Golden Bottle Caps": "Amélioration permanente : les dresseurs de la Zone de Combat donnent +{0} Capsules d'Or",
+"Permanent Upgrade: Trainers in the battle frontier award +{0} extra Bottle Caps": "Amélioration permanente : les dresseurs de la Zone de Combat donnent +{0} Capsules d'Argent supplémentaires",
 "Permanent Upgrade: Decrease the time required for genetic operations by {0} minutes (Up to a minimum of {1} minutes)": "Amélioration permanente : réduit de {0} minutes la durée des opérations génétiques (minimum {1} minutes)",
 "Permanent Upgrade: Allows ALL moves to be inheritable to a host of B division and below (including Signature and Egg moves). For this to happen, at least two levels of compatibility are needed⟨a⟩⟨b⟩Two or more exact Egg Moves transferred this way can't be present at the same time on a single team, unless the user of the move has said move as an inherent Egg Move or Signature Move": "Amélioration permanente : TOUTES les capacités peuvent être transmises à un hôte de division B ou moins (capacités signature et capacités Œuf comprises). Il faut au moins deux niveaux de compatibilité⟨a⟩⟨b⟩Une même capacité Œuf transmise ainsi ne peut pas être présente deux fois dans une équipe, sauf si le Pokémon qui l'utilise l'a de base comme capacité Œuf ou signature",
 "An unhatched egg. Leave combat to discover the contents!": "Un œuf pas encore éclos. Quitte le combat pour découvrir ce qu'il contient !",
@@ -46,5 +46,7 @@
 "Defeat Legend Trainer Brendan in VS mode to unlock": "Battez le Dresseur Légende Brice en VS pour débloquer",
 "Defeat Master Trainer Geeta in VS mode to unlock": "Battez la Dresseuse Maître Alisma en VS pour débloquer",
 "Defeat Team Leader Giovanni in VS mode to unlock": "Battez le Chef Giovanni en VS pour débloquer",
-"Defeat Elite Trainer Cynthia in VS mode to unlock, or alread max level reached": "Battez la Dresseuse d'élite Cynthia en VS pour débloquer (ou niveau maximum déjà atteint)"
+"Defeat Elite Trainer Cynthia in VS mode to unlock, or alread max level reached": "Battez la Dresseuse d'élite Cynthia en VS pour débloquer (ou niveau maximum déjà atteint)",
+"Moves that execute faster than usual have their base power multiplied by x{0}": "Les capacités qui s'exécutent plus vite que d'habitude ont leur puissance de base multipliée par x{0}",
+"Permanent Upgrade: Daily export rewards award an extra Fashion Case": "Amélioration permanente : les récompenses d'export quotidiennes donnent une Mallette de mode en plus"
 }

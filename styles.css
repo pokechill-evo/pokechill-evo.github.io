@@ -7298,10 +7298,6 @@ transform: translateY(-1rem);
 .evo-boss .evo-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .4rem; }
 .evo-boss input.evo-search { flex: 1; min-width: 12rem; }
 .evo-daily { margin-top: .8rem; }
-#evo-boss-banner { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 200; background: rgba(10,12,24,.92); border: 1px solid #ffd76a; border-radius: .6rem; padding: .6rem 1rem; max-width: 90vw; animation: evoBossIn .4s ease-out; cursor: pointer; }
-#evo-boss-banner > div { display: flex; align-items: center; gap: .6rem; }
-#evo-boss-banner p { margin: 0; }
-@keyframes evoBossIn { from { opacity: 0; transform: translate(-50%, -1rem); } }
 /* ---- Evo lot 12: event boss rows ---- */
 .evo-evb-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .4rem .2rem; border-top: 1px solid rgba(255,255,255,.08); }
 .evo-evb-row.done b { color: #8fd18f; }

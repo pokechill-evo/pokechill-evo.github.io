@@ -853,18 +853,18 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.ok(w.eval("pkmn.venusaur.caught > 0 && !(pkmn.venusaurGmax.caught > 0)"));
   w.eval("pkmn.clefable.caught = 0; pkmn.megaClefable.caught = 0; delete evoRiftState().won.megaClefable; evoRiftWin({ i: 0, sp: 'megaClefable' })");
   assert.ok(w.eval("pkmn.clefable.caught > 0 && !(pkmn.megaClefable.caught > 0)"), "a Z-A Mega gives its normal form");
-  assert.ok(!(w.eval("item.clefablite.got") > 0), "never the stone in the same fight (16/12)");
+  w.eval("item.clefablite.got = item.clefablite.got || 0"); assert.equal(w.eval("item.clefablite.got"), 1, "22/12: the first win gives the stone too");
   assert.match(w.eval("evoRiftsTab()"), /./);
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable' })");
-  assert.ok(!(w.eval("item.clefablite.got") > 0), "an ordinary win again: still no stone");
+  assert.equal(w.eval("item.clefablite.got"), 1, "an ordinary win again: no more stone");
   w.eval("evoRiftToday = () => 'megaClefable'; evoRiftBattle(0)");
   assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier3difficulty"), "stronger version: one more bar");
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).every(sp => returnPkmnDivision(pkmn[sp]) === 'S') && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).includes('megaScrafty') && evoRiftPool(EVO_RIFTS[3]).includes('urshifuRapidGmax')"));
   assert.match(w.eval("evoRiftsTab()"), /evo-rift-hard/);
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })");
-  assert.ok(w.eval("item.clefablite.got > 0"), "the stone against the stronger version");
-  w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 2, "19/12: one stone per win");
+  assert.equal(w.eval("item.clefablite.got"), 2, "the stone against the stronger version");
+  w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 3, "19/12: one stone per win");
   w.eval("item.clefablite.got = 21"); assert.equal(w.eval("evoRiftHard('megaClefable')"), false, "maxed stone: back to the ordinary version");
   // shop gifts outside a fight no longer show in the next fight's summary
   w.eval("saved.currentArea = undefined; item.bottleCap.newItem = 0; evoGive('bottleCap', 10000)"); assert.equal(w.eval("item.bottleCap.newItem"), 0);
@@ -1483,6 +1483,27 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
   w.eval(`evoRiftWin({ i: 3, sp: "${sp}" })`);
   assert.equal(w.eval(`item.${h}.got`), before + 1, "only once");
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const html = w.eval("evoRiftsTab()"); assert.ok(html.includes(`img/items/${h}.png`)); assert.ok(!/undefined|rift\.held|soup\./.test(html), html.slice(0, 300)); }
+  // 22/12 (tester): the pools, own items that boost their Pokemon like a Mega stone, the first win drops them
+  assert.ok(w.eval("!evoRiftPool(EVO_RIFTS[1]).some(sp => /calyrex/.test(sp)) && ['calyrexIce','calyrexShadow','zacianCrowned','zamazentaCrowned'].every(sp => evoRiftPool(EVO_RIFTS[3]).includes(sp))"));
+  assert.ok(w.eval("['megaGolurk','megaCrabominable','megaEmboar'].every(sp => evoRiftPool(EVO_RIFTS[0]).includes(sp)) && evoRiftPool(EVO_RIFTS[4]).includes('eternatusEternamax')"));
+  assert.ok(w.eval("EVO_RIFTS.every(r => !evoRiftPool(r).some(sp => EVO_RIFT_NEEDS_SPRITE.includes(sp)))"));
+  const fs2 = require("fs"), path2 = require("path");
+  for (const sp of ev(w, "EVO_RIFTS.flatMap(evoRiftPool)")) assert.ok(fs2.existsSync(path2.join(__dirname, "..", "img/pkmn/sprite", sp + ".png")), "sprite of " + sp);
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).filter(sp => !evoRiftDrop(sp)).join() === 'megaFloette'"), "every 1-star Mega but Floette has a stone to farm");
+  const own = { zacianCrowned: "rustedSword", zamazentaCrowned: "rustedShield", megaLatias: "latiasite", megaLatios: "latiosite", megaHeatran: "heatranite", urshifuSingleGmax: "maxHoney", urshifuRapidGmax: "maxHoney", kyuremBlack: "dnaSplicer", kyuremWhite: "dnaSplicer", necrozmaDuskMane: "nSolarizer", necrozmaDawnWings: "nLunarizer", calyrexIce: "reinsOfUnity", calyrexShadow: "reinsOfUnity" };
+  for (const [sp, it] of Object.entries(own)) {
+    assert.equal(w.eval(`evoRiftHeld("${sp}") + evoRiftDrop("${sp}")`), it + it, sp);
+    assert.ok(w.eval(`item.${it}.heldBonusPkmn() === "${sp}" || item.${it}.heldBonusAlso.includes("${sp}")`), "boosts " + sp);
+    assert.ok(w.eval(`!!EVO_HELD_BUFFS.${it} && item.${it}.heldBonusPower() > 1`));
+    for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/undefined|rift\./.test(w.eval(`format("${it}") + item.${it}.info()`)), it); }
+    assert.ok(fs2.existsSync(path2.join(__dirname, "..", "img/items", it + ".png")), "icon " + it);
+  }
+  w.eval("item.rustedSword.got = 0; delete evoRiftState().won.zacianCrowned; delete (evoRiftState().held || {}).zacianCrowned; pkmn.zacianCrowned.caught = 0; evoRiftWin({ i: 3, sp: 'zacianCrowned' })");
+  assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.caught > 0)"), "1:true", "first win: the Pokemon and one sword, not two");
+  assert.equal(w.eval("evoRiftHard('zacianCrowned')"), true, "then farmed against the stronger version");
+  w.eval("evoRiftWin({ i: 3, sp: 'zacianCrowned', hard: true })"); assert.equal(w.eval("item.rustedSword.got"), 2);
+  w.eval("item.latiasite.got = 0; pkmn.latias.caught = 0; delete evoRiftState().won.megaLatias; evoRiftWin({ i: 3, sp: 'megaLatias' })");
+  assert.equal(w.eval("item.latiasite.got + ':' + (pkmn.latias.caught > 0)"), "1:true", "a 4-star Mega: its base form and its stone");
   close();
 });
 
@@ -1576,9 +1597,9 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   assert.equal(w.eval("evoFracBattle(0)"), true);
   assert.equal(w.eval("areas.evoFracture.level"), 150);
   assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
-  const caps = w.eval("item.goldenBottleCap.got");
+  const caps = w.eval("item.bottleCap.got");
   w.eval("evoOnTrainerWin(areas.evoFracture)");
-  assert.equal(w.eval("item.goldenBottleCap.got") - caps, 5, "first win reward");
+  assert.ok(w.eval("item.bottleCap.got") - caps >= 50, "first win reward: 50 Bottle Caps (was 5 golden)");
   assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
   const cr = w.eval("evoState().cristaux");
   w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
@@ -1638,5 +1659,62 @@ test("lot 77: New Year countdown (12 chained strikes with field rules) and weekl
     assert.match(html, /evo-mid/); assert.match(html, /evo-res/); assert.doesNotMatch(html, /\b(mid|res|event)\.[a-zA-Z]+\b(?![^<]*>)/);
   }
   assert.deepEqual(errors, []);
+  close();
+});
+
+test("lot 81 (23/12): rifts back to the Mega Dimension and fought again, boss setup moves, Giovanni's toast, move weather", async () => {
+  const { window: w, close } = await boot();
+  const d = (id) => w.document.getElementById(id).style.display;
+  w.eval(`areas.vsLegendTrainerBrendan.defeated = true; evoRiftState().tiers = {0:1,1:1,2:1,3:1}; switchMenu("dimension")`);
+  w.eval(`evoRiftBattle(3); saved.currentArea = "evoRift"; evoOnTrainerWin(areas.evoRift); try { leaveCombat() } catch {}`);
+  await new Promise((r) => setTimeout(r, 700));
+  assert.equal(d("area-rejoin"), "flex", "a rift can be fought again");
+  w.eval(`document.getElementById("dimension-menu").style.display = "none"; exitCombat()`); // hidden during the fight (other menu opened)
+  assert.equal(d("dimension-menu"), "flex");
+  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .evo-portal').length"), 5, "the rifts, not the game's old portals");
+  w.eval(`try { leaveCombat() } catch {}`); // nothing: not in a fight
+  w.eval(`saved.currentArea = undefined; saved.lastAreaJoined = "evoRift"; rejoinArea()`);
+  assert.equal(w.eval("evoState().socRun?.kind"), "rift", "fight again goes through the rift setup");
+  assert.equal(d("team-menu"), "flex");
+  // setup moves: first, then 3 attacks
+  for (const [sp, mv] of [["megaRayquaza", "dragonDance"], ["megaMewtwoY", "calmMind"], ["kyuremWhite", "nastyPlot"]]) {
+    const set = ev(w, `evoRiftBossMoves("${sp}")`);
+    assert.equal(set[0], mv, sp); assert.equal(set.length, 4); assert.ok(set.slice(1).every((m) => w.eval(`move["${m}"].power > 0`)));
+  }
+  assert.equal(w.eval("areas.evoRift.team.slot1Moves[0]"), w.eval("evoRiftSetup(evoRiftToday(3))"));
+  // Giovanni's hidden 7th: a toast, no window over the fight
+  w.eval(`evoState().socRun = null; evoBossOfWeek = () => EVO_BOSSES.find(b => b.id === "giovanni"); evoBossBattle(); saved.currentArea = "evoBoss"; currentTrainerSlot = 7; try { setWildPkmn() } catch {}`); // the harness has no fighting team: the end of the spawn may throw
+  assert.equal(w.eval("saved.currentPkmn"), "megaMewtwoY");
+  assert.equal(w.eval("!!document.getElementById('evo-boss-banner')"), false);
+  assert.match(w.document.getElementById("evo-toasts").innerHTML, /Giovanni/);
+  // weather: a move changes it once the previous weather is over, or when another one is up
+  w.eval(`areas.evoBoss.fieldEffect = undefined; exploreActiveMember = "slot1"; team.slot1.pkmn = pkmn[${strongest}]; changeWeather("sunny")`);
+  assert.equal(w.eval("saved.weather"), "sunny");
+  w.eval(`move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weather"), "rainy", "another weather replaces it");
+  w.eval(`saved.weatherTimer = 0; move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weatherTimer"), 15, "after the weather ends, before the cooldown");
+  w.eval(`saved.weatherTimer = 3; move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weatherTimer"), 3, "the same weather is not refreshed during its cooldown");
+  w.eval("saved.currentArea = undefined");
+  close();
+});
+
+test("lot 82 eco: no golden caps handed out, curry paid in Bottle Caps, no event ticket for White Apricorns, every Pokemon has a hidden ability", async () => {
+  const { window: w, close } = await boot();
+  // fights, quests, fractures: silver caps only (same value: 1 golden = 10)
+  const src = w.eval("JSON.stringify([EVO_FRACTURES.map(f => f.reward), evoChapters.map(c => c.missions.map(m => m[3])), evoExpeditionEvents.ruins.bold()])");
+  assert.doesNotMatch(src, /goldenBottleCap/);
+  assert.deepEqual(ev(w, "EVO_FRACTURES[0].reward"), ["bottleCap", 50]);
+  // restaurant: price in silver caps, paid from them
+  assert.equal(w.eval("ingredient.boiledEgg.price"), 100);
+  w.eval("item.bottleCap.got = 150; curryIngredientList = ['boiledEgg']; makeCurry()");
+  await new Promise((r) => setTimeout(r, 1400));
+  const left = w.eval("item.bottleCap.got"); assert.ok(left >= 50 && left < 60, "100 caps paid (the idle game may earn a few meanwhile): " + left);
+  // shop: the event ticket is no longer sold, its key stays known for old saves
+  assert.equal(w.eval("shop.shopfestivalTicket.condition()"), false);
+  assert.equal(w.eval("saveDataKind('shopfestivalTicket')"), "known");
+  // hidden abilities: none missing, official one when the game has it
+  assert.equal(w.eval("Object.keys(pkmn).filter(id => !pkmn[id].hiddenAbility).length"), 0);
+  assert.equal(w.eval("pkmn.lugia.hiddenAbility.id"), "multiscale");
+  assert.equal(w.eval("pkmn.mewtwo.hiddenAbility.id"), "strategist", "no official one in the game: fits its type");
+  assert.equal(w.eval("pkmn.bulbasaur.hiddenAbility.id"), "thickFat", "existing ones are kept");
   close();
 });

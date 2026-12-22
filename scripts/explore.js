@@ -391,11 +391,11 @@ for (let i = 0; i < 4; i++) {
                 saved.arenaCurrentTrainer++
                 createArenaCards()
 
-                if (saved.arenaActiveCard==1) {item.goldenBottleCap.got+=2; item.goldenBottleCap.newItem +=2; }
-                if (saved.arenaActiveCard==2) {item.goldenBottleCap.got+=3; item.goldenBottleCap.newItem +=3; }
-                if (saved.arenaActiveCard==3) {item.goldenBottleCap.got+=4; item.goldenBottleCap.newItem +=4; }
+                if (saved.arenaActiveCard==1) {item.bottleCap.got+=20; item.bottleCap.newItem +=20; }
+                if (saved.arenaActiveCard==2) {item.bottleCap.got+=30; item.bottleCap.newItem +=30; }
+                if (saved.arenaActiveCard==3) {item.bottleCap.got+=40; item.bottleCap.newItem +=40; }
 
-                if (item.battlePass.got>0) {item.goldenBottleCap.got+=3; item.goldenBottleCap.newItem +=3; }
+                if (item.battlePass.got>0) {item.bottleCap.got+=30; item.bottleCap.newItem +=30; }
 
 
 
@@ -908,8 +908,8 @@ function leaveCombat(){
 
             
             if (currentRewardCount < 50){
-                item.goldenBottleCap.newItem+=2
-                item.goldenBottleCap.got+=2
+                item.bottleCap.newItem+=20
+                item.bottleCap.got+=20
 
             item[rewardId].newItem++
             item[rewardId].got++
@@ -955,8 +955,8 @@ function leaveCombat(){
                     item[rewardId].got++
                 }
                 if (currentRewardCount < 100){
-                    item.goldenBottleCap.newItem++
-                    item.goldenBottleCap.got++
+                    item.bottleCap.newItem+=10
+                    item.bottleCap.got+=10
                 }
             }
             
@@ -2738,7 +2738,7 @@ function exploreCombatPlayer() {
 
 
         //held items w specific damage bonus
-        if (item[team[exploreActiveMember].item]?.heldBonusPkmn && item[team[exploreActiveMember].item].heldBonusPkmn() == team[exploreActiveMember].pkmn.id) totalPower *= item[team[exploreActiveMember].item].heldBonusPower()
+        if (item[team[exploreActiveMember].item]?.heldBonusPkmn && (item[team[exploreActiveMember].item].heldBonusPkmn() == team[exploreActiveMember].pkmn.id || item[team[exploreActiveMember].item].heldBonusAlso?.includes(team[exploreActiveMember].pkmn.id))) totalPower *= item[team[exploreActiveMember].item].heldBonusPower()
 
         if (nextMove.power === 0) totalPower = 0
 
@@ -6785,7 +6785,7 @@ function updateItemBag(){
 
         if (item[i].type !== "held") {
             if (item[i].heldBonusPower === undefined) continue;
-            if (saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn!==item[i].heldBonusPkmn?.()) continue;
+            if (saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn!==item[i].heldBonusPkmn?.() && !item[i].heldBonusAlso?.includes(saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn)) continue;
         }
               //prevents equipping duplicated items
         if (saved.previewTeams[saved.currentPreviewTeam].slot1.item == i) continue
@@ -7744,7 +7744,9 @@ function updateWildBuffs(){
 function changeWeather(id,mod) {
 
 
-if (saved.weatherCooldown<=0 || mod=="force"){
+// Evo 23/12 (tester: "Rain Dance / Drizzle do nothing"): the 29-turn cooldown outlived the 15-turn weather, so a new
+// weather was refused while none was up, or while another one was. It now only stops refreshing the same weather.
+if (saved.weatherCooldown<=0 || mod=="force" || !(saved.weatherTimer>0) || saved.weather!==id){
 saved.weather = id
 let weatherTurns = 15
 

@@ -7,7 +7,9 @@ const EVO_ZA_STONES = { clefablite: "Clefable", victreebelite: "Victreebel", sta
   skarmorite: "Skarmory", froslassite: "Froslass", emboarite: "Emboar", excadrite: "Excadrill", eelektrossite: "Eelektross",
   chandelurite: "Chandelure", chesnaughtite: "Chesnaught", delphoxite: "Delphox", greninjite: "Greninja", malamarite: "Malamar",
   dragalgite: "Dragalge", drampanite: "Drampa", chimechite: "Chimecho", staraptite: "Staraptor", golurkite: "Golurk",
-  meowsticite: "Meowstic", crabominite: "Crabominable", golisopite: "Golisopod", scovillainite: "Scovillain", glimmoranite: "Glimmora" }
+  meowsticite: "Meowstic", crabominite: "Crabominable", golisopite: "Golisopod", scovillainite: "Scovillain", glimmoranite: "Glimmora",
+  // 22/12 (tester): the ★ Megas still without a stone, and the ★★★★ Megas (their rift drops their stone)
+  scolipite: "Scolipede", scraftinite: "Scrafty", latiasite: "Latias", latiosite: "Latios", heatranite: "Heatran" }
 for (const id in EVO_ZA_STONES) {
   const name = EVO_ZA_STONES[id], base = name[0].toLowerCase() + name.slice(1), mega = "mega" + name
   if (item[id] || !pkmn[base] || !pkmn[mega] || pkmn[base].evolve) continue // never override the game

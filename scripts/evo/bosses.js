@@ -86,14 +86,10 @@ function evoBossNextPhase(area) {
   if (b.line) evoBossBanner(evoBossName(b), b.line[evoLang()] || b.line.en, sp)
   return true
 }
+// 23/12 (tester: "a window with Mega Mewtwo appears against Giovanni"): the 7th Pokemon's line was a box in the
+// middle of the fight, over the battle on a tablet. It is now a toast, like the game's other fight messages.
 function evoBossBanner(who, line, sp) {
-  document.getElementById("evo-boss-banner")?.remove()
-  const el = document.createElement("div")
-  el.id = "evo-boss-banner"
-  el.innerHTML = `<div>${evoSprite(sp, 4)}<p><b>${evoEsc(who)}</b> « ${evoEsc(line)} »</p></div>`
-  el.onclick = () => el.remove()
-  document.body.appendChild(el)
-  setTimeout(() => el.remove(), 5000)
+  evoToast(`${evoSprite(sp)}<span><b>${evoEsc(who)}</b> « ${evoEsc(line)} »</span>`, "gold", true)
 }
 // The clock starts with the fight (checked twice a second) and stops on the win.
 // Ash's Pikachu is rank S in Ash's boss fights only (player feedback, 15/12); everywhere else it keeps the game's stats.
