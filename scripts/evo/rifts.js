@@ -146,7 +146,7 @@ function evoMushTrade(sp) {
   const st = evoRiftState()
   if (st.mush < EVO_MUSH_FOR_GMAX || !evoRiftPool(EVO_RIFTS[2]).includes(sp) || pkmn[sp].caught > 0) return false
   st.mush -= EVO_MUSH_FOR_GMAX
-  givePkmn(pkmn[sp], 1); pkmn[sp].newPokemon = true
+  givePkmn(pkmn[sp], 1)
   st.won[sp] ||= Date.now()
   saveGame()
   evoToast(`${evoSprite(sp)}<span>${t("rift.gmaxGot", { name: format(sp) })}</span>`, "gold", true)

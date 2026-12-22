@@ -229,7 +229,7 @@ function evoZoneBank(z = evoZoneState()) {
   if (p.caps) evoGive("bottleCap", p.caps)
   evoCristauxGain(p.cr)
   for (const i of p.items) if (item[i]) evoGive(i, 1)
-  for (const sp of p.pk) if (pkmn[sp]) { const isNew = !(pkmn[sp].caught > 0); givePkmn(pkmn[sp], 1); if (isNew) pkmn[sp].newPokemon = true }
+  for (const sp of p.pk) if (pkmn[sp]) givePkmn(pkmn[sp], 1) // no newPokemon here: the next end screen would count it a second time
   evoPopup(`<h3>${t("zone.banked")}</h3><div class="evo-zone-pot">${html}</div>`)
   saveGame()
   return true
