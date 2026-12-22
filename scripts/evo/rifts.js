@@ -10,10 +10,10 @@
 // Event rift: one mythical Pokemon per week. After a Pokemon is yours, the tier's first win of the day pays cristaux.
 
 const EVO_RIFTS = [
-  { lvl: 100, bars: 2, cr: 5, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY"] },
-  { lvl: 100, bars: 4, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 4, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 100, bars: 2, cr: 5, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "calyrex", "koraidon", "miraidon", "terapagos"] },
+  { lvl: 100, bars: 4, cr: 10, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaRaichuX", "megaRaichuY", "megaScolipede", "megaScrafty"] },   { lvl: 100, bars: 4, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
   // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
-  { lvl: 100, bars: 5, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran"] },
+  { lvl: 100, bars: 5, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran", "urshifuSingleGmax", "urshifuRapidGmax"] },
   { lvl: 100, bars: 5, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar"] },
 ]
 // 22/12 (tester): health bars raised, 4 for tiers 2-3 and the event, 5 for tiers 4-5 (Mega Gyarados beat them all).
@@ -25,8 +25,15 @@ function evoRiftField(sp) { const f = EVO_RIFT_FIELD[sp]; return f && field[f] ?
 const EVO_MUSH_FOR_GMAX = 3
 const EVO_MUSH_ICO = `<img class="evo-ico" src="img/items/mixedMushrooms.png" alt="">`
 
+// 22/12 (tester): ★ and ★★ swapped, the legendaries come first. A save from before keeps what it had opened.
+function evoRiftSwap1222(r) {
+  if (r.sw1222) return
+  r.sw1222 = 1
+  for (const o of [r.tiers, r.paid]) if (o) [o[0], o[1]] = [o[1], o[0]]
+  if (r.tiers[1]) r.tiers[0] = true
+}
 function evoRiftPool(r) { return r.pool.filter((id) => pkmn[id]?.bst) }
-function evoRiftState() { const s = evoState(); s.rifts ||= { won: {}, tiers: {}, day: -1, paid: {}, mush: 0 }; const r = s.rifts; if (r.day !== evoEdDay()) Object.assign(r, { day: evoEdDay(), paid: {} }); return r }
+function evoRiftState() { const s = evoState(); s.rifts ||= { won: {}, tiers: {}, day: -1, paid: {}, mush: 0 }; const r = s.rifts; if (r.day !== evoEdDay()) Object.assign(r, { day: evoEdDay(), paid: {} }); evoRiftSwap1222(r); return r }
 // Today's Pokemon of a tier (event rift: this week's), the same for everyone.
 // 15/12: the event rift holds the mythical its event names (data/events.json "riftMythic": Manaphy for
 // winter...); an event without one has no event rift.
@@ -93,11 +100,11 @@ function evoRiftWin(run) {
     if (stone) { // 16/12: the Pokemon on the first win; its stone only against the stronger version (evoRiftHard)
       if (baseId && !(pkmn[baseId].caught > 0)) { givePkmn(pkmn[baseId], 1); pkmn[baseId].newPokemon = true; got.push(format(baseId)) }
       if (evoRiftStoneDue(sp, st)) got.push(t("rift.stoneNext"))
-    } else if (run.i === 0 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
+    } else if (run.i === 1 && evoMegaBase(sp)) { // 15/12: a Z-A Mega with no stone in the game gives its normal form only
       const b = evoMegaBase(sp)
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
       got.push(format(b))
-    } else if (/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // 15/12: the base form, the Gigantamax form comes from Max Mushrooms
+    } else if (r.mush && /Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")]) { // 15/12: the base form, the Gigantamax form comes from Max Mushrooms
       const b = sp.replace(/Gmax$/, "")
       if (!(pkmn[b].caught > 0)) { givePkmn(pkmn[b], 1); pkmn[b].newPokemon = true }
       got.push(format(b))
@@ -131,7 +138,7 @@ if (typeof EVO_FR_NAMES === "object") EVO_FR_NAMES.item.maxSoup ||= "Maxi Soupe"
 // 18/12 (tester's idea, validated): each 4-star rift Pokemon holds one of the game's held items, shown before the
 // fight. The engine has no enemy held items, so the item's effect is the game's own enemy stat boost (x1.5), kept on
 // for the whole fight. The first win against it (or the next one, for a Pokemon already beaten) gives that item.
-const EVO_RIFT_HELD = { necrozmaDuskMane: "choiceBand", necrozmaDawnWings: "choiceSpecs", kyuremBlack: "choiceBand", kyuremWhite: "choiceSpecs", calyrexIce: "assaultVest", calyrexShadow: "lifeOrb", dialgaOrigin: "assaultVest", palkiaOrigin: "choiceSpecs", giratinaOrigin: "lifeOrb", megaLatios: "lifeOrb", megaLatias: "assaultVest", megaHeatran: "choiceSpecs" }
+const EVO_RIFT_HELD = { urshifuSingleGmax: "choiceBand", urshifuRapidGmax: "lifeOrb", necrozmaDuskMane: "choiceBand", necrozmaDawnWings: "choiceSpecs", kyuremBlack: "choiceBand", kyuremWhite: "choiceSpecs", calyrexIce: "assaultVest", calyrexShadow: "lifeOrb", dialgaOrigin: "assaultVest", palkiaOrigin: "choiceSpecs", giratinaOrigin: "lifeOrb", megaLatios: "lifeOrb", megaLatias: "assaultVest", megaHeatran: "choiceSpecs" }
 const EVO_HELD_BUFFS = { choiceBand: ["atkup1"], choiceSpecs: ["satkup1"], assaultVest: ["sdefup1"], lifeOrb: ["atkup1", "satkup1"] }
 function evoRiftHeld(sp) { const h = EVO_RIFT_HELD[sp]; return h && item[h] ? h : null }
 setInterval(() => {
@@ -170,7 +177,7 @@ function evoRiftsTab(only) {
     const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
     const stone = /^mega/.test(sp) && evoMegaStone(sp), base = stone && evoMegaBase(sp)
     const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardStone", { name: format(stone), n: Math.min(20, item[stone].got || 0) }))
-      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 0 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
+      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 1 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
       : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
@@ -285,6 +292,19 @@ if (typeof updateMegaDimension === "function") {
   const open = evoOpenPanel
   evoOpenPanel = function (tab) { if (tab === "rifts") { evoClosePanel(); if (typeof switchMenu === "function") switchMenu("dimension"); return } return open.apply(this, arguments) }
 }
+
+// 22/12 (tester): the ★★ Megas are all rank S, the ★★★★ forms all rank SS (stats moved one rating at a time).
+function evoRiftRank(pool, target) {
+  for (const sp of pool) {
+    const b = pkmn[sp]?.bst
+    if (!b) continue
+    let sum = Object.values(b).reduce((a, x) => a + x, 0)
+    while (sum > target) { const k = Object.keys(b).reduce((m, x) => (b[x] > b[m] ? x : m)); b[k]--; sum-- }
+    while (sum < target) { const k = Object.keys(b).filter((x) => b[x] < 6).reduce((m, x) => (m === null || b[x] < b[m] ? x : m), null); if (!k) break; b[k]++; sum++ }
+  }
+}
+evoRiftRank(EVO_RIFTS[1].pool, 20)
+evoRiftRank(EVO_RIFTS[3].pool, 23)
 
 // 15/12: Gigantamax forms are rank SS at most (SSS made them too strong): the highest stat goes down a tier
 // at a time until the total is 23 (SS). Applied once at load, like the game's own data.

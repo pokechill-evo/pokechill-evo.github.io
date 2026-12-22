@@ -13815,6 +13815,10 @@ pkmn.megaPyroar = {
     signature : move.nobleRoar
 }
 
+// Pokechill Evo (22/12): Megas of the ★★ rifts, the sprites were in the game. Same Pokemon, +100 stats.
+pkmn.megaScolipede = { ...pkmn.scolipede, bst: { hp: 60, atk: 140, def: 119, satk: 55, sdef: 89, spe: 122 } }
+pkmn.megaScrafty = { ...pkmn.scrafty, bst: { hp: 65, atk: 130, def: 135, satk: 55, sdef: 135, spe: 68 } }
+
 // 669 Flabébé → Floette → Florges
 pkmn.flabebe = {
   type: ["fairy"],
