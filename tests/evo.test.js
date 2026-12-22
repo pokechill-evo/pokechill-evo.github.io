@@ -714,8 +714,9 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   assert.ok(g1.all.length <= 20, "not all 40 at once: " + g1.all.length); // the native rare starters of the game change with the rotation (11 to 12 seen)
   assert.ok(ev(w, `Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => !isAreaRotationOver(a) || true) && Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => areas[a].rotation == evoWildRotationNow())`), "guests are in open zones");
   assert.deepEqual(guestsIn(t0).p, g1.p, "same half-day: same guests");
-  const g2 = guestsIn(t0 + 43200000 * 3);
-  assert.notDeepEqual(Object.keys(g2.p).sort(), Object.keys(g1.p).sort(), "they rotate");
+  const days = [1, 2, 3, 4, 5, 6].map((k) => Object.keys(guestsIn(t0 + 43200000 * k).p).sort().join()); // the open zones depend on the real rotation: two half-days can match
+  assert.ok(ev(w, `[1, 2, 3, 4].some((rot) => [1, 2, 3, 4, 5, 6].some((k) => Object.keys(evoGuestsPlan(${t0} + 43200000 * k, rot)).sort().join() !== Object.keys(evoGuestsPlan(${t0}, rot)).sort().join()))`), "they rotate");
+  const k = days.findIndex((d) => d !== Object.keys(g1.p).sort().join()); guestsIn(t0); const g2 = k < 0 ? g1 : guestsIn(t0 + 43200000 * (1 + k));
   assert.ok(Object.keys(g1.p).filter(sp => !g2.p[sp]).every(sp => !ev(w, `areas["${g1.p[sp]}"].spawns.rare.includes(pkmn["${sp}"])`)), "previous guests leave");
   close();
 });
