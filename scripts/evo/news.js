@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.21", items: [
+    { ico: "dnaSplicer", fr: ["Les Souches", "Dans la Génétique, croise un type de ton Pokémon avec un type du donneur. La bonne paire crée un pouvoir qui n'existe nulle part ailleurs. Il y en a 24, et les recettes sont secrètes."],
+      en: ["Strains", "In Genetics, cross a type of your Pokémon with a type of the donor. The right pair creates a power found nowhere else. There are 24, and the recipes are secret."] },
+    { ico: "stableSerum", fr: ["S'arrêter ou renforcer ?", "Une Souche monte jusqu'au niveau 3, mais chaque renforcement peut la faire s'effondrer : elle est perdue et ton Pokémon ne peut pas combattre pendant 24 h."],
+      en: ["Stop or reinforce?", "A Strain goes up to level 3, but each reinforcement can make it collapse: it is lost and your Pokémon cannot fight for 24 h."] },
+  ] },
   { v: "1.20", items: [
     { ico: "vs", fr: ["La Zone de Combat est refaite", "Sept étages par semaine, les mêmes pour tous : équipe prêtée, climat, handicap au choix, trois dresseurs à la suite, puis un Meneur. Un Pokémon emmené est épuisé jusqu'à la semaine suivante : toute ta collection compte."],
       en: ["The Battle Frontier is rebuilt", "Seven floors a week, the same for everyone: lent team, wild weather, a handicap you choose, three trainers in a row, then a Leader. A Pokémon you take is exhausted until next week: your whole collection counts."] },

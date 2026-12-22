@@ -3036,6 +3036,7 @@ function exploreCombatPlayer() {
 
 
         totalPower *= ceBondMult("damageDealt", typeof nextMove !== "undefined" ? nextMove : undefined) // CE Team Bonds + Nova roles
+        totalPower = evoStrainAttack(totalPower, moveType) // Evo Strains
 
 
 
@@ -3923,6 +3924,7 @@ function exploreCombatWild() {
 
 
         totalPower *= ceBondMult("damageTaken", typeof nextMoveWild !== "undefined" ? move[nextMoveWild] : undefined) // CE Team Bonds + Evo
+        totalPower = evoStrainDefend(totalPower, move[nextMoveWild]) // Evo Strains
 
 
 

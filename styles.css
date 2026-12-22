@@ -7871,3 +7871,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-zone-lent > div > img { width: 3.4rem; object-fit: contain; } .evo-zone-arena span { flex: 1; display: flex; flex-wrap: wrap; gap: .3rem; } .evo-zone-arena em { font-style: normal; font-size: .8rem; padding: .1rem .5rem; border-radius: 1rem; background: #8a4a1f; } .evo-zone-arena strong { display: inline-flex; align-items: center; gap: .2rem; } .evo-zone-arena strong img { height: 1.2rem; }
 .evo-zone-symbols .evo-frac-emblem { background: #10192c; }
 @media (max-width: 500px) { .evo-zone-card strong { font-size: .78rem; } }
+
+/* Strains (22/12) */
+.evo-strain-tabs { display: flex; gap: .3rem; margin: .6rem 0; } .evo-strain-tabs span { flex: 1; text-align: center; padding: .45rem .3rem; border-radius: .5rem; background: #ffffff14; cursor: pointer; font-size: .95rem; } .evo-strain-tabs .on { background: #8d5aa8; } .evo-strain-tabs .off { opacity: .4; cursor: default; }
+.evo-strain-t { font-style: normal; font-size: .85rem; color: #fff; padding: .1rem .6rem; border-radius: .3rem; background: #ffffff22; }
+.evo-strain-cur { display: flex; flex-direction: column; text-align: center; padding: .5rem; margin-bottom: .5rem; border-radius: .5rem; background: #8d5aa855; }
+.evo-strain-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .6rem; padding: .6rem .7rem; margin-bottom: .35rem; border-radius: .5rem; background: #ffffff12; border: 1px solid #ffffff22; cursor: pointer; } .evo-strain-row.on { border-color: #e58fff; background: #8d5aa866; } .evo-strain-row.off { opacity: .45; cursor: default; } .evo-strain-row small { flex-basis: 100%; opacity: .8; }
+.evo-genodex { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .4rem; } .evo-genodex > div { display: flex; flex-direction: column; gap: .3rem; padding: .5rem; border-radius: .5rem; background: #ffffff14; } .evo-genodex .off { opacity: .55; } .evo-genodex div > span { display: flex; gap: .25rem; } .evo-genodex small { opacity: .8; } .evo-genodex em { display: flex; flex-wrap: wrap; }
+.evo-gene-end.none h3 { color: #cfc7da; }
+#evo-strain-tag { cursor: pointer; display: flex; flex-direction: column; margin-top: .4rem; padding: .3rem .6rem; border-radius: .4rem; background: #8d5aa8; color: #fff; font-size: .85rem; } #evo-strain-tag small { opacity: .9; }

@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.21 — 7.41.0-evo] — 2026-12-22
+
+### Ajouté
+- Génétique, onglet Souche : croiser un type de l'hôte avec un type du donneur peut créer une Souche, un pouvoir de combat inédit. 24 recettes secrètes, une par Souche ; une mauvaise paire est notée et ne peut plus être tentée. Un essai dure 20 minutes et l'hôte garde son niveau ; le donneur se repose 24 h.
+- Souches, 3 niveaux : renforcer demande un donneur portant un des deux types de la Souche. Risque d'effondrement de 30 % puis 50 % (5 % de moins par point de compatibilité). Effondrement : la Souche est perdue et le Pokémon ne peut pas combattre pendant 24 h. Avec un Sérum stable, elle ne perd qu'un niveau.
+- Génodex : les Souches trouvées, leurs Pokémon, et un type en indice pour chaque Souche inconnue. La Souche s'affiche aussi sur la fiche du Pokémon.
+- Les Souches n'agissent ni à l'Entraînement, ni sur les Pokémon prêtés (Zone de Combat, Expédition sauvage).
+
 ## [Evo 1.20 — 7.40.0-evo] — 2026-12-22
 
 ### Modifié
