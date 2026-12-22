@@ -7744,7 +7744,9 @@ function updateWildBuffs(){
 function changeWeather(id,mod) {
 
 
-if (saved.weatherCooldown<=0 || mod=="force"){
+// Evo 23/12 (tester: "Rain Dance / Drizzle do nothing"): the 29-turn cooldown outlived the 15-turn weather, so a new
+// weather was refused while none was up, or while another one was. It now only stops refreshing the same weather.
+if (saved.weatherCooldown<=0 || mod=="force" || !(saved.weatherTimer>0) || saved.weather!==id){
 saved.weather = id
 let weatherTurns = 15
 

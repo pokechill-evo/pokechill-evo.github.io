@@ -83,13 +83,21 @@ function evoRiftMoves(sp) {
   }
   return (EVO_RIFT_MOVES[sp] = out)
 }
+// 23/12 (tester): the rift bosses open with a setup move that fits their best attacking stat and type (the game's
+// moves), then their 3 best attacks. The wild side plays its moves in order, so the boost comes first.
+function evoRiftSetup(sp) {
+  const p = pkmn[sp], phys = p.bst.atk >= p.bst.satk, has = (tp) => p.type.includes(tp)
+  const id = phys ? (has("dragon") ? "dragonDance" : has("fighting") ? "bulkUp" : "swordsDance") : (has("bug") ? "quiverDance" : has("psychic") || has("fairy") ? "calmMind" : "nastyPlot")
+  return move[id] ? id : null
+}
+function evoRiftBossMoves(sp) { const s = evoRiftSetup(sp), mv = evoRiftMoves(sp); return s ? [s, ...mv.slice(0, 3)] : mv }
 let evoRiftFrom = null
 function evoRiftBattle(i) {
   if (!evoRiftOpen(i)) return false
   const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i)
   if (!sp) return false
   const area = evoSocArea("evoRift", t("rift.name", { name: format(sp) }), "shadow")
-  evoSocFill(area, [{ sp, lvl: r.lvl, mv: evoRiftMoves(sp) }])
+  evoSocFill(area, [{ sp, lvl: r.lvl, mv: evoRiftBossMoves(sp) }])
   area.background = "dimension1"
   const f = evoRiftField(sp)
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
@@ -195,13 +203,32 @@ function evoSoupCook() {
   }
 }
 // 22/12 (tester): after a rift fight, back to the Mega Dimension and its rifts, not to the expeditions
+// 23/12 (tester: "after White Kyurem / Mega Rayquaza, back to the old Mega Dimension"): the menu was drawn before it
+// was shown, and evoDimRifts skips a hidden menu, so the game's old portals stayed. Shown first, then drawn.
 {
   const base = exitCombat
   exitCombat = function () {
-    const rift = saved.lastAreaJoined === "evoRift" && evoRiftFrom !== null && evoRiftFrom !== "ev"
+    const last = saved.lastAreaJoined
+    const dim = (last === "evoRift" && evoRiftFrom !== null && evoRiftFrom !== "ev") || areas[last]?.type === "dimension"
     const r = base.apply(this, arguments)
-    if (rift && typeof updateMegaDimension === "function") { updateMegaDimension(); document.getElementById("dimension-menu").style.display = "flex" }
+    if (dim && typeof updateMegaDimension === "function") { const m = document.getElementById("dimension-menu"); m.style.display = "flex"; m.style.zIndex = "40"; updateMegaDimension() }
     return r
+  }
+}
+// 23/12 (tester): a rift can be fought again from the end screen. The game's rejoin would skip the rift setup
+// (run, bars, held item), so it goes back through evoRiftBattle: team choice, then the same rift.
+{
+  const leave = leaveCombat
+  leaveCombat = function () {
+    const rift = saved.currentArea === "evoRift"
+    const r = leave.apply(this, arguments)
+    if (rift && evoRiftFrom !== null && evoRiftOpen(evoRiftFrom) && evoRiftToday(evoRiftFrom)) document.getElementById("area-rejoin").style.display = "flex"
+    return r
+  }
+  const rejoin = rejoinArea
+  rejoinArea = function () {
+    if (saved.lastAreaJoined === "evoRift" && saved.currentArea === undefined) { const i = evoRiftFrom; exitCombat(); return evoRiftBattle(i) }
+    return rejoin.apply(this, arguments)
   }
 }
 window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoRift") saved.lastAreaJoined = undefined })
