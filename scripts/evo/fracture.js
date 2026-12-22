@@ -71,7 +71,7 @@ function evoFracWin(run) {
   if (first) {
     st.won[f.id] = Date.now()
     if (f.reward && item[f.reward[0]]) { evoGive(f.reward[0], f.reward[1]); got.push(`${f.reward[1]} ${format(f.reward[0])}`) }
-    if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { givePkmn(pkmn[f.gift], 1); pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
+    if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
     if (f.unlock) got.push(t("frac.sig." + f.unlock))
   } else if (evoFracHas("daily", st) && !st.paid[f.id]) { st.paid[f.id] = true; got.push(`${evoCristauxGain(f.cr + run.cl)} ${t("evb.cristaux")}`) }
   if (run.cl > (st.corr[f.id] || 0)) { st.corr[f.id] = run.cl; evoGive("bottleCap", run.cl * 10); got.push(`${run.cl * 10} ${format("bottleCap")}`) }
