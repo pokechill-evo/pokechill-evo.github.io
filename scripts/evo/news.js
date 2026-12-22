@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.15", items: [
+    { ico: "fireGem", fr: ["Les 12 coups de minuit", "Nouvel onglet Compte à rebours dans l'événement : un combat s'ouvre chaque jour jusqu'au jour de l'An, chacun plus dur avec sa règle de terrain. Le 12e donne une carte Nouvel An."],
+      en: ["The 12 strikes of midnight", "New Countdown tab in the event: one fight opens each day until New Year's Day, each harder with its own field rule. The 12th gives a New Year card."] },
+    { ico: "rareCandy", fr: ["Bonne résolution", "Chaque semaine, choisis une résolution parmi trois. Tiens-la avant la fin de la semaine pour gagner des Étincelles et plus."],
+      en: ["New Year's resolution", "Each week, pledge one resolution out of three. Keep it before the week ends to earn Sparks and more."] },
+  ] },
   { v: "1.14", items: [
     { ico: "dimensionalStatue", fr: ["Failles renforcées", "★ : les Méga de Légendes Z-A, toutes rang S, avec Méga-Brutapode et Méga-Baggaïd. ★★★★ : toutes rang SS, avec Shifours Gigamax (deux formes)."],
       en: ["Stronger rifts", "★: Legends Z-A Megas, all rank S, with Mega Scolipede and Mega Scrafty. ★★★★: all rank SS, with Gigantamax Urshifu (both forms)."] },

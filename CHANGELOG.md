@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Ajouté
+- Nuit des Feux : « Les 12 coups de minuit », un combat par jour jusqu'au 1er janvier, enchaînés, de plus en plus forts (niveau 50 à 100, 1 à 6 Pokémon) avec une règle de terrain différente ; Étincelles à chaque coup, carte Nouvel An au 12e. Et « Bonne résolution » : un engagement par semaine parmi trois, récompensé seulement s'il est tenu.
+
 ## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
 
 ### Modifié
