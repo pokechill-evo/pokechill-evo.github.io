@@ -102,7 +102,8 @@ function evoRiftBattle(i) {
   const f = evoRiftField(sp)
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
-  area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)]
+  area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)] // the number of bars shown
+  area.evoHp = EVO_BAR_HP[evoRiftBars(r, hard)] // 24/12: rift HP (card-face.js), lower than the game's raids at 4-5 bars
   evoRiftFrom = i
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true

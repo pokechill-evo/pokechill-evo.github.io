@@ -225,14 +225,18 @@ window.evoGenNow = evoGenNow
 window.evoGenAt = genNow
 // What GEN to bring (16/12, so GEN tells you something): a good card (max 42) at the opponent's level for a normal
 // fight. The chip compares it with your team's GEN: green = ready, orange = close, red = too weak for now.
-// Health-bar fights (rifts, 22/12): their HP is fixed per bar count (explore.js, tierNdifficulty), 2 bars 139 300 up
-// to 5 bars 2 170 000, while the player keeps trainer-fight HP (x4). Model from the combat formulas (6 Pokemon at
-// level 100, neutral-to-good types, no buffs): the share of the boss's HP a team removes grows like GEN^2.3-2.8,
-// and GEN 42 just wins 2 bars. So reco = 42 x (HP / HP of 2 bars)^0.35, calibrated on the model (GEN 60 removes ~40%
-// of 4 bars, ~20% of 5) and on a tester (GEN 61 removed 1-2 of 5 bars): 2 bars 42, 3 bars 61, 4 bars 92, 5 bars 110.
-// The old +4 (then +8) a bar said 54-58 for 5 bars. Buffs, abilities and type picks let a good team win below it.
-const EVO_BAR_HP = { 2: 139300, 3: 398000, 4: 1302000, 5: 2170000 } // keep in step with explore.js
-window.evoGenReco = (lvl, bars = 1) => Math.round(genNow(42, lvl) * Math.pow((EVO_BAR_HP[bars] || EVO_BAR_HP[2]) / EVO_BAR_HP[2], 0.35))
+// Health-bar fights (rifts): their HP is set per bar count here (rifts.js puts it on the fight, explore.js applies it),
+// while the player keeps trainer-fight HP. 24/12, measured on the real combat code (headless fights at 60 Hz: six
+// level-100 Pokemon, IVs 0-6, coverage moves, no items, buffs or chosen abilities, against 8 rift bosses of every
+// tier): the HP a team removes grows like GEN^4 (GEN 45 ~45 000, 52 ~140 000, 62 ~400 000, 75 ~800 000) and
+// GEN 42 removes ~63 000. So reco = 42 x (HP / 63 000)^(1/4).
+// The old HP (4 bars 1 302 000, 5 bars 2 170 000) needed GEN ~80 and ~100 (shown 92 and 110): no team reaches that
+// (6 IVs untrained: legends ~62-65, fully trained ~75-78, the six best cards in the game ~90). A tester at GEN 61
+// removed 1-2 of 5 bars. Now 4 bars 550 000 (GEN 72) and 5 bars 800 000 (GEN 79), reachable with trained 6-IV
+// legends; 2 and 3 bars keep the game's HP (GEN 51 and 67; the GEN 57 test team won 2 bars, GEN 43 lost).
+// Items, buffs, abilities and type picks roughly double the damage, so a good team wins well below the reco.
+const EVO_BAR_HP = window.EVO_BAR_HP = { 2: 139300, 3: 398000, 4: 550000, 5: 800000 }
+window.evoGenReco = (lvl, bars = 1) => Math.round(genNow(42, lvl) * (EVO_BAR_HP[bars] ? Math.pow(EVO_BAR_HP[bars] / 63000, 0.25) : 1))
 window.evoGenChip = function (reco) {
   const team = typeof evoBossTeamGen === "function" ? evoBossTeamGen() : 0, c = team >= reco ? "ok" : team >= reco - 5 ? "near" : "low"
   if (!team) return `<span class="evo-genreco" title="${t("gen.teamHint")}">${t("gen.reco", { n: reco })}</span>` // no team picked yet

@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Modifié
+- Méga-Dimension : les boss à 4 barres de vie (★★, ★★★, faille de l'événement) passent à 550 000 PV et ceux à 5 barres (★★★★, ★★★★★) à 800 000 PV. La GEN conseillée est maintenant calculée sur de vrais combats : 51 pour 2 barres, 67 pour 3, 72 pour 4 et 79 pour 5 (au lieu de 92 et 110, que personne ne pouvait atteindre). Une équipe bien construite (objets, boosts, talents, types) gagne en dessous.
+### Corrigé
+- Français : les conditions de combat (Souffle Delta, Gaz Inhibiteur, Tension, Aires, météos permanentes…) ont un nom français, et leur description s'affiche en français dans l'infobulle.
+- Français : quelques descriptions de talents et d'objets corrigées (type Spectre au lieu de « Fantôme », Ténèbres au lieu de « Obscure », « rencontrer » au lieu de « encounter »).
+
 ## [Evo 1.17 — 7.37.0-evo] — 2026-12-22
 
 ### Ajouté

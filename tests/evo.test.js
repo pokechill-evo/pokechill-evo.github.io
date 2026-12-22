@@ -846,6 +846,8 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
+  assert.equal(w.eval("areas.evoRift.evoHp"), 800000, "24/12: 5-bar rifts have their own, reachable HP");
+  assert.equal(w.eval("evoGenReco(100, 5)"), 79, "the reco is computed from that same HP");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
@@ -1181,7 +1183,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
-  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [42, 61, 92, 110], "rift reco follows the bars' real HP (22/12)");
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [51, 67, 72, 79], "rift reco follows the bars' real HP (24/12: measured GEN^4 damage, 4-5 bars lowered)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
@@ -1458,6 +1460,22 @@ test("lot 60 (17/12): the game's descriptions have no English left in French", a
   assert.equal(w.eval(`evoTr('Pokemon with no Fire-type can\\'t participate')`), "Les Pokémon sans le type Feu ne peuvent pas participer");
   assert.match(w.eval(`evoTr(areas.eventZapdos.unlockDescription)`), /^Nécessite <img src="img\/items\/epochFeather.png"> Plume d'Époque pour entrer$/);
   assert.equal(w.eval(`format("oddRock")`), "Roche Bizarre");
+  close();
+});
+
+test("lot 90 (24/12): every ability and battle condition has a French name, and condition tooltips are French", async () => {
+  const { window: w, close } = await boot();
+  // A name is French when the French names or texts know it (some official names are spelled as in English: Insomnia, Torrent...).
+  const miss = w.eval(`(() => { const out = []
+    for (const [d, n] of [[ability, "ability"], [field, "field"]]) for (const id in d) {
+      localStorage.setItem(EVO_LANG_KEY, "en"); const en = format(id)
+      localStorage.setItem(EVO_LANG_KEY, "fr"); if (!evoName(id) && EVO_FR_TEXT[evoTemplate(en).key] === undefined) out.push(n + ":" + id + "=" + en) }
+    return JSON.stringify(out) })()`);
+  assert.equal(miss, "[]");
+  assert.equal(w.eval(`format("deltaStream")`), "Souffle Delta");
+  assert.equal(w.eval(`format("neutralisingGas")`), "Gaz Inhibiteur");
+  assert.equal(w.eval(`field.harshSun.info().replace(/<[^>]*>/g, "")`), "Météo permanente : Soleil", "the info itself is French, not only through evoTr");
+  assert.doesNotMatch(w.eval(`evoTr(ability.curseGuard.info())`), /Fantôme/, "Ghost is Spectre in French");
   close();
 });
 
