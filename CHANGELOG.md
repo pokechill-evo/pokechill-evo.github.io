@@ -5,6 +5,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
 
 ### Modifié
+- Failles : la GEN conseillée suit enfin la vraie résistance du boss (calculée à partir de ses PV) : 42 pour 2 barres, 61 pour 3, 92 pour 4, 110 pour 5. L’ancienne valeur (54 à 58 pour 5 barres) était bien trop basse. Les boss restent aussi durs ; buffs, talents et bons types permettent de gagner un peu en dessous.
 - ★ : toutes les Méga rang S, ajout de Méga-Brutapode et Méga-Baggaïd. ★★★★ : tout rang SS, ajout de Shifours Gigamax (Poing Final et Mille Poings), qui tiennent un objet.
 - Compte : une partie à peine commencée ne remplace plus jamais seule une partie plus avancée, même après avoir recommencé une partie sur le même appareil. Choisir la version la moins avancée demande une confirmation.
 - Mes parties : la copie de secours de chaque partie est affichée, avec un bouton Restaurer (les deux versions s’échangent, rien n’est perdu).

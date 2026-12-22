@@ -1181,6 +1181,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [42, 61, 92, 110], "rift reco follows the bars' real HP (22/12)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
