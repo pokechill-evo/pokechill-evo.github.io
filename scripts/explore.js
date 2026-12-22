@@ -5761,7 +5761,8 @@ if (document.getElementById("pokedex-search").value!="") {
         if (saved.previewTeams[saved.currentPreviewTeam].slot5.pkmn == pkmn[i].id) continue
         if (saved.previewTeams[saved.currentPreviewTeam].slot6.pkmn == pkmn[i].id) continue
 
-        div.addEventListener("click", e => { 
+        if (saved.currentAreaBuffer === "evoZone" && evoZoneSpent(i)) div.classList.add("evo-zone-off") // Evo: spent until next week
+        else div.addEventListener("click", e => { 
             saved.previewTeams[saved.currentPreviewTeam][dexTeamSelect].pkmn = pkmn[i].id
             updatePreviewTeam()
             document.getElementById(`pokedex-menu`).style.zIndex = "30"

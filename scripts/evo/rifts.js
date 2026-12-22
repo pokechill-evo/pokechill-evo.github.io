@@ -66,10 +66,10 @@ const evoRiftBars = (r, hard) => hard ? Math.min(5, Math.max(3, r.bars + 1)) : r
 // the strongest move first, then each time the one that most improves the damage against every possible typing.
 // The same set for everyone. Moves that weaken their user are left out.
 const EVO_RIFT_MOVES = {}
-function evoRiftMoves(sp) {
-  if (EVO_RIFT_MOVES[sp]) return EVO_RIFT_MOVES[sp]
+function evoRiftMoves(sp, split = "") {
+  if (EVO_RIFT_MOVES[sp + split]) return EVO_RIFT_MOVES[sp + split]
   const p = pkmn[sp], hits = (m) => m.multihit ? (m.multihit[0] + m.multihit[1]) / 2 : 1
-  const ids = Object.keys(move).filter((k) => { const m = move[k]; return m.power > 0 && (m === p.signature || m.moveset?.includes("all") || p.type.some((tp) => m.moveset?.includes(tp))) && !/(down\d|confused|burn)['"`]\s*,\s*['"`](self|team)/.test(String(m.hitEffect || "")) })
+  const ids = Object.keys(move).filter((k) => { const m = move[k]; return m.power > 0 && (!split || m.split === split) && (m === p.signature || m.moveset?.includes("all") || p.type.some((tp) => m.moveset?.includes(tp))) && !/(down\d|confused|burn)['"`]\s*,\s*['"`](self|team)/.test(String(m.hitEffect || "")) })
   const val = (m, type) => (m.power * hits(m) + Math.max(0, (m.split === "physical" ? p.bst.atk : p.bst.satk) * 30 - 90)) * (p.type.includes(m.type) ? 1.5 : 1) * typeEffectiveness(m.type, type) * 2000 / (m.timer || 2000)
   const foes = EVO_TYPES.flatMap((a, i) => EVO_TYPES.slice(i).map((b) => a === b ? [a] : [a, b]))
   const best = foes.map(() => 0), out = []
@@ -81,16 +81,19 @@ function evoRiftMoves(sp) {
     const k = left.map((x) => [gain(x), x]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0][1]
     out.push(k); foes.forEach((f, i) => { best[i] = Math.max(best[i], val(move[k], f)) })
   }
-  return (EVO_RIFT_MOVES[sp] = out)
+  return (EVO_RIFT_MOVES[sp + split] = out)
 }
 // 23/12 (tester): the rift bosses open with a setup move that fits their best attacking stat and type (the game's
 // moves), then their 3 best attacks. The wild side plays its moves in order, so the boost comes first.
+// 22/12 (tester: Necrozma hit too weakly): with equal attacking stats the boost was Attack and the attacks special.
+// The boss now only uses attacks of the split its setup move boosts.
+function evoRiftSplit(sp) { const b = pkmn[sp].bst; return b.atk > b.satk || (b.atk === b.satk && pkmn[sp].type.includes("dragon")) ? "physical" : b.atk < b.satk ? "special" : move[evoRiftMoves(sp)[0]].split }
 function evoRiftSetup(sp) {
-  const p = pkmn[sp], phys = p.bst.atk >= p.bst.satk, has = (tp) => p.type.includes(tp)
+  const p = pkmn[sp], phys = evoRiftSplit(sp) === "physical", has = (tp) => p.type.includes(tp)
   const id = phys ? (has("dragon") ? "dragonDance" : has("fighting") ? "bulkUp" : "swordsDance") : (has("bug") ? "quiverDance" : has("psychic") || has("fairy") ? "calmMind" : "nastyPlot")
   return move[id] ? id : null
 }
-function evoRiftBossMoves(sp) { const s = evoRiftSetup(sp), mv = evoRiftMoves(sp); return s ? [s, ...mv.slice(0, 3)] : mv }
+function evoRiftBossMoves(sp) { const s = evoRiftSetup(sp), mv = evoRiftMoves(sp); return s ? [s, ...[...new Set([...evoRiftMoves(sp, evoRiftSplit(sp)), ...mv])].slice(0, 3)] : mv }
 let evoRiftFrom = null
 function evoRiftBattle(i) {
   if (!evoRiftOpen(i)) return false
@@ -103,7 +106,7 @@ function evoRiftBattle(i) {
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
   area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)] // the number of bars shown
-  area.evoHp = EVO_BAR_HP[evoRiftBars(r, hard)] // 24/12: rift HP (card-face.js), lower than the game's raids at 4-5 bars
+  area.evoHp = EVO_BAR_HP[evoRiftBars(r, hard)] // rift HP (card-face.js), lower than the game's raids at 4-5 bars
   evoRiftFrom = i
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true
