@@ -1609,6 +1609,41 @@ test("fracture (22/12): hold a villain for the trainer preview, a Pokémon for i
   close();
 });
 
+test("fracture: villain signatures, unstable field of the day, Eternamax phase, ribbon and trophies", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; saved.currentArea = undefined");
+  for (const f of ev(w, "EVO_FRACTURES.map(f => [f.decor, !!item[f.decor], !!f.sig])")) assert.deepEqual(f.slice(1), [true, true], "every villain has a signature and a real decor: " + f[0]);
+  assert.ok(w.eval("EVO_FRAC_UNSTABLE.every(x => field[x])"), "the unstable fields exist");
+  // Giovanni's Pokémon come in with Attack sharply raised; Magma burns the team (no crash with an empty team)
+  const gi = w.eval("EVO_FRACTURES.findIndex(f => f.id === 'giovanni')");
+  w.eval(`for (const f of EVO_FRACTURES.slice(0, ${gi})) evoFracState().won[f.id] = 1; evoFracBattle(${gi}); saved.currentArea = 'evoFracture'; wildBuffs.atkup2 = 0; team = { slot1: { pkmn: pkmn.bulbasaur, buffs: {} } }; exploreActiveMember = 'slot1'`);
+  assert.equal(w.eval("evoFracOnSpawn('nidoking')"), true);
+  assert.ok(w.eval("wildBuffs.atkup2 > 0"), "Giovanni: Attack sharply raised on entry");
+  w.eval("pkmn.bulbasaur.ability = 'overgrow'; evoState().socRun.i = 1; evoFracOnSpawn('camerupt')"); // no Wonder Skin: it may block the burn
+  assert.ok(w.eval("team.slot1.buffs.burn > 0"), "Magma: the team is burnt on entry");
+  assert.ok(w.eval("evoFracFields(0).includes(evoFracUnstable())"), "a beaten fracture carries the unstable field");
+  assert.ok(!w.eval("evoFracFields(" + gi + ").includes(evoFracUnstable()) && evoFracUnstable() !== EVO_FRACTURES[" + gi + "].field"), "a first clear has no unstable field");
+  // the Heart: six, then Eternamax with twice the health
+  const hi = w.eval("EVO_FRACTURES.length - 1");
+  w.eval(`saved.currentArea = undefined; evoFracState().won.giovanni = 1; evoFracBattle(${hi}); saved.currentArea = 'evoFracture'`);
+  assert.equal(w.eval("areas.evoFracture.evoHidden"), "eternatusEternamax");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoFracture)"), true, "phase 2 comes in");
+  assert.equal(w.eval("areas.evoFracture.team.slot1.id"), "eternatusEternamax");
+  assert.equal(w.eval("evoBossNextPhase(areas.evoFracture)"), false, "only once");
+  assert.equal(w.eval("evoAfterSpawn('eternatusEternamax', 100)"), 200);
+  w.eval("saved.currentArea = undefined; team = { slot1: { pkmn: pkmn.bulbasaur, buffs: {} } }; evoOnTrainerWin(areas.evoFracture)");
+  assert.ok(w.eval("pkmn.eternatus.caught > 0 && pkmn.bulbasaur.ribbons.includes('evoFracture') && pkmn.eternatus.ribbons.includes('evoFracture')"), "Eternatus + the Fracture ribbon");
+  assert.equal(w.eval("evoFracState().paid.eterna"), true, "the shiny roll is once a day");
+  assert.ok(w.eval("item.mysticSmoke.got > 0"), "the Heart's decor");
+  w.eval("evoFracState().corr.rocket = 3");
+  const h = w.eval("evoFractureTab()");
+  assert.match(h, new RegExp(w.eval("t('frac.trophies', { n: EVO_FRACTURES.length, max: EVO_FRACTURES.length })").replace("/", "\\/")));
+  assert.match(h, /<i>3<\/i>/, "best Corruption on the trophy");
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab() + ribbon.evoFracture.name"), /frac\.|boss\.f\./, "every string exists"); }
+  close();
+});
+
 test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, old saves load", async () => {
   const { window: w, close } = await boot(); // the midgame fixture has no Fracture state: an old save
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
@@ -1627,14 +1662,14 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   assert.equal(w.eval("evoFracBattle(1)"), false, "fracture 2 waits for fracture 1");
   assert.equal(w.eval("evoFracBattle(0)"), true);
   assert.equal(w.eval("areas.evoFracture.level"), 150);
-  assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
+  assert.deepEqual(ev(w, "areas.evoFracture.fieldEffect"), ev(w, "[field.stealthRocks.id, field.unnerve.id]"), "Rocket: its field + Pickpockets (items disabled)");
   const caps = w.eval("item.bottleCap.got");
   w.eval("evoOnTrainerWin(areas.evoFracture)");
   assert.ok(w.eval("item.bottleCap.got") - caps >= 50, "first win reward: 50 Bottle Caps (was 5 golden)");
   assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
   const cr = w.eval("evoState().cristaux");
   w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
-  assert.equal(w.eval("evoState().cristaux") - cr, 1, "Echo sigil: cristaux once a day");
+  assert.equal(w.eval("evoState().cristaux") - cr, 2, "Echo sigil: cristaux once a day, doubled by the unstable fracture");
   assert.equal(w.eval("evoFracCorrMax(0)"), 0, "no corruption before fracture 3");
   w.eval("for (const i of [1, 2]) { evoFracBattle(i); evoOnTrainerWin(areas.evoFracture) }");
   assert.equal(w.eval("evoFracCorrMax(0)"), 1);
