@@ -485,7 +485,7 @@ test("friends: short codes round-trip, refuse damaged or unsafe data, friendly b
   assert.equal(w.eval("evoState().friends.ABCD.w"), 1, "a win is never counted twice");
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("friends")`);
-    assert.equal(w.eval("evoPanelTab"), "cards", "the Friends tab is paused (15/12)");
+    assert.equal(w.eval("evoPanelTab"), "friends", "the Friends tab is back (lot 85)");
     assert.ok(w.eval("evoFriendsTab()").includes("Ondine"));
   }
   w.eval(`evoRemoveFriend("ABCD")`);

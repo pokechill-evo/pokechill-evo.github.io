@@ -1,4 +1,5 @@
 // Published in the Firebase console (Firestore > Rules). Each player only reads and writes their own three games.
+// Public profile and weekly boss times (lot 85): seen by signed-in players, written by their owner only.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -9,6 +10,28 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['save', 'at', 'info'])
         && request.resource.data.save is bytes
         && request.resource.data.save.size() < 900000;
+    }
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'code', 'team', 'gen', 'updated'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 16
+        && request.resource.data.code is string && request.resource.data.code.size() <= 12
+        && request.resource.data.team is list && request.resource.data.team.size() <= 6
+        && request.resource.data.gen is int
+        && request.resource.data.updated is int;
+    }
+    match /boss/{week}/times/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'ms', 'team', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 16
+        && request.resource.data.ms is int && request.resource.data.ms >= 10000 && request.resource.data.ms <= 86400000
+        && request.resource.data.team is list && request.resource.data.team.size() <= 6
+        && request.resource.data.at is int
+        && (resource == null || request.resource.data.ms < resource.data.ms);
     }
   }
 }
