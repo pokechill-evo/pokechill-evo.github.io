@@ -8,16 +8,16 @@
 // No new currency: cristaux and existing items. The VS trainers stay one button away, inside the Fracture.
 
 const EVO_FRACTURES = [
-  { id: "rocket", sprite: "rocketGruntM", lvl: 150, diff: 30, field: "stealthRocks", cr: 1, unlock: "daily", reward: ["goldenBottleCap", 5], team: ["arbok", "weezing", "muk", "golbat", "raticate", "houndoom"] },
+  { id: "rocket", sprite: "rocketGruntM", lvl: 150, diff: 30, field: "stealthRocks", cr: 1, unlock: "daily", reward: ["bottleCap", 50], team: ["arbok", "weezing", "muk", "golbat", "raticate", "houndoom"] },
   { id: "magma", sprite: "maxie", lvl: 155, diff: 34, field: "harshSun", cr: 1, reward: ["autoRefightTicket", 1], team: ["camerupt", "mightyena", "torkoal", "crobat", "weezing", "groudon"] },
   { id: "aqua", sprite: "archie", lvl: 160, diff: 38, field: "heavyRain", cr: 2, unlock: "corrupt", reward: ["abilityCapsule", 1], team: ["sharpedo", "crawdaunt", "walrein", "mightyena", "crobat", "kyogre"] },
-  { id: "galactic", sprite: "cyrus", lvl: 165, diff: 42, field: "trickField", cr: 2, reward: ["goldenBottleCap", 10], team: ["weavile", "honchkrow", "crobat", "gyarados", "houndoom", "giratina"] },
+  { id: "galactic", sprite: "cyrus", lvl: 165, diff: 42, field: "trickField", cr: 2, reward: ["bottleCap", 100], team: ["weavile", "honchkrow", "crobat", "gyarados", "houndoom", "giratina"] },
   { id: "plasma", sprite: "ghetsis", lvl: 170, diff: 46, field: "weakeningCurse", cr: 3, reward: ["autoRefightTicket", 2], team: ["hydreigon", "bisharp", "seismitoad", "eelektross", "cofagrigus", "kyuremBlack"] },
   { id: "colress", sprite: "colress", lvl: 175, diff: 50, field: "ironBody", cr: 3, reward: ["abilityCapsule", 2], team: ["magnezone", "klinklang", "metagross", "beheeyem", "porygonZ", "genesect"] },
-  { id: "aether", sprite: "lusamine2", lvl: 180, diff: 54, field: "wonderWard", cr: 4, reward: ["goldenBottleCap", 15], team: ["bewear", "clefable", "milotic", "mismagius", "lilligant", "necrozma"] },
+  { id: "aether", sprite: "lusamine2", lvl: 180, diff: 54, field: "wonderWard", cr: 4, reward: ["bottleCap", 150], team: ["bewear", "clefable", "milotic", "mismagius", "lilligant", "necrozma"] },
   { id: "skull", sprite: "guzma", lvl: 185, diff: 58, field: "noMercy", cr: 4, reward: ["autoRefightTicket", 3], team: ["golisopod", "scizor", "pinsir", "ariados", "masquerain", "buzzwole"] },
   { id: "giovanni", sprite: "giovanni", lvl: 190, diff: 62, field: "unnerve", cr: 5, reward: ["abilityCapsule", 3], team: ["nidoking", "nidoqueen", "rhyperior", "garchomp", "persian", "mewtwo"] },
-  { id: "heart", sprite: "shadow", lvl: 200, diff: 70, field: "neutralisingGas", cr: 5, reward: ["goldenBottleCap", 30], gift: "eternatus", team: ["darkrai", "yveltal", "giratinaOrigin", "guzzlord", "hoopaUnbound", "eternatus"] },
+  { id: "heart", sprite: "shadow", lvl: 200, diff: 70, field: "neutralisingGas", cr: 5, reward: ["bottleCap", 300], gift: "eternatus", team: ["darkrai", "yveltal", "giratinaOrigin", "guzzlord", "hoopaUnbound", "eternatus"] },
 ]
 const EVO_FRAC_CORR_MAX = 5
 const EVO_FRAC_TIER = ["bronze", "bronze", "bronze", "silver", "silver", "silver", "gold", "gold", "gold", "crimson"] // colour = tier only
@@ -59,7 +59,7 @@ function evoFracWin(run) {
     if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { givePkmn(pkmn[f.gift], 1); pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
     if (f.unlock) got.push(t("frac.sig." + f.unlock))
   } else if (evoFracHas("daily", st) && !st.paid[f.id]) { st.paid[f.id] = true; got.push(`${evoCristauxGain(f.cr + run.cl)} ${t("evb.cristaux")}`) }
-  if (run.cl > (st.corr[f.id] || 0)) { st.corr[f.id] = run.cl; evoGive("goldenBottleCap", run.cl); got.push(`${run.cl} ${format("goldenBottleCap")}`) }
+  if (run.cl > (st.corr[f.id] || 0)) { st.corr[f.id] = run.cl; evoGive("bottleCap", run.cl * 10); got.push(`${run.cl * 10} ${format("bottleCap")}`) }
   evoToast(`<img class="evo-ico" src="img/trainers/${f.sprite}.png" alt=""><span>${t("frac.won")}${got.length ? " +" + got.join(", +") : ""}</span>`, "gold", true)
 }
 {

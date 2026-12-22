@@ -1580,7 +1580,7 @@ item.magazineSubscription = {
 
 item.battlePass = {
     type: "key",
-    info: function() {return `Permanent Upgrade: Trainers in the battle frontier award +3 extra Golden Bottle Caps`},
+    info: function() {return `Permanent Upgrade: Trainers in the battle frontier award +30 extra Bottle Caps`},
 }
 
 item.replicatorUpgradeS = {

@@ -209,6 +209,8 @@ function tooltipData(category, ttdata){
         if (i.type!=="tm") div.innerHTML = `<img style="scale:2" src="img/${meow}/${i.id}.png">`;
         if (i.type=="tm") div.innerHTML = `<img style="scale:2" src="img/${meow}/tm${format(move[i.move].type)}.png">` + tag;
         if (meow == `pkmn/sprite`) div.innerHTML = `<img style="scale:1" src="img/${meow}/${i.id}.png">`;
+        // Evo: a golden cap is paid as 10 silver caps (cards.js), so the preview shows that
+        if (i.id === item.goldenBottleCap.id) { div.dataset.item = item.bottleCap.id; div.innerHTML = `<img style="scale:2" src="img/items/bottleCap.png"><span>x10</span>` }
         document.getElementById("area-preview-items").appendChild(div);
         }
         }
@@ -524,7 +526,7 @@ function tooltipData(category, ttdata){
     <div class="arena-card-title">
     Level 100
     <span>
-    Reward: x2<img  src="img/items/goldenBottleCap.png">
+    Reward: x20<img  src="img/items/bottleCap.png">
     </span>
     </div>
 
@@ -536,7 +538,7 @@ function tooltipData(category, ttdata){
     <div class="arena-card-title">
     Level 125
     <span>
-    Reward: x3<img  src="img/items/goldenBottleCap.png">
+    Reward: x30<img  src="img/items/bottleCap.png">
     </span>
     </div>
     <div id="arena-card-2-info" class="arena-card-info">
@@ -547,7 +549,7 @@ function tooltipData(category, ttdata){
     <div class="arena-card-title">
     Level 150
     <span>
-    Reward: x4<img  src="img/items/goldenBottleCap.png">
+    Reward: x40<img  src="img/items/bottleCap.png">
     </span>
     </div>
     <div id="arena-card-3-info" class="arena-card-info">
@@ -1989,4 +1991,4 @@ document.addEventListener("contextmenu", e => {
     }
 
 
-});
+});

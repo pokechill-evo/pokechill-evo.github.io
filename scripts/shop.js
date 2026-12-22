@@ -1454,7 +1454,8 @@ shop.shopfestivalTicket = {
     icon: item.festivalTicket.id,
     price: 150,
     currency: item.whiteApricorn.id,
-    category: `apricorn`
+    category: `apricorn`,
+    condition: () => false, // Evo: no longer sold (tester request); entry kept so old saves stay known
 }
 
 
@@ -1469,75 +1470,75 @@ const ingredient = {}
 
 ingredient.boiledEgg = {
     ability: ability.wonderSkin.id,
-    price: 10,
+    price: 100,
 }
 
 ingredient.bread = {
     ability: ability.bigPecks.id,
-    price: 10,
+    price: 100,
 }
 
 ingredient.coconutMilk = {
     ability: ability.hyperCutter.id,
-    price: 10
+    price: 100
 }
 
 ingredient.freshCream = {
     ability: ability.synchronize.id,
-    price: 10
+    price: 100
 }
 
 ingredient.brittleBones = {
     ability: ability.naturalCure.id,
-    price: 10
+    price: 100
 }
 
 
 
 ingredient.moomooCheese = {
     ability: ability.unaware.id,
-    price: 20
+    price: 200
 }
 
 ingredient.fruitBunch = {
     ability: ability.magicGuard.id,
-    price: 20
+    price: 200
 }
 
 ingredient.friedFood = {
     ability: ability.rivalry.id,
-    price: 20
+    price: 200
 }
 
 ingredient.mixedMushrooms = {
     ability: ability.filter.id,
-    price: 20
+    price: 200
 }
 
 ingredient.pasta = {
     ability: ability.flameBody.id,
-    price: 20
+    price: 200
 }
 
 ingredient.sausages = {
     ability: ability.poisonPoint.id,
-    price: 20
+    price: 200
 }
 
 ingredient.potatoes = {
     ability: ability.imposter.id,
-    price: 20
+    price: 200
 }
 
 
 ingredient.packagedCurry = {
     ability: ability.ambidextrous.id,
-    price: 30
+    price: 300
 }
 
 ingredient.precookedBurger = {
     ability: ability.adaptability.id,
-    price: 30
+    price: 300
 }
 
 
@@ -2027,7 +2028,7 @@ function updateIngredientShop(){
         <img src="img/items/${i}.png">
             <span>${format(i)} (${format(ingredient[i].ability)})</span>
         <strong id="shop-currency-${i}">
-            <img src="img/items/goldenBottleCap.png">
+            <img src="img/items/bottleCap.png">
             x${ingredient[i].price}
         </strong>
     `
@@ -2084,7 +2085,7 @@ function updateCurry(){
         totalPrice += ingredient[i].price
     }
     
-    document.getElementById(`curry-pay`).innerHTML = `Pay and cook (${totalPrice} <img src="img/items/goldenBottleCap.png">)`
+    document.getElementById(`curry-pay`).innerHTML = `Pay and cook (${totalPrice} <img src="img/items/bottleCap.png">)`
 
     document.getElementById(`curry-effects`).innerHTML = `
     <svg data-help="curry" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M10 8.484C10.5 7.494 11 7 12 7c1.246 0 2 .989 2 1.978s-.5 1.483-2 2.473V13m0 3.5v.5"/></g></svg>
@@ -2148,7 +2149,7 @@ function makeCurry(){
 
 
 
-    if (item.goldenBottleCap.got < totalPrice){
+    if (item.bottleCap.got < totalPrice){
         document.getElementById("tooltipTop").style.display = `none`
         document.getElementById("tooltipTitle").style.display = `none`
         document.getElementById("tooltipBottom").style.display = `none`
@@ -2178,8 +2179,8 @@ function makeCurry(){
         document.getElementById("tooltipMid").innerHTML = `During raids: Temporarily gained the next abilities for everyone in your team:`
         document.getElementById("tooltipBottom").innerHTML = joinWithAnd(curryAbilities)
         openTooltip()
-        item.goldenBottleCap.got -= totalPrice
-            document.getElementById("shop-currency-gold").innerHTML = `<img src="img/items/goldenBottleCap.png"> x${item.goldenBottleCap.got}`
+        item.bottleCap.got -= totalPrice
+            document.getElementById("shop-currency").innerHTML = `<img src="img/items/bottleCap.png"> x${item.bottleCap.got}`
         saved.lastCurryRotation = rotationWildCurrent
         curryIngredientList = []
         updateCurry()
@@ -2188,4 +2189,4 @@ function makeCurry(){
 
     }, 1200);
 
-}
+}
