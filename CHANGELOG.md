@@ -7,6 +7,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### Corrigé
 - Failles : le Pokémon gagné à la 1re victoire s'affiche « New! » sur l'écran de fin. Il était compté deux fois et affichait « Iv's Up! ».
 - Failles : la version renforcée annonce le bon nombre de barres (5 en ★★★★ et ★★★★★, 4 en ★★ et ★★★), et plus toujours 3.
+- Failles sur téléphone : la carte d'une faille n'est plus écrasée (une ligne par mot, GEN coupée) ; les infos passent sous le Pokémon et le bouton.
+- Noms français officiels : Necrozma Ailes de l'Aurore et Necrozma Crinière du Couchant.
 
 ## [Evo 1.17 — 7.37.0-evo] — 2026-12-22
 
