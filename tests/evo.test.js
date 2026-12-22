@@ -1784,3 +1784,81 @@ test("lot 82 eco: no golden caps handed out, curry paid in Bottle Caps, no event
   assert.equal(w.eval("pkmn.bulbasaur.hiddenAbility.id"), "thickFat", "existing ones are kept");
   close();
 });
+
+test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates injected)", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const { window: w, close, errors } = await boot();
+  const at = (d) => w.eval(`Date.now = () => Date.parse('${d}')`);
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame)");
+  at("2026-12-24T10:00:00Z");
+  const e = "evoCurrentEvent()";
+  // Silhouette: the same question all day, 6 choices, 2 guesses saved at once, half the shards on the 2nd
+  const q = ev(w, `evoSilOf(${e})`);
+  assert.deepEqual(ev(w, `evoSilOf(${e})`), q); assert.equal(q.choices.length, 6); assert.ok(q.choices.includes(q.sp));
+  const wrong = q.choices.find((sp) => sp !== q.sp), sh = w.eval("evoGalState().n");
+  assert.equal(w.eval(`evoSilGuess("${wrong}")`), false);
+  assert.equal(w.eval(`evoSilGuess("${wrong}")`), null, "the same guess twice is refused");
+  assert.equal(w.eval(`evoSilGuess("${q.sp}")`), true); assert.equal(w.eval("evoGalState().n"), sh + 5);
+  assert.equal(w.eval(`evoSilGuess("${q.sp}")`), null, "one win a day");
+  at("2026-12-25T10:00:00Z");
+  const q2 = ev(w, `evoSilOf(${e})`), cr = w.eval("evoState().cristaux || 0");
+  assert.equal(w.eval(`evoSilGuess("${q2.sp}")`), true); assert.equal(w.eval("evoState().cristaux"), cr + 15, "first time: shards and cristaux");
+  at("2026-12-26T10:00:00Z");
+  const q3 = ev(w, `evoSilOf(${e})`);
+  for (const sp of q3.choices.filter((x) => x !== q3.sp).slice(0, 2)) w.eval(`evoSilGuess("${sp}")`);
+  assert.equal(w.eval(`evoSilGuess("${q3.sp}")`), null, "no third guess");
+  // Bingo: 2 silhouettes found so far; the top row (Fire, silhouettes, draws) pays a line
+  assert.equal(w.eval("evoBingoState(evoCurrentEvent()).n.sil"), 2);
+  const sh2 = w.eval("evoGalState().n");
+  w.eval("evoEventProgress('killsType', 300, ['fire']); evoEventProgress('killsType', 999, ['water']); evoEventProgress('draftDraws', 10)");
+  assert.equal(w.eval("Object.keys(evoBingoState(evoCurrentEvent()).lines).length"), 0);
+  w.eval("evoEventProgress('silhouette', 1)");
+  assert.deepEqual(Object.keys(ev(w, "evoBingoState(evoCurrentEvent()).lines")), ["0"]); assert.ok(w.eval("evoGalState().n") >= sh2 + 15);
+  // Grand finale: shut before 31/12, 3 shows a day, milestones on the best run
+  assert.equal(w.eval("evoBqStart()"), false);
+  at("2026-12-31T20:00:00Z");
+  assert.equal(w.eval("evoBqStart()"), true);
+  for (let n = 3; n <= 8; n++) {
+    const seq = ev(w, "evoBqRun.seq"); assert.equal(seq.length, n);
+    seq.forEach((k, i) => assert.equal(w.eval(`evoBqTap(${k})`), i < n - 1 ? "ok" : "next"));
+  }
+  const seq = ev(w, "evoBqRun.seq");
+  assert.equal(w.eval(`evoBqTap(${(seq[0] + 1) % 6})`), "fail");
+  assert.equal(w.eval("evoBqState(evoCurrentEvent()).best"), 8);
+  assert.deepEqual(Object.keys(ev(w, "evoBqState(evoCurrentEvent()).paid")).sort(), ["4", "6", "8"]);
+  assert.ok(w.eval("item.comet.got") >= 1, "the Comet accessory");
+  assert.equal(w.eval("evoBingoState(evoCurrentEvent()).n.bouquet"), 1);
+  assert.equal(w.eval("evoBqStart() && evoBqStart()"), true); assert.equal(w.eval("evoBqStart()"), false, "3 shows a day");
+  w.eval("evoBqEnd(0)");
+  // Full card: the rest of the squares, then a New Year card
+  const cards = w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length");
+  w.eval("evoEventProgress('killsType', 300, ['fairy']); evoEventProgress('alphas', 5); evoEventProgress('expeditions', 3); evoEventProgress('eventBoss', 4)");
+  for (let k = 1; k <= 6; k++) w.eval(`evoMidWin({ ev: "new-year-2027", k: ${k} })`);
+  assert.ok(w.eval("evoBingoState(evoCurrentEvent()).full") > 0);
+  assert.equal(Object.keys(ev(w, "evoBingoState(evoCurrentEvent()).lines")).length, 8);
+  assert.ok(w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length") >= cards + 1);
+  // Screens in both languages, no missing key
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
+    const html = w.eval("evoEventTab()");
+    for (const c of ["evo-sil", "evo-bingo", "evo-bq", "evo-mid"]) assert.match(html, new RegExp(c));
+    assert.doesNotMatch(html, /\b(sil|bingo|bq|obj)\.[a-zA-Z]+\b(?![^<]*>)/);
+    w.eval("evoBqPlay()"); // a show in the popup, then closed: it counts as over
+  }
+  // Draft week 3 opens on New Year's Day; weeks 1 and 2 keep their end dates; the Gallery is unchanged
+  w.evoNy = data.events.find((x) => x.id === "new-year-2027");
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2026-12-31T12:00:00Z'))"), [0, 1]);
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-01T12:00:00Z'))"), [0, 1, 2]);
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-03T12:00:00Z'))"), [1, 2]);
+  assert.equal(w.eval("new Date(evoEdWeekEnd(evoNy, 1)).toISOString().slice(0, 10)"), "2027-01-04");
+  assert.deepEqual(ev(w, "evoGalCards(evoNy).map(c => c.sp)"), ["chiYu", "armarouge", "ceruledge", "hisuianArcanine", "arcanine"]);
+  const ps = ev(w, "Object.keys(EVO_PS_TIER)");
+  for (const k of w.evoNy.draft.weeks) for (const c of k.A) for (const [p] of c.ps) assert.ok(ps.includes(p), p);
+  // After the event: nothing shown, progress does not throw
+  at("2027-01-06T10:00:00Z");
+  assert.notEqual(w.eval("evoCurrentEvent().id"), "new-year-2027");
+  assert.equal(w.eval("evoNyHtml(evoCurrentEvent())"), "");
+  w.eval("evoEventProgress('silhouette', 1); evoEventProgress('killsType', 1, ['fire'])");
+  assert.deepEqual(errors, []);
+  close();
+});

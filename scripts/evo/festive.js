@@ -176,6 +176,7 @@ function evoMidWin(run) {
   const ev = evoCurrentEvent(), st = evoMidState(ev)
   if (run.ev !== ev.id || !ev.countdown || st.won[run.k]) return false
   st.won[run.k] = Date.now()
+  evoEventProgress("midStrike", 1) // New Year bingo
   evoGalGain(evoMidStrike(ev, run.k).shards, t("mid.strike", { n: run.k }))
   if (run.k === EVO_MID_N) evoGiveReward(ev.countdown.final, ev)
   evoToast(`<span>🎆 ${t(run.k === EVO_MID_N ? "mid.midnight" : "mid.won", { n: run.k })}</span>`, "gold", true)
@@ -249,3 +250,175 @@ function evoResHtml(ev = evoCurrentEvent()) {
   return `<div class="evo-gifts evo-res">${head}<div class="evo-hint">${t("res.intro")}</div>
     <div class="evo-gift-pick">${ev.resolutions.map((x) => `<div class="evo-gift-opt" onclick="evoResPledge('${x.id}')"><b>${evoResText(x)}</b><small>${evoResReward(x.reward || {})}</small></div>`).join("")}</div></div>`
 }
+
+// ---------- 7. New Year extras (lot 92, 22/12: "the event is only fights, add new mechanics") ----------
+// Three short, non-fight features, each driven by its own events.json block (absent = nothing shown):
+// "silhouette": a daily "Who's that Pokemon?" among the event's Draft species, few guesses, saved at once.
+// "bingo": a 3x3 card filled by normal play; each row/column/diagonal pays, the full card pays more.
+// "bouquet": New Year's Eve and Day only, a memory game (repeat the fireworks), a few shows a day, milestone rewards.
+const evoUtcDay = (now = Date.now()) => Math.floor(now / 86400000)
+function evoNyReward(r = {}) { return [evoResReward(r), r.decor ? `<img class="evo-ico" src="img/decor/${r.decor}.png" alt="">${format(r.decor)}` : "", r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].filter(Boolean).join(" ") }
+function evoNyPay(r, ev, why) { if (r.shards) evoGalGain(r.shards, why); if (r.decor) evoGive(r.decor, 1); evoGiveReward(r, ev) }
+
+// 7a. Who's that Pokemon?
+function evoSilState(ev, day = evoUtcDay()) { const s = evoState(); s.sil ||= {}; const r = (s.sil[ev.id] ||= {}); return (r[day] ||= { tries: [] }) }
+function evoSilOf(ev, day = evoUtcDay()) {
+  const d = ev.draft, n = ev.silhouette?.choices || 6
+  const pool = d ? [...d.weeks.flatMap((w) => [...w.A.map((x) => x.sp), ...w.B]), ...d.C].filter((sp) => pkmn[sp]) : []
+  if (pool.length < n) return null
+  const sp = pool[evoEdHash("sil" + day) % pool.length]
+  const rest = pool.filter((x) => x !== sp).sort((a, b) => evoEdHash(day + a) - evoEdHash(day + b)).slice(0, n - 1)
+  return { sp, choices: [sp, ...rest].sort((a, b) => evoEdHash("c" + day + a) - evoEdHash("c" + day + b)) }
+}
+function evoSilGuess(sp) {
+  const ev = evoCurrentEvent(), c = ev.silhouette, q = c && evoSilOf(ev)
+  if (!q || !q.choices.includes(sp)) return null
+  const st = evoSilState(ev)
+  if (st.ok || st.tries.length >= c.tries || st.tries.includes(sp)) return null
+  st.tries.push(sp)
+  const ok = sp === q.sp
+  if (ok) {
+    st.ok = Date.now()
+    const first = st.tries.length === 1
+    evoGalGain(first ? c.shards : Math.ceil(c.shards / 2), t("sil.title"))
+    if (first && c.cristaux) evoCristauxGain(c.cristaux)
+    evoEventProgress("silhouette", 1)
+  }
+  saveGame(); evoRenderPanel?.()
+  return ok
+}
+function evoSilHtml(ev) {
+  const c = ev.silhouette, q = c && evoSilOf(ev)
+  if (!q) return ""
+  const st = evoSilState(ev), over = !!st.ok || st.tries.length >= c.tries, day = evoUtcDay()
+  const opts = q.choices.map((sp) => {
+    const tried = st.tries.includes(sp), cls = over && sp === q.sp ? "ok" : tried ? "no" : ""
+    return `<div class="evo-sil-opt ${cls}" ${over || tried ? "" : `onclick="evoSilGuess('${sp}')"`}>${format(sp)}</div>`
+  }).join("")
+  const reward = `${evoGalIcon(ev)}${c.shards}${c.cristaux ? ` + ${EVO_CRISTAL}${c.cristaux}` : ""}`
+  return `<div class="evo-gifts evo-sil"><div class="evo-quests-head"><h3>❔ ${t("sil.title")}</h3><span class="evo-quests-count">${over ? t("sil.next", { time: evoEdLeft((day + 1) * 86400000 - Date.now()) }) : t("sil.left", { n: c.tries - st.tries.length })}</span></div>
+    <div class="evo-hint">${t("sil.intro", { tries: c.tries, reward, shard: evoEsc(evoGalName(ev)) })}</div>
+    <div class="evo-sil-row"><div class="evo-sil-art ${over ? "shown" : ""}"><img src="img/pkmn/sprite/${q.sp}.png" alt=""></div><div class="evo-sil-opts">${opts}</div></div>
+    ${over ? `<div class="evo-hint">${t(st.ok ? "sil.won" : "sil.lost", { name: format(q.sp) })}</div>` : ""}</div>`
+}
+
+// 7b. New Year bingo
+const EVO_BINGO_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+function evoBingoState(ev) { const s = evoState(); s.bingo ||= {}; return (s.bingo[ev.id] ||= { n: {}, lines: {}, full: 0 }) }
+function evoBingoDone(ev, st, i) { const c = ev.bingo.cells[i]; return (st.n[c.id] || 0) >= c.goal }
+function evoBingoCheck(ev, st = evoBingoState(ev)) {
+  let got = 0
+  EVO_BINGO_LINES.forEach((l, k) => { if (!st.lines[k] && l.every((i) => evoBingoDone(ev, st, i))) { st.lines[k] = Date.now(); got++ } })
+  if (got) { evoNyPay({ shards: got * ev.bingo.line.shards }, ev, t("bingo.title")); evoToast(`<span>🎯 ${t("bingo.line")}</span>`, "gold", true) }
+  if (!st.full && ev.bingo.cells.every((_, i) => evoBingoDone(ev, st, i))) { st.full = Date.now(); evoNyPay(ev.bingo.full, ev); evoToast(`<span>🎯 ${t("bingo.full")}</span>`, "gold", true) }
+  return got
+}
+{
+  const base = evoEventProgress
+  evoEventProgress = function (kind, n = 1, detail) {
+    const r = base.apply(this, arguments), ev = evoCurrentEvent()
+    if (ev.bingo?.cells?.length === 9) {
+      const st = evoBingoState(ev)
+      let hit = false
+      ev.bingo.cells.forEach((c, i) => {
+        if (c.kind !== kind || evoBingoDone(ev, st, i) || (kind === "killsType" && !(detail || []).includes(c.type))) return
+        st.n[c.id] = Math.min(c.goal, (st.n[c.id] || 0) + n)
+        hit ||= evoBingoDone(ev, st, i)
+      })
+      if (hit) evoBingoCheck(ev, st)
+    }
+    return r
+  }
+}
+const EVO_BINGO_ICO = { silhouette: "img/items/pokeball.png", midStrike: "img/items/fireGem.png", bouquet: "img/items/fireGem.png" }
+function evoBingoHtml(ev) {
+  const b = ev.bingo
+  if (b?.cells?.length !== 9) return ""
+  const st = evoBingoState(ev), inLine = new Set(Object.keys(st.lines).flatMap((k) => EVO_BINGO_LINES[k]))
+  const cells = b.cells.map((c, i) => {
+    const cur = st.n[c.id] || 0, done = cur >= c.goal
+    const ico = c.kind === "killsType" ? `<img class="evo-quest-type" src="img/icons/${c.type}.svg" style="background:${returnTypeColor(c.type)}" alt="">` : `<img src="${EVO_BINGO_ICO[c.kind] || EVO_QUEST_ICO[c.kind] || "img/items/pokeball.png"}" alt="">`
+    return `<div class="evo-bingo-cell ${done ? "done" : ""} ${inLine.has(i) ? "line" : ""}">${done ? "✔" : ico}<small>${t("obj." + c.kind, { goal: c.goal, type: c.type ? format(c.type) : "" })}</small>
+      <span class="evo-bar small"><span style="width:${Math.min(1, cur / c.goal) * 100}%"></span><em>${Math.min(cur, c.goal)}/${c.goal}</em></span></div>`
+  }).join("")
+  return `<div class="evo-gifts evo-bingo"><div class="evo-quests-head"><h3>🎯 ${t("bingo.title")}</h3><span class="evo-quests-count">${st.full ? "✔" : t("bingo.lines", { n: Object.keys(st.lines).length })}</span></div>
+    <div class="evo-hint">${t("bingo.intro", { line: evoNyReward(b.line), full: evoNyReward(b.full) })}</div><div class="evo-bingo-grid">${cells}</div></div>`
+}
+
+// 7c. Grand finale: watch the fireworks (type badges light up), repeat them; each round adds one.
+const EVO_BQ_TYPES = ["fire", "fairy", "water", "electric", "grass", "psychic"], EVO_BQ_START = 3, EVO_BQ_MAX = 15
+let evoBqRun = null
+function evoBqOpen(ev, now = Date.now()) { const b = ev.bouquet; return !!b && now >= Date.parse(b.start) && now < Date.parse(b.end) }
+function evoBqState(ev) { const s = evoState(); s.bq ||= {}; return (s.bq[ev.id] ||= { best: 0, paid: {}, days: {} }) }
+function evoBqLeft(ev) { return ev.bouquet.tries - (evoBqState(ev).days[evoUtcDay()] || 0) }
+function evoBqGrow(r) { do r.seq.push(Math.floor(Math.random() * EVO_BQ_TYPES.length)); while (r.seq.length < EVO_BQ_START); r.i = 0 }
+function evoBqStart() {
+  const ev = evoCurrentEvent()
+  if (evoBqRun) evoBqEnd(evoBqRun.best) // a show left open counts as over
+  if (!evoBqOpen(ev) || evoBqLeft(ev) <= 0) return false
+  const st = evoBqState(ev), d = evoUtcDay()
+  st.days[d] = (st.days[d] || 0) + 1 // spent at the start: closing or reloading never gives a free retry
+  saveGame()
+  evoBqRun = { ev: ev.id, seq: [], i: 0, best: 0 }
+  evoBqGrow(evoBqRun)
+  return true
+}
+function evoBqTap(k) {
+  const r = evoBqRun
+  if (!r || r.show) return null
+  if (r.seq[r.i] !== k) { evoBqEnd(r.best); return "fail" }
+  if (++r.i < r.seq.length) return "ok"
+  r.best = r.seq.length
+  if (r.best >= EVO_BQ_MAX) { evoBqEnd(r.best); return "max" }
+  evoBqGrow(r)
+  return "next"
+}
+function evoBqEnd(score) {
+  const r = evoBqRun, ev = evoCurrentEvent()
+  evoBqRun = null
+  if (!r || r.ev !== ev.id || !ev.bouquet) return 0
+  const st = evoBqState(ev)
+  st.best = Math.max(st.best, score)
+  for (const m of ev.bouquet.steps || []) if (score >= m.at && !st.paid[m.at]) { st.paid[m.at] = Date.now(); evoNyPay(m, ev, t("bq.title")) }
+  evoEventProgress("bouquet", 1)
+  saveGame()
+  return score
+}
+function evoBqPads() { return EVO_BQ_TYPES.map((tp, i) => `<div class="evo-bq-pad" style="background:${returnTypeColor(tp)}" onclick="evoBqPress(${i})"><img src="img/icons/${tp}.svg" alt=""></div>`).join("") }
+function evoBqSay(key, vars) { const el = document.getElementById("evo-bq-say"); if (el) el.textContent = t(key, vars) }
+function evoBqFlash(k) { const p = document.querySelectorAll("#evo-bq .evo-bq-pad")[k]; if (!p) return; p.classList.remove("lit"); void p.offsetWidth; p.classList.add("lit"); setTimeout(() => p.classList.remove("lit"), 450) }
+function evoBqShow() {
+  const r = evoBqRun
+  if (!r) return
+  r.show = true; evoBqSay("bq.watch")
+  r.seq.forEach((k, j) => setTimeout(() => evoBqRun === r && evoBqFlash(k), 500 + 650 * j))
+  setTimeout(() => { if (evoBqRun === r) { r.show = false; evoBqSay("bq.turn") } }, 500 + 650 * r.seq.length)
+}
+function evoBqPress(k) {
+  const best = evoBqRun?.best || 0, res = evoBqTap(k)
+  if (!res) return
+  evoBqFlash(k)
+  if (res === "next") { evoBqSay("bq.good", { n: evoBqRun.best }); setTimeout(evoBqShow, 700) }
+  if (res === "fail" || res === "max") { evoBqSay("bq.end", { n: res === "max" ? EVO_BQ_MAX : best }); evoRenderPanel?.() }
+}
+function evoBqPlay() {
+  if (!evoBqStart()) return false
+  evoPopup(`<h3>🎇 ${t("bq.title")}</h3><div id="evo-bq"><div class="evo-hint" id="evo-bq-say"></div><div class="evo-bq-pads">${evoBqPads()}</div></div>`)
+  evoBqShow()
+  return true
+}
+function evoBqHtml(ev) {
+  const b = ev.bouquet
+  if (!b) return ""
+  const st = evoBqState(ev), now = Date.now(), open = evoBqOpen(ev, now), left = open ? evoBqLeft(ev) : 0
+  const steps = (b.steps || []).map((m) => `<span class="evo-reward ${st.paid[m.at] ? "got" : ""}">${st.paid[m.at] ? "✔ " : ""}${m.at} · ${evoNyReward(m)}</span>`).join("")
+  const act = !open ? `<span class="evo-hint">${now < Date.parse(b.start) ? t("bq.opens", { time: evoEdLeft(Date.parse(b.start) - now) }) : t("bq.over")}</span>`
+    : left > 0 ? `<div class="evo-btn" onclick="evoBqPlay()">${t("bq.launch")}</div>` : `<span class="evo-hint">${t("bq.none")}</span>`
+  return `<div class="evo-gifts evo-bq"><div class="evo-quests-head"><h3>🎇 ${t("bq.title")}</h3><span class="evo-quests-count">${t("bq.best", { n: st.best })}${open ? ` · ${t("bq.left", { n: left })}` : ""}</span></div>
+    <div class="evo-hint">${t("bq.intro", { tries: b.tries })}</div><div class="evo-rewards">${steps}</div><div class="evo-row">${act}</div></div>`
+}
+{
+  const base = evoPopClose
+  evoPopClose = function () { if (evoBqRun && document.getElementById("evo-bq")) { evoBqEnd(evoBqRun.best); evoRenderPanel?.() } return base.apply(this, arguments) }
+}
+function evoNyHtml(ev) { return evoSilHtml(ev) + evoBqHtml(ev) + evoBingoHtml(ev) }

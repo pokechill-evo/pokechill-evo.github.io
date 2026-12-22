@@ -9,6 +9,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### Corrigé
 - Français : les conditions de combat (Souffle Delta, Gaz Inhibiteur, Tension, Aires, météos permanentes…) ont un nom français, et leur description s'affiche en français dans l'infobulle.
 - Français : quelques descriptions de talents et d'objets corrigées (type Spectre au lieu de « Fantôme », Ténèbres au lieu de « Obscure », « rencontrer » au lieu de « encounter »).
+### Ajouté
+- Événement Nouvel An, onglet Compte à rebours : « Quel est ce Pokémon ? », une silhouette par jour parmi les Pokémon du Draft de l'événement, 6 choix et 2 essais (enregistrés tout de suite) ; trouvée du 1er coup : 10 Étincelles + 15 cristaux, au 2e : 5 Étincelles.
+- Bingo du Nouvel An : grille de 9 cases remplie en jouant (Feu, Fée, silhouettes, Draft, Alpha, coups de minuit, expéditions, bouquet final, boss). Chaque ligne, colonne ou diagonale : 15 Étincelles ; carton plein : 120 cristaux et une carte Nouvel An.
+- Bouquet final (31/12 et 1/1, UTC) : jeu de mémoire, les badges de type s'allument et il faut les rejouer dans l'ordre, un de plus à chaque manche. 3 spectacles par jour, comptés au lancement. Paliers sur la meilleure série : 4 → 15 Étincelles, 6 → 40 cristaux, 8 → accessoire Comète, 10 → 5 Super Bonbons.
+- Draft Nouvel An : semaine 3 le 1/1 avec Heatran (Rempart or), Tokotoro (Vengeur or) et Tokopisco (Technicien argent) en Réserve A, Pierroteknik et 11 Pokémon Feu/Fée en Réserve B. Les semaines 1 et 2 gardent leurs dates de fin (2/1 et 4/1). La Galerie ne change pas.
 
 ## [Evo 1.17 — 7.37.0-evo] — 2026-12-22
 
