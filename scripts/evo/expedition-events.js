@@ -8,7 +8,7 @@ const evoExpeditionEvents = {
   cave: { helps: ["rock", "ground", "steel"], bold: (area) => evoAreaItems(area, "rare", 2), safe: () => [["rareCandy", 1]], fail: () => [["bottleCap", 1]] },
   injured: { helps: ["fairy", "normal", "water", "grass", "psychic"], bold: (area) => evoBefriend(area), safe: () => [["rareCandy", 1]], fail: () => [["rareCandy", 1]] },
   storm: { helps: ["electric", "flying", "water"], bold: (area) => evoAreaItems(area, "rare", 3), safe: () => [["rareCandy", 2]], fail: () => [] },
-  ruins: { helps: ["psychic", "ghost", "dragon"], bold: () => [["goldenBottleCap", 1]], safe: (area) => evoAreaItems(area, "uncommon", 2), fail: () => [["bottleCap", 1]] },
+  ruins: { helps: ["psychic", "ghost", "dragon"], bold: () => [["bottleCap", 10]], safe: (area) => evoAreaItems(area, "uncommon", 2), fail: () => [["bottleCap", 1]] },
 }
 
 function evoAreaItems(area, tier, n) {

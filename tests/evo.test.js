@@ -1576,9 +1576,9 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   assert.equal(w.eval("evoFracBattle(0)"), true);
   assert.equal(w.eval("areas.evoFracture.level"), 150);
   assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
-  const caps = w.eval("item.goldenBottleCap.got");
+  const caps = w.eval("item.bottleCap.got");
   w.eval("evoOnTrainerWin(areas.evoFracture)");
-  assert.equal(w.eval("item.goldenBottleCap.got") - caps, 5, "first win reward");
+  assert.ok(w.eval("item.bottleCap.got") - caps >= 50, "first win reward: 50 Bottle Caps (was 5 golden)");
   assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
   const cr = w.eval("evoState().cristaux");
   w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
@@ -1638,5 +1638,27 @@ test("lot 77: New Year countdown (12 chained strikes with field rules) and weekl
     assert.match(html, /evo-mid/); assert.match(html, /evo-res/); assert.doesNotMatch(html, /\b(mid|res|event)\.[a-zA-Z]+\b(?![^<]*>)/);
   }
   assert.deepEqual(errors, []);
+  close();
+});
+
+test("lot 82 eco: no golden caps handed out, curry paid in Bottle Caps, no event ticket for White Apricorns, every Pokemon has a hidden ability", async () => {
+  const { window: w, close } = await boot();
+  // fights, quests, fractures: silver caps only (same value: 1 golden = 10)
+  const src = w.eval("JSON.stringify([EVO_FRACTURES.map(f => f.reward), evoChapters.map(c => c.missions.map(m => m[3])), evoExpeditionEvents.ruins.bold()])");
+  assert.doesNotMatch(src, /goldenBottleCap/);
+  assert.deepEqual(ev(w, "EVO_FRACTURES[0].reward"), ["bottleCap", 50]);
+  // restaurant: price in silver caps, paid from them
+  assert.equal(w.eval("ingredient.boiledEgg.price"), 100);
+  w.eval("item.bottleCap.got = 150; curryIngredientList = ['boiledEgg']; makeCurry()");
+  await new Promise((r) => setTimeout(r, 1400));
+  const left = w.eval("item.bottleCap.got"); assert.ok(left >= 50 && left < 60, "100 caps paid (the idle game may earn a few meanwhile): " + left);
+  // shop: the event ticket is no longer sold, its key stays known for old saves
+  assert.equal(w.eval("shop.shopfestivalTicket.condition()"), false);
+  assert.equal(w.eval("saveDataKind('shopfestivalTicket')"), "known");
+  // hidden abilities: none missing, official one when the game has it
+  assert.equal(w.eval("Object.keys(pkmn).filter(id => !pkmn[id].hiddenAbility).length"), 0);
+  assert.equal(w.eval("pkmn.lugia.hiddenAbility.id"), "multiscale");
+  assert.equal(w.eval("pkmn.mewtwo.hiddenAbility.id"), "strategist", "no official one in the game: fits its type");
+  assert.equal(w.eval("pkmn.bulbasaur.hiddenAbility.id"), "thickFat", "existing ones are kept");
   close();
 });

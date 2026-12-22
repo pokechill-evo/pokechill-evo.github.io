@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Modifié
+- Plus aucune Capsule d'Or : Zone de Combat, Tour Spirale, journal, expéditions et Fracture donnent directement des Capsules d'Argent (1 Capsule d'Or = 10 Capsules d'Argent, même valeur). Les aperçus de récompenses affichent les Capsules d'Argent.
+- Restaurant : le curry se paie en Capsules d'Argent (prix ×10). Il était impayable depuis la fusion des monnaies.
+- Boutique des Noigrumes : le Ticket d'événement contre des Noigrumes Blancs n'est plus vendu.
+- Talents cachés : chaque Pokémon en a maintenant un (le talent officiel quand le jeu l'a, sinon un talent adapté à son type).
+- Dictionnaire : noms français officiels pour les formes de Pikachu, Tauros, Ogerpon, Terapagos, Keldeo, Meloetta, Hoopa et Zarude ; derniers textes traduits (rareté des talents, descriptions).
+
 ## [Evo 1.15 — 7.35.0-evo] — 2026-12-22
 
 ### Ajouté

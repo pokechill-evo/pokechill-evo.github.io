@@ -55,3 +55,35 @@ function evoItemFull(id) {
 }
 
 function evoSprite(id, h = 2) { return `<img class="sprite-trim" style="height:${h}rem;image-rendering:pixelated" src="img/pkmn/sprite/${id}.png">` }
+
+// Every Pokemon gets a hidden ability (tester request 22/12). The official one when the game has it,
+// else one that fits its first type. Runs again on load so Pokemon added by later scripts get one too.
+const EVO_HA_OFFICIAL = {
+  alolanDiglett: "sandForce", alolanDugtrio: "sandForce", galarianMrmime: "iceBody", mrRime: "iceBody", kleavor: "sharpness",
+  delibird: "insomnia", phanpy: "sandVeil", donphan: "sandVeil", lugia: "multiscale", corphish: "adaptability", crawdaunt: "adaptability",
+  anorith: "swiftSwim", armaldo: "swiftSwim", carnivine: "levitate", phione: "hydratation", manaphy: "hydratation",
+  pansage: "overgrow", simisage: "overgrow", cottonee: "chlorophyll", whimsicott: "chlorophyll", karrablast: "noGuard",
+  hisuianBraviary: "tintedLens", larvesta: "swarm", volcarona: "swarm", landorusTherian: "intimidate", keldeo: "justified", keldeoResolute: "justified",
+  helioptile: "solarPower", heliolisk: "solarPower", pumpkaboo: "insomnia", gourgeist: "insomnia", yveltal: "darkAura",
+  hisuianDecidueye: "scrappy", lycanrocDusk: "toughClaws", sandygast: "sandVeil", palossand: "sandVeil", pyukumuku: "unaware",
+  dracozolt: "sandRush", fuecoco: "unaware", crocalor: "unaware", skeledirge: "unaware", lechonk: "thickFat", oinkologne: "thickFat",
+  tandemaus: "ownTempo", maushold: "ownTempo", fidough: "aromaVeil", dachsbun: "aromaVeil", squawkabilly: "sheerForce", charcadet: "flameBody",
+  veluza: "sharpness", dondozo: "unaware", megaMedicham: "hugePower", megaMewtwoY: "insomnia", kyogrePrimal: "drizzle", groudonPrimal: "drought",
+}
+const EVO_HA_BY_TYPE = {
+  normal: "guts", fire: "flashPyro", water: "swiftSwim", grass: "flashHerba", electric: "flashElectro", ice: "slushRush", fighting: "justified",
+  poison: "flashVenum", ground: "sandRush", flying: "reckless", psychic: "strategist", bug: "moltShed", rock: "sandyPelt", ghost: "blackPelt",
+  dragon: "intimidate", dark: "moxie", steel: "hyperconductor", fairy: "faeRush",
+}
+function evoFillHiddenAbilities() {
+  let n = 0
+  for (const id in pkmn) {
+    const p = pkmn[id]
+    if (!p || typeof p !== "object" || p.hiddenAbility) continue
+    const a = ability[EVO_HA_OFFICIAL[id] || EVO_HA_BY_TYPE[(p.type || [])[0]]]
+    if (a) { p.hiddenAbility = a; n++ }
+  }
+  return n
+}
+evoFillHiddenAbilities()
+window.addEventListener("load", evoFillHiddenAbilities)
