@@ -37,11 +37,11 @@ function evoSlotGo(n) {
   if (!confirm(t(evoSlotInfo(n) ? "slot.confirm" : "slot.confirmNew", { n, cur: currentSaveSlot() }))) return
   if (!switchSaveSlot(n)) alert(t("slot.fail"))
 }
-// On the very first screen of a new game the menu is not open yet: keep a way back to the other games.
+// On the very first screen of a new game the menu is not open yet: keep a way to the account and to the other games.
 window.addEventListener("load", () => {
-  if (localStorage.getItem(SAVE_KEY) || !Object.keys(localStorage).some((k) => k.startsWith(SAVE_KEY + "_slot") && k !== SAVE_SLOT_KEY)) return
+  if (localStorage.getItem(SAVE_KEY)) return
   const b = document.createElement("button")
-  b.id = "evo-slot-back"; b.className = "evo-btn"; b.textContent = t("slot.title"); b.onclick = evoSlotsOpen
+  b.id = "evo-slot-back"; b.className = "evo-btn"; b.textContent = t("slot.first"); b.onclick = evoSlotsOpen
   document.body.appendChild(b)
   const timer = setInterval(() => { if (!saved.firstTimePlaying) { b.remove(); clearInterval(timer) } }, 1000)
 })

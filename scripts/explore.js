@@ -571,6 +571,7 @@ for (let t of thresholds) {
     if (areas[saved.currentArea].difficulty == tier2difficulty) wildPkmnHp = 139300
     if (areas[saved.currentArea].difficulty == tier3difficulty) wildPkmnHp = 398000
     if (areas[saved.currentArea].difficulty == tier4difficulty) wildPkmnHp = 1302000
+    if (areas[saved.currentArea].difficulty == tier5difficulty) wildPkmnHp = 2170000 // Evo: 5 bars
 
     
 
@@ -1433,6 +1434,7 @@ const hpBars = [
   { el: document.getElementById("exploe-wild-hp-2"), color: "rgb(134, 141, 238)"},
   { el: document.getElementById("exploe-wild-hp-3"), color: "rgb(238, 236, 134)"},
   { el: document.getElementById("exploe-wild-hp-4"), color: "rgb(238, 134, 134)"},
+  { el: document.getElementById("exploe-wild-hp-5"), color: "rgb(134, 238, 170)"}, // Evo: 5th bar
 ];
 
 let activeBars = 1;
@@ -1441,6 +1443,7 @@ if (areas[saved.currentArea].encounter) {
   if (areas[saved.currentArea].difficulty == tier2difficulty) activeBars = 2;
   if (areas[saved.currentArea].difficulty == tier3difficulty) activeBars = 3;
   if (areas[saved.currentArea].difficulty == tier4difficulty) activeBars = 4;
+  if (areas[saved.currentArea].difficulty == tier5difficulty) activeBars = 5;
 }
 
 const segment = 100 / activeBars;

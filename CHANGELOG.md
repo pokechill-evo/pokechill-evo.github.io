@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.13 — 7.33.0-evo] — 2026-12-19
+
+### Corrigé
+- **Compte en ligne sur un nouvel appareil** : on peut se connecter dès le premier écran. Avant, il fallait commencer une nouvelle partie, et « Garder les deux » laissait sur celle-ci au lieu de la partie en ligne.
+- Le choix entre deux versions propose d'abord la plus avancée, et « Garder les deux » l'affiche.
+- Le nombre de parties en ligne est affiché, et un refus du serveur est dit clairement.
+
+### Équilibrage
+- Failles : 4 barres de vie pour ★★, ★★★ et l'événement, 5 pour ★★★★ et ★★★★★ (5ᵉ barre ajoutée au combat).
+- Les Noigrumes Blancs s'obtiennent de nouveau : un par faille gagnée (première victoire, puis une fois par jour).
+- Drafts : styles de jeu plus variés sur les cartes.
+
 ## [Evo 1.12 — 7.32.0-evo] — 2026-12-19
 
 ### Ajouté

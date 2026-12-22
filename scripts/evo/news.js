@@ -2,6 +2,13 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.13", items: [
+    { ico: "dimensionalStatue", fr: ["Failles plus coriaces", "Les boss de la Méga-Dimension ont plus de barres de vie : 4 pour les failles ★★ et ★★★, 5 pour ★★★★ et ★★★★★. Chaque victoire du jour donne aussi un Noigrume Blanc."],
+      en: ["Tougher rifts", "Mega Dimension bosses have more health bars: 4 for ★★ and ★★★ rifts, 5 for ★★★★ and ★★★★★. Each day's win also gives a White Apricorn."] },
+    { ico: "ticket", fr: ["Drafts plus variées", "Les cartes de la Draft ont des styles de jeu bien plus variés."], en: ["More varied Drafts", "Draft cards come with far more varied Playstyles."] },
+    { ico: "timeCandy", fr: ["Retrouver sa partie sur un nouvel appareil", "Connecte-toi dès le premier écran, sans commencer une nouvelle partie. Si deux versions existent, la plus avancée est proposée en premier."],
+      en: ["Your game on a new device", "Sign in from the very first screen, without starting a new game. If two versions exist, the one further on is offered first."] },
+  ] },
   { v: "1.12", items: [
     { ico: "timeCandy", fr: ["Compte en ligne", "Paramètres > Mes parties et compte : crée un compte gratuit et retrouve tes trois parties sur tous tes appareils. C'est facultatif. Tes parties actuelles restent sur ton appareil, et si deux versions existent, c'est toi qui choisis."],
       en: ["Online account", "Settings > My games and account: create a free account and find your three games on all your devices. It is optional. Your current games stay on your device, and if two versions exist, you choose."] },
@@ -129,7 +136,7 @@ function evoNewsUnseen(s = evoState()) {
   return EVO_NEWS.filter((n) => evoVerCmp(n.v, s.newsSeen) >= 0) // the seen version too: items may have been added to it since
 }
 function evoNewsShow(force) {
-  if (!force && document.getElementById("evo-tuto")) return false // never on top of a tutorial
+  if (!force && (document.getElementById("evo-tuto") || saved.firstTimePlaying)) return false // nor over the first screen (its account button) // never on top of a tutorial
   const list = force ? [EVO_NEWS[0]] : evoNewsUnseen()
   if (!list.length) return false
   const lang = evoLang() === "fr" ? "fr" : "en"

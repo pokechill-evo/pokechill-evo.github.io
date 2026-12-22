@@ -20,7 +20,8 @@ const EVO_ED = {
 const EVO_ED_IV = { B: [4, 4, 4, 4, 4, 4], C: [3, 3, 3, 3, 3, 3] }
 const EVO_ED_STATS = ["hp", "atk", "def", "satk", "sdef", "spe"]
 // Reserve B cards get one Playstyle that fits their profile (lot 1 profile); Reserve C cards have none.
-const EVO_ED_PS = { atk: ["percuteur", "predateur"], satk: ["technicien", "opportuniste"], tank: ["rempart", "protecteur", "endurant"], spe: ["eclair"], flex: ["adaptable", "stratege"] }
+// 22/12: the same few Playstyles came back on every card: wider lists, and the edition changes the pick.
+const EVO_ED_PS = { atk: ["percuteur", "predateur", "vengeur", "eclair"], satk: ["technicien", "opportuniste", "amplificateur", "controleur"], tank: ["rempart", "protecteur", "endurant", "vengeur"], spe: ["eclair", "predateur", "opportuniste", "stratege"], flex: ["adaptable", "stratege", "controleur", "amplificateur"] }
 
 function evoEd() {
   const s = evoState()
@@ -52,9 +53,9 @@ function evoIsBoss(a) { return !!a && a.type === "event" && !!a.trainer }
 // ---- Draft content ----
 function evoEdHash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
 function evoEdIvs(arr) { return Object.fromEntries(EVO_ED_STATS.map((s, i) => [s, arr[i]])) }
-function evoEdAutoPs(sp, q) { const l = EVO_ED_PS[evoProfileOf(sp, null)] || EVO_ED_PS.flex; return [[l[evoEdHash(sp) % l.length], q]] }
+function evoEdAutoPs(sp, q, ed = "") { const l = EVO_ED_PS[evoProfileOf(sp, null)] || EVO_ED_PS.flex; return [[l[evoEdHash(sp + ed) % l.length], q]] }
 // A card template: what a draw gives. Same species in another edition = another card.
-function evoEdTemplate(sp, ed, pool, iv, ps) { return { sp, ed, pool, ivs: evoEdIvs(iv), ps: ps || evoEdAutoPs(sp, "silver") } }
+function evoEdTemplate(sp, ed, pool, iv, ps) { return { sp, ed, pool, ivs: evoEdIvs(iv), ps: ps || evoEdAutoPs(sp, "silver", ed) } }
 
 // Featured cards of an automatic Draft get IVs tuned so their GENs follow each other by 1 point.
 function evoEdTuneIvs(sp, target) {
