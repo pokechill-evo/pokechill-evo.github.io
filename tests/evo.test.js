@@ -1062,7 +1062,7 @@ test("lot 26: Wild Expedition, a run that never changes the real save", async ()
   else w.eval("evoRgPick(0)");
   assert.equal(w.eval("evoRg().run.offer"), null);
   // setbacks after waves 5, 15, 25; the Pact raises the foes too
-  const lv5 = ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl;
+  w.eval("evoRg().run.foeLv = 0"); const lv5 = ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl; // a random offer picked above may already have raised the foes
   w.eval("evoRg().run.foeLv = 0; evoRgSetback(evoRg().run, () => 0)"); // "foes"
   assert.equal(ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl, lv5 + 3);
   w.eval("evoRg().run.offer = [{ k: 'pact' }]; const L = evoRg().run.team[0].lvl; evoRgPick(0); globalThis.__L = L");
