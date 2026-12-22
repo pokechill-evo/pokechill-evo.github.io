@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.17", items: [
+    { ico: "heartScale", fr: ["Amis en ligne et classement du boss", "Avec un compte, l'onglet Amis revient : ajoute tes amis avec leur code en ligne, vois leur pseudo, leur équipe, leur GEN et leur temps au boss, et lance un combat amical contre leur équipe du moment. Le boss de la semaine a son classement : les 50 meilleurs temps, ton rang, et un filtre Amis."],
+      en: ["Online friends and boss ranking", "With an account, the Friends tab is back: add friends by their online code, see their pseudo, team, GEN and boss time, and start a friendly battle against their current team. The weekly boss has its ranking: the top 50 times, your rank, and a Friends filter."] },
+  ] },
   { v: "1.16", items: [
     { ico: "dimensionalStatue", fr: ["Méga-Dimension renforcée", "En ★, Méga-Golemastoc et Méga-Crabominable arrivent, et chaque Méga donne sa Méga-Gemme dès la 1re victoire. En ★★★★, chaque Pokémon porte et donne son objet signature (Épée Rouillée, Pointeau ADN, Rênes de l'Unité…). Éthernatos Infinimax en ★★★★★. Bouton Recombattre, boss qui se boostent, météo des capacités réparée."],
       en: ["Stronger Mega Dimension", "In ★, Mega Golurk and Mega Crabominable arrive, and every Mega gives its Mega Stone from the first win. In ★★★★, each Pokémon holds and drops its signature item (Rusted Sword, DNA Splicers, Reins of Unity…). Eternamax Eternatus in ★★★★★. Fight-again button, bosses that set up, move weather fixed."] },

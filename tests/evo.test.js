@@ -485,7 +485,7 @@ test("friends: short codes round-trip, refuse damaged or unsafe data, friendly b
   assert.equal(w.eval("evoState().friends.ABCD.w"), 1, "a win is never counted twice");
   for (const l of ["fr", "en"]) {
     w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoOpenPanel("friends")`);
-    assert.equal(w.eval("evoPanelTab"), "cards", "the Friends tab is paused (15/12)");
+    assert.equal(w.eval("evoPanelTab"), "friends", "the Friends tab is back (lot 85)");
     assert.ok(w.eval("evoFriendsTab()").includes("Ondine"));
   }
   w.eval(`evoRemoveFriend("ABCD")`);
@@ -1575,6 +1575,19 @@ test("lot 66 (19/12): rift Pokemon fight with a chosen set, a card never has wor
   assert.deepEqual(ev(w, `evoBattleIvs(pkmn["${sp}"])`), { hp: 6, atk: 6, def: 5, satk: 6, sdef: 6, spe: 6 });
   assert.ok(w.eval(`evoGenOf("${sp}", evoCardIvs(evoGetCard("iv1")), evoGetCard("iv1")).gen >= evoGenOf("${sp}", null, evoBaseCard("${sp}")).gen`), "a winter card is at least as good as the classic one");
   assert.equal(w.eval(`evoCardIvs({ sp: "${sp}", ivs: { atk: 4 } }).atk`), 4, "previews keep the card's own IVs");
+  close();
+});
+
+test("fracture (22/12): hold a villain for the trainer preview, a Pokémon for its sheet, like the VS list", async () => {
+  const { window: w, close } = await boot();
+  w.eval("areas.vsPokemonProfessorOak.defeated = true");
+  const h = w.eval("evoFractureTab()");
+  assert.match(h, /data-frac="0"/);
+  assert.match(h, /data-pkmn="\w+"/);
+  w.eval(`document.body.insertAdjacentHTML("beforeend", '<div id="fx">' + evoFractureTab() + '</div>')`);
+  w.eval(`document.querySelector('#fx [data-frac="0"] .evo-rift-info b').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }))`);
+  assert.ok(w.eval("areas.evoFracPreview && areas.evoFracPreview.team.slot1.id === EVO_FRACTURES[0].team[0]"), "the preview area holds the villain's team");
+  assert.equal(w.eval("areas.evoFracPreview.level"), w.eval("EVO_FRACTURES[0].lvl"));
   close();
 });
 

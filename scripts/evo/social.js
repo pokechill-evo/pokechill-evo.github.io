@@ -251,7 +251,7 @@ function evoFriendsTab() {
       <div class="evo-row"><div class="evo-btn" onclick="evoSocDoAdd()">${t("soc.addBtn")}</div>${evoSocView.msg ? `<span class="evo-hint">${evoSocView.msg}</span>` : ""}</div></div>
     <h3>${t("soc.friends", { n: list.length, max: EVO_SOC.maxFriends })}</h3>
     ${list.length ? list.map((f) => `<div class="evo-ed-box evo-soc-friend"><div class="evo-soc-av">${evoSprite(f.av, 2.8)}</div>
-      <div class="evo-soc-me-in"><b>${evoEsc(f.name)}</b> <small>${f.id} · ${t("soc.updated", { date: new Date(f.at).toLocaleDateString() })} · ${t("soc.record", { w: f.w, l: f.l })}</small>
+      <div class="evo-soc-me-in"><b>${evoEsc(f.name)}</b> <small>${f.online ? `${t("on.badge")} ${f.code} · GEN ${f.gen}${f.best && f.bestWeek === evoWeekIndex() ? " · " + t("on.best", { time: evoBossTime(f.best) }) : ""}` : `${f.id} · ${t("soc.updated", { date: new Date(f.at).toLocaleDateString() })}`} · ${t("soc.record", { w: f.w, l: f.l })}</small>
         ${evoSocTeamHtml(f.team, 1.9)}</div>
       <div class="evo-soc-actions"><div class="evo-btn" onclick="evoFriendBattle('${f.id}')">${t("soc.challenge")}</div><div class="evo-btn small warn" onclick="if(confirm(t('soc.confirmRemove', { name: evoState().friends['${f.id}'].name }))) { evoRemoveFriend('${f.id}'); evoRenderPanel() }">${t("soc.remove")}</div></div></div>`).join("") : `<div class="evo-hint">${t("soc.none")}</div>`}
     <div class="evo-hint">${t("soc.honest")}</div>`
