@@ -846,8 +846,8 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier2difficulty"));
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
-  assert.equal(w.eval("areas.evoRift.evoHp"), 800000, "24/12: 5-bar rifts have their own, reachable HP");
-  assert.equal(w.eval("evoGenReco(100, 5)"), 79, "the reco is computed from that same HP");
+  assert.equal(w.eval("areas.evoRift.evoHp"), 1250000, "24/12: 5-bar rifts have their own, reachable HP");
+  assert.equal(w.eval("evoGenReco(100, 5)"), 89, "the reco is computed from that same HP");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
@@ -1183,7 +1183,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
-  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [51, 67, 72, 79], "rift reco follows the bars' real HP (24/12: measured GEN^4 damage, 4-5 bars lowered)");
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [51, 67, 79, 89], "rift reco follows the bars' real HP (24/12: measured GEN^4 damage, 4-5 bars lowered)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
@@ -1958,5 +1958,70 @@ test("pokerus: a small collection past the League still gets one carrier, withou
   const { window: w, close } = await boot();
   w.eval("areas.vsEliteFourLance.defeated = true; saved.lastPokerusReset = undefined; for (const i in pkmn) pkmn[i].caught = 0; for (const i of ['bulbasaur', 'pikachu']) pkmn[i].caught = 1; assignPokerus()");
   assert.equal(w.eval("Object.keys(pkmn).filter((i) => pkmn[i].pokerus).length"), 1);
+  close();
+});
+
+const zoneSetup = `saved.tutorialStep = "none"; saved.tutorial = false; areas.vsTeamLeaderGiovanni.defeated = true; saved.currentArea = undefined; saved.currentAreaBuffer = undefined; evoState().zone = null; evoZoneState(); window.__team = (l) => { for (const sp of l) Object.assign(pkmn[sp], { caught: 1, level: 100, moves: { slot1: "tackle", slot2: null, slot3: null, slot4: null }, movepool: ["tackle"] }); l.forEach((sp, n) => { saved.previewTeams.evoZone["slot" + (n + 1)] = { pkmn: sp } }) }`
+
+test("Battle Frontier v2: same floors for all, Pokemon spent, pot, bank, defeat, summit, new week", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(zoneSetup);
+  // every week of a full leader cycle has legal teams, moves, fields and 6 lent Pokemon
+  const bad = ev(w, `(() => { const o = []; for (let wk = 2900; wk < 2914; wk++) { EVO_ZONE.forEach((f, i) => { for (let v = 0; v < (f.waves || 1); v++) { const l = evoZoneFoes(i, v, wk); if (l.length !== f.foes || l.some((m) => !pkmn[m.sp] || m.mv.some((x) => !move[x]))) o.push([wk, i]) } if (evoZoneFields(i, 2, wk).some((x) => !field[x]) || !item[f.item]) o.push([wk, i, "f"]) }); if (evoZoneRentals(wk).length !== 6) o.push([wk, "l"]) } return o })()`);
+  assert.deepEqual(bad, []);
+  assert.deepEqual(ev(w, "evoZoneFoes(3)"), ev(w, "evoZoneFoes(3)"), "seeded by the week");
+  const prev = w.eval("saved.currentPreviewTeam");
+  assert.equal(w.eval("evoZoneBattle(1)"), false, "only the lit floor");
+  // floor 1: too many Pokemon refused, then spent as soon as the fight starts
+  w.eval("evoZoneBattle(0); __team(['charizard', 'arcanine', 'gyarados', 'pikachu']); injectPreviewTeam()");
+  assert.notEqual(w.eval("saved.currentArea"), "evoZone"); assert.deepEqual(ev(w, "evoZoneState().used"), {});
+  w.eval("saved.previewTeams.evoZone.slot4 = {}; injectPreviewTeam()");
+  assert.equal(w.eval("saved.currentArea"), "evoZone"); assert.deepEqual(ev(w, "Object.keys(evoZoneState().used)"), ["charizard", "arcanine", "gyarados"]);
+  w.eval("evoSocResult(areas.evoZone, true)");
+  assert.deepEqual(ev(w, "[evoZoneState().floor, evoZoneState().pot.caps >= 30, evoZoneState().pot.cr]"), [1, true, 5]);
+  assert.equal(w.eval("saved.currentPreviewTeam"), prev, "the player's own team is back");
+  // a spent Pokemon is refused and not kept in the slots
+  w.eval("saved.currentArea = undefined; evoZoneBattle(1)"); assert.equal(w.eval("Object.values(saved.previewTeams.evoZone).filter((s) => s.pkmn).length"), 0);
+  w.eval("__team(['charizard']); injectPreviewTeam()"); assert.notEqual(w.eval("saved.currentArea"), "evoZone");
+  // defeat: half the pot, same floor, the team is spent
+  w.eval("__team(['pikachu']); evoZoneState().pot = { caps: 41, cr: 5, items: ['timeCandy', 'abilityPatch', 'timeCandy'], pk: ['mew'] }; injectPreviewTeam(); evoSocResult(areas.evoZone, false)");
+  assert.deepEqual(ev(w, "[evoZoneState().floor, evoZoneState().pot, !!evoZoneState().used.pikachu]"), [1, { caps: 20, cr: 2, items: ["timeCandy", "abilityPatch"], pk: ["mew"] }, true]);
+  // cash in: paid once
+  const caps = w.eval("item.bottleCap.got"); w.eval("evoZoneBank(); evoZoneBank()"); assert.equal(w.eval("item.bottleCap.got"), caps + 20); assert.ok(w.eval("pkmn.mew.caught > 0"));
+  // climbing without cashing in: +25 % on what is there; arena handicap multiplies the floor
+  w.eval("for (const p of exclusiveFrontierPkmn) p.caught = 1; Object.assign(evoZoneState(), { floor: 4, streak: 1, pot: { caps: 100, cr: 20, items: [], pk: [] } }); evoZoneWin({ i: 4, opt: 2 })");
+  assert.deepEqual(ev(w, "[evoZoneState().pot.caps, evoZoneState().pot.cr]"), [125 + 200 + 30, 25 + 30]);
+  // summit: paid at once, symbol + Stable Serum
+  const serum = w.eval("item.stableSerum.got"); w.eval("evoZoneState().floor = 6; evoZoneWin({ i: 6, opt: 0 })");
+  assert.deepEqual(ev(w, "[item.stableSerum.got, evoZoneState().symbols[evoZoneLeader().id], evoZonePotSize(evoZoneState().pot)]"), [serum + 1, 1, 0]);
+  for (const l of ["fr", "en"]) for (let i = 0; i <= 7; i++) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoZoneState().floor = ${i}; updateFrontier()`); assert.doesNotMatch(w.eval("document.getElementById('frontier-listing').innerHTML"), /undefined|zone\.|NaN/) }
+  // new week: pot paid, everyone rested, symbols kept
+  const c2 = w.eval("item.bottleCap.got"); w.eval("saved.currentArea = undefined; evoZoneState().pot.caps = 7; { const n = evoWeekIndex() + 1; evoWeekIndex = () => n }");
+  assert.deepEqual(ev(w, "[evoZoneState().floor, evoZoneState().used, Object.keys(evoZoneState().symbols).length]"), [0, {}, 1]); assert.equal(w.eval("item.bottleCap.got"), c2 + 7);
+  assert.deepEqual(errors, []); close();
+});
+
+test("Battle Frontier v2: lent Pokemon give back the player's data, three trainers in a row, Stable Serum", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(zoneSetup + "; evoZoneState().floor = 2");
+  const l = ev(w, "evoZoneRentals().slice(0, 3)"), snap = () => ev(w, `${JSON.stringify(l)}.map((sp) => { const p = pkmn[sp]; return [p.level, p.moves, p.movepool, p.ivs, p.caught, p.ability] })`);
+  w.eval(`Object.assign(pkmn.${l[0]}, { caught: 3, level: 37 })`); const before = snap();
+  assert.equal(w.eval("evoZoneLoanFight(['mewtwo', 'mew', 'lugia'])"), false, "only what is offered");
+  assert.equal(w.eval(`evoZoneLoanFight(${JSON.stringify(l)})`), true); assert.equal(w.eval(`pkmn.${l[0]}.level`), 100);
+  w.eval("evoSocResult(areas.evoZone, true)"); assert.deepEqual(snap(), before); assert.deepEqual(ev(w, "[evoZoneState().used, evoZoneState().floor]"), [{}, 3]);
+  // closed mid-fight: the load handler gives everything back
+  w.eval("saved.currentArea = undefined; evoZoneState().floor = 2"); w.eval(`evoZoneLoanFight(${JSON.stringify(l)}); evoZoneLoanBack()`); assert.deepEqual(snap(), before);
+  // floor 6: two more teams step in, then it ends
+  w.eval("evoState().socRun = null; saved.currentArea = undefined; evoZoneState().floor = 5; evoZoneBattle(5)");
+  assert.deepEqual(ev(w, "[evoBossNextPhase(areas.evoZone), evoBossNextPhase(areas.evoZone), !!evoBossNextPhase(areas.evoZone)]"), [true, true, false]);
+  w.eval(geneSetup); w.eval("item.stableSerum.got = 1");
+  const r = ev(w, "(() => { const o = evoGeneOffer(pkmn.charizard, pkmn.arcanine), p = { iv: ['atk'], mv: ['flamethrower'], ab: false, sh: false }; return [evoGeneRisk(o, p), evoGeneRisk(o, { ...p, item: 'stableSerum' })] })()");
+  assert.ok(r[0].rej > 0); assert.equal(r[1].rej, 0); assert.equal(r[1].ok, r[0].ok); assert.equal(r[1].mut, r[0].mut + r[0].rej);
+  assert.deepEqual(errors, []); close();
+});
+
+test("rifts (22/12): every boss attacks with the stat its setup move boosts", async () => {
+  const { window: w, close } = await boot();
+  assert.deepEqual(ev(w, "[...new Set([...EVO_RIFTS, EVO_RIFT_EVENT].flatMap((r) => evoRiftPool(r)))].filter((sp) => evoRiftBossMoves(sp).slice(1).filter((m) => move[m].split === evoRiftSplit(sp)).length < 2)"), []);
   close();
 });

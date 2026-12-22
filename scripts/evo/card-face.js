@@ -232,10 +232,10 @@ window.evoGenAt = genNow
 // GEN 42 removes ~63 000. So reco = 42 x (HP / 63 000)^(1/4).
 // The old HP (4 bars 1 302 000, 5 bars 2 170 000) needed GEN ~80 and ~100 (shown 92 and 110): no team reaches that
 // (6 IVs untrained: legends ~62-65, fully trained ~75-78, the six best cards in the game ~90). A tester at GEN 61
-// removed 1-2 of 5 bars. Now 4 bars 550 000 (GEN 72) and 5 bars 800 000 (GEN 79), reachable with trained 6-IV
-// legends; 2 and 3 bars keep the game's HP (GEN 51 and 67; the GEN 57 test team won 2 bars, GEN 43 lost).
+// removed 1-2 of 5 bars. 550 000 and 800 000 were then too low (tester, 22/12: Mega Rayquaza nearly beaten): now
+// 4 bars 800 000 (GEN 79) and 5 bars 1 250 000 (GEN 89); 2 and 3 bars keep the game's HP (GEN 51 and 67; the GEN 57 test team won 2 bars, GEN 43 lost).
 // Items, buffs, abilities and type picks roughly double the damage, so a good team wins well below the reco.
-const EVO_BAR_HP = window.EVO_BAR_HP = { 2: 139300, 3: 398000, 4: 550000, 5: 800000 }
+const EVO_BAR_HP = window.EVO_BAR_HP = { 2: 139300, 3: 398000, 4: 800000, 5: 1250000 }
 window.evoGenReco = (lvl, bars = 1) => Math.round(genNow(42, lvl) * (EVO_BAR_HP[bars] ? Math.pow(EVO_BAR_HP[bars] / 63000, 0.25) : 1))
 window.evoGenChip = function (reco) {
   const team = typeof evoBossTeamGen === "function" ? evoBossTeamGen() : 0, c = team >= reco ? "ok" : team >= reco - 5 ? "near" : "low"

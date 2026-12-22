@@ -10,7 +10,7 @@ const EVO_GENE_CAP = { S: 5, SS: 4, SSS: 3 } // best IV a strong host can receiv
 const EVO_GENE_COST = { D: 1, C: 3, B: 4, A: 5, S: 6, SS: 7, SSS: 8 } // x10 minutes, as before
 const EVO_GENE_SHINY = [100, 96, 80, 0] // total Instability of a lone shiny gene: the old 4 % and 20 %
 const EVO_GENE_REST = 24 * 3600e3
-const EVO_GENE_ITEMS = ["powerWeight", "powerBracer", "powerBelt", "powerLens", "powerBand", "powerAnklet", "machoBrace", "lockCapsule", "destinyKnot", "everstone"]
+const EVO_GENE_ITEMS = ["powerWeight", "powerBracer", "powerBelt", "powerLens", "powerBand", "powerAnklet", "machoBrace", "lockCapsule", "destinyKnot", "everstone", "stableSerum"]
 const EVO_GENE_POWER = { powerWeight: "hp", powerBracer: "atk", powerBelt: "def", powerLens: "satk", powerBand: "sdef", powerAnklet: "spe" }
 let evoGenePick = { iv: [], mv: [], ab: false, sh: false, item: null }, evoGeneKey = ""
 
@@ -51,6 +51,7 @@ function evoGeneRisk(o, p) {
   const bad = Math.min(100, n)
   let rej = Math.round(bad * 0.45)
   if (p.item === "everstone") rej = Math.round(rej / 2)
+  if (p.item === "stableSerum") rej = 0
   return { n, ok: 100 - bad, mut: bad - rej, rej }
 }
 // Keeps only the genes this pair really offers.
@@ -253,7 +254,7 @@ document.addEventListener("click", (e) => { // the Start / Abort / Finish button
     document.querySelector("#evo-pop .evo-tuto-foot").innerHTML = `<a class="evo-tuto-skip" onclick="evoPopClose()">${t("close")}</a><b class="evo-btn warn" onclick="evoPopClose(); evoGeneAbort()">${t("gx.abortYes")}</b>`
   }
 }, true)
-for (const i of EVO_GENE_ITEMS) item[i].info = () => t("gx.i." + i)
+for (const i of EVO_GENE_ITEMS) if (item[i]) item[i].info = () => t("gx.i." + i)
 guide.genetics.description = () => t("gx.help")
 guide.compatibility.description = () => t("gx.compatHelp")
 guide.powerCost.description = () => t("gx.powerHelp")

@@ -49,6 +49,10 @@ const EVO_FR_PATTERNS = [
   [/^(.+) is now level (\d+)!$/, "{1} est maintenant au niveau {2} !"],
   [/^Select a pokemon to teach (.+)$/, "Choisissez un Pokémon à qui apprendre {1}"],
   [/^lvl (\d+)$/, "N. {1}"],
+  [/^Permanent (.+) weather$/s, "En permanence : {1}"],
+  [/^Highest Reached Floor: (\d+)$/, "Étage le plus haut : {1}"],
+  [/^division and below only$/, "et divisions inférieures seulement"],
+  [/^Little Cup$/, "Petite Coupe"], [/^Great League$/, "Ligue Super"], [/^Ultra League$/, "Ligue Hyper"],
 ]
 // Game descriptions built around a name, a type or a weather (17/12: the last English left in French mode).
 // Each rule gets the raw text (HTML included) and returns French, or null to try the next one.

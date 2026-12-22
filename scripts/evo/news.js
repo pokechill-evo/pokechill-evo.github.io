@@ -2,6 +2,14 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.20", items: [
+    { ico: "vs", fr: ["La Zone de Combat est refaite", "Sept étages par semaine, les mêmes pour tous : équipe prêtée, climat, handicap au choix, trois dresseurs à la suite, puis un Meneur. Un Pokémon emmené est épuisé jusqu'à la semaine suivante : toute ta collection compte."],
+      en: ["The Battle Frontier is rebuilt", "Seven floors a week, the same for everyone: lent team, wild weather, a handicap you choose, three trainers in a row, then a Leader. A Pokémon you take is exhausted until next week: your whole collection counts."] },
+    { ico: "stableSerum", fr: ["Encaisser ou continuer ?", "Chaque victoire remplit la cagnotte. Continue pour 25 % de plus, mais une défaite en prend la moitié. Au sommet : un symbole et le Sérum stable, qui supprime le Rejet en Génétique."],
+      en: ["Cash in or climb on?", "Each win fills the pot. Climb on for 25% more, but a defeat takes half of it. At the summit: a symbol and the Stable Serum, which removes Rejection in Genetics."] },
+    { ico: "whiteApricorn", fr: ["Méga-Dimension plus dure", "Les boss à 4 et 5 barres ont plus de PV, et 30 boss comme Necrozma ou Rayquaza frappent plus fort : leur boost va enfin avec leurs attaques."],
+      en: ["A tougher Mega Dimension", "Bosses with 4 and 5 bars have more HP, and 30 bosses such as Necrozma or Rayquaza hit harder: their boost finally matches their attacks."] },
+  ] },
   { v: "1.19", items: [
     { ico: "destinyKnot", fr: ["La Génétique change", "Touche les gènes à transmettre : IV, attaques, talent, chromatique. Plus tu en prends, plus c'est risqué. Les chances sont affichées avant de lancer : Réussite, Mutation (un seul gène passe, une stat monte, une autre baisse) ou Rejet (rien ne passe, le donneur se repose 24 h)."],
       en: ["Genetics has changed", "Tap the genes to pass on: IVs, moves, ability, shiny. The more you take, the riskier it gets. The odds are shown before you start: Success, Mutation (one gene passes, one stat goes up, another goes down) or Rejection (nothing passes, the donor rests for 24 h)."] },

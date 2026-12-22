@@ -7853,3 +7853,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-gene-q { display: flex; gap: .4rem; } .evo-gene-q input { flex: 1 1 0; min-width: 0; font: inherit; font-size: 16px; padding: .5rem .7rem; border-radius: .5rem; border: 1px solid #ffffff33; background: #0004; color: inherit; }
 .evo-gene-res h4 { margin: .8rem 0 .3rem; } .evo-gene-res h4 small { opacity: .6; } .evo-gene-res > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .4rem; }
 .evo-gene-res > div > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .4rem .2rem; border-radius: .5rem; background: #ffffff12; cursor: pointer; } .evo-gene-res > div > div b { font-size: .8rem; } .evo-gene-res > div > div small { font-size: .75rem; opacity: .8; } .evo-gene-res .dim { opacity: .55; }
+
+/* Battle Frontier v2 (22/12) */
+.evo-zone-off { filter: grayscale(1) brightness(.55); }
+.evo-zone-card { color: #e6eefc; background: #10192c; cursor: pointer; } .evo-zone-card .vs-card-bg { background-size: cover; background-position: center; } .evo-zone-card .explore-ticket-left { z-index: 2; }
+.evo-zone-card .evo-zone-name { font-size: 1.3rem; color: #e6eefc; } .evo-zone-name i { font-style: normal; display: inline-flex; width: 1.7rem; height: 1.7rem; margin-right: .5rem; border-radius: 50%; align-items: center; justify-content: center; font-size: 1rem; background: #2c5fa8; }
+.evo-zone-card strong { font-size: 1rem; background: #2c5fa8; display: inline-block; } .evo-zone-card strong.sig { background: #00000088; margin-left: .3rem; } .evo-zone-card strong::first-letter { text-transform: uppercase; }
+.evo-zone-card.locked { cursor: default; filter: brightness(.45); } .evo-zone-card.locked .vs-card-left img { filter: brightness(0); }
+.evo-zone-top { width: 100%; box-sizing: border-box; padding: .7rem; margin-bottom: .4rem; border-radius: .5rem; background: #10192cdd; color: #e6eefc; display: flex; flex-direction: column; gap: .5rem; } .evo-zone-top small { opacity: .75; }
+.evo-zone-steps { display: flex; justify-content: space-between; } .evo-zone-steps i { font-style: normal; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #ffffff18; opacity: .6; } .evo-zone-steps .done { background: #4d9c5b; opacity: 1; } .evo-zone-steps .on { outline: 2px solid #7fb4ff; opacity: 1; }
+.evo-zone-bank { display: flex; align-items: center; justify-content: space-between; gap: .6rem; } .evo-zone-bank .evo-btn { flex: none; }
+.evo-zone-pot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; } .evo-zone-pot span { display: inline-flex; align-items: center; gap: .25rem; } .evo-zone-pot img { height: 1.6rem; image-rendering: pixelated; }
+.evo-zone-tired { cursor: pointer; opacity: .85; }
+.evo-zone-end { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1rem 0; color: #e6eefc; text-align: center; } .evo-zone-end img { height: 7rem; image-rendering: pixelated; }
+.evo-zone-symbols, .evo-zone-tower { width: 100%; margin-top: .8rem; color: #e6eefc; } .evo-zone-symbols > div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; } .evo-zone-symbols small { opacity: .6; } .evo-frac-emblem.none img { filter: brightness(0); opacity: .5; }
+.evo-zone-lent, .evo-zone-arena { display: flex; flex-direction: column; gap: .4rem; } .evo-zone-lent > div, .evo-zone-arena > div { display: flex; align-items: center; gap: .7rem; padding: .4rem .7rem; border-radius: .5rem; border: 1px solid #ffffff22; background: #ffffff10; cursor: pointer; } .evo-zone-lent .on { border-color: #7fb4ff; background: #2c5fa866; } .evo-zone-lent small { display: block; opacity: .75; }
+.evo-zone-lent > div > img { width: 3.4rem; object-fit: contain; } .evo-zone-arena span { flex: 1; display: flex; flex-wrap: wrap; gap: .3rem; } .evo-zone-arena em { font-style: normal; font-size: .8rem; padding: .1rem .5rem; border-radius: 1rem; background: #8a4a1f; } .evo-zone-arena strong { display: inline-flex; align-items: center; gap: .2rem; } .evo-zone-arena strong img { height: 1.2rem; }
+.evo-zone-symbols .evo-frac-emblem { background: #10192c; }
+@media (max-width: 500px) { .evo-zone-card strong { font-size: .78rem; } }

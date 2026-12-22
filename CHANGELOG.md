@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.20 — 7.40.0-evo] — 2026-12-22
+
+### Modifié
+- Zone de Combat refaite : une montée de 7 étages par semaine, la même pour tous. Un Pokémon emmené est épuisé jusqu'à la semaine suivante, victoire ou défaite. Étages : deux duels, Usine (3 Pokémon prêtés parmi 6), Climat, Arène (3 handicaps au choix, récompenses ×1, ×1,5 ou ×2), trois dresseurs à la suite sans soin, puis un Meneur différent chaque semaine. Plus de division interdite dans la montée.
+- Zone de Combat, cagnotte : chaque victoire la remplit ; on encaisse, ou on continue (+25 % sur ce qu'elle contient). Une défaite en retire la moitié et l'étage peut être retenté avec d'autres Pokémon. Ce qui reste est versé au changement de semaine. Les Pokémon et objets exclusifs de la Zone de Combat se gagnent dans les étages.
+- La Tour infinie reste ouverte, avec ses règles, ses records et ses rubans.
+- Méga-Dimension : les boss avaient trop peu de PV. 4 barres : 800 000 PV (au lieu de 550 000), 5 barres : 1 250 000 (au lieu de 800 000). GEN conseillée : 79 et 89.
+### Ajouté
+- Sérum stable, au sommet de la Zone de Combat (un par semaine) : en Génétique, le Rejet devient une Mutation. Un symbole par Meneur battu.
+### Corrigé
+- Méga-Dimension : 30 boss sur 132 (Necrozma, Rayquaza, Méga-Rayquaza, Lugia…) se boostaient dans une statistique que leurs attaques utilisaient peu ou pas. Boost et attaques vont maintenant ensemble : ils frappent plus fort.
+
 ## [Evo 1.19 — 7.39.0-evo] — 2026-12-22
 
 ### Modifié
