@@ -2423,7 +2423,7 @@ function exploreCombatPlayer() {
     if (areas[saved.currentArea].fieldEffect?.includes(field.trickField.id)) {speedStars = 7 - speedStars}
     if (saved.weatherTimer>0 && saved.weather=="trickRoom") {speedStars = 7 - speedStars}
 
-        barProgressPlayer += 100 / ( (moveTimerPlayer * (Math.pow(0.9, speedStars) * Math.pow(0.95, speedIvs) ) * ceBondMult("speed")     ) / (1000 / 60)); // Evo: card speed effects
+        barProgressPlayer += 100 / ( (moveTimerPlayer * (Math.pow(0.9, speedStars) * Math.pow(0.95, speedIvs) ) * ceBondMult("speed") * evoMasterySpeed(nextMovePlayer)     ) / (1000 / 60)); // Evo: card speed effects
 
     if (barProgressPlayer < 99) {
         //requestAnimationFrame(exploreCombatPlayer)
@@ -3037,6 +3037,7 @@ function exploreCombatPlayer() {
 
         totalPower *= ceBondMult("damageDealt", typeof nextMove !== "undefined" ? nextMove : undefined) // CE Team Bonds + Nova roles
         totalPower = evoStrainAttack(totalPower, moveType) // Evo Strains
+        totalPower = evoMasteryAttack(totalPower, nextMovePlayer, moveType) // Evo move mastery
 
 
 
@@ -3102,6 +3103,7 @@ function exploreCombatPlayer() {
             const evoBuffsBefore = typeof evoPsBuffs === "function" ? evoPsBuffs() : null
             nextMove.hitEffect("wild")
             if (evoBuffsBefore !== null) evoPsControl(nextMove, evoBuffsBefore) // Evo Playstyle Contrôleur
+            if (evoMasteryOn(nextMovePlayer) === "effect") nextMove.hitEffect("wild") // Evo move mastery
 
 
             if (team[exploreActiveMember].item == item.luckyPunch.id && nextMove.affectedBy?.includes(ability.ironFist.id)) nextMove.hitEffect("wild")

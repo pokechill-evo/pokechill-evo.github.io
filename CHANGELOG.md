@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.42.0-evo] — 2026-12-22
+
+### Ajouté
+- Entraînement, onglet Maîtrise : une attaque progresse à chaque utilisation en combat. À 1500 utilisations, un duel s'ouvre : le Pokémon affronte seul son propre reflet, que seule l'attaque maîtrisée blesse vraiment.
+- Victoire : choix définitif entre deux évolutions de l'attaque, propres à chaque attaque (13 évolutions en tout : Rafale, Écrasante, Élan, Pari…). Défaite, abandon ou page rechargée : la moitié de la progression est perdue.
+- Les évolutions s'affichent sur la fiche du Pokémon. Elles n'agissent ni aux Exercices, ni sur les Pokémon prêtés.
+
+### Modifié
+- Les entraînements habituels sont dans l'onglet Exercices, sans changement.
+
 ## [Evo 1.21 — 7.41.0-evo] — 2026-12-22
 
 ### Ajouté
