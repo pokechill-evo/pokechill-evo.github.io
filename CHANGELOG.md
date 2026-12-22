@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Ajouté
+- Failles : bouton « Recombattre » sur l'écran de fin, qui relance la même faille (choix de l'équipe puis combat).
+- Failles : les boss commencent par une attaque de boost adaptée à leur meilleure stat et à leur type (Danse Lames, Danse Draco, Gonflette, Machination, Plénitude, Papillodanse), puis leurs 3 meilleures attaques.
+
+### Corrigé
+- Méga-Dimension : après un combat (Kyurem Blanc, Méga-Rayquaza…), on revenait parfois sur l'ancienne Méga-Dimension et ses vieux portails. Le menu est maintenant affiché avant d'être redessiné.
+- Boss de la semaine : la fenêtre avec Méga-Mewtwo au milieu du combat contre Giovanni (l'arrivée du 7ᵉ Pokémon caché) est remplacée par un simple message.
+- Météo : Danse Pluie, Zénith, Crachin, Sécheresse et les autres changent bien la météo. Avant, une nouvelle météo était refusée pendant 29 tours, même quand la précédente était déjà finie ou qu'une autre était active.
+
 ## [Evo 1.15 — 7.35.0-evo] — 2026-12-22
 
 ### Ajouté

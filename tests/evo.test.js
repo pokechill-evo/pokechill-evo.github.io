@@ -1640,3 +1640,38 @@ test("lot 77: New Year countdown (12 chained strikes with field rules) and weekl
   assert.deepEqual(errors, []);
   close();
 });
+
+test("lot 81 (23/12): rifts back to the Mega Dimension and fought again, boss setup moves, Giovanni's toast, move weather", async () => {
+  const { window: w, close } = await boot();
+  const d = (id) => w.document.getElementById(id).style.display;
+  w.eval(`areas.vsLegendTrainerBrendan.defeated = true; evoRiftState().tiers = {0:1,1:1,2:1,3:1}; switchMenu("dimension")`);
+  w.eval(`evoRiftBattle(3); saved.currentArea = "evoRift"; evoOnTrainerWin(areas.evoRift); try { leaveCombat() } catch {}`);
+  await new Promise((r) => setTimeout(r, 700));
+  assert.equal(d("area-rejoin"), "flex", "a rift can be fought again");
+  w.eval(`document.getElementById("dimension-menu").style.display = "none"; exitCombat()`); // hidden during the fight (other menu opened)
+  assert.equal(d("dimension-menu"), "flex");
+  assert.equal(w.eval("document.querySelectorAll('#dimension-portal-wrapper .evo-portal').length"), 5, "the rifts, not the game's old portals");
+  w.eval(`try { leaveCombat() } catch {}`); // nothing: not in a fight
+  w.eval(`saved.currentArea = undefined; saved.lastAreaJoined = "evoRift"; rejoinArea()`);
+  assert.equal(w.eval("evoState().socRun?.kind"), "rift", "fight again goes through the rift setup");
+  assert.equal(d("team-menu"), "flex");
+  // setup moves: first, then 3 attacks
+  for (const [sp, mv] of [["megaRayquaza", "dragonDance"], ["megaMewtwoY", "calmMind"], ["kyuremWhite", "nastyPlot"]]) {
+    const set = ev(w, `evoRiftBossMoves("${sp}")`);
+    assert.equal(set[0], mv, sp); assert.equal(set.length, 4); assert.ok(set.slice(1).every((m) => w.eval(`move["${m}"].power > 0`)));
+  }
+  assert.equal(w.eval("areas.evoRift.team.slot1Moves[0]"), w.eval("evoRiftSetup(evoRiftToday(3))"));
+  // Giovanni's hidden 7th: a toast, no window over the fight
+  w.eval(`evoState().socRun = null; evoBossOfWeek = () => EVO_BOSSES.find(b => b.id === "giovanni"); evoBossBattle(); saved.currentArea = "evoBoss"; currentTrainerSlot = 7; try { setWildPkmn() } catch {}`); // the harness has no fighting team: the end of the spawn may throw
+  assert.equal(w.eval("saved.currentPkmn"), "megaMewtwoY");
+  assert.equal(w.eval("!!document.getElementById('evo-boss-banner')"), false);
+  assert.match(w.document.getElementById("evo-toasts").innerHTML, /Giovanni/);
+  // weather: a move changes it once the previous weather is over, or when another one is up
+  w.eval(`areas.evoBoss.fieldEffect = undefined; exploreActiveMember = "slot1"; team.slot1.pkmn = pkmn[${strongest}]; changeWeather("sunny")`);
+  assert.equal(w.eval("saved.weather"), "sunny");
+  w.eval(`move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weather"), "rainy", "another weather replaces it");
+  w.eval(`saved.weatherTimer = 0; move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weatherTimer"), 15, "after the weather ends, before the cooldown");
+  w.eval(`saved.weatherTimer = 3; move.rainDance.hitEffect("wild")`); assert.equal(w.eval("saved.weatherTimer"), 3, "the same weather is not refreshed during its cooldown");
+  w.eval("saved.currentArea = undefined");
+  close();
+});
