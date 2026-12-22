@@ -180,7 +180,7 @@ function evoProfileOf(sp, own) {
   const r = evoGenOf(sp, own).r, s = { atk: r.atk, satk: r.satk, tank: (r.def + r.sdef + r.hp) / 3 + 4, spe: r.spe }
   const o = Object.entries(s).sort((a, b) => b[1] - a[1]); return o[0][1] - o[1][1] < 3 ? "flex" : o[0][0]
 }
-const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${format(tp)}</span>`
+const tchip = (tp) => `<span class="tchip" style="--c:${returnTypeColor(tp)}; --m:url('img/icons/${tp}.svg')"><i></i>${evoTypeName(tp)}</span>`
 // Accessory (wardrobe.js). The decor editor shows the sprite trimmed to its pixels (script.js trimTransparent)
 // and the accessory (D x D), both at x2, centred in an 11rem (176px) box, and stores the accessory's spot (x, y)
 // in px. The card shows the whole sprite, --aw wide and bottom-anchored: the same trim box maps one onto the other.

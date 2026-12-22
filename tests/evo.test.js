@@ -2121,3 +2121,31 @@ test("mastery: each evolution works in combat, nothing in Training", async () =>
   w.eval(`saved.currentArea = areas.training.id`); m("crush"); near(hit(), 100); near(w.eval(`evoMasterySpeed("tackle")`), 1); hit("ember"); assert.equal(w.eval(`evoMasteryOf("pikachu", "ember")`), null);
   assert.deepEqual(errors, []); close();
 });
+
+test("lot 100: ingredients, type chips, the caught label and the tutorial are French in French, English in English", async () => {
+  const read = async (lang) => {
+    const { window: w, close, errors } = await bootGame({ save: midgame, storage: { "evo.lang": lang } });
+    w.eval("saved.tutorialStep = 'none'");
+    const out = {};
+    const see = async (k, code, id) => { w.eval(code); await new Promise((r) => setTimeout(r, 0)); out[k] = w.document.getElementById(id).textContent.replace(/\s+/g, " ").trim(); };
+    await see("shop", "document.getElementById('shop-listing').innerHTML = ''; updateIngredientShop()", "shop-listing");
+    await see("sheet", "tooltipData('pkmn', 'bulbasaur')", "tooltipBox");
+    await see("chip", "tooltipData('pkmnEditor', 'mewtwo')", "pkmn-editor-type");
+    await see("dex", "switchMenu('dex')", "pokedex-total");
+    for (const s of ["intro", "travel", "moves", "battle", "battleEnd"]) await see(s, `saved.tutorialStep = "${s}"; openTutorial()`, "tutorial-text");
+    out.lists = ev(w, `["Learnable by all types (Rare)", "Requires x3", "Mesprit cavern", "Venusaur Mega-Showdown", "Gym Leader Brock"].map(evoTr)`);
+    w.eval("alert('Warning:\\nHello')"); out.alert = w.__alerts.at(-1);
+    assert.deepEqual(errors, []); close();
+    return out;
+  };
+  const fr = await read("fr"), en = await read("en");
+  assert.match(fr.shop, /Œuf Dur \(.*Steak Précuit \(/); assert.match(en.shop, /Boiled Egg \(.*Precooked Burger \(/);
+  assert.match(fr.sheet, /Feu x1\.5.*Psy x1\.5.*Capturés : \d+/); assert.doesNotMatch(fr.sheet, /\b(fire|psychic|water|Caught)\b/i);
+  assert.match(en.sheet, /fire x1\.5.*psychic x1\.5.*Caught: \d+/);
+  assert.equal(fr.chip, "Psy", "the type, not the move Psyko"); assert.equal(en.chip, "Psychic");
+  assert.match(fr.dex, /^Capturés : \d+\/\d+$/); assert.match(en.dex, /^Caught: \d+\/\d+$/);
+  for (const s of ["intro", "travel", "moves", "battle", "battleEnd"]) { assert.doesNotMatch(fr[s], /\b(the|you|your|to)\b/i, s); assert.match(en[s], /\b(the|you)\b/i, s); }
+  assert.deepEqual(fr.lists, ["Pour les types : tous (rare)", "Nécessite x3", "Caverne de Créfollet", "Méga-Duel : Florizarre", "Champion d'Arène Pierre"]);
+  assert.deepEqual(en.lists, ["Learnable by all types (Rare)", "Requires x3", "Mesprit cavern", "Venusaur Mega-Showdown", "Gym Leader Brock"]);
+  assert.equal(fr.alert, "Attention :\nHello"); assert.equal(en.alert, "Warning:\nHello");
+});
