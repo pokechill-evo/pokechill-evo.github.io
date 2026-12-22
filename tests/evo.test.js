@@ -1594,3 +1594,49 @@ test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, 
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab()"), /frac\.|boss\.f\./, "every string exists"); }
   close();
 });
+
+test("lot 77: New Year countdown (12 chained strikes with field rules) and weekly resolution", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const { window: w, close, errors } = await boot();
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2026-12-24T10:00:00Z')");
+  assert.equal(w.eval("evoCurrentEvent().id"), "new-year-2027");
+  const e = "evoCurrentEvent()";
+  // ramp: level 50 -> 100, 1 -> 6 Pokemon, one field rule a strike, three on the 12th
+  assert.deepEqual(ev(w, `[1, 12].map(k => evoMidStrike(${e}, k)).map(x => [x.lvl, x.team.length, x.fields.length])`), [[50, 1, 1], [100, 6, 3]]);
+  // day 4: strikes 1-4 open, chained
+  assert.equal(w.eval(`evoMidReady(${e}, 1)`), true);
+  assert.equal(w.eval(`evoMidReady(${e}, 2)`), false, "needs strike 1");
+  assert.equal(w.eval("evoMidBattle(5)"), false, "not open yet");
+  const sh = w.eval("evoGalState().n");
+  assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: 1 })`), true);
+  assert.equal(w.eval("evoGalState().n"), sh + 7, "6 + strike number");
+  assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: 1 })`), false, "pays once");
+  assert.equal(w.eval("evoMidBattle(2)"), true);
+  assert.equal(w.eval("areas.evoMidnight.fieldEffect[0]"), w.eval("field.electricField.id"));
+  w.eval("evoSocResult(areas.evoMidnight, true)");
+  assert.ok(w.eval(`evoMidState().won[2]`) > 0, "a real win goes through the battle result");
+  // New Year's Day: catch up the rest; the 12th pays a New Year card and cristaux
+  w.eval("Date.now = () => Date.parse('2027-01-01T10:00:00Z'); evoEd()");
+  const cards = w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length"), cr = w.eval("evoState().cristaux");
+  for (let k = 3; k <= 12; k++) assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: ${k} })`), true);
+  assert.equal(w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length"), cards + 1);
+  assert.ok(w.eval("evoState().cristaux") >= cr + 100);
+  // Resolution: one pledge a week, only what follows counts, paid once when kept
+  w.eval("evoEventProgress('killsType', 300, ['fire'])");
+  assert.equal(w.eval("evoResPledge('fire')"), true);
+  assert.equal(w.eval("evoResPledge('draft')"), false, "cannot change");
+  w.eval("evoEventProgress('killsType', 499, ['fire']); evoEventProgress('killsType', 50, ['water'])");
+  assert.equal(w.eval("evoResWeek(evoCurrentEvent()).done"), undefined);
+  const sh2 = w.eval("evoGalState().n");
+  w.eval("evoEventProgress('killsType', 1, ['fire'])");
+  assert.ok(w.eval("evoResWeek(evoCurrentEvent()).done") > 0);
+  assert.ok(w.eval("evoGalState().n") >= sh2 + 40);
+  // screens, both languages, no missing key
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
+    const html = w.eval("evoEventTab()");
+    assert.match(html, /evo-mid/); assert.match(html, /evo-res/); assert.doesNotMatch(html, /\b(mid|res|event)\.[a-zA-Z]+\b(?![^<]*>)/);
+  }
+  assert.deepEqual(errors, []);
+  close();
+});

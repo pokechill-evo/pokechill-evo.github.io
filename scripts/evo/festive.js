@@ -145,3 +145,107 @@ function evoExchHtml(ev = evoCurrentEvent()) {
   const gal = evoGalHtml
   evoGalHtml = function () { return gal.apply(this, arguments) + evoExchHtml() }
 }
+
+// ---------- 5. The 12 strikes of midnight (lot 77, 22/12; FC Mobile style daily chain) ----------
+// events.json "countdown": one strike opens each day from "start" (the 12th on New Year's Day). Strikes are chained:
+// strike k needs strike k-1, so a missed day is caught up later. Each strike has more Pokemon, a higher level and its
+// own field modifier ("fields"). The first win of strike k pays shards + k event shards; the 12th also pays "final".
+const EVO_MID_N = 12
+function evoMidState(ev = evoCurrentEvent()) { const s = evoState(); s.mid ||= {}; return (s.mid[ev.id] ||= { won: {} }) }
+function evoMidOpen(ev, k, now = Date.now()) { return !!ev.countdown && now >= Date.parse(ev.countdown.start) + (k - 1) * 86400000 }
+function evoMidReady(ev, k, st = evoMidState(ev)) { return k >= 1 && k <= EVO_MID_N && evoMidOpen(ev, k) && (k === 1 || !!st.won[k - 1]) }
+function evoMidStrike(ev, k) {
+  const c = ev.countdown, team = evoEvbTeam(ev), r = k % Math.max(1, team.length)
+  return {
+    lvl: Math.round(c.levels[0] + ((c.levels[1] - c.levels[0]) * (k - 1)) / (EVO_MID_N - 1)),
+    fields: (c.fields?.[k - 1] || []).filter((f) => field[f]),
+    team: [...team.slice(r), ...team.slice(0, r)].slice(0, Math.min(6, 1 + Math.floor(k / 2))),
+    shards: (c.shards || 0) + k,
+  }
+}
+function evoMidBattle(k) {
+  const ev = evoCurrentEvent()
+  if (!evoMidReady(ev, k)) return false
+  const x = evoMidStrike(ev, k), area = evoSocArea("evoMidnight", `${evoEvbName(ev)} · ${t("mid.strike", { n: k })}`, evoEvbSprite(ev))
+  evoSocFill(area, x.team.map((sp) => ({ sp, lvl: x.lvl, mv: [] })))
+  area.fieldEffect = x.fields.length ? x.fields.map((f) => field[f].id) : undefined
+  evoSocStart("evoMidnight", { kind: "mid", ev: ev.id, k })
+  return true
+}
+function evoMidWin(run) {
+  const ev = evoCurrentEvent(), st = evoMidState(ev)
+  if (run.ev !== ev.id || !ev.countdown || st.won[run.k]) return false
+  st.won[run.k] = Date.now()
+  evoGalGain(evoMidStrike(ev, run.k).shards, t("mid.strike", { n: run.k }))
+  if (run.k === EVO_MID_N) evoGiveReward(ev.countdown.final, ev)
+  evoToast(`<span>🎆 ${t(run.k === EVO_MID_N ? "mid.midnight" : "mid.won", { n: run.k })}</span>`, "gold", true)
+  return true
+}
+{
+  const base = evoSocResult
+  evoSocResult = function (area, won) {
+    const run = evoState().socRun
+    if (area?.id === "evoMidnight" && run?.kind === "mid") { evoState().socRun = null; if (won) evoMidWin(run); saveGame(); return }
+    return base.apply(this, arguments)
+  }
+}
+window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoMidnight") saved.lastAreaJoined = undefined })
+function evoMidHtml(ev = evoCurrentEvent()) {
+  if (!ev.countdown) return ""
+  const st = evoMidState(ev), next = [...Array(EVO_MID_N).keys()].map((i) => i + 1).find((k) => !st.won[k])
+  const cells = [...Array(EVO_MID_N).keys()].map((i) => {
+    const k = i + 1, won = !!st.won[k], ready = !won && evoMidReady(ev, k, st)
+    return `<div class="evo-gift-cell ${won ? "got" : ready ? "open" : "shut"} ${k === EVO_MID_N ? "special" : ""}" ${ready ? `onclick="evoMidBattle(${k})"` : ""}><span>${k}</span>${won ? "✔" : ready ? "🎆" : "🔒"}</div>`
+  }).join("")
+  let body = `<p>✔ ${t("mid.allDone")}</p>`
+  if (next) {
+    const x = evoMidStrike(ev, next), ready = evoMidReady(ev, next, st)
+    const mods = x.fields.map((f) => t("boss.f." + f)).join(" · ")
+    body = `<div class="evo-evb-row ${ready ? "" : "locked"}"><div><b>${t("mid.strike", { n: next })}</b> <small>${t("evb.lvl", { lvl: x.lvl })} · ${t("mid.size", { n: x.team.length })}</small> ${ready ? evoGenChip(evoGenReco(x.lvl)) : ""}
+      <div class="evo-hint">${mods ? `${t("mid.mod")} ${mods}` : ""}</div><div class="evo-hint">${evoGalIcon(ev)}${x.shards}${next === EVO_MID_N ? ` + ${EVO_CRISTAL}${ev.countdown.final?.cristaux || 0} + ${t("evb.card", { edition: t("ed." + (ev.edition || "event")) })}` : ""}</div></div>
+      ${ready ? `<div class="evo-btn" onclick="evoMidBattle(${next})">${t("boss.fight")}</div>` : `<span class="evo-hint">${evoMidOpen(ev, next) ? t("evb.locked") : t("mid.opens", { time: evoEdLeft(Date.parse(ev.countdown.start) + (next - 1) * 86400000 - Date.now()) })}</span>`}</div>`
+  }
+  return `<div class="evo-gifts evo-mid"><div class="evo-quests-head"><h3>🎆 ${t("mid.title")}</h3><span class="evo-quests-count">${Object.keys(st.won).length}/${EVO_MID_N}</span></div>
+    <div class="evo-hint">${t("mid.intro")}</div><div class="evo-gift-grid">${cells}</div>${body}</div>`
+}
+
+// ---------- 6. New Year's resolution (lot 77, 22/12; weekly pledge) ----------
+// events.json "resolutions": each week (Monday UTC) the player pledges ONE of them. Only what is done after the pledge
+// counts, the pledge cannot be changed, and it pays "reward" (shards, cristaux, items) only if kept before the week ends.
+function evoResWeek(ev) { const s = evoState(); s.resol ||= {}; const r = (s.resol[ev.id] ||= {}); return r[evoWeekIndex()] }
+function evoResPledge(id) {
+  const ev = evoCurrentEvent(), s = evoState(), o = (ev.resolutions || []).find((x) => x.id === id)
+  if (!o || evoResWeek(ev)) return false
+  if (typeof confirm === "function" && !confirm(t("res.confirm", { text: evoResText(o) }))) return false
+  s.resol[ev.id][evoWeekIndex()] = { id, n: 0, at: Date.now() }
+  saveGame(); evoRenderPanel?.()
+  return true
+}
+{
+  const base = evoEventProgress
+  evoEventProgress = function (kind, n = 1, detail) {
+    const r = base.apply(this, arguments), ev = evoCurrentEvent(), p = evoResWeek(ev), o = p && (ev.resolutions || []).find((x) => x.id === p.id)
+    if (o && !p.done && o.kind === kind && (kind !== "killsType" || (detail || []).includes(o.type))) {
+      p.n += n
+      if (p.n >= o.goal) {
+        p.done = Date.now()
+        evoGiveReward(o.reward, ev)
+        if (o.reward?.shards) evoGalGain(o.reward.shards)
+        evoToast(`<span>🥂 ${t("res.kept")}</span>`, "gold", true)
+      }
+    }
+    return r
+  }
+}
+function evoResText(o) { return t("obj." + o.kind, { goal: o.goal, type: o.type ? format(o.type) : "" }) }
+function evoResReward(r) { return [r.shards ? `${evoGalIcon()}${r.shards}` : "", r.cristaux ? `${EVO_CRISTAL}${r.cristaux}` : "", ...(r.items || []).map(([id, n]) => `<img class="evo-ico" src="img/items/${id}.png" alt="">x${n}`)].filter(Boolean).join(" ") }
+function evoResHtml(ev = evoCurrentEvent()) {
+  if (!ev.resolutions?.length) return ""
+  const p = evoResWeek(ev), o = p && ev.resolutions.find((x) => x.id === p.id)
+  const end = Math.min(Date.parse(ev.end), (evoWeekIndex() + 1) * EVO_WEEK_MS + EVO_WEEK_OFFSET)
+  const head = `<div class="evo-quests-head"><h3>🥂 ${t("res.title")}</h3><span class="evo-quests-count">${t("res.ends", { time: evoEdLeft(end - Date.now()) })}</span></div>`
+  if (o) return `<div class="evo-gifts evo-res">${head}<div class="evo-hint">${t(p.done ? "res.doneTxt" : "res.pledged")}</div>
+    ${evoQuestRow({ k: o.kind, type: o.type, text: evoResText(o), cur: p.n, goal: o.goal, done: !!p.done, reward: `<span class="evo-rewards">${evoResReward(o.reward || {})}</span>` })}</div>`
+  return `<div class="evo-gifts evo-res">${head}<div class="evo-hint">${t("res.intro")}</div>
+    <div class="evo-gift-pick">${ev.resolutions.map((x) => `<div class="evo-gift-opt" onclick="evoResPledge('${x.id}')"><b>${evoResText(x)}</b><small>${evoResReward(x.reward || {})}</small></div>`).join("")}</div></div>`
+}
