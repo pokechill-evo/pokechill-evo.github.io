@@ -374,15 +374,15 @@
             "fr": "Minuit"
           },
           "text": {
-            "en": "Happy new year! The sky bursts into colours and Blaine offers one final challenge.",
-            "fr": "Bonne année ! Le ciel explose de couleurs et Auguste propose un ultime défi."
+            "en": "Happy new year! The sky bursts into colours: a last Draft week opens with Heatran, Tapu Bulu and Tapu Fini, and Blaine offers one final challenge.",
+            "fr": "Bonne année ! Le ciel explose de couleurs : une dernière semaine de Draft s'ouvre avec Heatran, Tokotoro et Tokopisco, et Auguste propose un ultime défi."
           }
         }
       ],
       "draft": {
         "weeks": [
           {
-            "start": "2026-12-21",
+            "start": "2026-12-21", "end": "2027-01-02",
             "A": [
               {
                 "sp": "reshiram",
@@ -452,7 +452,7 @@
             ]
           },
           {
-            "start": "2026-12-28",
+            "start": "2026-12-28", "end": "2027-01-04",
             "A": [
               {
                 "sp": "tapuLele",
@@ -520,6 +520,15 @@
               "armarouge",
               "pyroar"
             ]
+          },
+          {
+            "start": "2027-01-01",
+            "A": [
+              { "sp": "heatran", "iv": [6, 6, 6, 6, 4, 6], "ps": [["rempart", "gold"]] },
+              { "sp": "tapuBulu", "iv": [6, 6, 5, 6, 4, 6], "ps": [["vengeur", "gold"]] },
+              { "sp": "tapuFini", "iv": [6, 6, 6, 6, 6, 6], "ps": [["technicien", "silver"]] }
+            ],
+            "B": ["blacephalon", "charizard", "blaziken", "chandelure", "talonflame", "salazzle", "centiskorch", "darmanitan", "florges", "azumarill", "granbull", "ribombee"]
           }
         ],
         "C": [
@@ -697,6 +706,33 @@
           "cristaux": 100,
           "card": "newyear"
         }
+      },
+      "silhouette": { "tries": 2, "choices": 6, "shards": 10, "cristaux": 15 },
+      "bingo": {
+        "cells": [
+          { "id": "fire", "kind": "killsType", "type": "fire", "goal": 300 },
+          { "id": "sil", "kind": "silhouette", "goal": 3 },
+          { "id": "draws", "kind": "draftDraws", "goal": 10 },
+          { "id": "alphas", "kind": "alphas", "goal": 5 },
+          { "id": "strikes", "kind": "midStrike", "goal": 6 },
+          { "id": "exp", "kind": "expeditions", "goal": 3 },
+          { "id": "fairy", "kind": "killsType", "type": "fairy", "goal": 300 },
+          { "id": "bouquet", "kind": "bouquet", "goal": 1 },
+          { "id": "boss", "kind": "eventBoss", "goal": 4 }
+        ],
+        "line": { "shards": 15 },
+        "full": { "cristaux": 120, "card": "newyear" }
+      },
+      "bouquet": {
+        "start": "2026-12-31",
+        "end": "2027-01-02",
+        "tries": 3,
+        "steps": [
+          { "at": 4, "shards": 15 },
+          { "at": 6, "cristaux": 40 },
+          { "at": 8, "decor": "comet" },
+          { "at": 10, "items": [["rareCandy", 5]] }
+        ]
       },
       "resolutions": [
         {

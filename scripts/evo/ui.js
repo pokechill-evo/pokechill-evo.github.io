@@ -256,7 +256,7 @@ function evoEventTab() {
         ${evoWeeklyHtml()}`,
       boss: () => `${typeof evoRiftsTab === "function" && evoRiftMythic() ? `<div class="evo-rift-ev">${evoRiftsTab("ev")}</div>` : ""}${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
       gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
-      midnight: () => (typeof evoMidHtml === "function" ? evoMidHtml(ev) + evoResHtml(ev) : ""),
+      midnight: () => (typeof evoMidHtml === "function" ? evoNyHtml(ev) + evoMidHtml(ev) + evoResHtml(ev) : ""),
     }[evoEventView.sec]()}
 `
 }

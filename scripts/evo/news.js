@@ -2,6 +2,16 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.18", items: [
+    { ico: "pokeball", fr: ["Quel est ce Pokémon ?", "Nouveau dans l'onglet Compte à rebours : une silhouette par jour parmi les Pokémon du Draft. Deux essais pour la trouver et gagner des Étincelles et des cristaux."],
+      en: ["Who's that Pokémon?", "New in the Countdown tab: one silhouette a day among the Draft Pokémon. Two guesses to find it and earn Sparks and cristaux."] },
+    { ico: "ticket", fr: ["Bingo du Nouvel An", "Une grille de 9 cases qui se remplit en jouant (Pokémon Feu et Fée, Draft, Alpha, expéditions, boss…). Chaque ligne donne des Étincelles, le carton plein une carte Nouvel An."],
+      en: ["New Year bingo", "A 9-square card that fills up as you play (Fire and Fairy Pokémon, Draft, Alphas, Expeditions, boss…). Each line gives Sparks, the full card a New Year card."] },
+    { ico: "fireGem", fr: ["Bouquet final", "Le 31 décembre et le jour de l'An seulement : regarde le feu d'artifice et relance-le dans le même ordre. Ta meilleure série débloque des récompenses, dont l'accessoire Comète."],
+      en: ["Grand finale", "On New Year's Eve and New Year's Day only: watch the fireworks and light them again in the same order. Your best run unlocks rewards, including the Comet accessory."] },
+    { ico: "ticket", fr: ["Draft : semaine 3", "Le jour de l'An, une dernière semaine de Draft avec Heatran, Tokotoro et Tokopisco, et Pierroteknik en Réserve B."],
+      en: ["Draft: week 3", "On New Year's Day, a last Draft week with Heatran, Tapu Bulu and Tapu Fini, and Blacephalon in Reserve B."] },
+  ] },
   { v: "1.17", items: [
     { ico: "heartScale", fr: ["Amis en ligne et classement du boss", "Avec un compte, l'onglet Amis revient : ajoute tes amis avec leur code en ligne, vois leur pseudo, leur équipe, leur GEN et leur temps au boss, et lance un combat amical contre leur équipe du moment. Le boss de la semaine a son classement : les 50 meilleurs temps, ton rang, et un filtre Amis."],
       en: ["Online friends and boss ranking", "With an account, the Friends tab is back: add friends by their online code, see their pseudo, team, GEN and boss time, and start a friendly battle against their current team. The weekly boss has its ranking: the top 50 times, your rank, and a Friends filter."] },

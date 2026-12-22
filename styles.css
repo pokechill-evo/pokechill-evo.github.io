@@ -7588,6 +7588,30 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-exch { margin-top: 1rem; padding: .7rem; border-radius: .7rem; background: #0003; border: 1px dashed #ffd76a66; }
 .evo-exch.locked { opacity: .75; }
 .evo-exch .evo-btn.off { opacity: .45; cursor: default; }
+/* New Year extras (lot 92): silhouette, bingo, grand finale */
+.evo-sil-row { display: flex; gap: .8rem; align-items: center; margin-top: .5rem; }
+.evo-sil-art { width: 6rem; height: 6rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #ffd76a55, #0006 70%); border: 2px solid #ffd76a88; }
+.evo-sil-art img { width: 5rem; image-rendering: pixelated; filter: brightness(0); transition: filter .5s; -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.evo-sil-art.shown img { filter: none; }
+.evo-sil-opts { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: .35rem; }
+.evo-sil-opt { padding: .4rem; border-radius: .5rem; text-align: center; font-weight: 700; cursor: pointer; background: linear-gradient(170deg, #2a1f3d, #15101f); border: 2px solid #ffd76a66; }
+.evo-sil-opt:hover { border-color: #ffd76a; }
+.evo-sil-opt.no { opacity: .4; cursor: default; text-decoration: line-through; }
+.evo-sil-opt.ok { background: #2e6b3d; border-color: #6bbc77; cursor: default; }
+.evo-bingo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-top: .5rem; }
+.evo-bingo-cell { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .45rem .3rem; border-radius: .5rem; text-align: center; background: #0005; border: 2px solid #ffffff22; font-size: 1.1rem; }
+.evo-bingo-cell img { width: 1.6rem; height: 1.6rem; image-rendering: pixelated; }
+.evo-bingo-cell img.evo-quest-type { border-radius: 50%; padding: .2rem; box-sizing: border-box; }
+.evo-bingo-cell small { font-size: .68rem; line-height: 1.2; opacity: .9; }
+.evo-bingo-cell .evo-bar { width: 100%; }
+.evo-bingo-cell.done { background: #2e6b3d55; border-color: #6bbc77; }
+.evo-bingo-cell.line { border-color: #ffd76a; box-shadow: 0 0 8px #ffd76a66; }
+.evo-bq .evo-reward.got { opacity: .6; }
+.evo-bq-pads { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .8rem auto; max-width: 18rem; }
+.evo-bq-pad { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; cursor: pointer; border: 3px solid #ffffff44; filter: brightness(.6) saturate(.8); transition: filter .15s, transform .15s; user-select: none; -webkit-tap-highlight-color: transparent; }
+.evo-bq-pad img { width: 55%; pointer-events: none; }
+.evo-bq-pad.lit { filter: brightness(1.35) saturate(1.2); transform: scale(1.1); box-shadow: 0 0 22px #fff, 0 0 40px #ffd76a; border-color: #fff; }
+#evo-bq-say { text-align: center; font-weight: 800; min-height: 1.2em; }
 .evo-genreco { background: #0006; color: #ffd76a; display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 1rem; font-size: .72rem; font-weight: 800; white-space: nowrap; }
 .evo-genreco.ok { background: #2e6b3d; color: #d6ffdf; } .evo-genreco.near { background: #7a5a12; color: #ffe9a8; } .evo-genreco.low { background: #7a1f24; color: #ffd6d8; }
 .evo-genteam { display: inline-block; padding: .1rem .55rem; border-radius: 1rem; background: #0006; border: 1px solid #ffd76a88; color: #ffd76a; font-weight: 800; }
