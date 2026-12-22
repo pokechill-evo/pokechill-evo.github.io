@@ -54,7 +54,7 @@ function evoRenderPanel() {
   const s = evoCards()
   if (evoPanelTab === "recruit") evoPanelTab = "draft"
   if (evoPanelTab === "friends" || evoPanelTab === "league") evoPanelTab = "cards"
-  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml() }[evoPanelTab]()
+  const body = { cards: evoCardsTab, event: evoEventTab, draft: evoDraftTab, market: evoMarketTab, rifts: () => evoRiftsTab(), rogue: () => evoRogueHtml(), journal: () => evoJournalHtml(), fracture: () => evoFractureTab() }[evoPanelTab]()
   el.innerHTML = `<div class="evo-panel-box">
     <div class="evo-panel-head">
       <h2 class="evo-panel-title">${t("tab." + evoPanelTab)}</h2>
@@ -235,7 +235,7 @@ const evoEventView = { sec: "goals" }
 function evoEventSubTabs(ev, st) {
   const done = ev.objectives.filter((o) => st.claimed[o.id]).length
   const tab = (k, label, badge) => `<div class="evo-ed-tab ${evoEventView.sec === k ? "on" : ""}" onclick="evoEventView.sec='${k}'; evoRenderPanel()">${label}${badge !== "" ? ` <b>${badge}</b>` : ""}</div>`
-  return `<div class="evo-ed-tabs evo-event-tabs">${tab("goals", t("event.secGoals"), `${done}/${ev.objectives.length}`)}${tab("boss", t("event.secBoss"), "")}${typeof evoGalHtml === "function" ? tab("gallery", t("event.secGallery"), `${evoGalState(ev).n} ${evoGalIcon(ev)}`) : ""}</div>`
+  return `<div class="evo-ed-tabs evo-event-tabs">${tab("goals", t("event.secGoals"), `${done}/${ev.objectives.length}`)}${tab("boss", t("event.secBoss"), "")}${typeof evoGalHtml === "function" ? tab("gallery", t("event.secGallery"), `${evoGalState(ev).n} ${evoGalIcon(ev)}`) : ""}${ev.countdown || ev.resolutions ? tab("midnight", t("event.secMidnight"), typeof evoMidState === "function" && ev.countdown ? `${Object.keys(evoMidState(ev).won).length}/12` : "") : ""}</div>`
 }
 function evoEventTab() {
   const ev = evoCurrentEvent()
@@ -256,6 +256,7 @@ function evoEventTab() {
         ${evoWeeklyHtml()}`,
       boss: () => `${typeof evoRiftsTab === "function" && evoRiftMythic() ? `<div class="evo-rift-ev">${evoRiftsTab("ev")}</div>` : ""}${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
       gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
+      midnight: () => (typeof evoMidHtml === "function" ? evoMidHtml(ev) + evoResHtml(ev) : ""),
     }[evoEventView.sec]()}
 `
 }

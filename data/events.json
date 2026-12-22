@@ -483,7 +483,7 @@
                 ],
                 "ps": [
                   [
-                    "vengeur",
+                    "predateur",
                     "gold"
                   ]
                 ]
@@ -501,7 +501,7 @@
                 "ps": [
                   [
                     "stratege",
-                    "silver"
+                    "gold"
                   ]
                 ]
               }
@@ -645,7 +645,94 @@
         "days": 3,
         "shards": 250,
         "cristaux": 300
-      }
+      },
+      "countdown": {
+        "start": "2026-12-21",
+        "levels": [
+          50,
+          100
+        ],
+        "shards": 6,
+        "fields": [
+          [
+            "harshSun"
+          ],
+          [
+            "electricField"
+          ],
+          [
+            "heavyRain"
+          ],
+          [
+            "deltaStream"
+          ],
+          [
+            "coarseSandstorm"
+          ],
+          [
+            "fierceHail"
+          ],
+          [
+            "neutralisingGas"
+          ],
+          [
+            "trickField"
+          ],
+          [
+            "ironBody"
+          ],
+          [
+            "reverseField"
+          ],
+          [
+            "wonderWard"
+          ],
+          [
+            "harshSun",
+            "reverseField",
+            "neutralisingGas"
+          ]
+        ],
+        "final": {
+          "cristaux": 100,
+          "card": "newyear"
+        }
+      },
+      "resolutions": [
+        {
+          "id": "fire",
+          "kind": "killsType",
+          "type": "fire",
+          "goal": 500,
+          "reward": {
+            "shards": 40,
+            "cristaux": 60
+          }
+        },
+        {
+          "id": "draft",
+          "kind": "draftDraws",
+          "goal": 15,
+          "reward": {
+            "shards": 50,
+            "cristaux": 40
+          }
+        },
+        {
+          "id": "boss",
+          "kind": "eventBoss",
+          "goal": 4,
+          "reward": {
+            "shards": 60,
+            "items": [
+              [
+                "rareCandy",
+                5
+              ]
+            ]
+          }
+        }
+      ]
     }
   ]
 }

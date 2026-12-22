@@ -1181,6 +1181,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
+  assert.deepEqual([2, 3, 4, 5].map((b) => w.eval(`evoGenReco(100, ${b})`)), [42, 61, 92, 110], "rift reco follows the bars' real HP (22/12)");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
@@ -1553,5 +1554,89 @@ test("lot 66 (19/12): rift Pokemon fight with a chosen set, a card never has wor
   assert.deepEqual(ev(w, `evoBattleIvs(pkmn["${sp}"])`), { hp: 6, atk: 6, def: 5, satk: 6, sdef: 6, spe: 6 });
   assert.ok(w.eval(`evoGenOf("${sp}", evoCardIvs(evoGetCard("iv1")), evoGetCard("iv1")).gen >= evoGenOf("${sp}", null, evoBaseCard("${sp}")).gen`), "a winter card is at least as good as the classic one");
   assert.equal(w.eval(`evoCardIvs({ sp: "${sp}", ivs: { atk: 4 } }).atk`), 4, "previews keep the card's own IVs");
+  close();
+});
+
+test("fracture: opens after Oak, replaces the VS tab, fights chain with sigils, old saves load", async () => {
+  const { window: w, close } = await boot(); // the midgame fixture has no Fracture state: an old save
+  w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
+  w.eval("areas.vsPokemonProfessorOak.defeated = false; saved.currentArea = undefined");
+  assert.equal(w.eval("evoFracBattle(0)"), false, "closed before Oak");
+  assert.match(w.eval("evoFractureTab()"), /evo-rift-lock/);
+  for (const f of ev(w, "EVO_FRACTURES.map(f => f.team.filter(sp => pkmn[sp]).length)")) assert.ok(f >= 5, "every fracture has a real team");
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; switchMenu('vs')");
+  assert.ok(w.eval("!!document.getElementById('evo-frac-reveal')"), "the reveal plays");
+  w.eval("document.getElementById('evo-frac-reveal').click()");
+  assert.equal(w.eval("document.querySelector('#menu-item-vs span').textContent"), w.eval("t('tab.fracture')"), "the VS tab is now the Fracture");
+  assert.equal(w.eval("evoPanelTab"), "fracture");
+  w.eval("evoClosePanel(); switchMenu('vs')");
+  assert.equal(w.eval("document.getElementById('evo-panel').style.display"), "flex", "the tab opens the Fracture panel");
+  assert.match(w.eval("document.getElementById('evo-panel').innerHTML"), /evo-frac-emblem/);
+  assert.equal(w.eval("evoFracBattle(1)"), false, "fracture 2 waits for fracture 1");
+  assert.equal(w.eval("evoFracBattle(0)"), true);
+  assert.equal(w.eval("areas.evoFracture.level"), 150);
+  assert.ok(w.eval("areas.evoFracture.fieldEffect.length === 1"));
+  const caps = w.eval("item.goldenBottleCap.got");
+  w.eval("evoOnTrainerWin(areas.evoFracture)");
+  assert.equal(w.eval("item.goldenBottleCap.got") - caps, 5, "first win reward");
+  assert.equal(w.eval("evoFracHas('daily')"), true); assert.equal(w.eval("evoFracOpen(1)"), true);
+  const cr = w.eval("evoState().cristaux");
+  w.eval("evoFracBattle(0); evoOnTrainerWin(areas.evoFracture); evoFracBattle(0); evoOnTrainerWin(areas.evoFracture)");
+  assert.equal(w.eval("evoState().cristaux") - cr, 1, "Echo sigil: cristaux once a day");
+  assert.equal(w.eval("evoFracCorrMax(0)"), 0, "no corruption before fracture 3");
+  w.eval("for (const i of [1, 2]) { evoFracBattle(i); evoOnTrainerWin(areas.evoFracture) }");
+  assert.equal(w.eval("evoFracCorrMax(0)"), 1);
+  w.eval("evoFracBattle(0, 1)");
+  assert.equal(w.eval("areas.evoFracture.level"), 160); assert.equal(w.eval("areas.evoFracture.difficulty"), 39);
+  w.eval("saved.currentArea = 'evoFracture'; try { leaveCombat() } catch {}");
+  assert.equal(w.eval("evoFracState().corr.rocket || 0"), 0, "a defeat records nothing");
+  assert.equal(w.eval("evoState().socRun"), null);
+  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.doesNotMatch(w.eval("evoFractureTab()"), /frac\.|boss\.f\./, "every string exists"); }
+  close();
+});
+
+test("lot 77: New Year countdown (12 chained strikes with field rules) and weekly resolution", async () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "events.json"), "utf8"));
+  const { window: w, close, errors } = await boot();
+  w.eval("evoEventData = " + JSON.stringify(data.events) + "; evoEventData.forEach(evoRegisterFrame); Date.now = () => Date.parse('2026-12-24T10:00:00Z')");
+  assert.equal(w.eval("evoCurrentEvent().id"), "new-year-2027");
+  const e = "evoCurrentEvent()";
+  // ramp: level 50 -> 100, 1 -> 6 Pokemon, one field rule a strike, three on the 12th
+  assert.deepEqual(ev(w, `[1, 12].map(k => evoMidStrike(${e}, k)).map(x => [x.lvl, x.team.length, x.fields.length])`), [[50, 1, 1], [100, 6, 3]]);
+  // day 4: strikes 1-4 open, chained
+  assert.equal(w.eval(`evoMidReady(${e}, 1)`), true);
+  assert.equal(w.eval(`evoMidReady(${e}, 2)`), false, "needs strike 1");
+  assert.equal(w.eval("evoMidBattle(5)"), false, "not open yet");
+  const sh = w.eval("evoGalState().n");
+  assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: 1 })`), true);
+  assert.equal(w.eval("evoGalState().n"), sh + 7, "6 + strike number");
+  assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: 1 })`), false, "pays once");
+  assert.equal(w.eval("evoMidBattle(2)"), true);
+  assert.equal(w.eval("areas.evoMidnight.fieldEffect[0]"), w.eval("field.electricField.id"));
+  w.eval("evoSocResult(areas.evoMidnight, true)");
+  assert.ok(w.eval(`evoMidState().won[2]`) > 0, "a real win goes through the battle result");
+  // New Year's Day: catch up the rest; the 12th pays a New Year card and cristaux
+  w.eval("Date.now = () => Date.parse('2027-01-01T10:00:00Z'); evoEd()");
+  const cards = w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length"), cr = w.eval("evoState().cristaux");
+  for (let k = 3; k <= 12; k++) assert.equal(w.eval(`evoMidWin({ ev: "new-year-2027", k: ${k} })`), true);
+  assert.equal(w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length"), cards + 1);
+  assert.ok(w.eval("evoState().cristaux") >= cr + 100);
+  // Resolution: one pledge a week, only what follows counts, paid once when kept
+  w.eval("evoEventProgress('killsType', 300, ['fire'])");
+  assert.equal(w.eval("evoResPledge('fire')"), true);
+  assert.equal(w.eval("evoResPledge('draft')"), false, "cannot change");
+  w.eval("evoEventProgress('killsType', 499, ['fire']); evoEventProgress('killsType', 50, ['water'])");
+  assert.equal(w.eval("evoResWeek(evoCurrentEvent()).done"), undefined);
+  const sh2 = w.eval("evoGalState().n");
+  w.eval("evoEventProgress('killsType', 1, ['fire'])");
+  assert.ok(w.eval("evoResWeek(evoCurrentEvent()).done") > 0);
+  assert.ok(w.eval("evoGalState().n") >= sh2 + 40);
+  // screens, both languages, no missing key
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
+    const html = w.eval("evoEventTab()");
+    assert.match(html, /evo-mid/); assert.match(html, /evo-res/); assert.doesNotMatch(html, /\b(mid|res|event)\.[a-zA-Z]+\b(?![^<]*>)/);
+  }
+  assert.deepEqual(errors, []);
   close();
 });

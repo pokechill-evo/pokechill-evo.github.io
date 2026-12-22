@@ -57,6 +57,7 @@ function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { retur
 // 19/12 (tester): every win over the stronger version gives a stone, up to the game's maximum (20 stones = full held bonus).
 function evoRiftStoneDue(sp, st = evoRiftState()) { const stone = /^mega/.test(sp) && evoMegaStone(sp); return !!stone && !evoItemFull(stone) }
 function evoRiftHard(sp, st = evoRiftState()) { return !!st.won[sp] && evoRiftStoneDue(sp, st) }
+const evoRiftBars = (r, hard) => hard ? Math.min(5, Math.max(3, r.bars + 1)) : r.bars // health bars of the fight (card and battle)
 // 19/12 (tester: "I bring one Ghost type and the fight is over"): the moves were drawn at random. They are now chosen:
 // the strongest move first, then each time the one that most improves the damage against every possible typing.
 // The same set for everyone. Moves that weaken their user are left out.
@@ -89,7 +90,7 @@ function evoRiftBattle(i) {
   const f = evoRiftField(sp)
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
-  area.difficulty = EVO_RIFT_DIFF[hard ? Math.min(5, Math.max(3, r.bars + 1)) : r.bars]
+  area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)]
   evoRiftFrom = i
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true
@@ -196,7 +197,7 @@ function evoRiftsTab(only) {
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
-      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, 2 * ((r.bars || 1) + (evoRiftHard(sp, st) ? 1 : 0)) - 1)) /* 22/12: +8 a bar, +4 was far too low (tester) */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
+      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftBars(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP (card-face.js) */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard")}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
         ${evoRiftHeld(sp) ? `<div class="evo-hint evo-rift-field">${t("rift.held")} <img class="evo-ico" src="img/items/${evoRiftHeld(sp)}.png" alt=""> <b>${format(evoRiftHeld(sp))}</b> (${t("rift.held." + evoRiftHeld(sp))})${st.held?.[sp] ? "" : " · " + t("rift.heldWin")}</div>` : ""}
         ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}

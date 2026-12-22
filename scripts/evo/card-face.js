@@ -223,9 +223,16 @@ function genNow(max, lvl) { return Math.max(1, Math.round(max * (0.5 + 0.5 * Mat
 function evoGenNow(sp, own, card) { return genNow(evoGenOf(sp, own, card).gen, pkmn[sp]?.caught > 0 ? pkmn[sp].level : 1) }
 window.evoGenNow = evoGenNow
 window.evoGenAt = genNow
-// What GEN to bring (16/12, so GEN tells you something): a good card (max 42) at the opponent's level, +4 per extra
-// health bar. The chip compares it with your team's GEN: green = ready, orange = close, red = too weak for now.
-window.evoGenReco = (lvl, bars = 1) => genNow(42, lvl) + 4 * Math.max(0, bars - 1)
+// What GEN to bring (16/12, so GEN tells you something): a good card (max 42) at the opponent's level for a normal
+// fight. The chip compares it with your team's GEN: green = ready, orange = close, red = too weak for now.
+// Health-bar fights (rifts, 22/12): their HP is fixed per bar count (explore.js, tierNdifficulty), 2 bars 139 300 up
+// to 5 bars 2 170 000, while the player keeps trainer-fight HP (x4). Model from the combat formulas (6 Pokemon at
+// level 100, neutral-to-good types, no buffs): the share of the boss's HP a team removes grows like GEN^2.3-2.8,
+// and GEN 42 just wins 2 bars. So reco = 42 x (HP / HP of 2 bars)^0.35, calibrated on the model (GEN 60 removes ~40%
+// of 4 bars, ~20% of 5) and on a tester (GEN 61 removed 1-2 of 5 bars): 2 bars 42, 3 bars 61, 4 bars 92, 5 bars 110.
+// The old +4 (then +8) a bar said 54-58 for 5 bars. Buffs, abilities and type picks let a good team win below it.
+const EVO_BAR_HP = { 2: 139300, 3: 398000, 4: 1302000, 5: 2170000 } // keep in step with explore.js
+window.evoGenReco = (lvl, bars = 1) => Math.round(genNow(42, lvl) * Math.pow((EVO_BAR_HP[bars] || EVO_BAR_HP[2]) / EVO_BAR_HP[2], 0.35))
 window.evoGenChip = function (reco) {
   const team = typeof evoBossTeamGen === "function" ? evoBossTeamGen() : 0, c = team >= reco ? "ok" : team >= reco - 5 ? "near" : "low"
   if (!team) return `<span class="evo-genreco" title="${t("gen.teamHint")}">${t("gen.reco", { n: reco })}</span>` // no team picked yet

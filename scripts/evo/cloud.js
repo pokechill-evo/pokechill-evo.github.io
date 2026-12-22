@@ -24,8 +24,10 @@ async function evoCloudFetch(url, opts) {
   let r
   try { r = await fetch(url, opts) } catch (e) {
     // 22/12: Safari refuses some keepalive sends (a big game, ~60 kB): the same send again without it before saying "offline"
-    if (!opts?.keepalive) throw Object.assign(evoCloudErr("OFFLINE"), { why: String(e?.message || e) })
-    try { r = await fetch(url, { ...opts, keepalive: false }) } catch (e2) { throw Object.assign(evoCloudErr("OFFLINE"), { why: String(e2?.message || e2) }) }
+    // 22/12: a school or work filter can block the games server alone while the sign-in works (seen on a managed iPad)
+    const off = () => evoCloudErr(url.startsWith(EVO_CLOUD.db) && navigator.onLine !== false && evoCloudTok ? "BLOCKED" : "OFFLINE")
+    if (!opts?.keepalive) throw Object.assign(off(), { why: String(e?.message || e) })
+    try { r = await fetch(url, { ...opts, keepalive: false }) } catch (e2) { throw Object.assign(off(), { why: String(e2?.message || e2) }) }
   }
   const j = await r.json().catch(() => ({}))
   if (!r.ok) throw evoCloudErr(String((url.startsWith(EVO_CLOUD.db) ? j.error?.status : j.error?.message) || r.status).split(/[ :]/)[0])
@@ -234,7 +236,7 @@ function evoCloudForget() {
   localStorage.removeItem(EVO_CLOUD_KEY); evoCloudTok = null; evoCloudMode = ""; evoCloudLater.clear()
 }
 function evoCloudText(e) {
-  const k = { OFFLINE: "offline", EMAIL_EXISTS: "exists", INVALID_LOGIN_CREDENTIALS: "badLogin", EMAIL_NOT_FOUND: "badLogin", INVALID_PASSWORD: "badLogin", INVALID_EMAIL: "badEmail", MISSING_EMAIL: "badEmail", WEAK_PASSWORD: "weak", PASSWORD_DOES_NOT_MEET_REQUIREMENTS: "weak", TOO_MANY_ATTEMPTS_TRY_LATER: "tooMany", RESOURCE_EXHAUSTED: "quota", QUOTA_EXCEEDED: "quota", SESSION: "session", STORAGE: "storage", BAD_SAVE: "badSave", TOO_BIG: "tooBig", OLD_BROWSER: "oldBrowser", PERMISSION_DENIED: "denied" }[e.code]
+  const k = { BLOCKED: "blocked", OFFLINE: "offline", EMAIL_EXISTS: "exists", INVALID_LOGIN_CREDENTIALS: "badLogin", EMAIL_NOT_FOUND: "badLogin", INVALID_PASSWORD: "badLogin", INVALID_EMAIL: "badEmail", MISSING_EMAIL: "badEmail", WEAK_PASSWORD: "weak", PASSWORD_DOES_NOT_MEET_REQUIREMENTS: "weak", TOO_MANY_ATTEMPTS_TRY_LATER: "tooMany", RESOURCE_EXHAUSTED: "quota", QUOTA_EXCEEDED: "quota", SESSION: "session", STORAGE: "storage", BAD_SAVE: "badSave", TOO_BIG: "tooBig", OLD_BROWSER: "oldBrowser", PERMISSION_DENIED: "denied" }[e.code]
   if (!k) console.error("Pokechill: online account", e)
   return t("cloud.e." + (k || "other")) + (e.why ? ` (${e.why})` : "") // the browser's own words, for a report
 }

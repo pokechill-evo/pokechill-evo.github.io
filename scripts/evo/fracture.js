@@ -1,0 +1,145 @@
+// ---- Pokechill Evo: the Fracture, the world after the VS (22/12) ----
+// Once Professor Oak (the last VS trainer) is beaten, a short reveal plays and the VS tab becomes the Fracture:
+// a dark red world where the game's villains wait. Ten fractures in a chain, each led by a villain, each harder,
+// each with its own battle condition (the game's field effects). The first win over a fracture opens the next one
+// and gives a reward; some fractures also unlock a mechanic for good (sigils):
+//   daily (fracture 1): the first win of the day in each beaten fracture pays cristaux
+//   corrupt (fracture 3): beaten fractures can be replayed corrupted, up to 5 levels (more HP, higher level, more cristaux)
+// No new currency: cristaux and existing items. The VS trainers stay one button away, inside the Fracture.
+
+const EVO_FRACTURES = [
+  { id: "rocket", sprite: "rocketGruntM", lvl: 150, diff: 30, field: "stealthRocks", cr: 1, unlock: "daily", reward: ["goldenBottleCap", 5], team: ["arbok", "weezing", "muk", "golbat", "raticate", "houndoom"] },
+  { id: "magma", sprite: "maxie", lvl: 155, diff: 34, field: "harshSun", cr: 1, reward: ["autoRefightTicket", 1], team: ["camerupt", "mightyena", "torkoal", "crobat", "weezing", "groudon"] },
+  { id: "aqua", sprite: "archie", lvl: 160, diff: 38, field: "heavyRain", cr: 2, unlock: "corrupt", reward: ["abilityCapsule", 1], team: ["sharpedo", "crawdaunt", "walrein", "mightyena", "crobat", "kyogre"] },
+  { id: "galactic", sprite: "cyrus", lvl: 165, diff: 42, field: "trickField", cr: 2, reward: ["goldenBottleCap", 10], team: ["weavile", "honchkrow", "crobat", "gyarados", "houndoom", "giratina"] },
+  { id: "plasma", sprite: "ghetsis", lvl: 170, diff: 46, field: "weakeningCurse", cr: 3, reward: ["autoRefightTicket", 2], team: ["hydreigon", "bisharp", "seismitoad", "eelektross", "cofagrigus", "kyuremBlack"] },
+  { id: "colress", sprite: "colress", lvl: 175, diff: 50, field: "ironBody", cr: 3, reward: ["abilityCapsule", 2], team: ["magnezone", "klinklang", "metagross", "beheeyem", "porygonZ", "genesect"] },
+  { id: "aether", sprite: "lusamine2", lvl: 180, diff: 54, field: "wonderWard", cr: 4, reward: ["goldenBottleCap", 15], team: ["bewear", "clefable", "milotic", "mismagius", "lilligant", "necrozma"] },
+  { id: "skull", sprite: "guzma", lvl: 185, diff: 58, field: "noMercy", cr: 4, reward: ["autoRefightTicket", 3], team: ["golisopod", "scizor", "pinsir", "ariados", "masquerain", "buzzwole"] },
+  { id: "giovanni", sprite: "giovanni", lvl: 190, diff: 62, field: "unnerve", cr: 5, reward: ["abilityCapsule", 3], team: ["nidoking", "nidoqueen", "rhyperior", "garchomp", "persian", "mewtwo"] },
+  { id: "heart", sprite: "shadow", lvl: 200, diff: 70, field: "neutralisingGas", cr: 5, reward: ["goldenBottleCap", 30], gift: "eternatus", team: ["darkrai", "yveltal", "giratinaOrigin", "guzzlord", "hoopaUnbound", "eternatus"] },
+]
+const EVO_FRAC_CORR_MAX = 5
+const EVO_FRAC_TIER = ["bronze", "bronze", "bronze", "silver", "silver", "silver", "gold", "gold", "gold", "crimson"] // colour = tier only
+
+function evoFracUnlocked() { return !!areas.vsPokemonProfessorOak?.defeated }
+function evoFracState() {
+  const s = evoState()
+  s.fracture ||= { seen: 0, won: {}, corr: {}, paid: {}, day: -1 }
+  const f = s.fracture
+  if (f.day !== evoEdDay()) Object.assign(f, { day: evoEdDay(), paid: {} })
+  return f
+}
+function evoFracOpen(i, st = evoFracState()) { return evoFracUnlocked() && !!EVO_FRACTURES[i] && (i === 0 || !!st.won[EVO_FRACTURES[i - 1].id]) }
+function evoFracHas(m, st = evoFracState()) { return EVO_FRACTURES.some((f) => f.unlock === m && st.won[f.id]) }
+function evoFracCorrMax(i, st = evoFracState()) { const f = EVO_FRACTURES[i]; return st.won[f.id] && evoFracHas("corrupt", st) ? Math.min(EVO_FRAC_CORR_MAX, (st.corr[f.id] || 0) + 1) : 0 }
+const evoFracView = { corr: {} }
+
+function evoFracBattle(i, cl = evoFracView.corr[i] || 0) {
+  const st = evoFracState()
+  if (!evoFracOpen(i, st)) return false
+  const f = EVO_FRACTURES[i]
+  cl = Math.max(0, Math.min(cl, evoFracCorrMax(i, st)))
+  const lvl = f.lvl + 10 * cl
+  const area = evoSocArea("evoFracture", t("frac.n." + f.id), f.sprite)
+  evoSocFill(area, f.team.filter((sp) => pkmn[sp]).map((sp) => ({ sp, lvl, mv: [] })))
+  area.background = "volcano"
+  area.difficulty = Math.round(f.diff * (1 + 0.3 * cl))
+  area.fieldEffect = field[f.field] ? [field[f.field].id] : undefined // the area is reused: always reset
+  evoSocStart("evoFracture", { kind: "fracture", i, cl, day: evoEdDay() })
+  return true
+}
+function evoFracWin(run) {
+  const st = evoFracState(), f = EVO_FRACTURES[run.i]
+  if (!f) return
+  const got = [], first = !st.won[f.id]
+  if (first) {
+    st.won[f.id] = Date.now()
+    if (f.reward && item[f.reward[0]]) { evoGive(f.reward[0], f.reward[1]); got.push(`${f.reward[1]} ${format(f.reward[0])}`) }
+    if (f.gift && pkmn[f.gift] && !(pkmn[f.gift].caught > 0)) { givePkmn(pkmn[f.gift], 1); pkmn[f.gift].newPokemon = true; got.push(format(f.gift)) }
+    if (f.unlock) got.push(t("frac.sig." + f.unlock))
+  } else if (evoFracHas("daily", st) && !st.paid[f.id]) { st.paid[f.id] = true; got.push(`${evoCristauxGain(f.cr + run.cl)} ${t("evb.cristaux")}`) }
+  if (run.cl > (st.corr[f.id] || 0)) { st.corr[f.id] = run.cl; evoGive("goldenBottleCap", run.cl); got.push(`${run.cl} ${format("goldenBottleCap")}`) }
+  evoToast(`<img class="evo-ico" src="img/trainers/${f.sprite}.png" alt=""><span>${t("frac.won")}${got.length ? " +" + got.join(", +") : ""}</span>`, "gold", true)
+}
+{
+  const base = evoSocResult
+  evoSocResult = function (area, won) {
+    const run = evoState().socRun
+    if (area?.id === "evoFracture" && run?.kind === "fracture") { evoState().socRun = null; if (won) evoFracWin(run); saveGame(); return }
+    return base(area, won)
+  }
+}
+{ // after a fracture fight, back to the Fracture
+  const base = exitCombat
+  exitCombat = function () {
+    const frac = saved.lastAreaJoined === "evoFracture"
+    const r = base.apply(this, arguments)
+    if (frac) evoOpenPanel("fracture")
+    return r
+  }
+}
+window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoFracture") saved.lastAreaJoined = undefined })
+
+// ---- the tab: VS becomes the Fracture once the reveal has played ----
+let evoFracVsDirect = false
+function evoFracMenu() {
+  const el = document.getElementById("menu-item-vs")
+  if (!el) return
+  const on = evoFracUnlocked() && !!evoFracState().seen
+  el.classList.toggle("evo-frac-tab", on)
+  const img = el.querySelector("img"), span = el.querySelector("span")
+  if (img) img.src = on ? "img/icons/bhole.png" : "img/items/vs.png"
+  if (span) span.textContent = on ? t("tab.fracture") : "VS"
+}
+function evoFracToVs() { evoClosePanel(); evoFracVsDirect = true; try { switchMenu("vs") } finally { evoFracVsDirect = false } }
+{
+  const base = switchMenu
+  switchMenu = function (id) {
+    if (id !== "vs" || evoFracVsDirect || !evoFracUnlocked() || saved.currentArea !== undefined) return base.apply(this, arguments)
+    if (!evoFracState().seen) return evoFracReveal()
+    evoOpenPanel("fracture")
+  }
+}
+// The reveal: a crack, a red flash, the title. Tap to skip. Plays once, then the tab is swapped.
+function evoFracReveal() {
+  if (document.getElementById("evo-frac-reveal")) return
+  const st = evoFracState()
+  st.seen = Date.now()
+  saveGame?.()
+  const el = document.createElement("div")
+  el.id = "evo-frac-reveal"
+  el.innerHTML = `<div class="evo-frac-crack"></div><div class="evo-frac-reveal-txt"><h2>${t("tab.fracture")}</h2><p>${t("frac.reveal")}</p></div>`
+  document.body.appendChild(el)
+  const done = () => { clearTimeout(timer); el.remove(); evoFracMenu(); evoOpenPanel("fracture") }
+  const timer = setTimeout(done, 3200)
+  el.addEventListener("click", done)
+}
+setInterval(() => { try { if (evoFracUnlocked() && !evoFracState().seen && saved.currentArea === undefined && !document.getElementById("evo-panel")?.style.display?.includes("flex")) evoFracReveal(); evoFracMenu() } catch (e) {} }, 2000)
+evoFracMenu()
+
+// ---- the panel ----
+function evoFracEmblem(i, won) { return `<div class="evo-frac-emblem ${EVO_FRAC_TIER[i]} ${won ? "" : "dim"}"><img src="img/trainers/${EVO_FRACTURES[i].sprite}.png" alt=""></div>` }
+function evoFractureTab() {
+  if (!evoFracUnlocked()) return `<div class="evo-rift-lock"><img src="img/trainers/oak.png" alt=""><h3>${t("tab.fracture")}</h3><p>${t("frac.locked")}</p></div>`
+  const st = evoFracState()
+  const row = (f, i) => {
+    const open = evoFracOpen(i, st), won = !!st.won[f.id], max = evoFracCorrMax(i, st), cl = Math.min(evoFracView.corr[i] || 0, max)
+    const reward = !won ? `${f.reward[1]} ${format(f.reward[0])}${f.gift ? " + " + format(f.gift) : ""}${f.unlock ? " + " + t("frac.sig." + f.unlock) : ""}`
+      : evoFracHas("daily", st) ? (st.paid[f.id] ? t("rift.paid") : t("rift.daily", { n: f.cr + cl })) : t("frac.beaten")
+    const corr = max ? `<div class="evo-frac-corr">${t("frac.corr")} ${[...Array(max + 1).keys()].map((c) => `<span class="evo-btn small ${c === cl ? "on" : ""}" onclick="evoFracView.corr[${i}]=${c}; evoRenderPanel()">${c}</span>`).join("")}</div>` : ""
+    return `<div class="evo-frac ${open ? "" : "locked"}" data-i="${i}">
+      ${evoFracEmblem(i, won)}
+      <div class="evo-rift-info"><b>${t("frac.n." + f.id)}</b> <small>${t("evb.lvl", { lvl: f.lvl + 10 * cl })}</small>
+        <div class="evo-frac-team">${f.team.filter((sp) => pkmn[sp]).map((sp) => evoSprite(sp, 1.6)).join("")}</div>
+        <div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + f.field)}</b></div>
+        <div class="evo-hint">${reward}</div>${corr}</div>
+      ${open ? `<div class="evo-btn" onclick="evoFracBattle(${i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("frac.next")}</span>`}</div>`
+  }
+  const sig = (m) => { const f = EVO_FRACTURES.find((x) => x.unlock === m), on = evoFracHas(m, st); return `<div class="evo-frac-sig ${on ? "on" : ""}">${evoFracEmblem(EVO_FRACTURES.indexOf(f), on)}<div><b>${t("frac.sig." + m)}</b><div class="evo-hint">${on ? t("frac.sigd." + m) : t("frac.sigLock", { name: t("frac.n." + f.id) })}</div></div></div>` }
+  return `<div class="evo-frac-world">
+    <div class="evo-hint">${t("frac.intro")}</div>
+    <div class="evo-frac-sigs">${sig("daily")}${sig("corrupt")}</div>
+    ${EVO_FRACTURES.map(row).join("")}
+    <div class="evo-btn" onclick="evoFracToVs()"><img src="img/items/vs.png" alt="">${t("frac.toVs")}</div></div>`
+}

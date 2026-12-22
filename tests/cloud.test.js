@@ -142,7 +142,7 @@ test("account: a game just started online never replaces on its own a game furth
   const a2 = await device(s, { storage: a.storage() }); // device A, not played since
   const sync = a2.sync(true);
   await a2.click(""); await sync;
-  assert.equal(a2.candy(), 41, "the real game stays");
+  assert.ok(a2.candy() >= 41, "the real game stays (the game may earn one more while it runs)");
   a.close(); b.close(); a2.close();
 });
 
@@ -226,7 +226,10 @@ test("account: a write by another device in the middle of a sync is refused, off
   a.play(2); await a.sync(); assert.equal(a.msg(), "");
   a.play(3);
   await assert.rejects(a.w.eval(`evoCloudPush(${JSON.stringify(uid)}, 1, ${JSON.stringify(rt)})`), (e) => /FAILED_PRECONDITION|ABORTED/.test(e.code));
-  a.w.fetch = async () => { throw new Error("offline"); };
+  a.w.fetch = async () => { throw new Error("Load failed"); };
+  await a.sync();
+  assert.match(a.msg(), /blocks the games server.*\(Load failed\)/, "a filter blocking only the games server is said (22/12, managed iPad)");
+  Object.defineProperty(a.w.navigator, "onLine", { value: false, configurable: true });
   await a.sync();
   assert.match(a.msg(), /No connection/);
   assert.equal(a.candy(), 3);

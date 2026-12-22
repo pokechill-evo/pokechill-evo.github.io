@@ -2,9 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.15 — 7.35.0-evo] — 2026-12-22
+
+### Ajouté
+- La Fracture : après le Professeur Chen, l'onglet VS devient la Fracture (révélation animée, les dresseurs VS restent accessibles). Dix fractures menées par les méchants, chacune avec une condition de combat ; Sceau de l'Écho (cristaux du jour) et Sceau de la Corruption (rejouer jusqu'à 5 niveaux plus durs).
+- Nuit des Feux : « Les 12 coups de minuit », un combat par jour jusqu'au 1er janvier, enchaînés, de plus en plus forts (niveau 50 à 100, 1 à 6 Pokémon) avec une règle de terrain différente ; Étincelles à chaque coup, carte Nouvel An au 12e. Et « Bonne résolution » : un engagement par semaine parmi trois, récompensé seulement s'il est tenu.
+
 ## [Evo 1.14 — 7.34.0-evo] — 2026-12-22
 
 ### Modifié
+- Failles : la GEN conseillée suit enfin la vraie résistance du boss (calculée à partir de ses PV) : 42 pour 2 barres, 61 pour 3, 92 pour 4, 110 pour 5. L’ancienne valeur (54 à 58 pour 5 barres) était bien trop basse. Les boss restent aussi durs ; buffs, talents et bons types permettent de gagner un peu en dessous.
 - ★ : toutes les Méga rang S, ajout de Méga-Brutapode et Méga-Baggaïd. ★★★★ : tout rang SS, ajout de Shifours Gigamax (Poing Final et Mille Poings), qui tiennent un objet.
 - Compte : une partie à peine commencée ne remplace plus jamais seule une partie plus avancée, même après avoir recommencé une partie sur le même appareil. Choisir la version la moins avancée demande une confirmation.
 - Mes parties : la copie de secours de chaque partie est affichée, avec un bouton Restaurer (les deux versions s’échangent, rien n’est perdu).
