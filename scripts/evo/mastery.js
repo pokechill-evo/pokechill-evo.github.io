@@ -128,7 +128,7 @@ function evoMasteryRender() {
   if (evoTrainMode !== "mastery") { el.innerHTML = tabs; return }
   if (!pkmn[sp]) { el.innerHTML = `${tabs}<p class="evo-gene-hint">${t("mx.pick")}</p>`; return }
   const rows = Object.values(pkmn[sp].moves).filter((m) => move[m]).map((m) => {
-    const e = evoMasteryOf(sp, m), type = `<i class="evo-strain-t" style="background:${returnTypeColor(move[m].type)}">${format(move[m].type)}</i>`
+    const e = evoMasteryOf(sp, m), type = `<i class="evo-strain-t" style="background:${returnTypeColor(move[m].type)}">${evoTypeName(move[m].type)}</i>`
     if (!(move[m].power > 0)) return `<div class="evo-mx-row off"><span>${type}<b>${format(m)}</b></span><small>${t("mx.status")}</small></div>`
     const p = e?.p || 0, ready = !e?.b && !e?.w && p >= EVO_MASTERY_NEED
     const right = e?.b ? `<em>${t("mx.n." + e.b)}</em>` : e?.w ? `<b class="evo-btn">${t("mx.toChoose")}</b>` : ready ? `<b class="evo-btn" onclick="event.stopPropagation(); evoMirrorBattle('${sp}','${m}')">${t("mx.duel")}</b>` : `<small>${p}/${EVO_MASTERY_NEED}</small>`
