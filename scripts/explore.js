@@ -1944,7 +1944,7 @@ function updateTeamPkmn(){
 
         document.getElementById(`explore-${exploreActiveMember}-member`).classList.remove('member-inactive')
 
-        if ( saved.gamemodNuzlocke == true && areas[saved.currentArea]?.type == "vs") pkmn[ team[exploreActiveMember].pkmn.id ].nuzlocked = true
+        if ( saved.gamemodNuzlocke == true && areas[saved.currentArea]?.type == "vs" && saved.currentArea !== "evoRogue") pkmn[ team[exploreActiveMember].pkmn.id ].nuzlocked = true
 
         switchMemberNext()
 

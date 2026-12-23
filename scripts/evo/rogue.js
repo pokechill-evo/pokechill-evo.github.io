@@ -241,6 +241,7 @@ function evoWxFight(e) {
   Object.assign(area, { type: "vs", background: Z.bg, evoPow: Z.pow })
   if (!(run.team[run.lead]?.hp > 0)) run.lead = run.team.findIndex((m) => m.hp > 0)
   const alive = [run.team[run.lead], ...run.team.filter((m, i) => i !== run.lead && m.hp > 0)]
+  const asked = run.sheet
   run.sheet = null; run.fight = e.id
   evoRgLoadout(run)
   run.prevTeam = saved.currentPreviewTeam
@@ -249,7 +250,11 @@ function evoWxFight(e) {
   saved.autoRefight = false
   afkSeconds = 0 // time away spent on the map must not fast-forward the fight
   evoClosePanel(); if (typeof evoWxView !== "undefined") evoWxView.close()
+  for (const id of ["tooltipBackground", "pkmn-editor"]) document.getElementById(id).style.display = "none" // the engine pauses a fight while a sheet is open
+  tooltipStack.length = 0
+  wildPkmnHp = -1 // paused until the new foe is in (0.5 s): the engine would go on against the previous one
   injectPreviewTeam()
+  if (saved.currentArea !== "evoRogue") { evoWxTeamBack(run); run.fight = null; run.sheet = asked; if (typeof evoWxView !== "undefined") evoWxView.open() } // refused by a team rule: back to the choice, nothing lost
 }
 // The fight is over: won, lost (nobody left standing) or left on purpose, which costs half the coins.
 function evoRgAfter(won) {

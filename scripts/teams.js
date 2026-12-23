@@ -303,6 +303,8 @@ function injectPreviewTeam(){
 
     const currentTeam = saved.previewTeams[saved.currentPreviewTeam]
 
+    // Evo 23/12: a lent team (Wild Expedition, Frontier rentals) is not the player's own: away or Nuzlocke Pokemon may be in it
+    const lent = saved.currentPreviewTeam === "evoRogue" || !!evoState().socRun?.loan
     let frontierError = false
     let nuzlockeError = false
     for (const i in currentTeam) {
@@ -310,7 +312,7 @@ function injectPreviewTeam(){
         if (areas[saved.currentAreaBuffer]?.type=="frontier" && rotationFrontierCurrent===1 && (returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="C" &&  returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="D")) frontierError = true
         if (areas[saved.currentAreaBuffer]?.type=="frontier" && rotationFrontierCurrent===2 && (returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="B" && returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="C" &&  returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="D")) frontierError = true
         if (areas[saved.currentAreaBuffer]?.type=="frontier" && rotationFrontierCurrent===3 && (returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="A" && returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="B" && returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="C" &&  returnPkmnDivision(pkmn[currentTeam[i].pkmn])!="D")) frontierError = true
-        if (saved.gamemodNuzlocke == true && pkmn[currentTeam[i].pkmn].nuzlocked == true) nuzlockeError = true
+        if (!lent && saved.gamemodNuzlocke == true && pkmn[currentTeam[i].pkmn].nuzlocked == true) nuzlockeError = true
     }
 
     if (frontierError) {
@@ -325,7 +327,7 @@ function injectPreviewTeam(){
     // CE Expeditions: Pokemon away exploring cannot fight until they come back
     // Evo 18/12: only while the trip is running. A squad whose trip has ended is back, even before its loot is
     // claimed (before, unclaimed trips kept their Pokemon "away" for good and every zone refused the team).
-    const stillAway = expeditionStillAway()
+    const stillAway = lent ? {} : expeditionStillAway()
     const awayNow = Object.values(currentTeam).filter(s => s?.pkmn && stillAway[s.pkmn])
     if (awayNow.length) {
         document.getElementById("tooltipTop").style.display = "none"
