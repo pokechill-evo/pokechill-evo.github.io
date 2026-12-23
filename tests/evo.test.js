@@ -2047,6 +2047,29 @@ test("rifts (22/12): every boss attacks with the stat its setup move boosts", as
   close();
 });
 
+test("Battle Frontier floor 6 (23/12): the three teams shown are the three teams fought", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("areas.vsTeamLeaderGiovanni.defeated = true; evoZoneState().floor = 5");
+  for (const l of ["en", "fr"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoZoneTap(5)`);
+    const shown = JSON.parse(w.eval("JSON.stringify([...document.querySelectorAll('#evo-pop .evo-zone-waves > div')].map((d) => [...d.querySelectorAll('[data-pkmn]')].map((x) => x.dataset.pkmn)))"));
+    const real = JSON.parse(w.eval("JSON.stringify([0, 1, 2].map((k) => { const a = evoZonePrep('evoZoneT', 5, 0, k); return Object.keys(a.team).filter((s) => /^slot\\d$/.test(s)).map((s) => a.team[s]?.id || a.team[s]?.pkmn?.id || a.team[s]).filter(Boolean) }))"));
+    assert.deepEqual(shown, real); assert.equal(shown.flat().length, 9);
+    assert.doesNotMatch(w.eval("document.getElementById('evo-pop').textContent"), /zone\.|undefined/);
+  }
+  assert.deepEqual(errors, []); close();
+});
+
+test("shop (23/12): one Revival Herb a week, 200 caps, never above two", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("window.__wk = 100; evoWeekIndex = () => __wk; item.bottleCap.got = 1000; item.revivalHerb.got = 0; shopCategory = 'goods'");
+  const row = () => { w.eval("updateItemShop()"); return !!w.eval("document.querySelector('#shop-listing [data-item=revivalHerb]')"); };
+  const buy = () => w.eval("document.querySelector('#shop-listing [data-item=revivalHerb]').click(); document.querySelector('#tooltipBottom [data-amount=\"1\"]').click()");
+  assert.ok(row()); buy(); assert.deepEqual(ev(w, "[item.revivalHerb.got, item.bottleCap.got]"), [1, 800]);
+  assert.equal(row(), false, "sold out this week"); w.eval("__wk = 101"); assert.ok(row(), "back the next week"); buy();
+  w.eval("__wk = 102"); assert.equal(row(), false, "two in the bag"); assert.deepEqual(errors, []); close();
+});
+
 test("Team Bonds (23/12): a tap explains them, in both languages", async () => {
   const { window: w, close, errors } = await boot();
   w.eval("saved.previewTeams[saved.currentPreviewTeam] = { slot1: { pkmn: 'megaMetagross' }, slot2: { pkmn: 'pikachu' } }; updatePreviewTeam()");

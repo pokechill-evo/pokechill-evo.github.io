@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.43.2-evo] — 2026-12-23
+
+### Ajouté
+- Boutique : une Herbe Rappel par semaine, à 200 capsules.
+- Zone de combat, étage 6 : les équipes des trois dresseurs sont affichées avant le combat (retour d'un testeur). Seule la première était visible.
+
 ## [Evo 1.22 — 7.43.1-evo] — 2026-12-23
 
 ### Corrigé
