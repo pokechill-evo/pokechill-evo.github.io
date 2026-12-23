@@ -352,8 +352,8 @@
             "fr": "Noël étincelant"
           },
           "text": {
-            "en": "The snow melts under the first sparks. Lorelei hands the festival over to Blaine: Fire and Fairy Pokémon gather around the tree.",
-            "fr": "La neige fond sous les premières étincelles. Olga passe le relais à Auguste : les Pokémon Feu et Fée se rassemblent autour du sapin."
+            "en": "The snow melts under the first sparks. Lorelei hands the festival over to Blaine: Fire and Fairy Pokémon gather around the tree. A second Draft opens on 25 December.",
+            "fr": "La neige fond sous les premières étincelles. Olga passe le relais à Auguste : les Pokémon Feu et Fée se rassemblent autour du sapin. Un deuxième Draft s'ouvre le 25 décembre."
           }
         },
         {
@@ -363,8 +363,8 @@
             "fr": "Le compte à rebours"
           },
           "text": {
-            "en": "The last days of the year: a new Draft week opens and Blaine readies his fireworks.",
-            "fr": "Les derniers jours de l'année : une nouvelle semaine de Draft s'ouvre et Auguste prépare son feu d'artifice."
+            "en": "The last days of the year: both Drafts are open and Blaine readies his fireworks.",
+            "fr": "Les derniers jours de l'année : les deux Drafts sont ouverts et Auguste prépare son feu d'artifice."
           }
         },
         {
@@ -452,7 +452,7 @@
             ]
           },
           {
-            "start": "2026-12-28", "end": "2027-01-04",
+            "start": "2026-12-25", "end": "2027-01-04",
             "A": [
               {
                 "sp": "tapuLele",
