@@ -44,8 +44,9 @@ function evoRiftState() { const s = evoState(); s.rifts ||= { won: {}, tiers: {}
 function evoRiftMythic() { try { const sp = evoCurrentEvent()?.riftMythic; return pkmn[sp] ? sp : null } catch (e) { return null } }
 function evoRiftToday(i) {
   if (i === "ev") return evoRiftMythic()
-  const r = EVO_RIFTS[i], pool = evoRiftPool(r)
-  return pool[evoHash(i === "ev" ? `ev:${evoWeekIndex()}` : `${i}:${evoEdDay()}`) % pool.length]
+  // 23/12 ("change the Pokemon"): a daily random draw repeated itself (Mega Rayquaza two days in a row). Now a shuffled list, one a day: no repeat before the end of the list.
+  const pool = evoRiftPool(EVO_RIFTS[i]).sort((a, b) => evoHash("r6:" + a) - evoHash("r6:" + b) || (a < b ? -1 : 1))
+  return pool[(evoEdDay() + i) % pool.length]
 }
 // Feedback 15/12 ("too easy, and no requirement"): the rifts open with the game's Mega-Dimension (Brendan beaten),
 // and are fought like the game's own Mega-Showdowns: level 100, 2 to 4 health bars (the game's tier2-4 difficulty).
@@ -242,31 +243,28 @@ function evoSoupCook() {
 window.addEventListener("load", () => { if (saved?.lastAreaJoined === "evoRift") saved.lastAreaJoined = undefined })
 
 let evoRiftView = { gmax: false }
+// 23/12 ("choose, then scroll down to Enter"): one rift = one card that fits the screen: the boss, what it has, what it gives, Enter.
+function evoRiftCard(i) {
+  const st = evoRiftState(), r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
+  const pool = evoRiftPool(r), drop = evoRiftDrop(sp), due = evoRiftStoneDue(sp, st), held = evoRiftHeld(sp), f = evoRiftField(sp)
+  const gmax = sp.replace(/Gmax$/, ""), form = r.mush && pkmn[gmax] ? gmax : (i === 0 || (drop && /^mega/.test(sp))) && evoMegaBase(sp) || sp
+  const chip = (attr, src, txt) => `<span ${attr}><img src="${src}" alt="">${txt}</span>`, it = (id, txt) => chip(`data-item="${id}"`, `img/items/${id}.png`, txt)
+  const win = [!mine && chip(`data-pkmn="${form}"`, `img/pkmn/sprite/${form}.png`, format(form)), due && it(drop, `${format(drop)} ${Math.min(20, item[drop].got || 0)}/20`),
+    held && held !== drop && !st.held?.[sp] && it(held, format(held)), !mine && r.mush && chip("", "img/items/mixedMushrooms.png", t("rift.mush1")),
+    mine && !st.paid[i] && chip("", "img/items/iceGem.png", "+" + r.cr), (!mine || !st.paid[i]) && it("whiteApricorn", format("whiteApricorn"))].filter(Boolean)
+  return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
+    <div class="evo-rift-stage" data-pkmn="${sp}"><i></i><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>
+    <h3>${format(sp)}</h3>
+    <div class="evo-rift-line">${pkmn[sp].type.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" alt="${evoTypeName(tp)}" style="background:${returnTypeColor(tp)}">`).join("")} ${evoGenChip(evoGenReco(r.lvl, evoRiftHp(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP */}${i === "ev" ? "" : ` <small>${t("rift.have", { n: pool.filter((p) => st.won[p]).length, total: pool.length })}</small>`}</div>
+    ${held || f ? `<div class="evo-rift-chips boss">${held ? it(held, t("rift.held." + (EVO_HELD_LIKE[held] || held))) : ""}${f ? `<span>${t("boss.f." + f)}</span>` : ""}</div>` : ""}
+    <div class="evo-rift-chips"><b>${t("rift.win")}</b>${win.join("") || `<span>${t("rift.paid")}</span>`}</div>
+    ${open ? `<button class="evo-rift-go" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</button>` : `<button class="evo-rift-go" disabled>🔒 ${t("rift.lockedBy", { s: "★".repeat(i) })}</button>`}</div>`
+}
 function evoRiftsTab(only) {
-  const st = evoRiftState()
-  const row = (i) => {
-    const r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
-    const pool = evoRiftPool(r), have = pool.filter((p) => st.won[p]).length
-    const stone = evoRiftDrop(sp), base = stone && (/^mega/.test(sp) ? evoMegaBase(sp) : sp)
-    const reward = evoRiftStoneDue(sp, st) ? (!mine && base && !(pkmn[base].caught > 0) ? t("rift.rewardSplit", { name: format(base), stone: format(stone), bars: evoRiftBars(r, true) }) : t(mine ? "rift.rewardStoneNow" : "rift.rewardStone", { name: format(stone), n: Math.min(20, item[stone].got || 0), bars: evoRiftBars(r, true) }))
-      : !mine ? t("rift.rewardPkmn", { name: format(/Gmax$/.test(sp) && pkmn[sp.replace(/Gmax$/, "")] ? sp.replace(/Gmax$/, "") : i === 0 && evoMegaBase(sp) ? evoMegaBase(sp) : sp) }) + (r.mush ? ` + ${EVO_MUSH_ICO}` : "")
-      : st.paid[i] ? t("rift.paid") : t("rift.daily", { n: r.cr })
-    return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
-      <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
-      <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
-      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftHp(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard", { bars: evoRiftBars(r, true) })}</span>` : ""}
-        <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
-        ${evoRiftHeld(sp) ? `<div class="evo-hint evo-rift-field">${t("rift.held")} <img class="evo-ico" src="img/items/${evoRiftHeld(sp)}.png" alt=""> <b>${format(evoRiftHeld(sp))}</b> (${t("rift.held." + (EVO_HELD_LIKE[evoRiftHeld(sp)] || evoRiftHeld(sp)))})${st.held?.[sp] ? "" : " · " + t("rift.heldWin")}</div>` : ""}
-        ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}
-        <div class="evo-hint">${reward}</div></div>
-      ${open ? `<div class="evo-btn" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</div>` : `<span class="evo-hint">${t("rift.locked")}</span>`}</div>`
-  }
-  if (only === "ev") return evoRiftMythic() ? row("ev") : ""
+  if (only === "ev") return evoRiftMythic() ? evoRiftCard("ev") : ""
   if (!evoRiftsUnlocked()) return `<div class="evo-rift-lock"><img src="img/items/dimensionalStatue.png" alt=""><h3>${t("tab.rifts")}</h3><p>${t("rift.needDim")}</p></div>`
-  return `<div class="evo-hint">${t("rift.intro")}</div>
-    ${[0, 1, 2, 3, 4].map(row).join("")}
-    <div class="evo-rift-mush">${EVO_MUSH_ICO} ${t("rift.mush", { n: st.mush, need: EVO_MUSH_FOR_GMAX })}
-      ${st.mush >= EVO_MUSH_FOR_GMAX ? `<div class="evo-btn" onclick="evoSoupCook(); evoRenderPanel()">${t("soup.cook")}</div>` : ""}</div>`
+  const n = evoRiftState().mush, cook = n >= EVO_MUSH_FOR_GMAX
+  return (only === undefined ? [0, 1, 2, 3, 4] : [only]).map(evoRiftCard).join("") + (cook || only === undefined || only === 2 ? `<div class="evo-rift-mush"><span onclick="evoPopup(\`<p>${evoEsc(t("rift.mush", { n, need: EVO_MUSH_FOR_GMAX }))}</p>\`)">${EVO_MUSH_ICO} ${n}/${EVO_MUSH_FOR_GMAX} <b>?</b></span>${cook ? `<button class="evo-btn" onclick="evoSoupCook(); evoRenderPanel()">${t("soup.cook")}</button>` : ""}</div>` : "")
 }
 
 // ---- Guests in the zones (17/12): the zones keep the game's own spawns. The 27 starters and the 13 regional forms
@@ -320,20 +318,17 @@ document.querySelector(`#shop-categories > div[onclick*="'pokemon'"]`)?.remove()
 // game's "Dimensional Rift" areas that only hold Magikarp (never filled in) are hidden. The Rifts menu tile is gone.
 // The game's own 4 portals (unfinished: two gave a Magikarp) are replaced by the rifts, drawn the same way
 // (decision 15/12): one portal per rift, the chosen one detailed below.
-const EVO_PORTAL_HUE = { 0: 100, 1: 0, 2: 200, 3: 300, 4: 250, ev: 50 }
 function evoDimRifts() {
   const list = document.getElementById("dimension-listing")
   if (!list || document.getElementById("dimension-menu")?.style.display === "none") return
   const st = evoRiftState(), tiers = [0, 1, 2, 3, 4]
   if (!tiers.includes(evoRiftView.sel)) evoRiftView.sel = 0
   const sel = evoRiftView.sel, wrap = document.getElementById("dimension-portal-wrapper")
-  if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<div class="dimension-pokemon evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" onclick="evoRiftView.sel=${i === "ev" ? "'ev'" : i}; evoDimRifts()">
-      <div id="dimension-indicator" style="filter:hue-rotate(${EVO_PORTAL_HUE[i]}deg)">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
-      <img class="dimension-bhole" style="animation: rotate 20s infinite linear reverse; scale: 1.3;" src="img/icons/bhole.png"><img class="dimension-bhole" src="img/icons/bhole.png">
-      <img class="dimension-sprite sprite-trim" src="img/pkmn/sprite/${evoRiftToday(i)}.png" alt=""></div>`).join("")
+  if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<button class="evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" aria-pressed="${i === sel}" onclick="evoRiftView.sel=${i}; evoDimRifts()">
+      <img src="img/pkmn/sprite/${evoRiftToday(i)}.png" alt="${format(evoRiftToday(i))}"><span>${"★".repeat(i + 1)}</span></button>`).join("")
   let box = document.getElementById("evo-dim-rifts")
   if (!box) { box = document.createElement("div"); box.id = "evo-dim-rifts"; list.appendChild(box) }
-  box.innerHTML = `<style>#evo-dim-rifts .evo-rift:not([data-i="${sel}"]) { display: none }</style>${evoRiftsTab()}`
+  box.innerHTML = evoRiftsTab(sel)
 }
 if (typeof updateMegaDimension === "function") {
   const base = updateMegaDimension

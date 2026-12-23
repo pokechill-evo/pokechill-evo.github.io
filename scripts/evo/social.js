@@ -216,7 +216,7 @@ function evoSocResult(area, won) {
 // A reload in the middle of such a fight must not try to rejoin an area that no longer exists.
 window.addEventListener("load", () => { if (/^evo(Friend|League)$/.test(saved?.lastAreaJoined || "")) saved.lastAreaJoined = undefined })
 
-// Friendly and League battles: a voluntary switch waits EVO_SOC_SWITCH_S seconds after the last one.
+// Every "evoSocial" battle (friendly, League, rifts, event bosses, Fracture...): a voluntary switch waits EVO_SOC_SWITCH_S seconds after the last one.
 // Replacing a fainted Pokémon is always allowed (the active one has 0 HP).
 const EVO_SOC_SWITCH_S = 15
 let evoSocLastSwitch = 0
@@ -226,7 +226,7 @@ if (typeof switchMember === "function") {
     const a = areas[saved.currentArea], cur = team[exploreActiveMember]?.pkmn?.id
     if (a?.type !== "evoSocial" || member === exploreActiveMember || !(pkmn[cur]?.playerHp > 0)) return evoBaseSwitch(member)
     const left = EVO_SOC_SWITCH_S * 1000 - (Date.now() - evoSocLastSwitch)
-    if (left > 0) return evoToast(t("soc.switchWait", { s: Math.ceil(left / 1000) }), "", true)
+    if (left > 0) { document.querySelector(".evo-toast.wait")?.remove(); return evoToast(`⏱ <span>${t("soc.switchWait", { s: Math.ceil(left / 1000) })}</span>`, "wait", true) } // one message at a time
     const before = exploreActiveMember
     try { evoBaseSwitch(member) } finally { if (exploreActiveMember !== before) evoSocLastSwitch = Date.now() }
   }

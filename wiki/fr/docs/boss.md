@@ -1,6 +1,6 @@
 # Boss, zone d'événement et quêtes du jour
 
-*Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement** : son accueil montre une tuile par sujet, avec « À faire » quand quelque chose t'attend.
+*Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement** : son accueil montre le boss au centre et une médaille par activité, avec « ! » quand quelque chose t'attend.
 
 ## Boss de la semaine
 

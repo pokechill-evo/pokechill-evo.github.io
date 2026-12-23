@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.25", items: [
+    { ico: "festivalTicket", fr: ["L'événement devient un lieu", "Le boss t'attend au centre, les activités autour. Un seul bouton te mène à la prochaine chose à faire."],
+      en: ["The event becomes a place", "The boss waits in the middle, with the activities around it. One button takes you to the next thing to do."] },
+    { ico: "dimensionalStatue", fr: ["Méga-Dimension sur un écran", "Choisis une faille et entre, sans défiler. De nouveaux Pokémon t'attendent, sans doublon d'un jour à l'autre."],
+      en: ["Mega Dimension on one screen", "Pick a rift and enter, no scrolling. New Pokémon await, with no repeats from one day to the next."] },
+  ] },
   { v: "1.24", items: [
     { ico: "festivalTicket", fr: ["L'onglet Événement est plus clair", "Un accueil avec de grandes tuiles, puis un seul sujet par écran. « À faire » montre ce qui t'attend maintenant."],
       en: ["A clearer Event tab", "A home with big tiles, then one subject per screen. \"To do\" shows what is waiting for you right now."] },

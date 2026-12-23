@@ -82,7 +82,7 @@ function evoChapterHtml(ev = evoCurrentEvent()) {
   const prev = (ev.after && typeof evoEventData !== "undefined" && evoEventData.find((e) => e.id === ev.after)?.chapters) || []
   const all = [...prev.map((p) => ({ ...p, past: true })), ...ev.chapters], cur = prev.length + i
   const line = all.length > 1 ? `<div class="evo-chap-line">${all.map((p, k) => `<span class="${k < cur ? "done" : k === cur ? "on" : ""} ${p.past ? "prev" : ""}" title="${evoEsc(p.title[lang] || p.title.en)}">${k < cur ? "✔" : k + 1}</span>`).join("<i></i>")}</div>` : ""
-  return `<div class="evo-chapter">${line}<b>${t("chap.n", { n: i + 1, of: ev.chapters.length })} · ${evoEsc(c.title[lang] || c.title.en)}</b><p>${evoEsc(c.text[lang] || c.text.en)}</p>
+  return `<div class="evo-chapter">${line}<b>${t("chap.n", { n: i + 1, of: ev.chapters.length })} · ${evoEsc(c.title[lang] || c.title.en)}</b><details><summary>${t("chap.story")}</summary><p>${evoEsc(c.text[lang] || c.text.en)}</p></details>
     ${next ? `<div class="evo-hint">${t("chap.next", { time: evoEdLeft(Date.parse(next.start) - Date.now()) })}</div>` : ""}</div>`
 }
 

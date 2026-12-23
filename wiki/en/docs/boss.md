@@ -1,6 +1,6 @@
 # Bosses, event zone and daily quests
 
-*New in 7.10.* Everything is in the **Event** tab: its home shows one tile per subject, with "To do" when something is waiting for you.
+*New in 7.10.* Everything is in the **Event** tab: its home shows the boss in the middle and one medal per activity, with "!" when something is waiting for you.
 
 ## Boss of the week
 

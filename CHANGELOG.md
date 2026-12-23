@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.25 — 7.46.0-evo] — 2026-12-23
+
+### Modifié
+- Onglet Événement : l'accueil devient un lieu, avec le boss au centre, une médaille par activité et un bouton « À faire maintenant » qui mène à la prochaine chose à faire. Tout tient sur un écran de téléphone. Boss, objectifs et 12 coups ont moins de texte. Règles et gains inchangés.
+- Méga-Dimension : les cinq failles sont en une ligne, le boss choisi et « Entrer » sont toujours visibles sans défiler. L'étiquette « Renforcée · 3 barres » disparaît, le combat ne change pas.
+- Méga-Dimension : nouveaux Pokémon. Ils suivent maintenant une liste mélangée, un par jour, sans doublon avant la fin de la liste.
+
+### Corrigé
+- Changement de Pokémon : le message d'attente est plus court, ne parle plus seulement des combats amicaux et de la Ligue, et ne s'empile plus.
+
 ## [Evo 1.24 — 7.45.1-evo] — 2026-12-23
 
 ### Corrigé
