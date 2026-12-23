@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.43.1-evo] — 2026-12-23
+
+### Corrigé
+- Liens d'équipe (Bastion, Couverture) : on peut toucher un lien sous l'équipe pour lire son effet et sa condition. L'explication n'existait qu'au survol de la souris.
+
 ## [Evo 1.22 — 7.43.0-evo] — 2026-12-23
 
 ### Ajouté

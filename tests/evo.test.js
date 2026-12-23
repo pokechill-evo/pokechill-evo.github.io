@@ -2047,6 +2047,14 @@ test("rifts (22/12): every boss attacks with the stat its setup move boosts", as
   close();
 });
 
+test("Team Bonds (23/12): a tap explains them, in both languages", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("saved.previewTeams[saved.currentPreviewTeam] = { slot1: { pkmn: 'megaMetagross' }, slot2: { pkmn: 'pikachu' } }; updatePreviewTeam()");
+  assert.match(w.eval("document.getElementById('ce-team-bonds').innerHTML"), /ceBondsHelp/);
+  for (const [l, re] of [["en", /15% less.*10% more/s], ["fr", /15 % de dégâts en moins.*10 % de dégâts en plus/s]]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); document.querySelector("#ce-team-bonds [onclick]").click()`); const h = w.eval("document.getElementById('evo-pop').textContent"); assert.match(h, re); assert.doesNotMatch(h, /bond\.|undefined/) }
+  assert.deepEqual(errors, []); close();
+});
+
 test("Revival Herb (23/12): wakes a resting Pokemon, one from floor 6, first lost, two at most", async () => {
   const { window: w, close, errors } = await boot();
   w.eval(geneSetup); w.eval("item.revivalHerb.got = 0; pkmn.arcanine.caught = 1; saved.geneticRest = { arcanine: Date.now() + 5e7 }; evoStrainState().rest.arcanine = Date.now() + 6e7");

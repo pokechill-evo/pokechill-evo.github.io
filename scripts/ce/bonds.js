@@ -51,6 +51,14 @@ function ceBondMult(key) {
 
 function ceRefreshBonds() { ceActiveBonds = ceComputeBonds(ceBattleTeamIds()) }
 
+// 23/12 (player): the explanation was only a hover text, unreachable on a phone. Tap a bond: what each one does and needs.
+function ceBondsHelp() {
+  const ids = Object.values(saved.previewTeams?.[saved.currentPreviewTeam] || {}).map((s) => s?.pkmn).filter((id) => pkmn[id])
+  const on = ceComputeBonds(ids), who = ids.filter((id) => teamBond.bulwark.test([id])).map((id) => format(id)).join(", ")
+  evoPopup(`<h3>${t("bond.label")}</h3>${Object.keys(teamBond).map((b) => `<p style="${on.includes(b) ? "" : "opacity:.6"}"><b>✦ ${teamBond[b].name}${on.includes(b) ? " · " + t("bond.on") : ""}</b><br>${t(`bond.${b}.how`)}${b === "bulwark" && who ? `<br><small>${t("bond.who", { names: who })}</small>` : ""}</p>`).join("")}`)
+  document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("close")
+}
+
 // Shows the bonds of the selected team under the team preview.
 function ceRenderBondsPreview() {
   const host = document.getElementById("team-menu")
@@ -68,7 +76,7 @@ function ceRenderBondsPreview() {
   const gen = typeof evoBossTeamGen === "function" && ids.length ? `<span class="evo-genteam" title="${t("gen.teamHint")}">${t("gen.team", { n: evoBossTeamGen(ids) })}</span> ` : ""
   el.style.display = bonds.length || gen ? "" : "none" // feedback 16/12: no permanent "No Team Bonds" line; the team's GEN instead
   el.innerHTML = gen + (bonds.length
-    ? `${t("bond.label")}: ` + bonds.map((b) => `<span title="${teamBond[b].info}">✦ ${teamBond[b].name}</span>`).join(" ")
+    ? `${t("bond.label")}: ` + bonds.map((b) => `<span role="button" tabindex="0" style="cursor:pointer" title="${teamBond[b].info}" onclick="ceBondsHelp()">✦ ${teamBond[b].name}</span>`).join(" ")
     : "")
 }
 
