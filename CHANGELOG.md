@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.43.3-evo] — 2026-12-23
+
+### Modifié
+- Nuit des Feux : le Draft de la semaine 2 ouvre le 25 décembre au lieu du 28. Les deux Drafts sont ouverts ensemble jusqu'au 1er janvier.
+
 ## [Evo 1.22 — 7.43.2-evo] — 2026-12-23
 
 ### Ajouté

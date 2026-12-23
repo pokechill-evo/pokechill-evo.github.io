@@ -1872,6 +1872,8 @@ test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates i
   }
   // Draft week 3 opens on New Year's Day; weeks 1 and 2 keep their end dates; the Gallery is unchanged
   w.evoNy = data.events.find((x) => x.id === "new-year-2027");
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2026-12-24T12:00:00Z'))"), [0]);
+  assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2026-12-25T12:00:00Z'))"), [0, 1], "23/12: week 2 opens on the 25th, next to week 1");
   assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2026-12-31T12:00:00Z'))"), [0, 1]);
   assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-01T12:00:00Z'))"), [0, 1, 2]);
   assert.deepEqual(ev(w, "evoEdOpenWeeks(evoNy, Date.parse('2027-01-03T12:00:00Z'))"), [1, 2]);
