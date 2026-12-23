@@ -10,15 +10,15 @@
 // Event rift: one mythical Pokemon per week. After a Pokemon is yours, the tier's first win of the day pays cristaux.
 
 const EVO_RIFTS = [
-  { lvl: 100, bars: 2, cr: 5, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaTatsugiri", "megaSamurott", "megaRaichuX", "megaRaichuY", "megaScolipede", "megaScrafty"] },
-  { lvl: 100, bars: 4, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 4, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
+  { lvl: 100, bars: 2, hp: 139300, cr: 5, pool: ["megaClefable", "megaVictreebel", "megaStarmie", "megaDragonite", "megaMeganium", "megaFeraligatr", "megaSkarmory", "megaFroslass", "megaEmboar", "megaExcadrill", "megaEelektross", "megaChandelure", "megaChesnaught", "megaDelphox", "megaGreninja", "megaPyroar", "megaFloette", "megaMalamar", "megaBarbaracle", "megaDragalge", "megaHawlucha", "megaDrampa", "megaFalinks", "megaChimecho", "megaStaraptor", "megaGolurk", "megaMeowstic", "megaCrabominable", "megaGolisopod", "megaScovillain", "megaGlimmora", "megaBaxcalibur", "megaTatsugiri", "megaSamurott", "megaRaichuX", "megaRaichuY", "megaScolipede", "megaScrafty"] },
+  { lvl: 100, bars: 4, hp: 398000, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 4, hp: 550000, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
   // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
-  { lvl: 100, bars: 5, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran", "urshifuSingleGmax", "urshifuRapidGmax", "zacianCrowned", "zamazentaCrowned"] },
-  { lvl: 100, bars: 5, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar", "eternatusEternamax"] },
+  { lvl: 100, bars: 5, hp: 800000, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran", "urshifuSingleGmax", "urshifuRapidGmax", "zacianCrowned", "zamazentaCrowned"] },
+  { lvl: 100, bars: 5, hp: 1000000, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar", "eternatusEternamax"] },
 ]
 // 22/12 (tester): health bars raised, 4 for tiers 2-3 and the event, 5 for tiers 4-5 (Mega Gyarados beat them all).
 // Daily cristaux halved on 15/12 (tools/economy-sim-1215.js: the rifts were the biggest source, 180 a day).
-const EVO_RIFT_EVENT = { lvl: 100, bars: 4, cr: 15, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
+const EVO_RIFT_EVENT = { lvl: 100, bars: 4, hp: 800000, cr: 15, pool: ["mew", "celebi", "jirachi", "deoxys", "manaphy", "darkrai", "shaymin", "arceus", "victini", "keldeo", "meloetta", "genesect", "diancie", "hoopa", "volcanion", "magearna", "marshadow", "zeraora", "meltan", "zarude"] }
 // 17/12: each 5-star raid has its own permanent battle condition (the game's field effects), shown before the fight.
 const EVO_RIFT_FIELD = { megaRayquaza: "deltaStream", megaZygarde: "coarseSandstorm", ultraNecrozma: "ironBody", groudonPrimal: "harshSun", kyogrePrimal: "heavyRain", megaMewtwoX: "reverseField", megaMewtwoY: "wonderWard", terapagosStellar: "neutralisingGas", eternatusEternamax: "noMercy" }
 function evoRiftField(sp) { const f = EVO_RIFT_FIELD[sp]; return f && field[f] ? f : null }
@@ -61,6 +61,8 @@ function evoMegaStone(mega) { return Object.keys(item).find((k) => { try { retur
 function evoRiftDrop(sp) { if (/^mega/.test(sp)) return evoMegaStone(sp) || null; const h = EVO_RIFT_HELD[sp]; return h && item[h]?.heldBonusPkmn ? h : null }
 function evoRiftStoneDue(sp, st = evoRiftState()) { const stone = evoRiftDrop(sp); return !!stone && !evoItemFull(stone) }
 function evoRiftHard(sp, st = evoRiftState()) { return !!st.won[sp] && evoRiftStoneDue(sp, st) }
+// 23/12: HP per star, no longer per bar count (★ to ★★ was a wall: 139 300 then 800 000). The stronger ★ keeps its 3-bar HP.
+const evoRiftHp = (r, hard) => hard && r.bars < 4 ? 398000 : r.hp
 const evoRiftBars = (r, hard) => hard ? Math.min(5, Math.max(3, r.bars + 1)) : r.bars // health bars of the fight (card and battle)
 // 19/12 (tester: "I bring one Ghost type and the fight is over"): the moves were drawn at random. They are now chosen:
 // the strongest move first, then each time the one that most improves the damage against every possible typing.
@@ -106,7 +108,7 @@ function evoRiftBattle(i) {
   area.fieldEffect = f ? [field[f].id] : undefined // the area is reused: always reset
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
   area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)] // the number of bars shown
-  area.evoHp = EVO_BAR_HP[evoRiftBars(r, hard)] // rift HP (card-face.js), lower than the game's raids at 4-5 bars
+  area.evoHp = evoRiftHp(r, hard) // lower than the game's raids at 4-5 bars
   evoRiftFrom = i
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true
@@ -251,7 +253,7 @@ function evoRiftsTab(only) {
     return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
       <div class="evo-rift-stars">${i === "ev" ? t("rift.event") : "★".repeat(i + 1)}</div>
       <div class="evo-rift-sp">${evoSprite(sp, 4)}</div>
-      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftBars(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP (card-face.js) */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard", { bars: evoRiftBars(r, true) })}</span>` : ""}
+      <div class="evo-rift-info"><b>${format(sp)}</b> <small>${t("evb.lvl", { lvl: r.lvl })}</small> ${evoGenChip(evoGenReco(r.lvl, evoRiftHp(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP */}${evoRiftHard(sp, st) ? ` <span class="evo-rift-hard">${t("rift.hard", { bars: evoRiftBars(r, true) })}</span>` : ""}
         <div class="evo-hint">${t("rift.tier." + i)}${i === "ev" ? "" : ` · ${t("rift.have", { n: have, total: pool.length })}`}</div>
         ${evoRiftHeld(sp) ? `<div class="evo-hint evo-rift-field">${t("rift.held")} <img class="evo-ico" src="img/items/${evoRiftHeld(sp)}.png" alt=""> <b>${format(evoRiftHeld(sp))}</b> (${t("rift.held." + (EVO_HELD_LIKE[evoRiftHeld(sp)] || evoRiftHeld(sp)))})${st.held?.[sp] ? "" : " · " + t("rift.heldWin")}</div>` : ""}
         ${evoRiftField(sp) ? `<div class="evo-hint evo-rift-field">${t("boss.field")} <b>${t("boss.f." + evoRiftField(sp))}</b></div>` : ""}
