@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.25 — 7.46.1-evo] — 2026-12-23
+
+### Modifié
+- L'attente de 15 s entre deux changements de Pokémon ne vaut plus que contre les boss (Méga-Dimension, boss de la semaine, boss et 12 coups de l'événement), en combat amical et en Ligue. Ailleurs, on change librement.
+
 ## [Evo 1.25 — 7.46.0-evo] — 2026-12-23
 
 ### Modifié

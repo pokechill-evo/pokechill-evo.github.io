@@ -2278,8 +2278,10 @@ test("lot 114 (23/12): rifts change every day without repeats, one Enter button,
   const { window: w, close } = await boot();
   assert.ok(w.eval(`[0,1,2,3,4].every((i) => { const base = evoEdDay(), day = evoEdDay, n = evoRiftPool(EVO_RIFTS[i]).length, seen = new Set()
     for (let k = 0; k < n; k++) { evoEdDay = () => base + k; seen.add(evoRiftToday(i)) } evoEdDay = day; return seen.size === n })`), "the whole list goes by before a repeat");
-  w.eval("areas.evoTest = { type: 'evoSocial' }; saved.currentArea = 'evoTest'; exploreActiveMember = 'slot1'; team.slot1.pkmn = { id: 'pikachu' }; pkmn.pikachu.playerHp = 10; evoSocLastSwitch = Date.now(); switchMember('slot2'); switchMember('slot2')");
+  w.eval("areas.evoRift = { type: 'evoSocial' }; saved.currentArea = 'evoRift'; exploreActiveMember = 'slot1'; team.slot1.pkmn = { id: 'pikachu' }; pkmn.pikachu.playerHp = 10; evoSocLastSwitch = Date.now(); switchMember('slot2'); switchMember('slot2')");
   assert.equal(w.document.querySelectorAll(".evo-toast.wait").length, 1);
   assert.doesNotMatch(w.document.querySelector(".evo-toast.wait").textContent, /Ligue|League/);
+  w.eval("document.querySelector('.evo-toast.wait').remove(); for (const id of ['evoFracture', 'evoMirror', 'evoTrial']) { areas[id] = { type: 'evoSocial' }; saved.currentArea = id; exploreActiveMember = 'slot1'; evoSocLastSwitch = Date.now(); try { switchMember('slot2') } catch (e) {} }");
+  assert.equal(w.document.querySelectorAll(".evo-toast.wait").length, 0, "no wait outside bosses, friendly and League battles");
   close();
 });
