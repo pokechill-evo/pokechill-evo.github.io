@@ -129,7 +129,7 @@ function evoRgEnd(lost = false) {
   }
   if (cleared >= EVO_RG.boss && !g.starters[run.starter]) {
     g.starters[run.starter] = Date.now()
-    if (!(pkmn[run.starter].caught > 0)) { givePkmn(pkmn[run.starter], 1); pkmn[run.starter].newPokemon = true; got.push(format(run.starter)) }
+    if (!(pkmn[run.starter].caught > 0)) { givePkmn(pkmn[run.starter], 1); got.push(format(run.starter)) }
   }
   g.last = { cleared, got, lost, team: run.team.map((m) => m.sp) }
   g.run = null

@@ -7082,6 +7082,7 @@ transform: translateY(-1rem);
 
 
 
+.explore-sprite .evc svg { opacity: 1; } /* the game dims every icon of a sprite box to 60 %: not the gem nor the Playstyles of a card */
 .evc .rkw { position: absolute; left: 0; right: 0; bottom: 3px; z-index: 7; display: flex; justify-content: center; pointer-events: none; }
 
 

@@ -10,10 +10,10 @@ const EVO_STRAINS = { // t: recipe · v: value per level (a share, except mult: 
   magma: { t: ["rock", "fire"], v: [1, 1.5, 2] },
   conductor: { t: ["electric", "water"], v: [0.05, 0.08, 0.12] },
   swamp: { t: ["grass", "water"], v: [0.015, 0.022, 0.03] },
-  bloom: { t: ["poison", "grass"], v: [2, 3, 4] },
+  bloom: { t: ["poison", "grass"], v: [2, 3, 4] }, // not longer: poison takes 1/12 of the HP a turn in VS fights (measured 155 there, 114 in the League and Rifts)
   railgun: { t: ["steel", "electric"], v: [1.4, 1.7, 2] },
   echo: { t: ["normal", "ghost"], v: [0.1, 0.16, 0.24] },
-  void: { t: ["dark", "ghost"], v: [0.2, 0.35, 0.5] },
+  void: { t: ["dark", "ghost"], v: [0.2, 0.35, 0.5] }, // measured 127 against enemies that boost themselves, nothing against the others
   paradox: { t: ["fairy", "dragon"], v: [1.2, 1.35, 1.5] },
   forge: { t: ["fire", "steel"], v: [0.03, 0.05, 0.07] },
   bedrock: { t: ["ground", "rock"], v: [0.3, 0.22, 0.15] },
@@ -27,7 +27,7 @@ const EVO_STRAINS = { // t: recipe · v: value per level (a share, except mult: 
   grounding: { t: ["electric", "ground"], v: [0.12, 0.18, 0.25] },
   updraft: { t: ["dragon", "flying"], v: [0.12, 0.18, 0.25] },
   luckyStar: { t: ["fairy", "normal"], v: [0.01, 0.15, 0.3] },
-  soulLink: { t: ["ghost", "psychic"], v: [0.2, 0.32, 0.45] },
+  soulLink: { t: ["ghost", "psychic"], v: [0.3, 0.45, 0.6] },
   shell: { t: ["rock", "bug"], v: [0.15, 0.25, 0.35] },
 }
 const EVO_STRAIN_RISK = [0, 30, 50] // % of collapse when reaching level 1, 2, 3; -5 per compatibility point
@@ -86,7 +86,7 @@ function evoStrainDefend(dmg, mv) {
   if (k === "grounding" && mv?.split === "special") dmg *= 1 - v
   if (k === "updraft" && mv?.split === "physical") dmg *= 1 - v
   if (k === "shell" && p.playerHp > p.playerHpMax * 0.5) dmg *= 1 - v
-  if (k === "soulLink" && Math.random() < v) moveBuff("wild", "confused", undefined, 2)
+  if (k === "soulLink" && Math.random() < v) moveBuff("wild", "confused", undefined, 3)
   if (k === "magma") r.store += dmg / p.playerHpMax
   if (k === "luckyStar" && dmg >= p.playerHp && p.playerHp > 0 && !r.saved[s.id]) { r.saved[s.id] = true; p.playerHp = p.playerHpMax * v; return 0 }
   return dmg

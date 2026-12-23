@@ -2073,7 +2073,7 @@ test("strains: each power works in combat, none in Training or for lent Pokemon"
   set("nectar", 3, 100); hits(1); w.eval("evoAfterSpawn('bulbasaur', 10)"); near(w.eval("pkmn.pikachu.playerHp"), 290);
   w.eval("Math.random = () => 0"); set("steam"); near(hurt(100), 0); set("echo"); near(hits(1)[0], 200); set("perfect"); near(hits(1)[0], 200);
   set("void"); w.eval("wildBuffs.atkup2 = 3"); hits(1); assert.equal(w.eval("wildBuffs.atkup2"), 0);
-  set("frost"); hits(1); assert.ok(w.eval("wildBuffs.freeze") > 0); set("corrosion"); hits(1); assert.ok(w.eval("wildBuffs.defdown1 > 0 && wildBuffs.sdefdown1 > 0")); set("soulLink"); hurt(10); assert.ok(w.eval("wildBuffs.confused") > 0);
+  set("frost"); hits(1); assert.ok(w.eval("wildBuffs.freeze") > 0); set("corrosion"); hits(1); assert.ok(w.eval("wildBuffs.defdown1 > 0 && wildBuffs.sdefdown1 > 0")); set("soulLink"); hurt(10); assert.equal(w.eval("wildBuffs.confused"), 3);
   set("perfect"); w.eval("window.__a = saved.currentArea; saved.currentArea = areas.training.id"); near(hits(1)[0], 100); w.eval("saved.currentArea = 'evoZone'; evoState().zone = { ...evoZoneState(), snap: { pikachu: {} } }"); near(hits(1)[0], 100);
   assert.deepEqual(errors, []); close();
 });
@@ -2120,4 +2120,48 @@ test("mastery: each evolution works in combat, nothing in Training", async () =>
   hit("ember"); hit("ember"); assert.equal(w.eval(`evoMasteryOf("pikachu", "ember").p`), 2);
   w.eval(`saved.currentArea = areas.training.id`); m("crush"); near(hit(), 100); near(w.eval(`evoMasterySpeed("tackle")`), 1); hit("ember"); assert.equal(w.eval(`evoMasteryOf("pikachu", "ember")`), null);
   assert.deepEqual(errors, []); close();
+});
+
+test("lot 101: a Pokemon given outside the end screen is counted once (Wild Expedition starter, Max Mushrooms, Frontier pot)", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(`saved.tutorialStep = "none"; saved.tutorial = false; areas.vsPokemonProfessorOak.defeated = true; areas.vsTeamLeaderGiovanni.defeated = true; saved.currentArea = undefined; evoState().cristaux = 100
+    for (const i in pkmn) pkmn[i].newPokemon = undefined
+    window.__fight = () => { evoSocFill(evoSocArea("evoSim", "sim", "youngster"), [{ sp: "caterpie", lvl: 5, mv: ["tackle"] }]); saved.currentArea = "evoSim"; leaveCombat() }
+    window.__zero = (sp) => { pkmn[sp].caught = 0; for (const k in pkmn[sp].ivs) pkmn[sp].ivs[k] = 0 }`);
+  const once = (sp, why) => { assert.equal(w.eval(`pkmn["${sp}"].caught`), 1, why + ": given at once"); w.eval("__fight()"); assert.equal(w.eval(`pkmn["${sp}"].caught`), 1, why + ": the next end screen does not count it again") };
+  // the real path: a fight lost after wave 10, then any other fight
+  const st = w.eval("evoRgStarters()[0]"); w.eval(`__zero("${st}"); evoRgStart("${st}"); evoRg().run.wave = 11; evoRgFight()`);
+  assert.equal(w.eval("saved.currentArea"), "evoRogue"); w.eval("leaveCombat()"); once(st, "starter");
+  const g = w.eval("evoRiftPool(EVO_RIFTS[2])[0]"); w.eval(`__zero("${g}"); evoRiftState().mush = 3; evoMushTrade("${g}")`); once(g, "mushrooms");
+  w.eval(`__zero("mew"); evoZoneState().pot = { caps: 0, cr: 0, items: [], pk: ["mew"] }; evoZoneBank()`); once("mew", "Frontier pot");
+  assert.deepEqual(errors, []); close();
+});
+
+
+test("lot 100: ingredients, type chips, the caught label and the tutorial are French in French, English in English", async () => {
+  const read = async (lang) => {
+    const { window: w, close, errors } = await bootGame({ save: midgame, storage: { "evo.lang": lang } });
+    w.eval("saved.tutorialStep = 'none'");
+    const out = {};
+    const see = async (k, code, id) => { w.eval(code); await new Promise((r) => setTimeout(r, 0)); out[k] = w.document.getElementById(id).textContent.replace(/\s+/g, " ").trim(); };
+    await see("shop", "document.getElementById('shop-listing').innerHTML = ''; updateIngredientShop()", "shop-listing");
+    await see("sheet", "tooltipData('pkmn', 'bulbasaur')", "tooltipBox");
+    await see("chip", "tooltipData('pkmnEditor', 'mewtwo')", "pkmn-editor-type");
+    await see("dex", "switchMenu('dex')", "pokedex-total");
+    for (const s of ["intro", "travel", "moves", "battle", "battleEnd"]) await see(s, `saved.tutorialStep = "${s}"; openTutorial()`, "tutorial-text");
+    out.lists = ev(w, `["Learnable by all types (Rare)", "Requires x3", "Mesprit cavern", "Venusaur Mega-Showdown", "Gym Leader Brock"].map(evoTr)`);
+    w.eval("alert('Warning:\\nHello')"); out.alert = w.__alerts.at(-1);
+    assert.deepEqual(errors, []); close();
+    return out;
+  };
+  const fr = await read("fr"), en = await read("en");
+  assert.match(fr.shop, /Œuf Dur \(.*Steak Précuit \(/); assert.match(en.shop, /Boiled Egg \(.*Precooked Burger \(/);
+  assert.match(fr.sheet, /Feu x1\.5.*Psy x1\.5.*Capturés : \d+/); assert.doesNotMatch(fr.sheet, /\b(fire|psychic|water|Caught)\b/i);
+  assert.match(en.sheet, /fire x1\.5.*psychic x1\.5.*Caught: \d+/);
+  assert.equal(fr.chip, "Psy", "the type, not the move Psyko"); assert.equal(en.chip, "Psychic");
+  assert.match(fr.dex, /^Capturés : \d+\/\d+$/); assert.match(en.dex, /^Caught: \d+\/\d+$/);
+  for (const s of ["intro", "travel", "moves", "battle", "battleEnd"]) { assert.doesNotMatch(fr[s], /\b(the|you|your|to)\b/i, s); assert.match(en[s], /\b(the|you)\b/i, s); }
+  assert.deepEqual(fr.lists, ["Pour les types : tous (rare)", "Nécessite x3", "Caverne de Créfollet", "Méga-Duel : Florizarre", "Champion d'Arène Pierre"]);
+  assert.deepEqual(en.lists, ["Learnable by all types (Rare)", "Requires x3", "Mesprit cavern", "Venusaur Mega-Showdown", "Gym Leader Brock"]);
+  assert.equal(fr.alert, "Attention :\nHello"); assert.equal(en.alert, "Warning:\nHello");
 });

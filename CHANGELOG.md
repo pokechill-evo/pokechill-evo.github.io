@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.42.1-evo] — 2026-12-22
+
+### Modifié
+- Français : environ 370 textes encore en anglais sont traduits (ingrédients du restaurant, types, tutoriel, aide, infos des attaques, talents et objets, fin de combat, messages de sauvegarde). Le type Psychic s'affiche « Psy ».
+- Souche Lien d'âme renforcée : 30 / 45 / 60 % de chances de rendre l'adversaire confus, pendant 3 tours.
+
+### Corrigé
+- Gemme de progression et icônes de Playstyle pâles sur la fiche du Pokémon : elles s'affichent à pleine opacité.
+- Pokémon reçus en Expédition sauvage et en Zone de Combat comptés une deuxième fois à la fin du combat suivant.
+
 ## [Evo 1.22 — 7.42.0-evo] — 2026-12-22
 
 ### Ajouté
