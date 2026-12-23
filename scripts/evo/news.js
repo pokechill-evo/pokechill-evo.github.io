@@ -5,8 +5,8 @@ const EVO_NEWS = [
   { v: "1.25", items: [
     { ico: "festivalTicket", fr: ["L'événement devient un lieu", "Le boss t'attend au centre, les activités autour. Un seul bouton te mène à la prochaine chose à faire."],
       en: ["The event becomes a place", "The boss waits in the middle, with the activities around it. One button takes you to the next thing to do."] },
-    { ico: "dimensionalStatue", fr: ["Méga-Dimension sur un écran", "Choisis une faille et entre, sans défiler. De nouveaux Pokémon t'attendent, sans doublon d'un jour à l'autre."],
-      en: ["Mega Dimension on one screen", "Pick a rift and enter, no scrolling. New Pokémon await, with no repeats from one day to the next."] },
+    { ico: "dimensionalStatue", fr: ["Méga-Dimension grandiose", "Le boss surgit d'un trou noir en plein écran. Glisse le doigt pour changer de faille. De nouveaux Pokémon t'attendent, sans doublon d'un jour à l'autre."],
+      en: ["A grand Mega Dimension", "The boss bursts out of a black hole, full screen. Swipe to change rift. New Pokémon await, with no repeats from one day to the next."] },
   ] },
   { v: "1.24", items: [
     { ico: "festivalTicket", fr: ["L'onglet Événement est plus clair", "Un accueil avec de grandes tuiles, puis un seul sujet par écran. « À faire » montre ce qui t'attend maintenant."],

@@ -248,16 +248,17 @@ function evoRiftCard(i) {
   const st = evoRiftState(), r = i === "ev" ? EVO_RIFT_EVENT : EVO_RIFTS[i], sp = evoRiftToday(i), open = evoRiftOpen(i, st), mine = !!st.won[sp]
   const pool = evoRiftPool(r), drop = evoRiftDrop(sp), due = evoRiftStoneDue(sp, st), held = evoRiftHeld(sp), f = evoRiftField(sp)
   const gmax = sp.replace(/Gmax$/, ""), form = r.mush && pkmn[gmax] ? gmax : (i === 0 || (drop && /^mega/.test(sp))) && evoMegaBase(sp) || sp
-  const chip = (attr, src, txt) => `<span ${attr}><img src="${src}" alt="">${txt}</span>`, it = (id, txt) => chip(`data-item="${id}"`, `img/items/${id}.png`, txt)
-  const win = [!mine && chip(`data-pkmn="${form}"`, `img/pkmn/sprite/${form}.png`, format(form)), due && it(drop, `${format(drop)} ${Math.min(20, item[drop].got || 0)}/20`),
-    held && held !== drop && !st.held?.[sp] && it(held, format(held)), !mine && r.mush && chip("", "img/items/mixedMushrooms.png", t("rift.mush1")),
-    mine && !st.paid[i] && chip("", "img/items/iceGem.png", "+" + r.cr), (!mine || !st.paid[i]) && it("whiteApricorn", format("whiteApricorn"))].filter(Boolean)
-  return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}">
-    <div class="evo-rift-stage" data-pkmn="${sp}"><i></i><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>
+  // rewards: icons only, the name is in the sheet a tap opens
+  const chip = (attr, src, txt, name = "") => `<span ${attr} title="${name}"><img src="${src}" alt="${name}">${txt}</span>`, it = (id, txt) => chip(`data-item="${id}"`, `img/items/${id}.png`, txt, format(id))
+  const win = [!mine && chip(`data-pkmn="${form}"`, `img/pkmn/sprite/${form}.png`, "", format(form)), due && it(drop, `${Math.min(20, item[drop].got || 0)}/20`),
+    held && held !== drop && !st.held?.[sp] && it(held, ""), !mine && r.mush && chip("", "img/items/mixedMushrooms.png", "", t("rift.mush1")),
+    mine && !st.paid[i] && chip("", "img/items/iceGem.png", "+" + r.cr), (!mine || !st.paid[i]) && it("whiteApricorn", "")].filter(Boolean)
+  return `<div class="evo-rift ${open ? "" : "locked"}" data-i="${i}" style="--c:${returnTypeColor(pkmn[sp].type[0])};--c2:${returnTypeColor(pkmn[sp].type[1] || pkmn[sp].type[0])}">
+    <div class="evo-rift-stage" data-pkmn="${sp}"><u></u><i></i><i></i><s></s><img class="sprite-trim" src="img/pkmn/sprite/${sp}.png" alt=""></div>
     <h3>${format(sp)}</h3>
     <div class="evo-rift-line">${pkmn[sp].type.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" alt="${evoTypeName(tp)}" style="background:${returnTypeColor(tp)}">`).join("")} ${evoGenChip(evoGenReco(r.lvl, evoRiftHp(r, evoRiftHard(sp, st)))) /* 22/12: from the fight's real HP */}${i === "ev" ? "" : ` <small>${t("rift.have", { n: pool.filter((p) => st.won[p]).length, total: pool.length })}</small>`}</div>
     ${held || f ? `<div class="evo-rift-chips boss">${held ? it(held, t("rift.held." + (EVO_HELD_LIKE[held] || held))) : ""}${f ? `<span>${t("boss.f." + f)}</span>` : ""}</div>` : ""}
-    <div class="evo-rift-chips"><b>${t("rift.win")}</b>${win.join("") || `<span>${t("rift.paid")}</span>`}</div>
+    <div class="evo-rift-chips win"><b>${t("rift.win")}</b>${win.join("") || `<span>${t("rift.paid")}</span>`}</div>
     ${open ? `<button class="evo-rift-go" onclick="evoRiftBattle(${i === "ev" ? "'ev'" : i})">${t("rift.enter")}</button>` : `<button class="evo-rift-go" disabled>🔒 ${t("rift.lockedBy", { s: "★".repeat(i) })}</button>`}</div>`
 }
 function evoRiftsTab(only) {
@@ -324,11 +325,18 @@ function evoDimRifts() {
   const st = evoRiftState(), tiers = [0, 1, 2, 3, 4]
   if (!tiers.includes(evoRiftView.sel)) evoRiftView.sel = 0
   const sel = evoRiftView.sel, wrap = document.getElementById("dimension-portal-wrapper")
-  if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<button class="evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" aria-pressed="${i === sel}" onclick="evoRiftView.sel=${i}; evoDimRifts()">
+  if (wrap) wrap.innerHTML = !evoRiftsUnlocked() ? "" : tiers.map((i) => `<button class="evo-portal ${i === sel ? "on" : ""} ${evoRiftOpen(i, st) ? "" : "locked"}" aria-pressed="${i === sel}" style="--c:${returnTypeColor(pkmn[evoRiftToday(i)].type[0])}" onclick="evoRiftView.sel=${i}; evoDimRifts()">
       <img src="img/pkmn/sprite/${evoRiftToday(i)}.png" alt="${format(evoRiftToday(i))}"><span>${"★".repeat(i + 1)}</span></button>`).join("")
   let box = document.getElementById("evo-dim-rifts")
   if (!box) { box = document.createElement("div"); box.id = "evo-dim-rifts"; list.appendChild(box) }
   box.innerHTML = evoRiftsTab(sel)
+  const stage = box.querySelector(".evo-rift-stage"), go = (d) => { evoRiftView.sel = (sel + d + 5) % 5; evoDimRifts() }
+  if (!stage) return
+  if (evoRiftView.shown !== sel) stage.classList.add("in") // the boss comes out of the black hole, only when it changes
+  evoRiftView.shown = sel
+  let x0 = 0 // swipe left or right: next rift
+  stage.ontouchstart = (e) => { x0 = e.touches[0].clientX }
+  stage.ontouchend = (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1) }
 }
 if (typeof updateMegaDimension === "function") {
   const base = updateMegaDimension
