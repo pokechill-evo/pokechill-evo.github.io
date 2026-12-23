@@ -3828,6 +3828,7 @@ function exploreCombatWild() {
         if (team[exploreActiveMember].item == item.heavyDutyBoots.id) totalPower /= item.heavyDutyBoots.power()
 
         if (move[nextMoveWild].power === 0) totalPower = 0
+        totalPower *= areas[saved.currentArea].evoPow || 1 // Evo rifts: how hard the boss hits
 
         if (wildBuffs.confused>0 && rng(0.5)) totalPower = 0
         if (wildBuffs.paralysis>0 && rng(0.25)) totalPower = 0

@@ -157,8 +157,12 @@ function evoCardDetail({ sp, uid }) {
 
 // Training transfer, shown on the receiving card: the cards that have training to give, with what it would do.
 function evoTransferHtml(card) {
-  const rows = evoTrainedCards().filter((c) => c.uid !== card.uid).map((c) => [c, evoTransferPlan(c, card)]).filter(([, p]) => p && p.gain > 0).slice(0, 8)
-  if (!rows.length) return ""
+  const from = evoTrainedCards().filter((c) => c.uid !== card.uid), rows = from.map((c) => [c, evoTransferPlan(c, card)]).filter(([, p]) => p && p.gain > 0).slice(0, 8)
+  if (!rows.length) {
+    // 23/12: a card could pay for the next level, so only the Pokemon's level blocks: say it instead of hiding the section
+    const low = card.train < EVO_TRAIN_MAX && from.some((c) => evoCardValue(Math.floor(c.train * EVO_TRANSFER.keep)) >= evoLevelValue(card.train))
+    return low ? `<div class="evo-prog"><div class="evo-prog-head"><span>${t("xfer.title")}</span></div><div class="evo-prog-why">${t("xfer.low", { name: format(card.sp), lvl: evoTrainNeedsLevel(card.train) })}</div></div>` : ""
+  }
   // 16/12: one row = "their card loses its levels, this one gains", read left to right; the rules sit behind (?)
   return `<details class="evo-xfer"><summary><span class="evo-xfer-ico">⇄</span><b>${t("xfer.title")}</b><em>${rows.length}</em></summary>
     <p class="evo-xfer-lead">${t("xfer.lead")}&nbsp;<span class="evo-xfer-help" title="${evoEsc(t("xfer.how", { keep: EVO_TRANSFER.keep * 100, caps: EVO_TRANSFER.capsPerLevel }))}">?</span></p>
