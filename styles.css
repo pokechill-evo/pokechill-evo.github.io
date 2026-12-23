@@ -7846,6 +7846,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .evo-gene-bar { display: flex; height: 1.1rem; border-radius: 1rem; overflow: hidden; margin-top: .9rem; background: #0004; } .evo-gene-bar i { transition: width .25s; }
 .evo-gene-bar .ok { background: #6fcf7c; } .evo-gene-bar .mut { background: #c78be8; } .evo-gene-bar .rej { background: #e0675a; }
 .evo-gene-odds { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .9rem; } .evo-gene-odds .ok { color: #8fe39a; } .evo-gene-odds .mut { color: #dcb0f5; } .evo-gene-odds .rej { color: #ff9a8e; }
+.evo-wake { width: fit-content; margin: .4rem auto; } .evo-wake img { height: 1.4rem; vertical-align: middle; image-rendering: pixelated; } .evo-wake-list > div { cursor: default; } .evo-wake-list small { white-space: nowrap; } .evo-wake-list .evo-wake { margin: 0 0 0 auto; white-space: nowrap; }
 .evo-gene-hint { text-align: center; opacity: .8; margin: .5rem 0; font-size: .9rem; }
 .evo-gene-end { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; } .evo-gene-end > img { height: 6rem; image-rendering: pixelated; } .evo-gene-end h3 { margin: 0; }
 .evo-gene-end.ok h3 { color: #8fe39a; } .evo-gene-end.mut h3 { color: #dcb0f5; } .evo-gene-end.rej h3 { color: #ff9a8e; } .evo-gene-end.rej > img { filter: grayscale(.8); }

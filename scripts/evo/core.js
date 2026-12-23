@@ -50,6 +50,7 @@ function evoGive(id, n = 1) {
 function evoItemFull(id) {
   const it = item[id]
   if (!it) return false
+  if (it.max) return it.got >= it.max
   if (it.type === "held" || it.heldBonusPkmn) return it.got >= (it.heldBonusPkmn && pkmn[it.heldBonusPkmn()].caught === 0 ? 21 : 20)
   return !!it.evo && it.got >= 10
 }
