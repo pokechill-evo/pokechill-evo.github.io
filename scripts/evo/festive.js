@@ -138,12 +138,10 @@ function evoExchHtml(ev = evoCurrentEvent()) {
     ${can ? "" : `<div class="evo-hint">${t("exch.short", { shard: evoGalName(ev) })}</div>`}</div>`
 }
 
-// Egg in the boss part of the Event tab, exchange at the end of the Gallery.
+// Egg below the event boss (the fight comes first).
 {
   const evb = evoEvbHtml
-  evoEvbHtml = function () { return evoEggHtml() + evb.apply(this, arguments) }
-  const gal = evoGalHtml
-  evoGalHtml = function () { return gal.apply(this, arguments) + evoExchHtml() }
+  evoEvbHtml = function () { return evb.apply(this, arguments) + evoEggHtml() }
 }
 
 // ---------- 5. The 12 strikes of midnight (lot 77, 22/12; FC Mobile style daily chain) ----------
@@ -422,4 +420,3 @@ function evoBqHtml(ev) {
   const base = evoPopClose
   evoPopClose = function () { if (evoBqRun && document.getElementById("evo-bq")) { evoBqEnd(evoBqRun.best); evoRenderPanel?.() } return base.apply(this, arguments) }
 }
-function evoNyHtml(ev) { return evoSilHtml(ev) + evoBqHtml(ev) + evoBingoHtml(ev) }

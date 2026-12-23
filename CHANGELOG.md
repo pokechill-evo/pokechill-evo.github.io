@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.24 — 7.45.0-evo] — 2026-12-23
+
+### Modifié
+- Onglet Événement : les 14 blocs empilés laissent place à un accueil en tuiles (Objectifs, Boss, Puzzle, 12 coups, Mini-jeux, puis quêtes du jour, boss et épreuve de la semaine). Chaque tuile ouvre un seul sujet et indique « À faire » ou « Fait ». Rien n'est retiré, les règles et les gains ne changent pas.
+- Les objectifs des chapitres à venir sont repliés, les objectifs finis passent en bas.
+- La quête « boss de la semaine » ouvre directement ce boss.
+
 ## [Evo 1.23 — 7.44.0-evo] — 2026-12-23
 
 ### Modifié

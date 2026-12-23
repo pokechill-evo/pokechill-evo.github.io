@@ -1,6 +1,6 @@
 # Boss, zone d'événement et quêtes du jour
 
-*Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement**.
+*Nouveau en 7.10.* Tout se trouve dans l'onglet **Événement** : son accueil montre une tuile par sujet, avec « À faire » quand quelque chose t'attend.
 
 ## Boss de la semaine
 
@@ -29,7 +29,7 @@ Les dresseurs viennent de la liste proposée par des joueurs : chefs d'équipe (
 
 ## Boss d'événement
 
-*Nouveau en 7.11.* En haut de l'onglet Événement : un dresseur dont l'équipe reprend les types de l'événement (pour le Festival Givré : Olga, glace et eau). Trois niveaux, à battre dans l'ordre :
+*Nouveau en 7.11.* Tuile **Boss de l'événement** : un dresseur dont l'équipe reprend les types de l'événement (pour le Festival Givré : Olga, glace et eau). Trois niveaux, à battre dans l'ordre :
 
 | Niveau | Équipe | Première victoire de l'événement |
 |---|---|---|
@@ -76,7 +76,7 @@ Chaque lundi, une **règle d'équipe** change (Monotype, Trio, Lent mais sûr, F
 
 La règle est **obligatoire** : si ton équipe ne la respecte pas, le combat est annulé dès qu'il commence. Chaque victoire rapporte 50 cristaux ; la 3e ajoute **1 ticket de Draft, 2 tickets Auto-Refight et une médaille**. Une défaite ne coûte rien, tu peux réessayer.
 
-## Galerie de l'événement
+## Puzzle de l'événement
 
 Les Pokémon du puzzle sont les **plus forts des types de l'événement** qui ne sont pas des cartes vedettes (Réserve A) : ils peuvent être en Réserve B, mais la carte du puzzle est bien meilleure (GEN proche de la 2e carte vedette, Playstyle or pour les deux premiers). Pas de légendaire parmi ces quatre.
 

@@ -1,6 +1,6 @@
 # Bosses, event zone and daily quests
 
-*New in 7.10.* Everything is in the **Event** tab.
+*New in 7.10.* Everything is in the **Event** tab: its home shows one tile per subject, with "To do" when something is waiting for you.
 
 ## Boss of the week
 
@@ -29,7 +29,7 @@ The trainers come from a list suggested by players: team leaders (Giovanni, Maxi
 
 ## Event boss
 
-*New in 7.11.* At the top of the Event tab: a trainer whose team uses the event's types (for the Frozen Festival: Lorelei, ice and water). Three levels, beaten in order:
+*New in 7.11.* **Event boss** tile: a trainer whose team uses the event's types (for the Frozen Festival: Lorelei, ice and water). Three levels, beaten in order:
 
 | Level | Team | First win of the event |
 |---|---|---|
@@ -76,7 +76,7 @@ Every Monday a **team rule** changes (One Type, Trio, Slow and Steady, Fortress,
 
 The rule is **required**: if your team breaks it, the fight is cancelled as soon as it starts. Each win gives 50 cristaux; the 3rd adds **1 Draft ticket, 2 Auto-Refight tickets and a medal**. A defeat costs nothing, you can try again.
 
-## Event Gallery
+## Event puzzle
 
 The puzzle Pokemon are the **strongest of the event's types** that are not featured cards (Reserve A): they can be in Reserve B, but the puzzle card is much better (GEN close to the 2nd featured card, gold Playstyle for the first two). No legendary among these four.
 

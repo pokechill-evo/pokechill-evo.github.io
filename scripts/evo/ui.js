@@ -234,35 +234,59 @@ function evoProgHtml(card, train, pay, why) {
 function evoPulse() { const c = document.querySelector("#evo-panel .evo-detail-card .evo-card"); if (c) { c.classList.remove("pulse"); void c.offsetWidth; c.classList.add("pulse") } }
 
 // ---------- Event ----------
-// The Event tab in 3 parts (feedback 15/12: too much on one page): objectives, bosses, Gallery.
-const evoEventView = { sec: "goals" }
-function evoEventSubTabs(ev, st) {
-  const done = ev.objectives.filter((o) => st.claimed[o.id]).length
-  const tab = (k, label, badge) => `<div class="evo-ed-tab ${evoEventView.sec === k ? "on" : ""}" onclick="evoEventView.sec='${k}'; evoRenderPanel()">${label}${badge !== "" ? ` <b>${badge}</b>` : ""}</div>`
-  return `<div class="evo-ed-tabs evo-event-tabs">${tab("goals", t("event.secGoals"), `${done}/${ev.objectives.length}`)}${tab("boss", t("event.secBoss"), "")}${typeof evoGalHtml === "function" ? tab("gallery", t("event.secGallery"), `${evoGalState(ev).n} ${evoGalIcon(ev)}`) : ""}${ev.countdown || ev.resolutions ? tab("midnight", t("event.secMidnight"), typeof evoMidState === "function" && ev.countdown ? `${Object.keys(evoMidState(ev).won).length}/12` : "") : ""}</div>`
+// 23/12 (feedback: "too much, we don't get it"): a home of big tiles, then ONE subject per screen.
+// A section holds one or more parts (tabs); "todo" = something can be done right now.
+const evoEventView = { sec: "home", part: "" }
+function evoEventGo(sec = "home", part = "") { evoEventView.sec = sec; evoEventView.part = part; evoOpenPanel("event"); const b = document.querySelector("#evo-panel .evo-panel-body"); if (b) b.scrollTop = 0 }
+function evoEventSections(ev = evoCurrentEvent()) {
+  const st = evoEventState(ev), evb = evoEvbState(ev), won = Object.keys(evb.won).length, day = evoEdDay(), sp = evoRiftMythic(), rift = evoRiftState()
+  const gal = evoGalState(ev), next = evoGalNext(ev, gal), mid = ev.countdown && evoMidState(ev), trial = evoWeekly()
+  const sil = ev.silhouette && evoSilOf(ev) && evoSilState(ev), midN = mid ? Object.keys(mid.won).length : 0
+  const done = ev.objectives.filter((o) => st.claimed[o.id]).length, img = (id) => "img/items/" + id + ".png"
+  return [
+    { k: "goals", ico: img("festivalTicket"), n: done + "/" + ev.objectives.length, end: done === ev.objectives.length, parts: [
+      { k: "goals", html: () => evoChapterHtml(ev) + evoEventGoalsHtml(ev, st) },
+      { k: "pass", html: () => evoPassHtml(ev) }] },
+    { k: "boss", ico: "img/trainers/" + evoEvbSprite(ev) + ".png", n: won + "/" + EVO_EVB.length, parts: [
+      { k: "champion", todo: won < EVO_EVB.length || evb.day !== day, html: () => evoEvbHtml() },
+      sp && { k: "mythic", label: format(sp), todo: !rift.won[sp] || !rift.paid.ev, html: () => '<div class="evo-rift-ev">' + evoRiftsTab("ev") + "</div>" }] },
+    { k: "gallery", ico: img("mysteryEgg"), n: Object.keys(gal.got).length + "/" + evoGalCards(ev).length, end: !next, parts: [
+      evoGalCards(ev).length && { k: "puzzle", todo: !!next && gal.n >= evoGalPieceCost(next, gal.pieces?.[next.sp] || 0), html: () => evoGalHtml() },
+      ev.exchange && { k: "exchange", todo: Date.now() >= evoExchOpenAt(ev) && !evoExchState(ev), html: () => evoExchHtml(ev) }] },
+    { k: "midnight", ico: img("fireGem"), n: midN + "/" + EVO_MID_N, end: midN === EVO_MID_N, parts: [
+      mid && { k: "midnight", todo: evoMidReady(ev, midN + 1, mid), html: () => evoMidHtml(ev) }] },
+    { k: "games", ico: img("tv"), parts: [
+      sil && { k: "silhouette", todo: !sil.ok && sil.tries.length < ev.silhouette.tries, html: () => evoSilHtml(ev) },
+      ev.bingo && { k: "bingo", html: () => evoBingoHtml(ev) },
+      ev.resolutions?.length && { k: "resolution", todo: !evoResWeek(ev), html: () => evoResHtml(ev) },
+      ev.bouquet && { k: "finale", todo: evoBqOpen(ev) && evoBqLeft(ev) > 0, html: () => evoBqHtml(ev) }] },
+    { k: "daily", week: true, ico: img("journal"), n: evoDailyDone() + "/3", go: "evoDailyPopup(true)", parts: [{ k: "daily", todo: evoDailyDone() < 3 }] },
+    { k: "weekBoss", week: true, ico: "img/trainers/" + evoBossOfWeek().sprite + ".png", parts: [{ k: "weekBoss", todo: !evoBossState().won, html: () => evoBossHtml() }] },
+    { k: "trial", week: true, ico: img("vs"), n: trial.claimed.length + "/" + EVO_TRIAL.levels.length, parts: [{ k: "trial", todo: evoTrialNext(trial) >= 0, html: () => evoWeeklyHtml() }] },
+  ].map((s) => ({ ...s, parts: s.parts.filter(Boolean) })).filter((s) => s.parts.length)
+}
+function evoEventGoalsHtml(ev, st) {
+  const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
+  const row = (o, locked = "") => evoQuestRow({ k: o.kind, type: o.type, text: t("obj." + o.kind, { goal: o.goal, type: o.type ? evoTypeName(o.type) : "" }), cur: st.progress[o.id] || 0, goal: o.goal, done: !!st.claimed[o.id], locked, reward: reward(o.reward) })
+  const open = ev.objectives.filter((o) => evoObjOpen(ev, o)).sort((a, b) => !!st.claimed[a.id] - !!st.claimed[b.id]), later = ev.objectives.filter((o) => !evoObjOpen(ev, o))
+  return open.map((o) => row(o)).join("") + (later.length ? `<details class="evo-later"><summary>🔒 ${t("event.later", { n: later.length })}</summary>${later.map((o) => row(o, t("chap.lock", { n: o.chapter }))).join("")}</details>` : "")
+    + `<div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>`
 }
 function evoEventTab() {
-  const ev = evoCurrentEvent()
-  const st = evoEventState(ev)
-  const reward = (r) => [r.coins ? `<span class="evo-reward">${EVO_COIN}${Math.round(r.coins / EVO_COINS_PER_CAP)}</span>` : "", r.cristaux ? `<span class="evo-reward">${EVO_CRISTAL}${r.cristaux}</span>` : "", ...(r.items || []).map(([id, n]) => `<span class="evo-reward"><img src="img/items/${id}.png">x${n}</span>`), r.card ? `<span class="evo-reward evo-card-reward ed-${r.card}">${t("ed." + r.card)}</span>` : ""].join("").replace(/^(.+)$/s, '<span class="evo-rewards">$1</span>')
-  const objs = ev.objectives.map((o) => {
-    const done = !!st.claimed[o.id], shut = typeof evoObjOpen === "function" && !evoObjOpen(ev, o)
-    return evoQuestRow({ k: o.kind, type: o.type, text: t("obj." + o.kind, { goal: o.goal, type: o.type ? evoTypeName(o.type) : "" }), cur: st.progress[o.id] || 0, goal: o.goal, done, locked: shut ? t("chap.lock", { n: o.chapter }) : "", reward: reward(o.reward) })
-  }).join("")
-  return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2><div>${evoEsc(evoEventDesc(ev))}</div>
-      <div class="evo-hint">${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
-    ${evoEventSubTabs(ev, st)}
-    ${{
-      goals: () => `${typeof evoChapterHtml === "function" ? evoChapterHtml(ev) : ""}<h3>${t("event.objectives")}</h3>${objs}
-        ${typeof evoPassHtml === "function" ? evoPassHtml(ev) : ""}
-        <div class="evo-hint">${t("event.drops", { edition: t("ed." + (ev.edition || "event")) })}</div>
-        ${typeof evoDailyButton === "function" ? evoDailyButton() : ""}
-        ${evoWeeklyHtml()}`,
-      boss: () => `${typeof evoRiftsTab === "function" && evoRiftMythic() ? `<div class="evo-rift-ev">${evoRiftsTab("ev")}</div>` : ""}${typeof evoEvbHtml === "function" ? evoEvbHtml() : ""}${typeof evoBossHtml === "function" ? evoBossHtml() : ""}`,
-      gallery: () => (typeof evoGalHtml === "function" ? evoGalHtml() : ""),
-      midnight: () => (typeof evoMidHtml === "function" ? evoNyHtml(ev) + evoMidHtml(ev) + evoResHtml(ev) : ""),
-    }[evoEventView.sec]()}
-`
+  const ev = evoCurrentEvent(), all = evoEventSections(ev), sec = all.find((s) => s.k === evoEventView.sec && !s.go)
+  if (sec) {
+    const p = sec.parts.find((x) => x.k === evoEventView.part) || sec.parts[0]
+    const tabs = sec.parts.length > 1 ? `<div class="evo-ed-tabs">${sec.parts.map((x) => `<button class="evo-ed-tab ${x === p ? "on" : ""}" onclick="evoEventGo('${sec.k}', '${x.k}')">${x.label || t("event.p." + x.k)}${x.todo ? '<i class="evo-dot"></i>' : ""}</button>`).join("")}</div>` : ""
+    return `<div class="evo-event-bar"><button class="evo-btn" onclick="evoEventGo()">‹ ${t("event.back")}</button><b>${t("event.s." + sec.k)}</b></div>${tabs}${p.html()}`
+  }
+  const tile = (s) => { const todo = s.parts.some((p) => p.todo), state = todo ? "todo" : s.end || (s.week && !todo) ? "done" : ""
+    return `<button class="evo-ev-tile ${state}" onclick="${s.go || `evoEventGo('${s.k}')`}"><img src="${s.ico}" alt=""><b>${t("event.s." + s.k)}</b><small>${t("event.d." + s.k)}</small>
+      <span class="evo-ev-state">${s.n ? `<em>${s.n}</em>` : ""}${state ? `<strong>${t("event." + state)}</strong>` : ""}</span></button>` }
+  return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2>
+      <div class="evo-hint">⏱ ${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" alt="${evoTypeName(tp)}" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
+    <div class="evo-ev-grid">${all.filter((s) => !s.week).map(tile).join("")}</div>
+    <h3>${t("event.always")}</h3>
+    <div class="evo-ev-grid">${all.filter((s) => s.week).map(tile).join("")}</div>`
 }
 
 // ---------- Draft (event Draft, scripts/evo/edraft.js) ----------
@@ -354,7 +378,7 @@ function evoAddMenus() {
   const after = document.getElementById("menu-item-journal") || document.getElementById("menu-item-travel")
   if (!after || document.getElementById("menu-item-events")) return
   // No Cards menu since 15/12: the Pokedex shows every Pokemon as its card (scripts/evo/collection.js).
-  after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoOpenPanel('event')"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
+  after.insertAdjacentHTML("afterend", `<div class="menu-item" id="menu-item-events" onClick="evoEventGo()"><img src="img/items/festivalTicket.png"><span>${t("tab.event")}</span></div>
     <div class="menu-item" id="menu-item-draft" onClick="evoOpenPanel('draft')"><img src="img/items/ticket.png"><span>${t("tab.draft")}</span></div>
     <div class="menu-item" id="menu-item-market" onClick="evoOpenPanel('market')"><img src="img/items/megaShard.png"><span>${t("tab.market")}</span></div>
     <div class="menu-item" id="menu-item-rogue" onClick="evoOpenPanel('rogue')"><img src="img/items/bag.png"><span>${t("tab.rogue")}</span></div>

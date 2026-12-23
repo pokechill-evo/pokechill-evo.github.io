@@ -105,7 +105,6 @@ function evoDailyPopup(force) {
   evoPopup(evoDailyHtml())
   return true
 }
-function evoDailyButton() { return `<div class="evo-pop-btn" onclick="evoDailyPopup(true)">📅 ${t("daily.title")} <b>${evoDailyDone()}/3</b> <span>›</span></div>` }
 function evoCristauxHelp() {
   const d = evoEd(), row = (ico, title, txt) => `<div class="evo-news-item"><img src="img/items/${ico}.png" alt=""><div><b>${title}</b><p>${txt}</p></div></div>`
   evoPopup(`<h3>${EVO_CRISTAL} ${t("cr.title")}</h3><div class="evo-hint">${t("cr.intro", { n: EVO_ED.ticket })}</div>
