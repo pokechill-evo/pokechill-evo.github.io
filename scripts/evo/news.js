@@ -2,6 +2,12 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.23", items: [
+    { ico: "oldMap", fr: ["L'Expédition sauvage devient un monde", "Marche dans trois terres à explorer, nouvelles à chaque partie. Recrute des Pokémon, trouve des reliques et bats le boss de chaque zone."],
+      en: ["The Wild Expedition becomes a world", "Walk through three lands to explore, new every run. Recruit Pokémon, find relics and beat the boss of each zone."] },
+    { ico: "ancientKeystone", fr: ["Attention à la nuit", "Chaque pas fait passer le temps, et à chaque nuit tes adversaires deviennent plus forts. Les PV perdus le restent d'un combat à l'autre."],
+      en: ["Beware of the night", "Every step makes time pass, and each night makes your opponents stronger. Lost HP stays lost from one fight to the next."] },
+  ] },
   { v: "1.22", items: [
     { ico: "protein", fr: ["La Maîtrise des attaques", "À force d'être utilisée en combat, une attaque peut évoluer. Suis sa progression dans l'Entraînement, puis choisis entre deux voies. L'autre se ferme pour toujours."],
       en: ["Move Mastery", "Used often enough in combat, a move can evolve. Follow its progress in Training, then choose between two paths. The other one closes for good."] },

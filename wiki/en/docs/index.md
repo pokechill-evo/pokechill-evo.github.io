@@ -43,7 +43,7 @@ A community continuation of [Pokechill](https://github.com/play-pokechill/play-p
 - <img class="px" src="/img/items/oldMap.png" alt=""> **[Wild Expedition](wild-expedition.md)**
 
     ---
-    The roguelike mode: one Pokémon, 30 waves, a bonus after each win. Will you stop in time?
+    One Pokémon, three lands to explore, a boss in each. The world changes every run.
 
 - <img class="px" src="/img/pkmn/sprite/snorlax.png" alt=""> **[Battle mechanics](mechanics.md)**
 

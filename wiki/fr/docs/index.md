@@ -43,7 +43,7 @@ Une continuation communautaire de [Pokechill](https://github.com/play-pokechill/
 - <img class="px" src="/img/items/oldMap.png" alt=""> **[Expédition sauvage](expedition-sauvage.md)**
 
     ---
-    Le mode roguelike : un Pokémon, 30 vagues, un bonus après chaque victoire. Sauras-tu t'arrêter à temps ?
+    Un Pokémon, trois terres à explorer, un boss dans chacune. Le monde change à chaque partie.
 
 - <img class="px" src="/img/pkmn/sprite/snorlax.png" alt=""> **[Mécaniques de combat](mechanics.md)**
 

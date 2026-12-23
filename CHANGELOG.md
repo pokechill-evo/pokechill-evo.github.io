@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.23 — 7.44.0-evo] — 2026-12-23
+
+### Modifié
+- Expédition sauvage : les 30 vagues en liste laissent place à trois zones à explorer (Forêt, Grotte, Volcan), différentes à chaque partie. On marche, on recrute, on trouve des reliques, on bat un boss par zone. Le temps passe à chaque pas et chaque nuit renforce les adversaires.
+- Les gains gardent le même budget : jusqu'à 30 cristaux et 10 capsules par zone, une partie payée par jour, la moitié en cas de défaite. Le premier boss battu donne le Pokémon de départ.
+- Une partie commencée avec les 30 vagues est fermée et ses 15 cristaux d'entrée sont rendus.
+
+### Corrigé
+- Expédition sauvage : un Pokémon jamais capturé gardait le talent prêté pendant la partie.
+
 ## [Evo 1.22 — 7.43.3-evo] — 2026-12-23
 
 ### Modifié
