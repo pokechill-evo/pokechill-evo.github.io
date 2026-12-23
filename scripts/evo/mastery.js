@@ -83,7 +83,7 @@ function evoMasteryUse(id, mv) {
 function evoMirrorBattle(sp, mv) {
   const e = evoMasteryOf(sp, mv)
   if (!e || e.b || e.w || e.p < EVO_MASTERY_NEED || !Object.values(pkmn[sp].moves).includes(mv) || saved.currentArea !== undefined) return false
-  if (evoStrainResting(sp)) { evoPopup(`<p>${t("sx.restOne", { name: format(sp), h: Math.ceil(evoStrainResting(sp) / 3600e3) })}</p>`); return false }
+  if (evoStrainResting(sp)) { evoPopup(`<p>${t("sx.restOne", { name: format(sp), h: Math.ceil(evoStrainResting(sp) / 3600e3) })}</p>${evoWakeBtn(sp)}`); return false }
   const lvl = pkmn[sp].level, area = evoSocArea("evoMirror", t("mx.mirror"), "shadow")
   evoSocFill(area, [{ sp, lvl, mv: Object.values(pkmn[sp].moves).filter((x) => move[x]) }])
   Object.assign(area, { background: "dimension1", difficulty: undefined, fieldEffect: undefined, evoHp: Math.round((100 + pkmn[sp].bst.hp * 30 * (1 + lvl * 0.2)) * 2 * EVO_MIRROR_HP) })

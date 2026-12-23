@@ -98,6 +98,23 @@ function evoStrainPairs(h, d) {
   for (const a of h.type) for (const b of d.type) { const key = evoStrainKey(a, b); if (a !== b && !out.some((x) => x.key === key)) out.push({ key, a, b }) }
   return out
 }
+// ---- Revival Herb: ends the 24 h rest (rejected donor, collapsed Strain); what was lost stays lost ----
+function evoWakeRest(id) { return Math.max(evoGeneResting(id), evoStrainResting(id)) }
+function evoWake(id) {
+  if (!(item.revivalHerb.got > 0) || !evoWakeRest(id)) return false
+  item.revivalHerb.got--
+  delete saved.geneticRest?.[id]; delete evoStrainState().rest[id]
+  saveGame()
+  evoToast(`<span>${t("wk.done", { name: format(id) })}</span>`, "gold")
+  return true
+}
+function evoWakeBtn(id) { return item.revivalHerb.got > 0 && evoWakeRest(id) ? `<div class="evo-btn small evo-wake" onclick="evoWakeTap('${id}')"><img src="${itemImg("revivalHerb")}" alt=""> ${t("wk.btn")} ×${item.revivalHerb.got}</div>` : "" }
+function evoWakeTap(id) { if (evoWake(id)) { evoPopClose(); evoGeneRender(); if (document.getElementById("item-menu").style.display === "flex") updateItemBag() } }
+function evoWakeList() { // from the bag
+  const ids = [...new Set([...Object.keys(saved.geneticRest || {}), ...Object.keys(evoStrainState().rest)])].filter((id) => pkmn[id] && evoWakeRest(id))
+  evoPopup(`<h3>${format("revivalHerb")}</h3>${ids.length ? `<div class="evo-gene-items evo-wake-list">${ids.map((id) => `<div>${evoSprite(id, 2.6)}<span><b>${format(id)}</b><small>${t("gx.rest", { h: Math.ceil(evoWakeRest(id) / 3600e3) })}</small></span>${evoWakeBtn(id)}</div>`).join("")}</div>` : `<p>${t("wk.none")}</p>`}`)
+  document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("close")
+}
 function evoStrainRisk(l, compat) { return l <= 1 ? 0 : EVO_STRAIN_RISK[l - 1] - 5 * compat }
 // What the pair in the machine can do: "up" (reinforce) or a pair of types to try.
 function evoStrainPlan() {
@@ -174,7 +191,7 @@ function evoStrainRender(el, start) {
   const serum = pick === "up" && !plan && item.stableSerum.got > 0 ? `<div class="evo-gene-row"><b>${t("gx.r.item")}</b><div><span class="evo-gene ${p.item ? "on" : ""}" onclick="evoStrainSerum()"><img src="${itemImg("stableSerum")}" alt=""> ${format("stableSerum")}</span></div></div>` : ""
   const bar = pick === "up" ? `<div class="evo-gene-bar"><i class="ok" style="width:${100 - risk}%"></i><i class="rej" style="width:${risk}%"></i></div><div class="evo-gene-odds"><span class="ok"><b>${100 - risk}%</b> ${t("gx.ok")}</span><span class="rej"><b>${risk}%</b> ${t("sx.collapse")}</span></div>` : ""
   const rest = evoStrainResting(p.h.id) || evoGeneResting(p.d.id)
-  el.innerHTML = `${evoStrainTabs()}${head}${rows || `<p class="evo-gene-hint">${t("sx.same")}</p>`}${serum}${bar}<p class="evo-gene-hint">${plan ? "" : rest ? t("gx.rest", { h: Math.ceil(rest / 3600e3) }) : pick ? `${t("sx.price")} · ${returnHMS(p.time)}` : ""}</p>`
+  el.innerHTML = `${evoStrainTabs()}${head}${rows || `<p class="evo-gene-hint">${t("sx.same")}</p>`}${serum}${bar}<p class="evo-gene-hint">${plan ? "" : rest ? t("gx.rest", { h: Math.ceil(rest / 3600e3) }) : pick ? `${t("sx.price")} · ${returnHMS(p.time)}` : ""}</p>${plan ? "" : evoWakeBtn(p.h.id) || evoWakeBtn(p.d.id)}`
   if (!plan && (!pick || rest || p.h.level !== 100)) start.classList.add("off")
 }
 function evoGenodex() {
@@ -213,7 +230,7 @@ function evoGenodex() {
   injectPreviewTeam = function () { // a collapsed Pokémon cannot fight for 24 h (lent ones can)
     const lent = saved.currentPreviewTeam === "evoRogue" || evoState().socRun?.loan
     const out = lent ? [] : Object.values(saved.previewTeams[saved.currentPreviewTeam] || {}).map((s) => s?.pkmn).filter((id) => id && evoStrainResting(id))
-    if (out.length) return evoPopup(`<h3>${t("sx.collapse")}</h3><p>${out.map((id) => t("sx.restOne", { name: format(id), h: Math.ceil(evoStrainResting(id) / 3600e3) })).join("<br>")}</p>`)
+    if (out.length) return evoPopup(`<h3>${t("sx.collapse")}</h3><p>${out.map((id) => t("sx.restOne", { name: format(id), h: Math.ceil(evoStrainResting(id) / 3600e3) }) + evoWakeBtn(id)).join("<br>")}</p>`)
     return inject.apply(this, arguments)
   }
   const tip = tooltipData

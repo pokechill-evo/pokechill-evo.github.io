@@ -2047,6 +2047,25 @@ test("rifts (22/12): every boss attacks with the stat its setup move boosts", as
   close();
 });
 
+test("Revival Herb (23/12): wakes a resting Pokemon, one from floor 6, first lost, two at most", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval(geneSetup); w.eval("item.revivalHerb.got = 0; pkmn.arcanine.caught = 1; saved.geneticRest = { arcanine: Date.now() + 5e7 }; evoStrainState().rest.arcanine = Date.now() + 6e7");
+  assert.equal(w.eval("evoWake('arcanine')"), false, "no herb"); assert.equal(w.eval("evoWakeBtn('arcanine')"), "");
+  w.eval("item.revivalHerb.got = 2"); assert.equal(w.eval("evoWake('charizard')"), false, "not resting: the herb is kept");
+  for (const l of ["en", "fr"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); item.revivalHerb.effect()`); const h = w.eval("document.getElementById('evo-pop').innerHTML"); assert.match(h, /evoWakeTap\('arcanine'\)/); assert.doesNotMatch(h + w.eval("item.revivalHerb.info()"), /undefined|NaN|wk\.|gx\./) }
+  w.eval("evoWakeTap('arcanine')");
+  assert.deepEqual(ev(w, "[item.revivalHerb.got, evoWakeRest('arcanine'), !!document.getElementById('evo-pop')]"), [1, 0, false]);
+  assert.equal(w.eval("evoWake('arcanine')"), false); assert.equal(w.eval("item.revivalHerb.got"), 1);
+  // two at most: the third becomes a Bottle Cap
+  const caps = w.eval("item.bottleCap.got"); w.eval("evoGive('revivalHerb', 2)"); assert.deepEqual(ev(w, "[item.revivalHerb.got, item.bottleCap.got]"), [2, caps + 1]);
+  // only floor 6 gives one, last in the pot: a defeat at the summit takes it
+  assert.deepEqual(ev(w, "EVO_ZONE.map((f) => f.bonus || 0)"), [0, 0, 0, 0, 0, "revivalHerb", 0]);
+  w.eval("Object.assign(evoZoneState(), { floor: 5, streak: 1, pot: { caps: 0, cr: 0, items: ['timeCandy'], pk: [] } }); evoZoneWin({ i: 5, opt: 0 })");
+  assert.deepEqual(ev(w, "evoZoneState().pot.items"), ["timeCandy", "autoRefightTicket", "revivalHerb"]);
+  w.eval("evoZoneLose()"); assert.deepEqual(ev(w, "evoZoneState().pot.items"), ["timeCandy", "autoRefightTicket"]);
+  assert.deepEqual(errors, []); close();
+});
+
 test("strains: 24 distinct recipes, discovery, wrong pair, reinforcement, collapse, serum, replaced", async () => {
   const { window: w, close, errors } = await boot();
   w.eval(geneSetup); w.eval("evoState().strains = undefined; evoGeneMode = 'strain'; item.stableSerum.got = 0");

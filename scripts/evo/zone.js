@@ -10,7 +10,7 @@ const EVO_ZONE = [
   { k: "loan", bg: "lab", sprite: "scientist", n: 3, foes: 3, lvl: 100, diff: 6, div: ["B", "A"], caps: 60, cr: 10, pk: 2, item: "destinyKnot" },
   { k: "climate", bg: "mountain", sprite: "aromaLady", n: 4, foes: 4, lvl: 115, diff: 9, div: ["B", "A"], caps: 80, cr: 10, pk: 2, item: "abilityCapsule" },
   { k: "arena", bg: "desert", sprite: "blackBelt", n: 4, foes: 4, lvl: 120, diff: 10, div: ["A"], caps: 100, cr: 15, pk: 2, item: "timeCandyXL" },
-  { k: "gauntlet", bg: "cave", sprite: "veteran", n: 5, foes: 3, waves: 3, lvl: 125, diff: 7, div: ["A"], caps: 140, cr: 20, pk: 2, item: "autoRefightTicket" },
+  { k: "gauntlet", bg: "cave", sprite: "veteran", n: 5, foes: 3, waves: 3, lvl: 125, diff: 7, div: ["A"], caps: 140, cr: 20, pk: 2, item: "autoRefightTicket", bonus: "revivalHerb" },
   { k: "leader", bg: "tower", n: 6, foes: 6, lvl: 140, diff: 12, caps: 250, cr: 35, pk: 3, item: "stableSerum" },
 ]
 const EVO_ZONE_STEP = 1.25
@@ -28,6 +28,10 @@ const EVO_ZONE_LEADERS = [ // sprite id = name key
 ]
 item.stableSerum = { id: "stableSerum", evo: true, genetics: true, got: 0, newItem: 0, info: () => t("gx.i.stableSerum") }
 if (typeof EVO_FR_NAMES === "object") EVO_FR_NAMES.item.stableSerum ||= "Sérum stable"
+// 23/12 (tester): wakes a Pokémon resting 24 h (strains.js evoWake). Rare on purpose, or Genetics has no risk left:
+// one a week near the summit, last in the pot (the first thing a defeat takes), two at most in the bag.
+item.revivalHerb = { id: "revivalHerb", sort: "evo", usable: true, max: 2, got: 0, newItem: 0, info: () => t("wk.info"), effect: () => evoWakeList() }
+if (typeof EVO_FR_NAMES === "object") EVO_FR_NAMES.item.revivalHerb ||= "Herbe Rappel"
 
 function evoZoneUnlocked() { return areas.vsTeamLeaderGiovanni.defeated == true }
 function evoZoneEmptyPot() { return { caps: 0, cr: 0, items: [], pk: [] } }
@@ -204,6 +208,7 @@ function evoZoneWin(run) {
   if (run.i !== z.floor) return
   if (z.streak) { p.caps = Math.round(p.caps * EVO_ZONE_STEP); p.cr = Math.round(p.cr * EVO_ZONE_STEP) }
   p.caps += Math.round(f.caps * mult); p.cr += Math.round(f.cr * mult); p.items.push(f.item)
+  if (f.bonus) p.items.push(f.bonus)
   if (item.battlePass.got > 0) p.caps += 30 // the shop upgrade "+30 caps in the Frontier" keeps its use
   const fresh = exclusiveFrontierPkmn.map((x) => x.id).filter((id) => !(pkmn[id].caught > 0) && !p.pk.includes(id))
   for (let k = 0; k < f.pk; k++) { if (fresh.length) p.pk.push(fresh.splice(Math.floor(Math.random() * fresh.length), 1)[0]); else p.caps += 15 }
@@ -275,14 +280,14 @@ function evoZoneArenaPopup() {
 }
 function evoZoneHelp() {
   const line = (src, k) => `<p><img src="img/${src}.png" alt=""><span>${t(k)}</span></p>`
-  evoPopup(`<h3>${evoTr("Battle Frontier")}</h3><div class="evo-frac-help">${line("items/vs", "zone.h1")}${line("trainers/scientist", "zone.h2")}${line("items/bottleCap", "zone.h3")}${line("items/stableSerum", "zone.h4")}</div>`)
+  evoPopup(`<h3>${evoTr("Battle Frontier")}</h3><div class="evo-frac-help">${line("items/vs", "zone.h1")}${line("trainers/scientist", "zone.h2")}${line("items/bottleCap", "zone.h3")}${line("items/revivalHerb", "zone.h5")}${line("items/stableSerum", "zone.h4")}</div>`)
   document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("close")
 }
 document.addEventListener("contextmenu", (e) => { // hold = the VS preview
   const el = e.target.closest?.("[data-zone]")
   if (!el || e.target.closest("[data-pkmn]")) return
   const i = Number(el.dataset.zone)
-  evoZonePrep("evoZonePreview", i).reward = [item[EVO_ZONE[i].item]]
+  evoZonePrep("evoZonePreview", i).reward = [EVO_ZONE[i].item, EVO_ZONE[i].bonus].filter(Boolean).map((k) => item[k])
   tooltipData("trainer", "evoZonePreview")
 })
 {

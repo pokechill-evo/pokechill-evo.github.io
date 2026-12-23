@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.43.0-evo] — 2026-12-23
+
+### Ajouté
+- Herbe Rappel : réveille tout de suite un Pokémon au repos pour 24 h (donneur en Génétique, Souche effondrée). La Souche ou les gènes perdus restent perdus. S'utilise depuis le sac, la machine de Génétique ou le message qui bloque l'équipe.
+- Elle se gagne à l'étage 6 de la Zone de Combat, une par semaine, et c'est la première récompense perdue en cas de défaite. 2 au maximum dans le sac. Elle ne réveille pas les Pokémon épuisés par la Zone de Combat.
+
 ## [Evo 1.22 — 7.42.3-evo] — 2026-12-23
 
 ### Ajouté

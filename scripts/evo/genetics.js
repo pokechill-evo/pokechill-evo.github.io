@@ -167,7 +167,7 @@ function evoGeneRender() {
     <div class="evo-gene-row"><b>${t("gx.r.item")}</b><div><span class="evo-gene ${it ? "on" : ""}" onclick="evoGeneItems()">${it ? `<img src="${itemImg(it)}" alt=""> ${format(it)}` : t("gx.noItem")}</span></div></div>
     ${evoGeneBar(r)}<p class="evo-gene-hint">${plan ? "" : r.ok <= 0 ? t("gx.tooMuch") : `${t("gx.price")} · ${returnHMS(s)}`}</p>`
   if (!plan && (r.ok <= 0 || evoGeneResting(d.id) || h.level !== 100)) start.classList.add("off")
-  if (!plan && evoGeneResting(d.id)) el.insertAdjacentHTML("beforeend", `<p class="evo-gene-hint">${t("gx.rest", { h: Math.ceil(evoGeneResting(d.id) / 3600e3) })}</p>`)
+  if (!plan && evoGeneResting(d.id)) el.insertAdjacentHTML("beforeend", `<p class="evo-gene-hint">${t("gx.rest", { h: Math.ceil(evoGeneResting(d.id) / 3600e3) })}</p>${evoWakeBtn(d.id)}`)
 }
 function evoGeneItems() {
   if (saved.geneticOperation !== undefined) return
