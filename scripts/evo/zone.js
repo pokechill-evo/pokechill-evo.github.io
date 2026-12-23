@@ -93,6 +93,7 @@ function evoZoneTap(i) {
   const k = EVO_ZONE[i].k
   if (k === "loan") return evoZoneLoanPopup()
   if (k === "arena") return evoZoneArenaPopup()
+  if (k === "gauntlet") return evoZoneWavesPopup()
   evoZoneBattle(i)
 }
 function evoZoneTeamOut(z) { // our own team slot, so the player's teams are never edited
@@ -278,6 +279,12 @@ function evoZoneArenaPopup() {
   evoPopup(`<h3>${t("zone.k.arena")}</h3><p>${t("zone.arenaTxt")}</p><div class="evo-zone-arena">${EVO_ZONE_ARENA.map((a, k) => `<div onclick="evoPopClose(); evoZoneBattle(${i}, ${k})"><b>${t("evb.lvl", { lvl: f.lvl + a.lvl })}</b><span>${evoZoneFields(i, k).map((x) => `<em title="${t("boss.f." + x)}">${format(x)}</em>`).join("")}</span><strong><img src="img/items/bottleCap.png" alt="">${Math.round(f.caps * a.mult)} ${EVO_CRISTAL}${Math.round(f.cr * a.mult)}</strong></div>`).join("")}</div>`)
   document.querySelector("#evo-pop .evo-tuto-foot .evo-btn").textContent = t("close")
 }
+// 23/12 (tester): the three trainers in a row are shown before the fight, not only the first one. Hold a Pokémon: its sheet.
+function evoZoneWavesPopup() {
+  const i = evoZoneState().floor, f = EVO_ZONE[i]
+  evoPopup(`<h3>${evoZoneName(i)}</h3><p>${t("zone.wavesTxt", { n: f.n })}</p><div class="evo-zone-waves">${Array.from({ length: f.waves }, (_, w) => `<div><b>${t("zone.wave", { n: w + 1, of: f.waves })}</b><span>${evoZoneFoes(i, w).map((m) => `<i data-pkmn="${m.sp}" title="${format(m.sp)}">${evoSprite(m.sp, 3)}</i>`).join("")}</span></div>`).join("")}</div>`)
+  document.querySelector("#evo-pop .evo-tuto-foot").innerHTML = `<a class="evo-tuto-skip" onclick="evoPopClose()">${t("close")}</a><b class="evo-btn" onclick="evoPopClose(); evoZoneBattle(${i})">${t("boss.fight")}</b>`
+}
 function evoZoneHelp() {
   const line = (src, k) => `<p><img src="img/${src}.png" alt=""><span>${t(k)}</span></p>`
   evoPopup(`<h3>${evoTr("Battle Frontier")}</h3><div class="evo-frac-help">${line("items/vs", "zone.h1")}${line("trainers/scientist", "zone.h2")}${line("items/bottleCap", "zone.h3")}${line("items/revivalHerb", "zone.h5")}${line("items/stableSerum", "zone.h4")}</div>`)
@@ -287,6 +294,7 @@ document.addEventListener("contextmenu", (e) => { // hold = the VS preview
   const el = e.target.closest?.("[data-zone]")
   if (!el || e.target.closest("[data-pkmn]")) return
   const i = Number(el.dataset.zone)
+  if (EVO_ZONE[i].waves) return evoZoneWavesPopup() // the game's preview only knows one team
   evoZonePrep("evoZonePreview", i).reward = [EVO_ZONE[i].item, EVO_ZONE[i].bonus].filter(Boolean).map((k) => item[k])
   tooltipData("trainer", "evoZonePreview")
 })
