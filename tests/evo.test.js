@@ -830,14 +830,16 @@ test("15/12: Ash's Pikachu is rank S in Ash's boss fight only; the 4 Z-A Megas l
   close();
 });
 
-test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get back up once, first-visit tutorial", async () => {
+test("lot 18 (15/12): sheets above the panels, Event home then one subject per screen, rift Pokemon get back up once, first-visit tutorial", async () => {
   const { window: w, close } = await boot();
   w.eval(`evoDailyProgress = () => {}; evoEd(); for (const id of ["preview-team-exit","team-menu","menu-button-parent","explore-menu"]) if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend", '<div id="' + id + '"></div>')`);
   assert.equal(w.eval("document.getElementById('tooltipBackground').parentElement === document.body"), true);
   assert.match(w.eval("evoVsTile('pikachu')"), /stopPropagation\(\); tooltipData\('pkmn'/);
-  // Event: one part at a time
-  w.eval(`evoEventView.sec = "goals"`); let h = w.eval("evoEventTab()");
-  assert.ok(h.includes("evo-event-tabs") && !h.includes("evo-gal-puzzle") && !h.includes("evo-evb"));
+  // Event: a home of tiles (23/12), then one part at a time
+  w.eval("evoEventGo()"); let h = w.eval("evoEventTab()");
+  assert.ok(h.includes("evo-ev-tile") && !h.includes('class="evo-quest ') && !h.includes("evo-gal-puzzle") && !h.includes("evo-evb"));
+  w.eval(`evoEventView.sec = "goals"`); h = w.eval("evoEventTab()");
+  assert.ok(h.includes("evo-event-bar") && !h.includes("evo-pass") && !h.includes("evo-gal-puzzle") && !h.includes("evo-evb"));
   w.eval(`evoEventView.sec = "gallery"`); h = w.eval("evoEventTab()");
   assert.ok(h.includes("evo-gal-puzzle") && !h.includes("evo-mission "));
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); assert.ok(!/\+30|\(A\)/.test(w.eval("evoGalHtml()")), "no numbers soup in the Gallery text") }
@@ -1019,7 +1021,7 @@ test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle paci
     e.objectives.push({ id: "tch", kind: "expeditions", goal: 1, chapter: 2, reward: { cristaux: 1 } })`);
   w.eval("evoEventProgress('expeditions', 1)");
   assert.ok(!w.eval("evoEventState().progress.tch"), "chapter 2 not open yet");
-  assert.match(w.eval("evoEventTab()"), /evo-chapter[\s\S]*locked/);
+  assert.match(w.eval("evoEventView.sec = 'goals'; evoEventTab()"), /evo-chapter[\s\S]*evo-later[\s\S]*locked/);
   // Playstyle pacing: an elite Playstyle in the data becomes gold unless the event allows it
   const dr = (extra) => `evoEdDraftOf({ id: "t${extra}", edition: "event", start: "2000-01-01", ${extra}draft: { weeks: [{ start: "2000-01-01", A: [{ sp: "pikachu", iv: [3, 3, 3, 3, 3, 3], ps: [["eclair", "elite"]] }], B: ["pichu"] }], C: ["pichu"] } }).weeks[0].A[0].ps[0][1]`;
   assert.equal(w.eval(dr("")), "gold");
@@ -1755,8 +1757,8 @@ test("lot 77: New Year countdown (12 chained strikes with field rules) and weekl
   assert.ok(w.eval("evoGalState().n") >= sh2 + 40);
   // screens, both languages, no missing key
   for (const l of ["fr", "en"]) {
-    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
-    const html = w.eval("evoEventTab()");
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventGo()`);
+    const html = w.eval("[evoEventTab(), ...evoEventSections().flatMap((s) => s.parts.filter((p) => p.html).map((p) => { evoEventView.sec = s.k; evoEventView.part = p.k; return evoEventTab() }))].join('')");
     assert.match(html, /evo-mid/); assert.match(html, /evo-res/); assert.doesNotMatch(html, /\b(mid|res|event)\.[a-zA-Z]+\b(?![^<]*>)/);
   }
   assert.deepEqual(errors, []);
@@ -1874,8 +1876,8 @@ test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates i
   assert.ok(w.eval("Object.values(evoCards().cards).filter(c => c.ed === 'newyear').length") >= cards + 1);
   // Screens in both languages, no missing key
   for (const l of ["fr", "en"]) {
-    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventView.sec = "midnight"`);
-    const html = w.eval("evoEventTab()");
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoEventGo()`);
+    const html = w.eval("[evoEventTab(), ...evoEventSections().flatMap((s) => s.parts.filter((p) => p.html).map((p) => { evoEventView.sec = s.k; evoEventView.part = p.k; return evoEventTab() }))].join('')");
     for (const c of ["evo-sil", "evo-bingo", "evo-bq", "evo-mid"]) assert.match(html, new RegExp(c));
     assert.doesNotMatch(html, /\b(sil|bingo|bq|obj)\.[a-zA-Z]+\b(?![^<]*>)/);
     w.eval("evoBqPlay()"); // a show in the popup, then closed: it counts as over
@@ -1894,7 +1896,7 @@ test("lot 92: New Year silhouette, bingo, grand finale and Draft week 3 (dates i
   // After the event: nothing shown, progress does not throw
   at("2027-01-06T10:00:00Z");
   assert.notEqual(w.eval("evoCurrentEvent().id"), "new-year-2027");
-  assert.equal(w.eval("evoNyHtml(evoCurrentEvent())"), "");
+  assert.deepEqual(ev(w, "evoEventSections().map((s) => s.k)").filter((k) => ["games", "midnight"].includes(k)), [], "no empty tile");
   w.eval("evoEventProgress('silhouette', 1); evoEventProgress('killsType', 1, ['fire'])");
   assert.deepEqual(errors, []);
   close();

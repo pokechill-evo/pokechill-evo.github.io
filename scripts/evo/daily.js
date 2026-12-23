@@ -62,7 +62,7 @@ function evoDailyHtml() {
 }
 
 // ---- Quests that say where to go (feedback 16/12): an icon, one line of help, and a tap takes you there ----
-const EVO_QUEST_GO = { kills: "wild", killsType: "wild", alphas: "wild", expeditions: "exp", draftDraws: "draft", draftWins: "draft", bossTries: "boss", eventBoss: "boss" }
+const EVO_QUEST_GO = { kills: "wild", killsType: "wild", alphas: "wild", expeditions: "exp", draftDraws: "draft", draftWins: "draft", bossTries: "weekBoss", eventBoss: "boss" }
 const EVO_QUEST_ICO = { kills: "img/items/pokeball.png", alphas: "img/items/luckyEgg.png", expeditions: "img/items/bag.png", draftDraws: "img/items/ticket.png", draftWins: "img/items/ticket.png", bossTries: "img/items/vs.png", eventBoss: "img/items/vs.png" }
 function evoQuestRow(q) {
   const cur = Math.min(q.goal, q.cur || 0), go = !q.done && !q.locked && EVO_QUEST_GO[q.k]
@@ -76,7 +76,7 @@ function evoQuestRow(q) {
 function evoGo(where) {
   try { evoPopClose() } catch (e) {}
   if (where === "draft") return evoOpenPanel("draft")
-  if (where === "boss") { evoEventView.sec = "boss"; return evoOpenPanel("event") }
+  if (where === "boss" || where === "weekBoss") return evoEventGo(where)
   evoClosePanel()
   try { switchMenu("travel") } catch (e) {}
   try { if (where === "exp" && typeof setExpeditionAreas === "function") setExpeditionAreas(); else setWildAreas() } catch (e) {}

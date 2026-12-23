@@ -2,6 +2,10 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.24", items: [
+    { ico: "festivalTicket", fr: ["L'onglet Événement est plus clair", "Un accueil avec de grandes tuiles, puis un seul sujet par écran. « À faire » montre ce qui t'attend maintenant."],
+      en: ["A clearer Event tab", "A home with big tiles, then one subject per screen. \"To do\" shows what is waiting for you right now."] },
+  ] },
   { v: "1.23", items: [
     { ico: "oldMap", fr: ["L'Expédition sauvage devient un monde", "Marche dans trois terres à explorer, nouvelles à chaque partie. Recrute des Pokémon, trouve des reliques et bats le boss de chaque zone."],
       en: ["The Wild Expedition becomes a world", "Walk through three lands to explore, new every run. Recruit Pokémon, find relics and beat the boss of each zone."] },
