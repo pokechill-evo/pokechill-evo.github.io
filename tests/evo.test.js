@@ -2060,6 +2060,16 @@ test("Battle Frontier floor 6 (23/12): the three teams shown are the three teams
   assert.deepEqual(errors, []); close();
 });
 
+test("shop (23/12): one Revival Herb a week, 200 caps, never above two", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("window.__wk = 100; evoWeekIndex = () => __wk; item.bottleCap.got = 1000; item.revivalHerb.got = 0; shopCategory = 'goods'");
+  const row = () => { w.eval("updateItemShop()"); return !!w.eval("document.querySelector('#shop-listing [data-item=revivalHerb]')"); };
+  const buy = () => w.eval("document.querySelector('#shop-listing [data-item=revivalHerb]').click(); document.querySelector('#tooltipBottom [data-amount=\"1\"]').click()");
+  assert.ok(row()); buy(); assert.deepEqual(ev(w, "[item.revivalHerb.got, item.bottleCap.got]"), [1, 800]);
+  assert.equal(row(), false, "sold out this week"); w.eval("__wk = 101"); assert.ok(row(), "back the next week"); buy();
+  w.eval("__wk = 102"); assert.equal(row(), false, "two in the bag"); assert.deepEqual(errors, []); close();
+});
+
 test("Team Bonds (23/12): a tap explains them, in both languages", async () => {
   const { window: w, close, errors } = await boot();
   w.eval("saved.previewTeams[saved.currentPreviewTeam] = { slot1: { pkmn: 'megaMetagross' }, slot2: { pkmn: 'pikachu' } }; updatePreviewTeam()");
