@@ -2278,6 +2278,9 @@ test("lot 114 (23/12): rifts change every day without repeats, one Enter button,
   const { window: w, close } = await boot();
   assert.ok(w.eval(`[0,1,2,3,4].every((i) => { const base = evoEdDay(), day = evoEdDay, n = evoRiftPool(EVO_RIFTS[i]).length, seen = new Set()
     for (let k = 0; k < n; k++) { evoEdDay = () => base + k; seen.add(evoRiftToday(i)) } evoEdDay = day; return seen.size === n })`), "the whole list goes by before a repeat");
+  w.eval("areas.vsLegendTrainerBrendan.defeated = true; saved.currentArea = undefined; switchMenu('dimension'); evoRiftView.sel = 4; evoDimRifts()");
+  w.eval("(() => { const s = document.querySelector('.evo-rift-stage'); s.ontouchstart({ touches: [{ clientX: 300 }] }); s.ontouchend({ changedTouches: [{ clientX: 100 }] }) })()");
+  assert.equal(w.eval("evoRiftView.sel"), 0, "a swipe goes to the next rift, and from the last to the first");
   w.eval("areas.evoRift = { type: 'evoSocial' }; saved.currentArea = 'evoRift'; exploreActiveMember = 'slot1'; team.slot1.pkmn = { id: 'pikachu' }; pkmn.pikachu.playerHp = 10; evoSocLastSwitch = Date.now(); switchMember('slot2'); switchMember('slot2')");
   assert.equal(w.document.querySelectorAll(".evo-toast.wait").length, 1);
   assert.doesNotMatch(w.document.querySelector(".evo-toast.wait").textContent, /Ligue|League/);
