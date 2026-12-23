@@ -315,13 +315,22 @@ function evoTransferPlan(from, to) {
 // The SAME card changes form (IVs, level, points, Playstyles, origin kept): it is moved, never copied, so every card
 // stays one unique Pokemon. No way back. The old form keeps its base card.
 const EVO_CARD_EVOLVE = { caps: 100 }
+// 23/12: forms the game's data does not list as evolutions (evolve()), so a card could not follow its Pokemon to them.
+const EVO_CARD_FORMS = { mewtwo: ["megaMewtwoY"], groudon: ["groudonPrimal"], kyogre: ["kyogrePrimal"], rayquaza: ["megaRayquaza"],
+  dialga: ["dialgaOrigin"], palkia: ["palkiaOrigin"], giratina: ["giratinaOrigin"], kyurem: ["kyuremBlack", "kyuremWhite"], zygarde50: ["zygarde100"], zygarde100: ["megaZygarde"],
+  necrozma: ["necrozmaDuskMane", "necrozmaDawnWings", "ultraNecrozma"], necrozmaDuskMane: ["ultraNecrozma"], necrozmaDawnWings: ["ultraNecrozma"],
+  zacian: ["zacianCrowned"], zamazenta: ["zamazentaCrowned"], eternatus: ["eternatusEternamax"], calyrex: ["calyrexIce", "calyrexShadow"],
+  urshifuSingle: ["urshifuSingleGmax"], urshifuRapid: ["urshifuRapidGmax"], terapagos: ["terapagosStellar"], floette: ["megaFloette"], floetteEternal: ["megaFloette"],
+  cosmoem: ["solgaleo", "lunala"], zygarde10: ["zygarde50"], magearna: ["megaMagearna"], lucario: ["megaLucarioZ"], absol: ["megaAbsolZ"], darkrai: ["megaDarkrai"], zeraora: ["megaZeraora"], melmetal: ["melmetalGmax"],
+  tornadus: ["tornadusTherian"], thundurus: ["thundurusTherian"], landorus: ["landorusTherian"], enamorus: ["enamorusTherian"], hoopa: ["hoopaUnbound"], shaymin: ["shayminSky"],
+  deoxys: ["deoxysAttack", "deoxysDefense", "deoxysSpeed"], keldeo: ["keldeoResolute"], meloetta: ["meloettaPirouette"] }
 function evoCardEvoTargets(card) {
   if (!card || card.base) return []
   const out = [], seen = new Set([card.sp]), next = [card.sp]
   while (next.length) {
     const id = next.shift()
     let ev; try { ev = pkmn[id]?.evolve?.() } catch { ev = null }
-    for (const k in ev || {}) { const to = ev[k]?.pkmn?.id; if (to && pkmn[to] && !seen.has(to)) { seen.add(to); next.push(to); if (pkmn[to].caught > 0) out.push(to) } }
+    for (const to of [...Object.values(ev || {}).map((e) => e?.pkmn?.id), ...(EVO_CARD_FORMS[id] || [])]) if (to && pkmn[to] && !seen.has(to)) { seen.add(to); next.push(to); if (pkmn[to].caught > 0) out.push(to) }
   }
   return out
 }

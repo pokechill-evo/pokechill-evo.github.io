@@ -1317,6 +1317,17 @@ test("lot 45: training transfer keeps 80% for a fresh card, less for a trained o
   assert.equal(to().train, p.lvl);
   assert.equal(w.eval(`evoPendingUps(evoGetCard("base:${b}"))`), Math.floor(p.lvl / 6), "stat points to assign again");
   assert.equal(w.eval(`item.bottleCap.got`), 1000 - p.caps);
+  // 23/12: only the receiver's Pokemon level blocks: the section names the level to reach
+  const html = (train, lvl, src) => w.eval(`for (const c of evoTrainedCards()) evoMutableCard(c).train = 0; evoMutableCard(evoBaseCard("${a}")).train = ${src};
+    evoMutableCard(evoBaseCard("${b}")).train = ${train}; pkmn["${b}"].level = ${lvl}; evoTransferHtml(evoGetCard("base:${b}"))`);
+  for (const [l, re] of [["fr", /Monte .+ au niveau (\d+) pour/], ["en", /Raise .+ to level (\d+) to/]]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
+    assert.equal(html(0, 1, 30).match(re)?.[1], "3");
+    assert.equal(html(18, 1, 30).match(re)?.[1], "57", "a trained card moved to a low-level form");
+  }
+  assert.ok(html(0, 3, 30).includes("evoTransferClick"), "level reached: the transfer is offered");
+  assert.equal(html(30, 1, 30), "", "level 30: nothing to receive");
+  assert.equal(html(20, 1, 1), "", "too little to give: the level is not the problem");
   close();
 });
 
@@ -1387,6 +1398,14 @@ test("lot 57 (17/12): a card evolves to an owned evolution or Mega, moved not co
   w.eval(`evoAddCard({ uid: "evo2", sp: "scyther", ed: "event", train: 0, ups: [], ps: [], src: "x:1:B", at: 2 }); item.bottleCap.got = 50`);
   assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo2"))`), ["scizor", "megaScizor"]);
   assert.equal(w.eval(`evoCardEvolve("evo2", "scizor")`), null, "not enough caps");
+  // 23/12: forms missing from the game's evolutions (Zacian Crowned, Primals, Origins...)
+  assert.ok(w.eval(`Object.entries(EVO_CARD_FORMS).every(([a, l]) => pkmn[a] && l.every((b) => pkmn[b]))`), "every form exists");
+  w.eval(`pkmn.zacianCrowned.caught = 0; pkmn.zamazentaCrowned.caught = 1; evoCards().cards.evo3 = { uid: "evo3", sp: "zacian", ed: "newyear", train: 18, ups: ["vit", "res", "vit"], ps: [["eclair", "gold"]] }`);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo3"))`), [], "never to another species, nor to a form you do not own");
+  w.eval(`pkmn.zacianCrowned.caught = 1; item.bottleCap.got = 100`);
+  assert.deepEqual(ev(w, `evoCardEvoTargets(evoGetCard("evo3"))`), ["zacianCrowned"]);
+  assert.ok(w.eval(`!!evoCardEvolve("evo3", "zacianCrowned")`));
+  assert.deepEqual(ev(w, `(({ sp, train, ps }) => [sp, train, ps])(evoGetCard("evo3"))`), ["zacianCrowned", 18, [["eclair", "gold"]]], "level and Playstyle kept");
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); const h = w.eval(`evoCardEvoHtml(evoGetCard("evo2"))`); assert.ok(h.includes("evoCardEvoClick") && !/undefined|cevo\./.test(h)) }
   close();
 });
