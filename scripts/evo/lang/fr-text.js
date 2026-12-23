@@ -3512,7 +3512,7 @@ const EVO_FR_TEXT = {"Defeat Elite Four Lance in VS mode to unlock":"Battez Pete
 "New Items!":"Nouveaux objets !",
 "New Pokemon!":"Nouveaux Pokémon !",
 "Tag:":"Étiquette :",
-"Click here to add tags":"Cliquez ici pour ajouter des étiquettes",
+"Click here to add tags":"Ajouter des étiquettes",
 "Base Stats":"Stats de base",
 "IV's Stats":"IV",
 "[Coming Soon]":"[Bientôt]",
