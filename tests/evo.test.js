@@ -1122,6 +1122,29 @@ test("lot 29: snowflakes in the event zone, daily quests popup, cristaux help, m
   close();
 });
 
+test("lot 113 (23/12): Wild Expedition fights start whatever the player's own Pokemon are doing", async () => {
+  const { window: w, close } = await boot();
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; evoState().cristaux = 100; saved.previewTeams.preview1 ||= {}; saved.currentPreviewTeam = 'preview1'; evoRgStart(evoRgStarters()[0]); globalThis.__sp = evoRg().run.team[0].sp");
+  const fight = () => { w.eval("{ const r = evoRg().run; r.sheet = null; r.team[0].hp = 1; evoWxMeet(r, r.ents.find((e) => e.t === 'wild'), true); evoWxChoose(0) }"); return w.eval("saved.currentArea") };
+  const back = () => w.eval("saved.currentArea = undefined; evoWxTeamBack(evoRg().run); evoRg().run.fight = null");
+  w.eval("expeditionState().runs.slot1 = { end: Date.now() + 3600e3, members: [__sp] }");
+  assert.equal(fight(), "evoRogue", "its species is away on a normal Expedition");
+  assert.equal(w.eval("shouldCombatStop()"), true, "nothing moves before the new foe is in"); w.eval("initialiseArea()"); assert.equal(w.eval("shouldCombatStop()"), false); back();
+  w.eval("saved.gamemodNuzlocke = true; pkmn[__sp].nuzlocked = true");
+  assert.equal(fight(), "evoRogue", "Nuzlocke"); back();
+  w.eval("for (const id of ['tooltipBackground', 'pkmn-editor']) document.getElementById(id).style.display = 'flex'");
+  fight(); assert.deepEqual(ev(w, "['tooltipBackground', 'pkmn-editor'].map((id) => document.getElementById(id).style.display)"), ["none", "none"], "a sheet left open would freeze the fight"); back();
+  // the player's own team is still refused
+  w.eval("saved.gamemodNuzlocke = false; saved.previewTeams.preview1 = { slot1: { pkmn: __sp }, slot2: {}, slot3: {}, slot4: {}, slot5: {}, slot6: {} }; saved.currentAreaBuffer = 'evoRogue'; injectPreviewTeam()");
+  assert.ok(!w.eval("saved.currentArea"));
+  // any other refusal goes back to the choice, with nothing lost and the real data restored
+  const lvl = w.eval("pkmn[__sp].level"), coins = w.eval("evoRg().run.coins");
+  w.eval("evoRg().run.team[0].mv = Object.keys(move).filter((m) => move[m].restricted).slice(0, 2)");
+  assert.ok(!fight());
+  assert.deepEqual(ev(w, "[evoRg().run.fight, evoRg().run.sheet.k, evoRg().run.coins, pkmn[__sp].level, saved.currentPreviewTeam]"), [null, "foe", coins, lvl, "preview1"]);
+  close();
+});
+
 test("lot 30: quests say where to go and take you there", async () => {
   const { window: w, close } = await boot();
   const h = w.eval("evoDailyHtml()");

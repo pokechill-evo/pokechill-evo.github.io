@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.24 — 7.45.1-evo] — 2026-12-23
+
+### Corrigé
+- Expédition sauvage : les combats ne se lançaient plus si un Pokémon de l'équipe prêtée était en balade dans les Expéditions classiques, ou éliminé en mode Nuzlocke. Un combat refusé ramène maintenant au choix, sans rien perdre.
+- Expédition sauvage : une fiche ou un message resté ouvert derrière la carte ne fige plus le combat.
+- Expédition sauvage : une défaite n'élimine plus tes vrais Pokémon en mode Nuzlocke.
+
 ## [Evo 1.24 — 7.45.0-evo] — 2026-12-23
 
 ### Modifié
