@@ -19,6 +19,9 @@ const EVO_STRINGS = {
     "bond.hint": "Bulwark: include a Pokemon with exceptional defenses. Coverage: six Pokemon spanning ten types.",
     "bond.bulwark": "Bulwark",
     "bond.bulwark.info": "A Pokemon with exceptional defenses shields the whole team: everyone takes less damage and tires more slowly",
+    "bond.on": "active", "bond.who": "Thanks to {names}",
+    "bond.bulwark.how": "The whole team takes 15% less damage and tires 15% more slowly. Needs a Pokémon with at least 9 stars in Defense + Special Defense.",
+    "bond.coverage.how": "The whole team deals 10% more damage. Needs six Pokémon with at least 10 different types.",
     "bond.coverage": "Coverage",
     "bond.coverage.info": "Six Pokemon spanning at least ten different types hit harder together",
 
@@ -810,6 +813,9 @@ const EVO_STRINGS = {
     "bond.hint": "Bastion : incluez un Pokémon aux défenses exceptionnelles. Couverture : six Pokémon couvrant dix types.",
     "bond.bulwark": "Bastion",
     "bond.bulwark.info": "Un Pokémon aux défenses exceptionnelles protège toute l'équipe : chacun subit moins de dégâts et se fatigue moins vite",
+    "bond.on": "actif", "bond.who": "Grâce à {names}",
+    "bond.bulwark.how": "Toute l'équipe subit 15 % de dégâts en moins et se fatigue 15 % moins vite. Il faut un Pokémon avec au moins 9 étoiles en Défense + Défense Spé.",
+    "bond.coverage.how": "Toute l'équipe fait 10 % de dégâts en plus. Il faut six Pokémon avec au moins 10 types différents.",
     "bond.coverage": "Couverture",
     "bond.coverage.info": "Six Pokémon couvrant au moins dix types différents frappent plus fort ensemble",
 
