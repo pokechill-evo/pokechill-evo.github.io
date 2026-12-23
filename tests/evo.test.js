@@ -1032,64 +1032,74 @@ test("lot 25: Z-A stones, login streak, event exchange, chapters, Playstyle paci
   close();
 });
 
-test("lot 26: Wild Expedition, a run that never changes the real save", async () => {
-  const { window: w, close } = await boot();
-  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay(); evoEd()");
+test("lot 26: Wild Expedition (world of 23/12), a run that never changes the real save", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("for (const k in EVO_PASS_POINTS) EVO_PASS_POINTS[k] = 0; evoStreakState().day = evoEdDay(); evoEd(); saved.tutorial = false; saved.currentArea = undefined");
   w.eval("areas.vsPokemonProfessorOak.defeated = false; delete evoState().admin; evoState().cristaux = 100");
   assert.equal(w.eval("evoRgStart(evoRgStarters()[0])"), false, "endgame: locked before Professor Oak");
   assert.match(w.eval("evoRogueHtml()"), /evo-rift-lock/);
   w.eval("areas.vsPokemonProfessorOak.defeated = true");
-  const st = ev(w, "evoRgStarters()");
-  assert.equal(st.length, 3); assert.equal(new Set(st).size, 3);
-  assert.equal(w.eval("evoRgStart('mewtwo')"), false, "only today's starters");
-  const sp = st[0], before = w.eval(`JSON.stringify({ l: pkmn.${sp}.level, c: pkmn.${sp}.caught, iv: pkmn.${sp}.ivs, m: pkmn.${sp}.moves })`);
+  const st = ev(w, "evoRgStarters()"), sp = st[0];
+  assert.equal(new Set(st).size, 3); assert.equal(w.eval("evoRgStart('mewtwo')"), false, "only today's starters");
+  const real = () => w.eval(`JSON.stringify([pkmn.${sp}.level, pkmn.${sp}.caught, pkmn.${sp}.ivs, pkmn.${sp}.moves, pkmn.${sp}.ability])`), before = real();
   w.eval("evoState().cristaux = 10"); assert.equal(w.eval(`evoRgStart("${sp}")`), false, "entry fee: 15 cristaux");
-  w.eval("evoState().cristaux = 100"); w.eval(`evoRgStart("${sp}")`);
-  assert.equal(w.eval("evoState().cristaux"), 85, "the fee is paid");
-  // waves grow: more foes, higher levels, the 10th is a boss
-  const f1 = ev(w, "evoRgFoes(evoRg().run, 1)"), f9 = ev(w, "evoRgFoes(evoRg().run, 9)"), f10 = ev(w, "evoRgFoes(evoRg().run, 10)");
-  assert.ok(f1.length === 1 && f1[0].lvl === 20); assert.ok(f10.length > f9.length && f10[0].lvl > f9[0].lvl);
-  assert.equal(JSON.stringify(ev(w, "evoRgFoes(evoRg().run, 4)")), JSON.stringify(ev(w, "evoRgFoes(evoRg().run, 4)")), "a wave is the same on retry");
-  // a battle loadout, then the real data comes back
-  w.eval("evoRgLoadout(evoRg().run)");
+  w.eval("evoState().cristaux = 100"); assert.equal(w.eval(`evoRgStart("${sp}")`), true); assert.equal(w.eval("evoState().cristaux"), 85);
+  // the run survives a save: plain data, and the choice on screen is kept
+  assert.deepEqual(ev(w, "evoRg().run"), JSON.parse(JSON.stringify(ev(w, "evoRg().run"))));
+  // a fight: run data in, health carried over, relics, nothing given, then the real data comes back
+  w.eval("saved.previewTeams.preview1 ||= {}; saved.currentPreviewTeam = 'preview1'; const r = evoRg().run; globalThis.__e = r.ents.find((e) => e.t === 'wild'); r.team[0].hp = 0.5; evoWxMeet(r, __e)");
+  assert.equal(w.eval("evoWxStep(7, 28)"), false, "no walking while a choice is open");
+  w.eval("afkSeconds = 60"); assert.equal(w.eval("evoWxChoose(0)"), true); assert.equal(w.eval("saved.currentArea"), "evoRogue"); assert.equal(w.eval("afkSeconds"), 0, "time away on the map does not skip the fight");
   assert.equal(w.eval(`pkmn.${sp}.level`), 20); assert.equal(w.eval(`pkmn.${sp}.ivs.atk`), 3);
-  w.eval("saved.currentArea = 'evoRogue'");
   assert.equal(JSON.stringify(ev(w, `evoEquippedCard("${sp}").ps`)), "[]", "no Playstyle in a run");
   const caught = w.eval(`pkmn.${sp}.caught`); w.eval(`givePkmn(pkmn.${sp}, 5)`); assert.equal(w.eval(`pkmn.${sp}.caught`), caught, "nothing leaves the run");
-  w.eval("saved.currentArea = null; evoRgAfter(true)");
-  assert.equal(w.eval(`JSON.stringify({ l: pkmn.${sp}.level, c: pkmn.${sp}.caught, iv: pkmn.${sp}.ivs, m: pkmn.${sp}.moves })`), before, "real data restored");
-  assert.equal(w.eval("evoRg().run.wave"), 2);
-  const offer = ev(w, "evoRg().run.offer");
-  assert.ok(offer.length >= 2 && offer.length <= 3);
-  const ci = offer.findIndex((o) => o.k === "catch"), lv = offer.findIndex((o) => o.k === "lvlTeam");
-  if (ci >= 0) { w.eval(`evoRgPick(${ci})`); assert.equal(w.eval("evoRg().run.team.length"), 2); }
-  else if (lv >= 0) { w.eval(`evoRgPick(${lv})`); assert.equal(w.eval("evoRg().run.team[0].lvl"), 24); }
-  else w.eval("evoRgPick(0)");
-  assert.equal(w.eval("evoRg().run.offer"), null);
-  // setbacks after waves 5, 15, 25; the Pact raises the foes too
-  w.eval("evoRg().run.foeLv = 0"); const lv5 = ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl; // a random offer picked above may already have raised the foes
-  w.eval("evoRg().run.foeLv = 0; evoRgSetback(evoRg().run, () => 0)"); // "foes"
-  assert.equal(ev(w, "evoRgFoes(evoRg().run, 6)")[0].lvl, lv5 + 3);
-  w.eval("evoRg().run.offer = [{ k: 'pact' }]; const L = evoRg().run.team[0].lvl; evoRgPick(0); globalThis.__L = L");
-  assert.equal(w.eval("evoRg().run.team[0].lvl - __L"), 6); assert.equal(w.eval("evoRg().run.foeLv"), 7);
-  w.eval("evoRg().run.wave = 5; evoRgLoadout(evoRg().run); evoRgAfter(true)");
-  assert.ok(w.eval("evoRg().run.setback && evoRg().run.offer.length > 0"), "a setback comes with the bonuses after wave 5");
-  w.eval("evoRgPick(0)"); w.eval("evoRg().run.foeLv = 0");
-  // reaching wave 10 keeps the starter; the first run of the day pays, the next one does not
-  w.eval(`pkmn.${sp}.caught = 0; evoRg().run.wave = 11`);
-  const cr = w.eval("evoState().cristaux");
-  w.eval("evoRgQuit()");
-  assert.equal(w.eval("evoState().cristaux") - cr, 30, "stopped by yourself: 10 waves x 3 cristaux, all kept");
-  assert.ok(w.eval(`pkmn.${sp}.caught > 0`), "the starter is yours after wave 10");
-  assert.equal(w.eval("evoRg().best"), 10);
-  w.eval(`evoRgStart("${st[1]}"); evoRg().run.wave = 6; evoRgQuit()`);
-  assert.equal(w.eval("evoState().cristaux") - cr, 15, "one paid run a day (the second run only cost its fee)");
-  // a loss keeps half
-  w.eval(`evoRg().day = -1; evoRgStart("${st[2]}"); evoRg().run.wave = 11; evoRgLoadout(evoRg().run); evoRgAfter(false)`);
-  assert.equal(w.eval("evoState().cristaux") - cr, 15 - 15 + 15, "lost after 10 waves: 15 cristaux, half of 30");
-  assert.equal(w.eval("evoRg().last.lost"), true);
-  for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`); w.eval("evoOpenPanel('rogue')"); assert.ok(!/undefined|rg\.\w|tab\.rogue/.test(w.eval("document.getElementById('evo-panel').innerHTML")), l); }
-  close();
+  w.eval(`team.slot1.pkmn = pkmn.${sp}; setPkmnTeamHp()`); assert.ok(Math.abs(w.eval(`pkmn.${sp}.playerHp / pkmn.${sp}.playerHpMax`) - 0.5) < 0.01, "health is carried from one fight to the next");
+  const hit = ev(w, "evoMasteryAttack(100, 'tackle', 'normal')"); w.eval("evoRg().run.rel.push('band')"); assert.ok(Math.abs(w.eval("evoMasteryAttack(100, 'tackle', 'normal')") - hit * 1.25) < 0.01, "Choice Band relic");
+  w.eval(`pkmn.${sp}.playerHp = pkmn.${sp}.playerHpMax * 0.4; areas.evoRogue.defeated = true; leaveCombat()`);
+  assert.equal(real(), before, "real data restored"); assert.equal(w.eval("saved.currentPreviewTeam"), "preview1");
+  assert.deepEqual(ev(w, "[evoRg().run.won, evoRg().run.sheet.k, evoRg().run.team[0].lvl, Math.round(evoRg().run.team[0].hp * 100)]"), [1, "recruit", 21, 40]);
+  w.eval("evoRg().run.sheet.sp = 'zubat'; evoWxChoose(0)"); assert.equal(w.eval("evoRg().run.team.length"), 2);
+  // leaving a fight costs half the coins; the foe stays
+  w.eval("evoRg().run.coins = 100; globalThis.__e = evoRg().run.ents.find((e) => e.t === 'trainer'); evoWxMeet(evoRg().run, __e, true)");
+  assert.equal(w.eval("evoWxChoose(1)"), false, "a trainer who saw you cannot be avoided"); w.eval("evoWxChoose(0); evoRg().run.team.forEach((m) => (pkmn[m.sp].playerHpMax = 100, pkmn[m.sp].playerHp = 50)); leaveCombat()");
+  assert.deepEqual(ev(w, "[evoRg().run.coins, evoRg().run.ents.includes(__e), evoRg().run.fight]"), [50, true, null]);
+  // the first boss: next zone, and the starter is yours at the end; first run of the day pays, the next one does not
+  w.eval(`pkmn.${sp}.caught = 0; evoRg().run.fight = evoRg().run.ents.find((e) => e.t === "boss").id; evoRgAfter(true)`);
+  assert.deepEqual(ev(w, "[evoRg().run.z, evoWxDone(evoRg().run)]"), [1, 10]);
+  const cr = w.eval("evoState().cristaux"); w.eval("evoRgQuit()");
+  assert.equal(w.eval("evoState().cristaux") - cr, 30, "stopped by yourself: 10 steps x 3 cristaux, all kept"); assert.ok(w.eval(`pkmn.${sp}.caught > 0`)); assert.equal(w.eval("evoRg().best"), 10);
+  w.eval(`evoRgStart("${st[1]}"); evoRg().run.won = 6; evoRgQuit()`); assert.equal(w.eval("evoState().cristaux") - cr, 15, "one paid run a day");
+  // nobody left standing: the run is over and pays half
+  w.eval(`evoRg().day = -1; evoRgStart("${st[2]}"); evoRg().run.z = 1; evoWxMeet(evoRg().run, evoRg().run.ents.find((e) => e.t === "wild")); evoWxChoose(0); pkmn["${st[2]}"].playerHp = 0; leaveCombat()`);
+  assert.equal(w.eval("evoState().cristaux") - cr, 15); assert.deepEqual(ev(w, "[evoRg().run, evoRg().last.lost]"), [null, true]);
+  // a run of the old 30 waves is closed and paid back, its Pokemon put back as they were
+  w.eval(`evoRg().run = { seed: 1, wave: 7, team: [{ sp: "${sp}", lvl: 30, iv: 3 }], snap: { ${sp}: { level: 77 } } }; evoRgFix()`);
+  assert.deepEqual(ev(w, `[evoRg().run, evoState().cristaux - ${cr}, pkmn.${sp}.level]`), [null, 30, 77]);
+  assert.deepEqual(errors, []); close();
+});
+
+test("Wild Expedition (23/12): every world can be finished, every choice works in both languages", async () => {
+  const { window: w, close, errors } = await boot();
+  w.eval("areas.vsPokemonProfessorOak.defeated = true; evoState().cristaux = 1000; saveGame = () => {}; evoRgStart(evoRgStarters()[0])");
+  const bad = ev(w, `(() => { const out = []; for (let i = 0; i < 90; i++) { const r = evoRg().run; r.seed = i * 31337; r.z = i % 3; evoWxBuild(r)
+    const boss = r.ents.find((e) => e.t === "boss"), m = evoWxReach(r, r.p, (x, y) => { const e = evoWxEnt(r, x, y); return e && !["wild", "coin"].includes(e.t) })
+    if (!m.has(boss.y * 15 + boss.x)) out.push(i + " boss closed"); if (r.ents.some((e) => !evoWxWalk(r, e.x, e.y))) out.push(i + " in a wall"); if (r.ents.filter((e) => e.t === "chest").length < 1) out.push(i + " no chest")
+    if (r.ents.some((e) => (e.foes || []).some((s) => !pkmn[s]?.bst))) out.push(i + " unknown Pokemon") } return out })()`);
+  assert.deepEqual(bad, []);
+  assert.equal(ev(w, "(() => { const r = evoRg().run, a = JSON.stringify(r.map); evoWxBuild(r); return a === JSON.stringify(r.map) })()"), true, "same seed, same world");
+  // night: everything is stronger, the boss twice as much
+  const n = ev(w, "(() => { const r = evoRg().run, b = r.ents.find((e) => e.t === 'boss'), x = evoWxLvl(r, b); r.step = 79; evoWxPass(r, 1); return [evoWxNight(r), evoWxLvl(r, b) - x] })()"); assert.deepEqual(n, [true, 2]);
+  for (const l of ["fr", "en"]) {
+    w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}")`);
+    const html = ev(w, `(() => { const r = evoRg().run, id = (t) => r.ents.find((e) => e.t === t)?.id; r.team[0].hp = 0.1; r.coins = 500
+      return [{ k: "recruit", sp: "zubat", lvl: 9 }, { k: "bonus" }, { k: "relic", l: Object.keys(EVO_WX.relics) }, { k: "camp" }, { k: "shop" }, { k: "stone", e: id("stone") }, { k: "foe", e: id("trainer") }, { k: "foe", e: id("boss") }].map((s) => { r.sheet = s; const x = evoWxSheet(r); r.sheet = null; return [x.h, x.p, x.close, x.o.map((o) => o.slice(0, 3))] }) })()`);
+    assert.ok(!/undefined|wx\.|\{\w+\}/.test(JSON.stringify(html)), l + JSON.stringify(html));
+    w.eval("evoOpenPanel('rogue')"); const p = w.eval("document.getElementById('evo-panel').innerHTML"); assert.ok(!/undefined|>rg\.|wx\.\w+[<. ]|\{\w+\}/.test(p.replace(/onclick="[^"]*"/g, "")), l);
+    w.eval("globalThis.__r = evoRg().run; evoRg().run = null; evoRg().last = { cleared: 12, got: [], lost: true }; evoOpenPanel('rogue')"); assert.ok(!/undefined|>rg\.|\{\w+\}/.test(w.eval("document.getElementById('evo-panel').innerHTML"))); w.eval("evoRg().run = __r");
+  }
+  // every icon of a choice exists
+  for (const i of ev(w, "[...Object.values(EVO_WX.relics), ...Object.values(EVO_WX_ICON), 'vs', 'gift', 'ancientKeystone', 'brendan', ...EVO_WX.zones.flatMap((z) => [...z.tr, ...z.wild, ...z.foe, ...z.boss])].map(evoWxImg)")) assert.ok(fs.existsSync(path.join(__dirname, "..", i)), i);
+  assert.deepEqual(errors, []); close();
 });
 
 test("lot 29: snowflakes in the event zone, daily quests popup, cristaux help, milestones, rogue greyed", async () => {
@@ -2202,8 +2212,8 @@ test("lot 101: a Pokemon given outside the end screen is counted once (Wild Expe
     window.__fight = () => { evoSocFill(evoSocArea("evoSim", "sim", "youngster"), [{ sp: "caterpie", lvl: 5, mv: ["tackle"] }]); saved.currentArea = "evoSim"; leaveCombat() }
     window.__zero = (sp) => { pkmn[sp].caught = 0; for (const k in pkmn[sp].ivs) pkmn[sp].ivs[k] = 0 }`);
   const once = (sp, why) => { assert.equal(w.eval(`pkmn["${sp}"].caught`), 1, why + ": given at once"); w.eval("__fight()"); assert.equal(w.eval(`pkmn["${sp}"].caught`), 1, why + ": the next end screen does not count it again") };
-  // the real path: a fight lost after wave 10, then any other fight
-  const st = w.eval("evoRgStarters()[0]"); w.eval(`__zero("${st}"); evoRgStart("${st}"); evoRg().run.wave = 11; evoRgFight()`);
+  // the real path: a fight lost after the first boss, then any other fight
+  const st = w.eval("evoRgStarters()[0]"); w.eval(`__zero("${st}"); evoRgStart("${st}"); evoRg().run.z = 1; evoWxMeet(evoRg().run, evoRg().run.ents.find((e) => e.t === "wild")); evoWxChoose(0); pkmn["${st}"].playerHp = 0`);
   assert.equal(w.eval("saved.currentArea"), "evoRogue"); w.eval("leaveCombat()"); once(st, "starter");
   const g = w.eval("evoRiftPool(EVO_RIFTS[2])[0]"); w.eval(`__zero("${g}"); evoRiftState().mush = 3; evoMushTrade("${g}")`); once(g, "mushrooms");
   w.eval(`__zero("mew"); evoZoneState().pot = { caps: 0, cr: 0, items: [], pk: ["mew"] }; evoZoneBank()`); once("mew", "Frontier pot");

@@ -29,15 +29,6 @@
 .evo-steps > li::before { content: counter(s); position: absolute; left: 0; top: -.05em; width: 1.7em; height: 1.7em; border-radius: 50%; background: #4b5f64; border: 1px solid var(--evo-steel); text-align: center; line-height: 1.7em; font-weight: 700; color: #f3ead2; }
 .evo-hero .md-button:not(.md-button--primary) { color: #f3ead2; border-color: #f3ead2aa; }
 /* Wild Expedition page: the 30-wave path and win/risk cards */
-.evo-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: .8rem 0 .4rem; }
-.evo-track span { display: flex; align-items: center; justify-content: center; height: 2.2rem; border-radius: .4rem; font-size: .75rem; font-weight: 700; color: #d8d0bb; background: linear-gradient(180deg, #4b5f6455, #2c323455); border: 1px solid #8fb7c955; }
-.evo-track span.boss { color: #1b1b1b; background: linear-gradient(180deg, #f2d47a, #c9a227); border-color: #f2d47a; }
-.evo-track span.bad { color: #fff; background: linear-gradient(180deg, #c0504d, #7d2b2a); border-color: #ff8a80; }
-.evo-track span.gift { box-shadow: 0 0 0 2px #7be3a4, 0 0 10px #7be3a488; }
-.evo-legend { font-size: .75rem; color: #c9c2b0; margin-bottom: .8rem; }
-.evo-legend .k { display: inline-block; width: .9rem; height: .9rem; border-radius: .2rem; vertical-align: -.15rem; margin: 0 .25rem 0 .8rem; }
-.evo-legend .k:first-child { margin-left: 0; }
-.evo-legend .k.boss { background: #c9a227; } .evo-legend .k.bad { background: #c0504d; } .evo-legend .k.gift { box-shadow: 0 0 0 2px #7be3a4; }
 .md-typeset .grid > .card.evo-good { border-left: 4px solid #7be3a4; background: linear-gradient(180deg, #7be3a414, #0000); }
 .md-typeset .grid > .card.evo-bad { border-left: 4px solid #ff8a80; background: linear-gradient(180deg, #ff8a8014, #0000); }
 .md-typeset .tag.bad { background: #c0504d; color: #fff; border: 0; }
