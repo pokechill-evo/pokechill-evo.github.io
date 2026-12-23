@@ -2,6 +2,15 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.42.3-evo] — 2026-12-23
+
+### Ajouté
+- Une carte peut suivre son Pokémon vers les formes qui manquaient : Primo, Originelles, Épée et Bouclier Suprêmes, Méga-Rayquaza, Méga-Mewtwo Y, fusions de Necrozma, Kyurem et Sylveroy, formes Totémiques… Même carte, mêmes IV, niveau et Playstyles.
+- Fiche d'une carte : si le Pokémon est trop bas niveau pour recevoir de l'entraînement, le niveau à atteindre s'affiche.
+
+### Modifié
+- Méga-Dimension : les boss ★★★★★ frappent 15 % plus fort. Leurs PV et les autres étoiles ne changent pas.
+
 ## [Evo 1.22 — 7.42.2-evo] — 2026-12-23
 
 ### Modifié

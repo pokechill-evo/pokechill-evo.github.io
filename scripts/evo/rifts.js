@@ -14,7 +14,7 @@ const EVO_RIFTS = [
   { lvl: 100, bars: 4, hp: 398000, cr: 10, pool: ["mewtwo", "lugia", "hooh", "groudon", "kyogre", "rayquaza", "dialga", "palkia", "giratina", "reshiram", "zekrom", "kyurem", "xerneas", "yveltal", "zygarde50", "solgaleo", "lunala", "necrozma", "zacian", "zamazenta", "eternatus", "koraidon", "miraidon", "terapagos"] },   { lvl: 100, bars: 4, hp: 550000, cr: 15, mush: true, pool: ["venusaurGmax", "charizardGmax", "blastoiseGmax", "butterfreeGmax", "pikachuGmax", "meowthGmax", "machampGmax", "gengarGmax", "kinglerGmax", "laprasGmax", "eeveeGmax", "snorlaxGmax", "garbodorGmax", "rillaboomGmax", "cinderaceGmax", "inteleonGmax", "corviknightGmax", "orbeetleGmax", "drednawGmax", "coalossalGmax", "appletunGmax", "sandacondaGmax", "toxtricityGmax", "centiskorchGmax", "hattereneGmax", "grimmsnarlGmax", "alcremieGmax", "copperajahGmax", "duraludonGmax"] },
   // 17/12 (tester's list): forms that are in the game's data but could be obtained nowhere join tiers 4 and 5.
   { lvl: 100, bars: 5, hp: 800000, cr: 20, pool: ["necrozmaDuskMane", "necrozmaDawnWings", "kyuremBlack", "kyuremWhite", "calyrexIce", "calyrexShadow", "dialgaOrigin", "palkiaOrigin", "giratinaOrigin", "megaLatios", "megaLatias", "megaHeatran", "urshifuSingleGmax", "urshifuRapidGmax", "zacianCrowned", "zamazentaCrowned"] },
-  { lvl: 100, bars: 5, hp: 1000000, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar", "eternatusEternamax"] },
+  { lvl: 100, bars: 5, hp: 1000000, pow: 1.15, cr: 25, pool: ["megaRayquaza", "megaZygarde", "ultraNecrozma", "groudonPrimal", "kyogrePrimal", "megaMewtwoX", "megaMewtwoY", "terapagosStellar", "eternatusEternamax"] },
 ]
 // 22/12 (tester): health bars raised, 4 for tiers 2-3 and the event, 5 for tiers 4-5 (Mega Gyarados beat them all).
 // Daily cristaux halved on 15/12 (tools/economy-sim-1215.js: the rifts were the biggest source, 180 a day).
@@ -109,6 +109,7 @@ function evoRiftBattle(i) {
   const hard = evoRiftHard(sp) // 16/12: the stone is won against a stronger version, one more health bar (3 at least)
   area.difficulty = EVO_RIFT_DIFF[evoRiftBars(r, hard)] // the number of bars shown
   area.evoHp = evoRiftHp(r, hard) // lower than the game's raids at 4-5 bars
+  area.evoPow = r.pow // the area is reused: always reset
   evoRiftFrom = i
   evoSocStart("evoRift", { kind: "rift", i, sp, day: evoEdDay(), hard })
   return true

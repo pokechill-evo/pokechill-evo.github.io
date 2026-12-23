@@ -847,6 +847,7 @@ test("lot 18 (15/12): sheets above the panels, Event in 3 tabs, rift Pokemon get
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
   assert.equal(w.eval("areas.evoRift.evoHp"), 1000000, "23/12: 5-star rifts have their own, reachable HP");
+  assert.deepEqual(ev(w, "[areas.evoRift.evoPow, EVO_RIFTS.map((r) => r.pow || 1)]"), [1.15, [1, 1, 1, 1, 1.15]], "23/12: only 5-star bosses hit 15% harder");
   assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r)))")), [139300, 398000, 550000, 800000, 1000000], "each star is harder than the one before");
   assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r, true)))")), [398000, 398000, 550000, 800000, 1000000], "the stronger version is never easier");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
