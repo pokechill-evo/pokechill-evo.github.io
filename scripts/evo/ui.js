@@ -245,7 +245,7 @@ function evoEventSections(ev = evoCurrentEvent()) {
   const done = ev.objectives.filter((o) => st.claimed[o.id]).length, img = (id) => "img/items/" + id + ".png"
   return [
     { k: "goals", ico: img("festivalTicket"), n: done + "/" + ev.objectives.length, end: done === ev.objectives.length, parts: [
-      { k: "goals", html: () => evoChapterHtml(ev) + evoEventGoalsHtml(ev, st) },
+      { k: "goals", html: () => evoChapterHtml(ev) + '<div class="evo-ev-goals">' + evoEventGoalsHtml(ev, st) + "</div>" },
       { k: "pass", html: () => evoPassHtml(ev) }] },
     { k: "boss", ico: "img/trainers/" + evoEvbSprite(ev) + ".png", n: won + "/" + EVO_EVB.length, parts: [
       { k: "champion", todo: won < EVO_EVB.length || evb.day !== day, html: () => evoEvbHtml() },
@@ -279,14 +279,18 @@ function evoEventTab() {
     const tabs = sec.parts.length > 1 ? `<div class="evo-ed-tabs">${sec.parts.map((x) => `<button class="evo-ed-tab ${x === p ? "on" : ""}" onclick="evoEventGo('${sec.k}', '${x.k}')">${x.label || t("event.p." + x.k)}${x.todo ? '<i class="evo-dot"></i>' : ""}</button>`).join("")}</div>` : ""
     return `<div class="evo-event-bar"><button class="evo-btn" onclick="evoEventGo()">‹ ${t("event.back")}</button><b>${t("event.s." + sec.k)}</b></div>${tabs}${p.html()}`
   }
-  const tile = (s) => { const todo = s.parts.some((p) => p.todo), state = todo ? "todo" : s.end || (s.week && !todo) ? "done" : ""
-    return `<button class="evo-ev-tile ${state}" onclick="${s.go || `evoEventGo('${s.k}')`}"><img src="${s.ico}" alt=""><b>${t("event.s." + s.k)}</b><small>${t("event.d." + s.k)}</small>
-      <span class="evo-ev-state">${s.n ? `<em>${s.n}</em>` : ""}${state ? `<strong>${t("event." + state)}</strong>` : ""}</span></button>` }
-  return `<div class="evo-event-head ed-${ev.edition || "event"}"><div><h2>${evoEsc(evoEventName(ev))}</h2>
-      <div class="evo-hint">⏱ ${t("event.ends", { time: evoEdLeft(Number(new Date(ev.end)) - Date.now()) })} · ${ev.types.map((tp) => `<img class="evo-type" src="img/icons/${tp}.svg" alt="${evoTypeName(tp)}" style="background:${returnTypeColor(tp)}">`).join("")}</div></div></div>
-    <div class="evo-ev-grid">${all.filter((s) => !s.week).map(tile).join("")}</div>
-    <h3>${t("event.always")}</h3>
-    <div class="evo-ev-grid">${all.filter((s) => s.week).map(tile).join("")}</div>`
+  // 23/12 ("not pretty, we get lost"): the event as a place. The boss in the middle, a medal per activity (ring = progress, "!" = something to do), one button that always says what is next.
+  const tile = (s) => { const todo = s.parts.some((p) => p.todo), [a, b] = (s.n || "").split("/")
+    return `<button class="evo-ev-tile ${todo ? "todo" : s.end || s.week ? "done" : ""}" onclick="${s.go || `evoEventGo('${s.k}')`}"><span style="--p:${b ? (a / b) * 100 : 0}%"><img src="${s.ico}" alt=""></span><b>${t("event.s." + s.k)}</b>${s.n ? `<small>${s.n}</small>` : ""}</button>` }
+  const boss = all.find((s) => s.k === "boss"), order = ["midnight", "games", "gallery", "boss", "daily", "trial", "weekBoss"]
+  const next = order.map((k) => all.find((s) => s.k === k)).filter(Boolean).flatMap((s) => s.parts.filter((p) => p.todo).map((p) => ({ s, p })))[0]
+  return `<div class="evo-ev-home ed-${ev.edition || "event"}" style="--bg:url('../img/bg/${evoZoneSync().background}.png')">
+    <div class="evo-ev-sky"><i></i><i></i><i></i></div>
+    <h2>${evoEsc(evoEventName(ev))}</h2><span class="evo-ev-time">⏱ ${evoEdLeft(Number(new Date(ev.end)) - Date.now())}</span>
+    <button class="evo-ev-boss ${boss.parts.some((p) => p.todo) ? "todo" : ""}" onclick="evoEventGo('boss')"><img src="${boss.ico}" alt=""><b>${t("event.s.boss")}</b><span>${EVO_EVB.map((d) => `<i class="${evoEvbState(ev).won[d.k] ? "on" : ""}">★</i>`).join("")}</span></button>
+    <div class="evo-ev-grid">${all.filter((s) => !s.week && s.k !== "boss").map(tile).join("")}</div>
+    <div class="evo-ev-grid week">${all.filter((s) => s.week).map(tile).join("")}</div>
+    ${next ? `<button class="evo-rift-go evo-ev-next" onclick="${next.s.go || `evoEventGo('${next.s.k}', '${next.p.k}')`}"><small>${t("event.next")}</small>${t("event.s." + next.s.k)}${next.s.parts.length > 1 ? " · " + (next.p.label || t("event.p." + next.p.k)) : ""} ›</button>` : `<div class="evo-ev-alldone">✔ ${t("event.allDone")}</div>`}</div>`
 }
 
 // ---------- Draft (event Draft, scripts/evo/edraft.js) ----------

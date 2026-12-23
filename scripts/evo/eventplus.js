@@ -81,11 +81,11 @@ function evoEvbHtml() {
     const f = d.k === "extreme" && EVO_EVB_FIELD[ev.types[0]] ? ` · ${t("boss.f." + EVO_EVB_FIELD[ev.types[0]])}` : ""
     return `<div class="evo-evb-row ${done ? "done" : ""} ${open ? "" : "locked"}">
       <div><b>${done ? "✔ " : ""}${t("evb." + d.k)}</b> <small>${t("evb.lvl", { lvl: d.lvl })}${f}</small> ${open && !done ? evoGenChip(evoGenReco(d.lvl)) : ""}<div class="evo-hint">${reward}</div></div>
-      ${open ? `<div class="evo-btn" onclick="evoEvbBattle(${i})">${t("boss.fight")}</div>` : `<span class="evo-hint">${t("evb.locked")}</span>`}</div>`
+      ${open ? `<div class="evo-btn" onclick="evoEvbBattle(${i})">${t("boss.fight")}</div>` : `<span title="${t("evb.locked")}">🔒</span>`}</div>`
   }).join("")
   return `<div class="evo-boss evo-evb">
     <div class="evo-boss-head"><img class="evo-boss-trainer" src="img/trainers/${evoEvbSprite(ev)}.png" alt=""><div>
-      <h3>${evoEsc(evoEvbName(ev))}</h3><div class="evo-hint">${t("evb.rule")}</div></div></div>
+      <h3>${evoEsc(evoEvbName(ev))}</h3></div></div>
     <div class="evo-boss-team">${team.map(evoVsTile).join("")}</div>
     ${rows}</div>`
 }

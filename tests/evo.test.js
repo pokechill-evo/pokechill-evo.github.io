@@ -867,7 +867,7 @@ test("lot 18 (15/12): sheets above the panels, Event home then one subject per s
   assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier3difficulty"), "stronger version: one more bar");
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).every(sp => returnPkmnDivision(pkmn[sp]) === 'S') && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).includes('megaScrafty') && evoRiftPool(EVO_RIFTS[3]).includes('urshifuRapidGmax')"));
-  assert.match(w.eval("evoRiftsTab()"), /evo-rift-hard/);
+  assert.doesNotMatch(w.eval("evoRiftsTab()"), /renforc|stronger/i, "23/12: the \"3 bars\" label is gone, the mechanic stays");
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })");
   assert.equal(w.eval("item.clefablite.got"), 2, "the stone against the stronger version");
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })"); assert.equal(w.eval("item.clefablite.got"), 3, "19/12: one stone per win");
@@ -1575,7 +1575,7 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
   w.eval("item.rustedSword.got = 0; delete evoRiftState().won.zacianCrowned; delete (evoRiftState().held || {}).zacianCrowned; pkmn.zacianCrowned.caught = 0; evoRiftWin({ i: 3, sp: 'zacianCrowned' })");
   assert.equal(w.eval("item.rustedSword.got + ':' + (pkmn.zacianCrowned.newPokemon === true)"), "1:true", "first win: the Pokemon and one sword, not two");
   assert.equal(w.eval("pkmn.zacianCrowned.caught"), 0, "23/12: only the end screen counts it (counted twice, it showed IVs up, not New)");
-  assert.match(w.eval("(evoRiftView.sel = 3, evoRiftToday = () => \"zacianCrowned\", evoRiftsTab())"), /5 (bars|barres)/, "23/12: the stronger version has 5 bars in 4 stars, not 3");
+  assert.match(String(w.eval("evoRiftBars(EVO_RIFTS[3], true)")), /^5$/, "23/12: the stronger version has 5 bars in 4 stars, not 3");
   assert.equal(w.eval("evoRiftHard('zacianCrowned')"), true, "then farmed against the stronger version");
   assert.equal(w.eval("localStorage.setItem(EVO_LANG_KEY, \"fr\"), format(\"necrozmaDawnWings\") + \" / \" + format(\"necrozmaDuskMane\")"), "Necrozma Ailes de l'Aurore / Necrozma Crinière du Couchant", "23/12: official French names");
   w.eval("evoRiftWin({ i: 3, sp: 'zacianCrowned', hard: true })"); assert.equal(w.eval("item.rustedSword.got"), 2);
@@ -2272,4 +2272,14 @@ test("lot 100: ingredients, type chips, the caught label and the tutorial are Fr
   assert.deepEqual(fr.lists, ["Pour les types : tous (rare)", "Nécessite x3", "Caverne de Créfollet", "Méga-Duel : Florizarre", "Champion d'Arène Pierre"]);
   assert.deepEqual(en.lists, ["Learnable by all types (Rare)", "Requires x3", "Mesprit cavern", "Venusaur Mega-Showdown", "Gym Leader Brock"]);
   assert.equal(fr.alert, "Attention :\nHello"); assert.equal(en.alert, "Warning:\nHello");
+});
+
+test("lot 114 (23/12): rifts change every day without repeats, one Enter button, one switch message at a time", async () => {
+  const { window: w, close } = await boot();
+  assert.ok(w.eval(`[0,1,2,3,4].every((i) => { const base = evoEdDay(), day = evoEdDay, n = evoRiftPool(EVO_RIFTS[i]).length, seen = new Set()
+    for (let k = 0; k < n; k++) { evoEdDay = () => base + k; seen.add(evoRiftToday(i)) } evoEdDay = day; return seen.size === n })`), "the whole list goes by before a repeat");
+  w.eval("areas.evoTest = { type: 'evoSocial' }; saved.currentArea = 'evoTest'; exploreActiveMember = 'slot1'; team.slot1.pkmn = { id: 'pikachu' }; pkmn.pikachu.playerHp = 10; evoSocLastSwitch = Date.now(); switchMember('slot2'); switchMember('slot2')");
+  assert.equal(w.document.querySelectorAll(".evo-toast.wait").length, 1);
+  assert.doesNotMatch(w.document.querySelector(".evo-toast.wait").textContent, /Ligue|League/);
+  close();
 });
