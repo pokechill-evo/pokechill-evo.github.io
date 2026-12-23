@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.22 — 7.42.2-evo] — 2026-12-23
+
+### Modifié
+- Méga-Dimension : la difficulté monte plus régulièrement. PV des boss : ★★ 398 000 et ★★★ 550 000 (au lieu de 800 000), ★★★★ 800 000 et ★★★★★ 1 000 000 (au lieu de 1 250 000). ★ et la faille de l'événement ne changent pas.
+- GEN conseillée : 67, 72, 79 et 84 de ★★ à ★★★★★ (au lieu de 79, 79, 89 et 89, que presque aucune équipe ne pouvait atteindre).
+
 ## [Evo 1.22 — 7.42.1-evo] — 2026-12-22
 
 ### Modifié
