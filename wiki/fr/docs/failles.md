@@ -59,9 +59,15 @@ Une soixantaine de Pokémon du jeu ne s'attrapaient nulle part (Teddiursa, Natu,
 
 **Ursaring → Ursaking** et **Duralugon → Pondralugon** évoluent avec une **Roche Bizarre**, comme Téraclope ou Colossinge.
 
+**ADN Ancien** (7.47) : fait évoluer Mateloutre, Feurisson, Efflèche, Chlorobule, Grelaçon, Furaiglon et Mucuscule en Clamiral, Typhlosion, Archéduc, Fragilady, Séracrawl, Gueriaigle et Colimucus de Hisui (niveau 30). Il se vend à la Boutique, et tombe rarement dans le donjon Souterrain de Sinnoh. Ces formes ne sont plus dans les zones.
+
+## Entrepôt Sylphe
+
+Un donjon (7.47) pour les équipes de niveau 90, ouvert après la **Dresseuse d'élite Cynthia** : on y trouve les objets tenus de combat que vend la boutique (pas l’Œuf Chance, les encens ni le Charme Chroma). Ses trois versions suivent les rotations des donjons et se partagent les objets.
+
 ## Pokémon invités dans les zones
 
-Les zones gardent les Pokémon du jeu d'origine. Les starters que le jeu place déjà dans ses zones y restent. Les autres starters et les 13 formes régionales que vendait la boutique y passent à tour de rôle : à chaque rotation des zones (toutes les 12 h), 4 d'entre eux, les mêmes pour tout le monde, rejoignent les Pokémon rares de la zone ouverte la plus facile de leur type.
+Les zones gardent les Pokémon du jeu d'origine. Les starters que le jeu place déjà dans ses zones y restent. Les autres starters et les 13 formes régionales que vendait la boutique y passent à tour de rôle : à chaque rotation des zones (toutes les 12 h), un seul, le même pour tout le monde, rejoint les Pokémon rares de chacune des deux zones les plus dures. Les deux premières zones ont donc 5 Pokémon ; les deux suivantes et le Parc Animalier en ont 6.
 
 !!! note "Depuis la 7.14.2"
     Les Méga-Gemmes de Barbaracle, Brutalibré, Némélios et Hexadron ne sont plus en Boutique : elles se gagnent ici, dans les failles ★.

@@ -281,9 +281,7 @@ function tooltipData(category, ttdata){
         //dynamic apricorn code. not a sentence i wish i had to type
         if (areas[ttdata].type == "event" && (areas[ttdata].difficulty == tier3difficulty || areas[ttdata].difficulty == tier4difficulty)){
             let itemToAdd = ""
-            if (areas[ttdata].ticketIndex==3 || areas[ttdata].ticketIndex==6) itemToAdd = item.yellowApricorn.id
-            if (areas[ttdata].ticketIndex==4 || areas[ttdata].ticketIndex==7) itemToAdd = item.pinkApricorn.id
-            if (areas[ttdata].ticketIndex==5 || areas[ttdata].ticketIndex==8) itemToAdd = item.greenApricorn.id
+            if (areas[ttdata].ticketIndex) itemToAdd = [item.yellowApricorn.id, item.pinkApricorn.id, item.greenApricorn.id][areas[ttdata].ticketIndex % 3] // Evo: any place in the list (it stopped at 8: no colour, and the win crashed)
             if (itemToAdd == "") return
             const div = document.createElement("div");
             div.dataset.item = itemToAdd
@@ -1176,6 +1174,7 @@ frontierArray.sort((a, b) => a.data.tier - b.data.tier);
         for (const evo in pkmn[ttdata]?.evolve()) {
         if (pkmn[ttdata].evolve()[evo].level!==undefined) continue
         if (pkmn[ttdata].evolve()[evo].item==undefined || item[pkmn[ttdata].evolve()[evo].item.id] == undefined) continue
+        if (evoFormWhere(ttdata).some((w) => w.form === pkmn[ttdata].evolve()[evo].pkmn.id)) continue // Evo: one line per form, evoFormWhereHtml writes it
         let levelRequired = wildAreaLevel2
         if (pkmn[ttdata].evolve()[evo].item.id == "linkStone") levelRequired = wildAreaLevel4
         if (pkmn[ttdata].evolve()[evo].item.id == "oddRock") levelRequired = wildAreaLevel4
@@ -1768,11 +1767,13 @@ const sortedMovepool = movepool
 
 
         let spawnLocation = ""
-        if (wildSpawn != "") spawnLocation += `<span>Found in the wild area ${format(wildSpawn)} (Rotation ${areas[wildSpawn].rotation})</span>`
+        if (areas[wildSpawn]?.evoZone) spawnLocation += `<span>${t("dex.zone", { zone: areas[wildSpawn].name })}</span>`
+        else if (wildSpawn != "") spawnLocation += `<span>Found in the wild area ${format(wildSpawn)} (Rotation ${areas[wildSpawn].rotation})</span>`
         if ( wildlifePoolCommon.includes(ttdata) || wildlifePoolUncommon.includes(ttdata) || wildlifePoolRare.includes(ttdata) ) spawnLocation += `<span>Found randomly in the Wildlife Park wild area</span>`
         if ( exclusiveFrontierPkmn.includes(pkmn[ttdata]) ) spawnLocation += `<span>Obtained as a random reward in the Battle Frontier</span>`
         if (encounterSpawn != "") spawnLocation += `<span>Obtained in the event ${format(areas[encounterSpawn].name)} (Rotation ${areas[encounterSpawn].rotation})</span>`
         if (eventSpawn != "") spawnLocation += `<span>Found in the event ${format(eventSpawn)} (Rotation ${areas[eventSpawn].rotation})</span>`
+        spawnLocation += evoDexPkmn(ttdata)
         if (spawnLocation == "") spawnLocation = `This Pokemon cannot be caught on its current stage`
         if (pkmn[ttdata].tagObtainedIn == "unobtainable") spawnLocation = `This Pokemon is unobtainable`
         if (pkmn[ttdata].tagObtainedIn == "mart") spawnLocation = `Can be purchased in the Poke-Mart`
@@ -1875,6 +1876,7 @@ const sortedMovepool = movepool
 
 
 
+        obtainText += evoDexItem(ttdata)
         if (obtainText=="") obtainText += `<span>This item is currently unobtainable</span>`
 
 

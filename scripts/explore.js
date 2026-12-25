@@ -464,10 +464,8 @@ for (let i = 0; i < 4; i++) {
             //apricorn code
             if (areas[saved.currentArea].type == "event" && (areas[saved.currentArea].difficulty == tier3difficulty || areas[saved.currentArea].difficulty == tier4difficulty)){
             let itemToAdd = ""
-            if (areas[saved.currentArea].ticketIndex==3 || areas[saved.currentArea].ticketIndex==6) itemToAdd = item.yellowApricorn.id
-            if (areas[saved.currentArea].ticketIndex==4 || areas[saved.currentArea].ticketIndex==7) itemToAdd = item.pinkApricorn.id
-            if (areas[saved.currentArea].ticketIndex==5 || areas[saved.currentArea].ticketIndex==8) itemToAdd = item.greenApricorn.id
-            if (areas[saved.currentArea].difficulty == tier3difficulty && rng(0.20) || areas[saved.currentArea].difficulty == tier4difficulty){
+            if (areas[saved.currentArea].ticketIndex) itemToAdd = [item.yellowApricorn.id, item.pinkApricorn.id, item.greenApricorn.id][areas[saved.currentArea].ticketIndex % 3] // Evo: any place in the list (it stopped at 8: no colour, and the win crashed)
+            if (itemToAdd && (areas[saved.currentArea].difficulty == tier3difficulty && rng(0.20) || areas[saved.currentArea].difficulty == tier4difficulty)){
                 item[itemToAdd].got++
                 item[itemToAdd].newItem++
             }
@@ -4239,7 +4237,7 @@ function setWildAreas() {
         
         saved.lastWildlifeRotation = rotationWildCurrent
 
-        const uncommonPick = [].concat(arrayPick(wildlifePoolUncommon, 1)).map(name => pkmn[name])
+        const uncommonPick = [].concat(arrayPick(wildlifePoolUncommon, 2)).map(name => pkmn[name])
 
         areas.wildlifePark.spawns.common = arrayPick(wildlifePoolCommon,3).map(name => pkmn[name]);
         areas.wildlifePark.spawns.uncommon = uncommonPick
@@ -4469,7 +4467,7 @@ function setDungeonAreas() {
     document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/cave.png)" 
     let ticketIndex = 0
 
-    for (const i in areas) {
+    for (const i of Object.keys(areas).sort((a, b) => (areas[a].level || 0) - (areas[b].level || 0))) { // Evo: easiest first
         if (areas[i].type !== "dungeon") continue;
         if (areas[i].rotation !== rotationDungeonCurrent) continue;
 
@@ -4640,7 +4638,7 @@ function setEventAreas() {
     document.getElementById("explore-menu-header").style.backgroundImage = "url(img/bg/mini/special6.png)" 
     let ticketIndex = 0
 
-  for (const i in areas) {
+  for (const i of Object.keys(areas).sort((a, b) => (areas[a].difficulty || 0) - (areas[b].difficulty || 0))) { // Evo: tiers I to IV in order
         if (areas[i].type !== "event") continue;
         if (areas[i].category !== eventCategory) continue;
         

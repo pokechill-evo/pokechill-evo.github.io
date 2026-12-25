@@ -2,6 +2,14 @@
 // Shown once after each big update (Evo 1.0, 1.1...), skippable. The menu line "Evo x · What's new" reopens it.
 // Add a new entry at the TOP of EVO_NEWS for each big update; the technical number stays in CHANGELOG.md.
 const EVO_NEWS = [
+  { v: "1.26", items: [
+    { ico: "ancientDna", fr: ["L'ADN Ancien", "Fais évoluer sept Pokémon en leur forme de Hisui. À la Boutique, ou plus rare dans le Souterrain de Sinnoh."],
+      en: ["Ancient DNA", "Evolve seven Pokémon into their Hisui form. In the Poké-Mart, or rarer in the Sinnoh Underground."] },
+    { ico: "lifeOrb", fr: ["L'Entrepôt Sylphe", "Un nouveau donjon où trouver les objets de combat de la Boutique, sans les payer."],
+      en: ["Silph Warehouse", "A new dungeon where you can find the battle items of the Poké-Mart, without paying for them."] },
+    { ico: "dimensionalStatue", fr: ["Des failles plus relevées", "Quatre nouvelles Mégas arrivent en 1★. Les boss 1★ et 2★ résistent mieux et frappent plus fort."],
+      en: ["Tougher rifts", "Four new Megas join the 1★ rift. The 1★ and 2★ bosses last longer and hit harder."] },
+  ] },
   { v: "1.25", items: [
     { ico: "festivalTicket", fr: ["L'événement devient un lieu", "Le boss t'attend au centre, les activités autour. Un seul bouton te mène à la prochaine chose à faire."],
       en: ["The event becomes a place", "The boss waits in the middle, with the activities around it. One button takes you to the next thing to do."] },

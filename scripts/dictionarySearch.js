@@ -263,12 +263,14 @@ function setSearchTags() {
         
         if ( wildlifePoolCommon.includes(e) || wildlifePoolUncommon.includes(e) || wildlifePoolRare.includes(e) ) pkmn[e].tagObtainedIn = "park"
         if ( exclusiveFrontierPkmn.includes(pkmn[e]) ) pkmn[e].tagObtainedIn = "frontier"
+        if (pkmn[e].tagObtainedIn == undefined && (evoDexRifts(e).length || EVO_RIFT_EVENT.pool.includes(e) || e === "phione")) pkmn[e].tagObtainedIn = "rift" // Evo
         if (pkmn[e].pokerus) pkmn[e].tagPokerus = "pokerus"
     }
 
     for (const i in shop){
         if (shop[i].pkmn == undefined) continue
-        pkmn[shop[i].pkmn].tagObtainedIn = "mart";
+        if (evoGuestList().includes(shop[i].pkmn)) pkmn[shop[i].pkmn].tagObtainedIn = "wild" // Evo: no longer sold, they visit the zones
+        else if (shop[i].condition?.() !== false) pkmn[shop[i].pkmn].tagObtainedIn = "mart";
     }
 
 

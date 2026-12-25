@@ -9,9 +9,11 @@ const EVO_ZA_STONES = { clefablite: "Clefable", victreebelite: "Victreebel", sta
   dragalgite: "Dragalge", drampanite: "Drampa", chimechite: "Chimecho", staraptite: "Staraptor", golurkite: "Golurk",
   meowsticite: "Meowstic", crabominite: "Crabominable", golisopite: "Golisopod", scovillainite: "Scovillain", glimmoranite: "Glimmora",
   // 22/12 (tester): the ★ Megas still without a stone, and the ★★★★ Megas (their rift drops their stone)
-  scolipite: "Scolipede", scraftinite: "Scrafty", latiasite: "Latias", latiosite: "Latios", heatranite: "Heatran" }
+  scolipite: "Scolipede", scraftinite: "Scrafty", latiasite: "Latias", latiosite: "Latios", heatranite: "Heatran",
+  // 25/12 (tester): Mega Floette comes from the Eternal Flower Floette only
+  floettite: "Floette", tatsugirinite: "Tatsugiri" }
 for (const id in EVO_ZA_STONES) {
-  const name = EVO_ZA_STONES[id], base = name[0].toLowerCase() + name.slice(1), mega = "mega" + name
+  const name = EVO_ZA_STONES[id], base = id === "floettite" ? "floetteEternal" : name[0].toLowerCase() + name.slice(1), mega = "mega" + name
   if (item[id] || !pkmn[base] || !pkmn[mega] || pkmn[base].evolve) continue // never override the game
   item[id] = {
     id, got: 0, newItem: 0, evo: true,
@@ -20,5 +22,5 @@ for (const id in EVO_ZA_STONES) {
     heldBonusPkmn: function () { return pkmn[mega].id },
   }
   pkmn[base].evolve = function () { return { 1: { pkmn: pkmn[mega], item: item[id] } } }
-  if (typeof EVO_FR_NAMES === "object" && EVO_FR_NAMES.pkmn[base]) EVO_FR_NAMES.item[id] = `Méga-Gemme ${EVO_FR_NAMES.pkmn[base]}`
+  if (typeof EVO_FR_NAMES === "object" && EVO_FR_NAMES.pkmn[base]) EVO_FR_NAMES.item[id] = `Méga-Gemme ${EVO_FR_NAMES.pkmn[name[0].toLowerCase() + name.slice(1)]}`
 }
