@@ -1303,7 +1303,7 @@ areas.sinnohUndergroundI = {
     },
     drops: {
         common : [item.nothing],
-        rare : [item.waterStone, item.thunderStone, item.sunStone, item.linkStone, item.dampRock]
+        rare : [item.waterStone, item.thunderStone, item.sunStone, item.linkStone, item.dampRock, item.ancientDna]
     },
 }
 
@@ -1375,6 +1375,23 @@ areas.victoryRoadI = {
     },
 }
 
+areas.silphWarehouseI = { // Evo: the shop's battle items
+    rotation : 1,
+    type: `dungeon`,
+    background : `lab`,
+    level : wildAreaLevel5,
+    unlockDescription : `Defeat Elite Trainer Cynthia in VS to unlock`,
+    unlockRequirement : function() { return areas.vsEliteTrainerCynthia.defeated },
+    icon: item.loadedDice,
+    spawns: {
+        common : [pkmn.porygon2, pkmn.electrode, pkmn.magneton, pkmn.muk],
+    },
+    drops: {
+        common : [item.nothing],
+        rare : [item.loadedDice, item.flameOrb, item.choiceBand, item.ejectButton, item.quickClaw, item.electricSeed, item.metronome, item.leftovers]
+    },
+}
+
 areas.glisteringCaveI = {
     rotation : 1,
     type: `dungeon`,
@@ -1427,7 +1444,7 @@ areas.sinnohUndergroundII = {
     },
     drops: {
         common : [item.nothing],
-        rare : [item.ovalStone, item.moonStone, item.leafStone, item.iceStone, item.icyRock, item.oddRock]
+        rare : [item.ovalStone, item.moonStone, item.leafStone, item.iceStone, item.icyRock, item.oddRock, item.ancientDna]
     },
 }
 
@@ -1499,6 +1516,23 @@ areas.victoryRoadII = {
     },
 }
 
+areas.silphWarehouseII = { // Evo: the shop's battle items
+    rotation : 2,
+    type: `dungeon`,
+    background : `lab`,
+    level : wildAreaLevel5,
+    unlockDescription : `Defeat Elite Trainer Cynthia in VS to unlock`,
+    unlockRequirement : function() { return areas.vsEliteTrainerCynthia.defeated },
+    icon: item.assaultVest,
+    spawns: {
+        common : [pkmn.klinklang, pkmn.weezing, pkmn.porygon2, pkmn.ampharos],
+    },
+    drops: {
+        common : [item.nothing],
+        rare : [item.assaultVest, item.toxicOrb, item.choiceSpecs, item.ejectPack, item.laggingTail, item.grassySeed, item.mistySeed, item.luckyPunch]
+    },
+}
+
 areas.glisteringCaveII = {
     rotation : 2,
     type: `dungeon`,
@@ -1550,7 +1584,7 @@ areas.sinnohUndergroundIII = {
     },
     drops: {
         common : [item.nothing],
-        rare : [item.fireStone, item.duskStone, item.dawnStone, item.shinyStone, item.heatRock, item.smoothRock]
+        rare : [item.fireStone, item.duskStone, item.dawnStone, item.shinyStone, item.heatRock, item.smoothRock, item.ancientDna]
     },
 }
 
@@ -1620,6 +1654,23 @@ areas.victoryRoadIII = {
     drops: {
         common : [item.nothing],
         rare : [item.eviolite, item.powerLens, item.powerWeight]
+    },
+}
+
+areas.silphWarehouseIII = { // Evo: the shop's battle items
+    rotation : 3,
+    type: `dungeon`,
+    background : `lab`,
+    level : wildAreaLevel5,
+    unlockDescription : `Defeat Elite Trainer Cynthia in VS to unlock`,
+    unlockRequirement : function() { return areas.vsEliteTrainerCynthia.defeated },
+    icon: item.lifeOrb,
+    spawns: {
+        common : [pkmn.porygonZ, pkmn.magneton, pkmn.garbodor, pkmn.rotom],
+    },
+    drops: {
+        common : [item.nothing],
+        rare : [item.lifeOrb, item.heavyDutyBoots, item.weaknessPolicy, item.powerHerb, item.clearAmulet, item.terrainExtender, item.foggySeed]
     },
 }
 
@@ -5206,9 +5257,7 @@ pkmn.teddiursa, pkmn.pineco, pkmn.shuckle, pkmn.minccino, pkmn.pincurchin, pkmn.
 pkmn.pinsir, pkmn.natu, pkmn.nosepass, pkmn.spoink, pkmn.anorith, pkmn.clamperl, pkmn.falinks, pkmn.grubbin, pkmn.wattrel, pkmn.rellor,
 
 pkmn.charmander, pkmn.squirtle, pkmn.bulbasaur, pkmn.chikorita, pkmn.cyndaquil, pkmn.totodile, pkmn.mudkip, pkmn.torchic, pkmn.treecko, pkmn.turtwig, pkmn.piplup, pkmn.chimchar,
-pkmn.tepig, pkmn.snivy, pkmn.oshawott, pkmn.froakie, pkmn.chespin, pkmn.fennekin, pkmn.rowlet, pkmn.litten, pkmn.popplio, pkmn.grookey, pkmn.scorbunny, pkmn.sobble, pkmn.sprigatito, pkmn.fuecoco, pkmn.quaxly,
-
-pkmn.meltan
+pkmn.tepig, pkmn.snivy, pkmn.oshawott, pkmn.froakie, pkmn.chespin, pkmn.fennekin, pkmn.rowlet, pkmn.litten, pkmn.popplio, pkmn.grookey, pkmn.scorbunny, pkmn.sobble, pkmn.sprigatito, pkmn.fuecoco, pkmn.quaxly
 
 ]
 
@@ -6267,7 +6316,7 @@ const wildlifePoolRare = [
     pkmn.charcadet.id, pkmn.bombirdier.id, pkmn.cyclizar.id, pkmn.dondozo.id, pkmn.tatsugiri.id, pkmn.frigibax.id, pkmn.tinkatink.id, pkmn.vivillonFancy.id,
     
     
-    pkmn.heracross.id, pkmn.skarmory.id, pkmn.absol.id, pkmn.feebas.id, pkmn.munchlax.id, pkmn.phione.id, pkmn.axew.id, pkmn.druddigon.id, pkmn.oranguru.id, pkmn.turtonator.id, 
+    pkmn.heracross.id, pkmn.skarmory.id, pkmn.absol.id, pkmn.feebas.id, pkmn.munchlax.id, pkmn.axew.id, pkmn.druddigon.id, pkmn.oranguru.id, pkmn.turtonator.id, 
     pkmn.mimikyu.id, pkmn.dracozolt.id, pkmn.arctozolt.id, pkmn.dracovish.id, pkmn.arctovish.id, pkmn.duraludon.id, pkmn.cetoddle.id, pkmn.luvdisc.id, pkmn.aron.id, pkmn.meowth.id, 
 
     //fodder

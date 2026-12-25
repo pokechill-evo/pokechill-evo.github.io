@@ -59,9 +59,15 @@ About sixty of the game's Pokémon could be caught nowhere (Teddiursa, Natu, Sko
 
 **Ursaring → Ursaluna** and **Duraludon → Archaludon** evolve with an **Odd Rock**, like Dusclops or Primeape.
 
+**Ancient DNA** (7.47): evolves Dewott, Quilava, Dartrix, Petilil, Bergmite, Rufflet and Goomy into Hisuian Samurott, Typhlosion, Decidueye, Lilligant, Avalugg, Braviary and Sliggoo (level 30). Sold in the Poké-Mart, and rare in the Sinnoh Underground dungeon. These forms are no longer in the zones.
+
+## Silph Warehouse
+
+A dungeon (7.47) for level 90 teams, open after **Elite Trainer Cynthia**: it drops the battle held items the shop sells (not the Lucky Egg, incenses or Shiny Charm). Its three versions follow the dungeon rotations and share out the items.
+
 ## Guest Pokémon in the zones
 
-The zones keep the original game's Pokémon. The starters the game already places in its zones stay there. The other starters and the 13 regional forms the shop used to sell visit in turns: at each zone rotation (every 12 h), 4 of them, the same for everyone, join the rare Pokémon of the easiest open zone of their type.
+The zones keep the original game's Pokémon. The starters the game already places in its zones stay there. The other starters and the 13 regional forms the shop used to sell visit in turns: at each zone rotation (every 12 h), one of them, the same for everyone, joins the rare Pokémon of each of the two hardest zones. So the first two zones hold 5 Pokémon; the next two and the Wildlife Park hold 6.
 
 !!! note "Since 7.14.2"
     The Mega Stones of Barbaracle, Hawlucha, Pyroar and Falinks are no longer sold in the Shop: they are won here, in the ★ rifts.

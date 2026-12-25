@@ -459,6 +459,12 @@ shop.shopoddRock = {
     category: `evolution`,
 }
 
+shop.shopancientDna = {
+    icon: item.ancientDna.id,
+    price: 20,
+    category: `evolution`,
+}
+
 shop.shoplinkStone = {
     icon: item.linkStone.id,
     price: 20,

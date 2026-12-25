@@ -14257,8 +14257,6 @@ pkmn.meowstic = {
     hiddenAbility: ability.pixiePelt,
 }
 
-/*
-
 pkmn.megaMeowstic = {
   type: ["psychic"],
   bst: {
@@ -14269,9 +14267,8 @@ pkmn.megaMeowstic = {
     sdef: 101,
     spe: 124,
   },
+  hiddenAbility: ability.prankster,
 }
-
-*/
 
 // 679 Honedge → Doublade → Aegislash
 pkmn.honedge = {
@@ -15831,8 +15828,6 @@ pkmn.golisopod = {
     eggMove : move.razorShell
 }
 
-/*
-
 pkmn.megaGolisopod = {
   type: ["bug","steel"],
   bst: {
@@ -15843,9 +15838,8 @@ pkmn.megaGolisopod = {
     sdef: 120,
     spe: 40,
   },
+  hiddenAbility: ability.toughClaws,
 }
-
-*/
 
 // 769 Sandygast → Palossand
 pkmn.sandygast = {
@@ -19386,9 +19380,8 @@ pkmn.tatsugiriStretchy = {
   // evolve: function() { return { 1: { pkmn: pkmn.megaTatsugiriStretchy, item: item.tatsugirinite } } }
 }
 
-/*
-
-pkmn.megaTatsugiriCurly = {
+// Evo: one single form (Mega Tatsugiri), from the plain Tatsugiri
+pkmn.megaTatsugiri = {
   type: ["dragon", "water"],
   bst: {
     hp: 68,
@@ -19397,34 +19390,9 @@ pkmn.megaTatsugiriCurly = {
     satk: 135,
     sdef: 125,
     spe: 92,
-  }
+  },
+  hiddenAbility: ability.hydratation,
 }
-
-pkmn.megaTatsugiriDroopy = {
-  type: ["dragon", "water"],
-  bst: {
-    hp: 68,
-    atk: 65,
-    def: 90,
-    satk: 135,
-    sdef: 125,
-    spe: 92,
-  }
-}
-
-pkmn.megaTatsugiriStretchy = {
-  type: ["dragon", "water"],
-  bst: {
-    hp: 68,
-    atk: 65,
-    def: 90,
-    satk: 135,
-    sdef: 125,
-    spe: 92,
-  }
-}
-
-*/
 
 // 979 Annihilape
 // 980 Clodsire

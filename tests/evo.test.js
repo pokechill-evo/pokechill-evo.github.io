@@ -704,14 +704,14 @@ test("rifts (15/12): one Pokemon per tier per day, tiers open in order, first wi
   w.eval(`evoRiftBattle(0); saved.currentArea = "evoRift"; try { leaveCombat() } catch {}`);
   assert.equal(w.eval("evoState().socRun"), null);
   for (const l of ["fr", "en"]) { w.eval(`localStorage.setItem(EVO_LANG_KEY, "${l}"); evoRiftView.gmax = true; evoRiftState().mush = 3`); assert.ok(!/undefined|>[^<]*\b(rift|evb)\.\w/.test(w.eval("evoRiftsTab()"))) }
-  // guests (17/12): zones keep the game's spawns; 4 of the 40 starters / regional forms visit per 12 h rotation
+  // guests (17/12): zones keep the game's spawns; 25/12: one of the 37 starters / regional forms visits each of the last 2 open zones per 12 h rotation
   assert.equal(w.eval("EVO_SHOP_PKMN.length"), 13);
   assert.ok(w.eval("EVO_SHOP_PKMN.every(k => shop[k].condition() === false)"));
-  assert.equal(w.eval("evoGuestList().length"), 40);
+  assert.equal(w.eval("evoGuestList().length"), 37);
   const guestsIn = (now) => ev(w, `(() => { const p = evoGuestsApply(${now}); return { p, all: evoGuestList().filter(sp => Object.values(areas).some(a => !a.evoZone && a.spawns?.rare?.includes?.(pkmn[sp]))) } })()`);
   const t0 = 1800000000000, g1 = guestsIn(t0);
-  assert.ok(Object.keys(g1.p).length >= 2 && Object.keys(g1.p).length <= 4, "a few guests: " + JSON.stringify(g1.p));
-  assert.ok(g1.all.length <= 20, "not all 40 at once: " + g1.all.length); // the native rare starters of the game change with the rotation (11 to 12 seen)
+  assert.ok(Object.keys(g1.p).length >= 2 && Object.keys(g1.p).length <= 3, "a few guests: " + JSON.stringify(g1.p));
+  assert.ok(g1.all.length <= 20, "not all at once: " + g1.all.length); // the native rare starters of the game change with the rotation (11 to 12 seen)
   assert.ok(ev(w, `Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => !isAreaRotationOver(a) || true) && Object.entries(${JSON.stringify(g1.p)}).every(([sp, a]) => areas[a].rotation == evoWildRotationNow())`), "guests are in open zones");
   assert.deepEqual(guestsIn(t0).p, g1.p, "same half-day: same guests");
   const days = [1, 2, 3, 4, 5, 6].map((k) => Object.keys(guestsIn(t0 + 43200000 * k).p).sort().join()); // the open zones depend on the real rotation: two half-days can match
@@ -849,9 +849,9 @@ test("lot 18 (15/12): sheets above the panels, Event home then one subject per s
   assert.equal(w.eval("evoBossNextPhase(areas.evoRift)"), false, "no second life");
   w.eval("evoRiftState().tiers = {0:1,1:1,2:1,3:1}; evoRiftBattle(4)"); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier5difficulty"), "5 bars (22/12)"); assert.ok(w.document.getElementById("exploe-wild-hp-5"));
   assert.equal(w.eval("areas.evoRift.evoHp"), 1000000, "23/12: 5-star rifts have their own, reachable HP");
-  assert.deepEqual(ev(w, "[areas.evoRift.evoPow, EVO_RIFTS.map((r) => r.pow || 1)]"), [1.15, [1, 1, 1, 1, 1.15]], "23/12: only 5-star bosses hit 15% harder");
-  assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r)))")), [139300, 398000, 550000, 800000, 1000000], "each star is harder than the one before");
-  assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r, true)))")), [398000, 398000, 550000, 800000, 1000000], "the stronger version is never easier");
+  assert.deepEqual(ev(w, "[areas.evoRift.evoPow, EVO_RIFTS.map((r) => r.pow || 1)]"), [1.15, [1.2, 1.2, 1, 1, 1.15]], "23/12: 5-star bosses hit harder; 25/12: the first two rifts too");
+  assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r)))")), [174000, 500000, 550000, 800000, 1000000], "each star is harder than the one before");
+  assert.deepEqual(JSON.parse(w.eval("JSON.stringify(EVO_RIFTS.map(r => evoRiftHp(r, true)))")), [398000, 500000, 550000, 800000, 1000000], "the stronger version is never easier");
   // Gigantamax: rank SS at most; a win gives the base form, not the Gmax
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[2]).every(sp => !['SSS'].includes(returnPkmnDivision(pkmn[sp])))"));
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[1]).includes('hooh')"), "Ho-Oh is drawn (17/12: was misspelt hoOh)");
@@ -865,7 +865,7 @@ test("lot 18 (15/12): sheets above the panels, Event home then one subject per s
   assert.equal(w.eval("item.clefablite.got"), 1, "an ordinary win again: no more stone");
   w.eval("evoRiftToday = () => 'megaClefable'; evoRiftBattle(0)");
   assert.equal(w.eval("evoState().socRun.hard"), true); assert.equal(w.eval("areas.evoRift.difficulty"), w.eval("tier3difficulty"), "stronger version: one more bar");
-  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).every(sp => returnPkmnDivision(pkmn[sp]) === 'S') && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).every(sp => returnPkmnDivision(pkmn[sp]) === (['megaDragonite', 'megaBaxcalibur'].includes(sp) ? 'SS' : 'S')) && evoRiftPool(EVO_RIFTS[3]).every(sp => returnPkmnDivision(pkmn[sp]) === 'SS')"), "ranks S and SS (22/12)");
   assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).includes('megaScrafty') && evoRiftPool(EVO_RIFTS[3]).includes('urshifuRapidGmax')"));
   assert.doesNotMatch(w.eval("evoRiftsTab()"), /renforc|stronger/i, "23/12: the \"3 bars\" label is gone, the mechanic stays");
   w.eval("evoRiftWin({ i: 0, sp: 'megaClefable', hard: true })");
@@ -1220,7 +1220,7 @@ test("lot 35: Combat Points, accessories wardrobe, gift calendar, event egg, las
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"))`), new RegExp(`<b>${g1}</b><span>GEN`));
   assert.match(w.eval(`evoCardHtml(evoEquippedCard("${sp}"), { noShiny: true })`), new RegExp(`<b>${max}</b><span>${w.eval('t("gen.at100")')}`));
   assert.equal(w.eval("evoGenReco(100)"), 42); assert.ok(w.eval("evoGenReco(50)") < 42);
-  assert.deepEqual([0, 1, 2, 3, 4].map((i) => w.eval(`evoGenReco(100, evoRiftHp(EVO_RIFTS[${i}]))`)), [51, 67, 72, 79, 84], "rift reco follows each star's real HP");
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => w.eval(`evoGenReco(100, evoRiftHp(EVO_RIFTS[${i}]))`)), [54, 70, 72, 79, 84], "rift reco follows each star's real HP");
   assert.doesNotMatch(w.eval("evoGenChip(99)"), /GEN d|Team GEN/, "no team: recommendation only");
   w.eval(`saved.previewTeams[saved.currentPreviewTeam].slot1 = { pkmn: "${sp}" }`);
   assert.match(w.eval("evoGenChip(99)"), /evo-genreco low/);
@@ -1496,7 +1496,7 @@ test("lot 59 (17/12): Odd Rock evolutions, missing Pokemon in the Wild Expeditio
     const g = w.eval("evoFormWhereHtml('groudon')"), c = w.eval("evoFormWhereHtml('charizard')"), k = w.eval("evoFormWhereHtml('kangaskhan')");
     assert.ok(g.includes(w.eval("format('groudonPrimal')")) && /5★/.test(g), g);
     assert.ok(c.includes(w.eval("format('charizardGmax')")) && /3★/.test(c), c);
-    assert.ok(/Mega-Showdown|Méga-Showdown/.test(k), k);
+    assert.ok(/Mega-Showdown|Méga-Showdown|Mega Showdown|Méga-Duel/.test(k), k);
     assert.ok(!/undefined|form\./.test(g + c + k));
   }
   assert.equal(w.eval("evoFormWhereHtml('caterpie')"), "");
@@ -1560,10 +1560,9 @@ test("lot 61 (18/12): Max Soup makes a Pokemon Gigantamax; 4-star rift Pokemon h
   // 22/12 (tester): the pools, own items that boost their Pokemon like a Mega stone, the first win drops them
   assert.ok(w.eval("!evoRiftPool(EVO_RIFTS[1]).some(sp => /calyrex/.test(sp)) && ['calyrexIce','calyrexShadow','zacianCrowned','zamazentaCrowned'].every(sp => evoRiftPool(EVO_RIFTS[3]).includes(sp))"));
   assert.ok(w.eval("['megaGolurk','megaCrabominable','megaEmboar'].every(sp => evoRiftPool(EVO_RIFTS[0]).includes(sp)) && evoRiftPool(EVO_RIFTS[4]).includes('eternatusEternamax')"));
-  assert.ok(w.eval("EVO_RIFTS.every(r => !evoRiftPool(r).some(sp => EVO_RIFT_NEEDS_SPRITE.includes(sp)))"));
   const fs2 = require("fs"), path2 = require("path");
   for (const sp of ev(w, "EVO_RIFTS.flatMap(evoRiftPool)")) assert.ok(fs2.existsSync(path2.join(__dirname, "..", "img/pkmn/sprite", sp + ".png")), "sprite of " + sp);
-  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).filter(sp => !evoRiftDrop(sp)).join() === 'megaFloette'"), "every 1-star Mega but Floette has a stone to farm");
+  assert.ok(w.eval("evoRiftPool(EVO_RIFTS[0]).filter(sp => !evoRiftDrop(sp)).join() === ''"), "every 1-star Mega has a stone to farm");
   const own = { zacianCrowned: "rustedSword", zamazentaCrowned: "rustedShield", megaLatias: "latiasite", megaLatios: "latiosite", megaHeatran: "heatranite", urshifuSingleGmax: "maxHoney", urshifuRapidGmax: "maxHoney", kyuremBlack: "dnaSplicer", kyuremWhite: "dnaSplicer", necrozmaDuskMane: "nSolarizer", necrozmaDawnWings: "nLunarizer", calyrexIce: "reinsOfUnity", calyrexShadow: "reinsOfUnity" };
   for (const [sp, it] of Object.entries(own)) {
     assert.equal(w.eval(`evoRiftHeld("${sp}") + evoRiftDrop("${sp}")`), it + it, sp);
@@ -2286,5 +2285,53 @@ test("lot 114 (23/12): rifts change every day without repeats, one Enter button,
   assert.doesNotMatch(w.document.querySelector(".evo-toast.wait").textContent, /Ligue|League/);
   w.eval("document.querySelector('.evo-toast.wait').remove(); for (const id of ['evoFracture', 'evoMirror', 'evoTrial']) { areas[id] = { type: 'evoSocial' }; saved.currentArea = id; exploreActiveMember = 'slot1'; evoSocLastSwitch = Date.now(); try { switchMember('slot2') } catch (e) {} }");
   assert.equal(w.document.querySelectorAll(".evo-toast.wait").length, 0, "no wait outside bosses, friendly and League battles");
+  close();
+});
+
+test("lot 115 (25/12): new 1-star Megas, mythicals out, Eternal Floette, Ancient DNA, item dungeon, zone sizes, raid order, one unlock line", async () => {
+  const { window: w, close } = await boot();
+  // 1-star pool: the four asked, rank S at most but Dragonite and Baxcalibur, one stone each
+  for (const [m, base, stone] of [["megaTatsugiri", "tatsugiri", "tatsugirinite"], ["megaEmboar", "emboar", "emboarite"], ["megaMeowstic", "meowstic", "meowsticite"], ["megaGolisopod", "golisopod", "golisopite"]]) {
+    assert.ok(w.eval(`evoRiftPool(EVO_RIFTS[0]).includes("${m}")`), m);
+    assert.deepEqual(ev(w, `[evoMegaBase("${m}"), evoRiftDrop("${m}"), Object.values(pkmn["${base}"].evolve()).some(e => e.pkmn.id === "${m}" && e.item.id === "${stone}")]`), [base, stone, true]);
+  }
+  assert.ok(w.eval("!evoRiftPool(EVO_RIFTS[0]).includes('megaSamurott')"));
+  // mythicals: Diancie in no raid, Phione in no pool, Meltan in no Frontier reward
+  assert.deepEqual(ev(w, "Object.values(areas).filter(a => a.type === 'event' && !/^evo/.test(a.id || '') && /diancie/i.test(a.team?.slot1?.id || '')).map(a => a.id)"), []);
+  assert.ok(w.eval("![...wildlifePoolCommon, ...wildlifePoolUncommon, ...wildlifePoolRare].includes('phione') && !exclusiveFrontierPkmn.some(p => p === pkmn.meltan || p === 'meltan')"));
+  // Mega Floette: the Eternal Flower Floette and the stone, given once to those who had won before
+  assert.equal(w.eval("evoMegaBase('megaFloette')"), "floetteEternal");
+  w.eval("pkmn.floetteEternal.caught = 0; item.floettite.got = 0; evoRiftState().won.megaFloette = 1; delete evoState().rifts.az; evoRiftState(); evoRiftState()");
+  assert.ok(w.eval("pkmn.floetteEternal.caught > 0 || pkmn.floetteEternal.newPokemon")); assert.equal(w.eval("item.floettite.got"), 1);
+  // Ancient DNA: evolves, sold, dropped by the first dungeon; its forms are in no zone
+  for (const [from, to] of Object.entries(ev(w, "EVO_ANCIENT"))) {
+    assert.ok(w.eval(`Object.values(pkmn["${from}"].evolve()).some(e => e.pkmn === pkmn["${to}"] && e.item === item.ancientDna)`), from);
+    assert.ok(w.eval(`!Object.values(areas).some(a => a.type === "wild" && Object.values(a.spawns || {}).flat().includes(pkmn["${to}"])) && ![...wildlifePoolCommon, ...wildlifePoolUncommon, ...wildlifePoolRare].includes("${to}")`), to + " in no zone");
+  }
+  assert.ok(w.eval("shop.shopancientDna.price > 0 && [1, 2, 3].every((n, i) => Object.values(areas['sinnohUnderground' + ['I', 'II', 'III'][i]].drops).flat().includes(item.ancientDna))"));
+  // the item dungeon: with the zones, every held item of the shop but the farming ones (egg, incenses, charm)
+  assert.deepEqual(ev(w, "[...new Set(Object.values(shop).filter(s => s.category === 'held' && item[s.icon]?.type === 'held').map(s => s.icon))].filter(i => !Object.values(areas).some(a => Object.values(a.drops || {}).flat().includes(item[i])))").sort(), ["luckIncense", "luckyEgg", "pureIncense", "shinyCharm"]);
+  // zones: 5 Pokemon in the first two, 6 in the others (the Wildlife Park is the fifth), in every rotation
+  w.eval("document.getElementById('explore-menu').style.display = 'flex'; saved.lastWildlifeRotation = -1; setWildAreas()"); assert.equal(w.eval("Object.values(areas.wildlifePark.spawns).flat().filter(Boolean).length"), 6);
+  for (let rot = 1; rot <= w.eval("rotationWildMax"); rot++) {
+    const n = ev(w, `(() => { const p = Object.values(evoGuestsPlan(1800000000000, ${rot})); return Object.values(areas).filter(a => a.type === "wild" && !a.evoZone && a.rotation == ${rot}).sort((a, b) => a.level - b.level).map(a => Object.values(a.spawns).flat().filter(x => !EVO_GUESTS.placed[x.id]).length + p.filter(x => x === a.id).length) })()`);
+    assert.deepEqual(n, [5, 5, 6, 6], "rotation " + rot);
+  }
+  // raids in order, and the apricorn whatever the place in the list
+  w.eval("setEventAreas()");
+  const order = ev(w, "Object.values(areas).filter(a => a.type === 'event' && a.ticketIndex > 0).sort((a, b) => a.ticketIndex - b.ticketIndex).map(a => a.difficulty)");
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  const raid = w.eval("Object.keys(areas).find(k => areas[k].type === 'event' && areas[k].encounter && areas[k].difficulty === tier4difficulty)");
+  for (const n of [1, 9, 11]) { w.eval(`areas["${raid}"].ticketIndex = ${n}; tooltipData("trainer", "${raid}")`); assert.ok(w.document.querySelector("#area-preview-items [data-item$=Apricorn]"), "apricorn at place " + n); }
+  // one line per form on the sheet, sources in the dictionary, all in French
+  w.eval('localStorage.setItem(EVO_LANG_KEY, "fr")');
+  assert.equal((w.eval("evoFormWhereHtml('charizard')").match(/<span>/g) || []).length, w.eval("new Set(evoFormWhere('charizard').map(x => x.form)).size"));
+  assert.match(w.eval("evoDexItem('floettite')"), /1★/); assert.match(w.eval("evoDexPkmn('hisuianBraviary')"), /ADN Ancien/i);
+  const sheet = (c, k) => { w.eval(`tooltipData("${c}", "${k}")`); return w.document.getElementById("tooltipMid").textContent + w.document.getElementById("tooltipBottom").textContent };
+  assert.match(sheet("dictionaryPkmn", "phione"), /Manaphy/); assert.match(sheet("dictionaryPkmn", "hisuianBraviary"), /ADN Ancien/i); assert.match(sheet("dictionaryPkmn", "alolanRaichu"), /tour de rôle/);
+  assert.match(sheet("dictionaryItem", "stableSerum"), /Zone de Combat/); assert.doesNotMatch(sheet("dictionaryItem", "stableSerum") + sheet("dictionaryItem", "staminaMemory"), /unobtainable|impossible/);
+  assert.equal(w.eval("[format('megaTatsugiri'), format('megaMeowstic'), format('megaGolisopod')].join()"), "Méga-Nigirigon,Méga-Mistigrix,Méga-Sarmuraï");
+  const fr = ev(w, "Object.values(EVO_FR_TEXT).filter(v => /dégoutant|Nullifie|du'utilisateur|Le'utilisateur|Trigère|encounter|super efficace(?!s)[^.]*\\b(deviennent|subis)/.test(v))");
+  assert.deepEqual(fr, []);
   close();
 });

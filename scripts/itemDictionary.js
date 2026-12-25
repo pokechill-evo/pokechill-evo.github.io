@@ -775,7 +775,7 @@ item.greenApricorn = {
 
 item.whiteApricorn = {
     type: "key",
-    info: function() {return `Obtained in ★ and ★★ mega-dimension raids. Exchanged in the Poke-Mart`},
+    info: function() {return `Obtained in the Mega Dimension rifts. Exchanged in the Poke-Mart`},
 }
 
 item.blackApricorn = {
@@ -1051,6 +1051,11 @@ item.oddRock = {
     info: function() {return `Use: Evolve certain kinds of Pokemon (Must be level ${wildAreaLevel4}+)`},
 }
 
+item.ancientDna = { // Evo: Hisui forms (rifts.js, EVO_ANCIENT)
+    evo: true,
+    rename: `ancient DNA`,
+    info: function() {return `Use: Evolve certain kinds of Pokemon into their Hisui form (Must be level ${wildAreaLevel2}+)`},
+}
 
 item.everstone = {
     rename: `neverstone`,

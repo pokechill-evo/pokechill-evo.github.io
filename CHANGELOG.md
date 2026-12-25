@@ -2,6 +2,27 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.26 — 7.47.0-evo] — 2026-12-25
+
+### Ajouté
+- Failles 1★ : Méga-Nigirigon, Méga-Roitiflam, Méga-Mistigrix et Méga-Sarmuraï, avec leur gemme (sprites : Pokémon Showdown).
+- Objet « ADN Ancien » : fait évoluer sept Pokémon en leur forme de Hisui, qui ne sont plus dans les zones. À la Boutique et, plus rare, dans le Souterrain de Sinnoh.
+- Donjon « Entrepôt Sylphe » : on y trouve les objets tenus de combat vendus en Boutique.
+- Dictionnaire : les fiches disent où trouver les Pokémon et objets des failles, et quel objet fait évoluer quoi.
+
+### Modifié
+- Failles 1★ et 2★ plus difficiles : plus de PV et des coups 20 % plus forts.
+- Zones sauvages : 5 Pokémon dans les deux premières, 6 dans les trois dernières (Parc Animalier compris).
+- Raids d'événement rangés par niveau, de I à IV ; donjons rangés du plus facile au plus difficile.
+- Fabuleux : Diancie n'est plus dans les raids, Phione n'est plus dans le Parc Animalier (il accompagne Manaphy dans la faille d'événement), Meltan n'est plus une récompense de la Zone de Combat. Ceux déjà attrapés restent.
+- Vraies images des objets des failles 4★ (Poképédia).
+- Dictionnaire : environ 300 descriptions de talents, capacités et objets réécrites en français correct.
+
+### Corrigé
+- La faille de Méga-Floette donne la Floette Fleur Éternelle et sa gemme. Qui l'avait déjà battue les reçoit au prochain lancement.
+- Fiche d'un Pokémon : une seule ligne par forme à débloquer, au lieu de deux.
+- Raids de niveau III et IV : au-delà de la 8e place de la liste, la victoire plantait au moment de donner la baie.
+
 ## [Evo 1.25 — 7.46.1-evo] — 2026-12-23
 
 ### Modifié
