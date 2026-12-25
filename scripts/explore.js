@@ -3454,16 +3454,16 @@ function returnTypeMultipliers(pkmn) {
                  if (wildBuffs.satkup1 > 0) totalPower *=1.5
                  if (wildBuffs.satkup2 > 0) totalPower *=2
                  if (wildBuffs.poisoned > 0) totalPower /=1.5
-                 if (team[exploreActiveMember].sdefup1 > 0) totalPower /=1.5
-                 if (team[exploreActiveMember].sdefup2 > 0) totalPower /=2
+                 if (team[exploreActiveMember].buffs?.sdefup1 > 0) totalPower /=1.5
+                 if (team[exploreActiveMember].buffs?.sdefup2 > 0) totalPower /=2
                  }
 
                  if (move[nextMove].split == 'physical') {
                  if (wildBuffs.atkup1 > 0) totalPower *=1.5
                  if (wildBuffs.atkup2 > 0) totalPower *=2
                  if (wildBuffs.burn > 0) totalPower /=1.5
-                 if (team[exploreActiveMember].defup1 > 0) totalPower /=1.5
-                 if (team[exploreActiveMember].defup2 > 0) totalPower /=2
+                 if (team[exploreActiveMember].buffs?.defup1 > 0) totalPower /=1.5
+                 if (team[exploreActiveMember].buffs?.defup2 > 0) totalPower /=2
                  }
 
 
@@ -3746,11 +3746,11 @@ function exploreCombatWild() {
             if (wildBuffs.poisoned > 0) totalPower /=1.5
 
 
-            if (team[exploreActiveMember].sdefup1 > 0) totalPower /=1.5
-            if (team[exploreActiveMember].sdefup2 > 0) totalPower /=2
+            if (team[exploreActiveMember].buffs?.sdefup1 > 0) totalPower /=1.5
+            if (team[exploreActiveMember].buffs?.sdefup2 > 0) totalPower /=2
 
-            if (team[exploreActiveMember].sdefdown1 > 0) totalPower *=1.5
-            if (team[exploreActiveMember].sdefdown2 > 0) totalPower *=2      
+            if (team[exploreActiveMember].buffs?.sdefdown1 > 0) totalPower *=1.5
+            if (team[exploreActiveMember].buffs?.sdefdown2 > 0) totalPower *=2      
         }
 
         if (move[nextMoveWild].split == 'physical') {
@@ -3763,11 +3763,11 @@ function exploreCombatWild() {
             if (wildBuffs.burn > 0) totalPower /=1.5
 
 
-            if (team[exploreActiveMember].defup1 > 0) totalPower /=1.5
-            if (team[exploreActiveMember].defup2 > 0) totalPower /=2
+            if (team[exploreActiveMember].buffs?.defup1 > 0) totalPower /=1.5
+            if (team[exploreActiveMember].buffs?.defup2 > 0) totalPower /=2
 
-            if (team[exploreActiveMember].defdown1 > 0) totalPower *=1.5
-            if (team[exploreActiveMember].defdown2 > 0) totalPower *=2
+            if (team[exploreActiveMember].buffs?.defdown1 > 0) totalPower *=1.5
+            if (team[exploreActiveMember].buffs?.defdown2 > 0) totalPower *=2
         }
 
 

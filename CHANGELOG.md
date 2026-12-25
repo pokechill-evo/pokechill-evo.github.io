@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Evo 1.26 — 7.47.1-evo] — 2026-12-25
+
+### Corrigé
+- Les hausses et baisses de Défense et de Défense Spéciale de ton équipe comptent enfin quand l'adversaire attaque (Mur de Fer, Amnésie, Close Combat…).
+
 ## [Evo 1.26 — 7.47.0-evo] — 2026-12-25
 
 ### Ajouté
