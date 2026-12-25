@@ -2335,3 +2335,23 @@ test("lot 115 (25/12): new 1-star Megas, mythicals out, Eternal Floette, Ancient
   assert.deepEqual(fr, []);
   close();
 });
+
+test("lot 116 (25/12): the player's Defense changes count when the enemy attacks", async () => {
+  const { window: w, close } = await boot();
+  w.eval(`saved.tutorialStep = "none"; saved.tutorial = false; Math.random = () => 0.5; for (const a in areas) if (areas[a].type === "vs") areas[a].defeated = true;
+    Object.assign(pkmn.metagross, { caught: 1, level: 100 }); saved.previewTeams[saved.currentPreviewTeam] = Object.fromEntries([1, 2, 3, 4, 5, 6].map((k) => ["slot" + k, k === 1 ? { pkmn: "metagross" } : {}]));
+    evoRiftToday = () => "megaClefable"; evoRiftBattle(0); injectPreviewTeam()`);
+  await new Promise((r) => setTimeout(r, 700));
+  assert.equal(w.eval("saved.currentArea"), "evoRift");
+  // damage of one enemy hit with the given stat change
+  const hit = (mv, buff) => w.eval(`(() => { const b = team[exploreActiveMember].buffs, p = pkmn[team[exploreActiveMember].pkmn.id]; for (const k in b) b[k] = 0; for (const k in wildBuffs) wildBuffs[k] = 0; saved.weatherTimer = 0
+    for (const k of [1, 2, 3, 4]) { const e = document.getElementById("pkmn-movebox-wild-" + k); if (e) e.dataset.move = "${mv}" } ${buff ? `b.${buff} = 99;` : ""}
+    p.playerHp = p.playerHpMax = 1e9; for (let i = 0; i < 4000 && p.playerHp === 1e9; i++) { exploreCombatWild() } return 1e9 - p.playerHp })()`);
+  for (const [mv, up, down] of [["slash", "def", "sdef"], ["swift", "sdef", "def"]]) {
+    const base = hit(mv);
+    const r = (b) => base / hit(mv, b);
+    assert.ok(base > 0, mv);
+    for (const [b, x] of [[up + "up1", 1.5], [up + "up2", 2], [up + "down1", 1 / 1.5], [up + "down2", 0.5], [down + "up2", 1]]) assert.ok(Math.abs(r(b) - x) < 0.05, mv + " " + b + " " + r(b));
+  }
+  close();
+});
